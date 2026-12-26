@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      ...["/android-chrome-192x192.png", "/android-chrome-512x512.png", "/maskable-512x512.png", "/favicon.png", "/favicon-16x16.png", "/favicon-32x32.png", "/favicon-48x48.png"].map(source => ({ source, destination: PHP_BACKEND + source })),
       {
         source: '/api/:path*',
         destination: `${PHP_BACKEND}/api/:path*`,

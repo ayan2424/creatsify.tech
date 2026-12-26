@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluffy in motion · Creatsify</title><link rel="icon" href="/favicon.svg"><style>
+@font-face{font-family:Manrope;src:url(manrope.woff2)}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Manrope,system-ui,sans-serif;color:#f7f9ff;background:radial-gradient(ellipse at 72% 50%,#193664,#060e20 70%);min-height:100dvh;display:grid;place-items:center}
+main{display:grid;width:min(960px,92%);grid-template-columns:1fr 1.07fr;gap:6%;align-items:center;padding:36px 0}
+.brand{width:155px;display:block;margin:0 0 60px}h1{font-size:clamp(46px,7vw,92px);font-weight:800;letter-spacing:-.07em;line-height:1.05;margin:12px 0}b{color:#79dfff}small{font-size:12px;font-weight:750;color:#83ddff;letter-spacing:.18em}p{max-width:350px;color:#becde6;margin:22px 0 28px}
+a{display:inline-flex;align-items:center;gap:18px;background:#8beaff;color:#041529;font-weight:800;text-decoration:none;border-radius:40px;padding:13px 23px}
+figure{margin:0}video,figure img{width:100%;display:block;aspect-ratio:4/5;border-radius:28px;box-shadow:0 20px 70px #0004;background:#cbd2e2}
+video{object-fit:contain;background:#bfc7de}nav{display:flex;flex-wrap:wrap;gap:6px;margin:42px 0 0}button{cursor:pointer;color:#c8d5ef;border:1px solid #ffffff2a;background:#ffffff05;font:600 13px Manrope,system-ui,sans-serif;padding:10px 13px;border-radius:22px}button:hover,button[aria-pressed=true]{background:#76e5ff1a;color:#8beaff;border-color:#76e5ff88}
+[hidden]{display:none!important}
+@media(max-width:730px){main{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:16px 0;text-align:center}section{display:contents}.brand{width:112px;margin:0}small,p{display:none}h1{font-size:38px;margin:0}figure{width:min(90vw,42dvh,410px)}nav{justify-content:center;margin:0;gap:5px;order:3}button{font-size:12px;padding:9px 10px}a{order:4;font-size:14px;padding:10px 20px}}
+</style></head>
+<body><main><section><img class="brand" src="/assets/brand/creatsify-logo-dark.svg" alt="Creatsify">
+<small>MASCOT PREVIEW</small><h1>Fluffy<b>.</b></h1><p>Watch a quick blink and a slower, relaxed one. Pick a pose for a closer look, or try the interactive version with WebGL 2.</p>
+<a href="index.html">Play with Fluffy <span aria-hidden="true">↗</span></a>
+<nav aria-label="Preview"><button aria-pressed="true">Motion</button><button>Think</button><button>Wave</button><button>Front</button><button>Side</button><button>Back</button></nav></section>
+<figure><video autoplay loop muted playsinline controls poster="Front.webp" src="motion.mp4" aria-label="Fluffy blinking and looking around"></video><img hidden alt="Fluffy"></figure>
+</main><script>
+const v=document.querySelector('video'), img=document.querySelector('figure img'), tabs=[...document.querySelectorAll('button')];
+for(const b of tabs)b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));v.hidden=b!==tabs[0];img.hidden=!v.hidden;if(v.hidden){v.pause();img.src=b.textContent+'.webp';img.alt='Fluffy · '+b.textContent}else v.play()}
+</script></body></html>
