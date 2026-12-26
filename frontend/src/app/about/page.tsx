@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Check, Star } from 'lucide-react';
 import { getBootstrap } from '@/lib/api';
-import { AboutNekoAvatar } from '@/components/ui/AboutNekoAvatar';
+import { Fluffy } from '@/components/ui/Fluffy';
 
 export const revalidate = 60;
 
@@ -73,7 +73,7 @@ export default async function AboutPage() {
         </div>
 
         <aside className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8 lg:col-span-5">
-          <AboutNekoAvatar />
+          <Fluffy placement="about" className="mb-4 h-[108px] w-[104px]" />
           <h2 className="font-display text-xl font-bold text-[var(--text)]">
             Four Integrated Practice Divisions
           </h2>

@@ -78,13 +78,8 @@ export function PackagesAndEstimatorSection({
     <section id="packages" className="ag-packages-sec">
       <div className="wrap">
         <div className="om-sec-center">
-          <div className="om-sec-tag">
-            <span className="om-sec-dot" /> Transparent pricing
-          </div>
-          <h2 className="om-sec-heading">Clear packages for every stage</h2>
-          <p className="om-sec-sub">
-            Pick a ready-to-start package, or build a custom bundle with the estimator below.
-          </p>
+          <h2 className="om-sec-heading">Project pricing</h2>
+          <p className="om-sec-sub">Pick a package or estimate the cost of combining services.</p>
 
           <div
             className="om-filter-bar ag-pkg-tabs"

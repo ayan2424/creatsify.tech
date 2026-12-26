@@ -144,13 +144,8 @@ export function ReviewsMarqueeSection({
     <section id="reviews" className="ag-reviews-sec">
       <div className="wrap">
         <div className="om-sec-center">
-          <div className="om-sec-tag">
-            <span className="om-sec-dot" /> Client feedback
-          </div>
-          <h2 className="om-sec-heading">What clients say about working with us</h2>
-          <p className="om-sec-sub">
-            Honest feedback from founders and teams we&apos;ve built, designed and grown with.
-          </p>
+          <h2 className="om-sec-heading">Client reviews</h2>
+          <p className="om-sec-sub">Hear from the teams behind our projects.</p>
 
           <div
             className="ag-rating-summary-pill"

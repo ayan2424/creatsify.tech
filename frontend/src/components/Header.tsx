@@ -2,15 +2,16 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useTheme } from './Providers';
 import { Magnetic } from '@/components/ui/Magnetic';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home' },
+  { href: '/portfolio', label: 'Work' },
   { href: '/services', label: 'Services' },
   { href: '/packages', label: 'Packages' },
-  { href: '/portfolio', label: 'Work' },
   { href: '/software', label: 'Products', hot: true },
   { href: '/reviews', label: 'Reviews' },
   { href: '/about', label: 'About' },
@@ -38,10 +39,13 @@ export function Header() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
+    const opener = document.getElementById('mobileMenuBtn');
+    document.getElementById('mobileDrawerClose')?.focus();
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      opener?.focus({preventScroll:true});
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);
@@ -139,18 +143,7 @@ export function Header() {
                 className={`btn p desktop-cta${pathname.startsWith('/contact') ? ' act' : ''}`}
                 href="/contact"
               >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  className="btn-lead-icon"
-                >
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-                <span>Start a project</span>
+                <span>Let’s talk</span><ArrowUpRight size={17} />
               </Link>
             </Magnetic>
 
@@ -160,6 +153,7 @@ export function Header() {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
+              aria-controls="mobileDrawer"
               aria-expanded={mobileOpen}
             >
               {!mobileOpen ? (
@@ -196,13 +190,14 @@ export function Header() {
       </header>
 
       <div
-        className={`mobile-drawer-backdrop${mobileOpen ? ' open' : ''}`}
+        className={`mobile-drawer-backdrop${mobileOpen ? ' active' : ''}`}
         id="mobileDrawerBackdrop"
         onClick={() => setMobileOpen(false)}
       />
       <div
         className={`mobile-drawer-sheet${mobileOpen ? ' open' : ''}`}
         id="mobileDrawer"
+        inert={!mobileOpen}
         aria-hidden={!mobileOpen}
       >
         <div className="mobile-drawer-top">
@@ -248,6 +243,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setMobileOpen(false)}
                 className={`mobile-link${active ? ' act' : ''}`}
               >
                 <span>{item.label}</span>

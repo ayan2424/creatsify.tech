@@ -1,0 +1,159 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+type Placement = 'hero' | 'services' | 'studio' | 'about' | 'footer' | 'lost' | 'launcher' | 'chat';
+type Player = {
+  clips: string[];
+  action: string;
+  play: (name: string, message?: string, duration?: number) => void;
+  talk: (seconds: number) => void;
+  reset: () => void;
+};
+type PlayerWindow = Window & { Fluffy?: Player };
+type Props = {
+  placement: Placement;
+  cue?: string | number;
+  busy?: boolean;
+  reply?: string;
+  className?: string;
+};
+
+const greetings: Record<Placement, string> = {
+  hero: 'Wave', services: 'Think', studio: 'Look', about: 'Wave', footer: 'Wave',
+  lost: 'Think', launcher: 'EarWiggle', chat: 'Nod',
+};
+const serviceActions: Record<string, string> = {
+  web: 'Think', mobile: 'HighFive', brand: 'Giggle', growth: 'Cheer',
+};
+
+function react(player: Player, action: string) {
+  if (player.clips.includes(action)) player.play(action, '');
+}
+
+export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const host = useRef<HTMLSpanElement>(null);
+  const [live, setLive] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [still, setStill] = useState(false);
+  const lastCue = useRef(cue);
+  const chat = placement === 'launcher' || placement === 'chat';
+  const main = placement === 'hero';
+  const think = placement === 'lost' || placement === 'services';
+  const mode = chat ? 'chat' : main || placement === 'studio' ? 'pro' : 'hero';
+  const poster = chat ? 'face' : placement === 'studio' && !still ? 'back' : (think !== still) ? 'think' : 'wave';
+
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const check = () => setReduced(motion.matches);
+    check();
+    motion.addEventListener('change', check);
+    const connection = (navigator as Navigator & {connection?: {saveData?: boolean}}).connection;
+    // Avoid downloading extra scenes when a visitor scrolls past a section.
+    let pending = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      const automatic = !connection?.saveData && placement !== 'launcher';
+      clearTimeout(pending);
+      if (!entry.isIntersecting || !(automatic || requested)) setLive(false);
+      else if (main || chat || requested) setLive(true);
+      else pending = window.setTimeout(() => setLive(true), 350);
+    });
+    observer.observe(el);
+    return () => {
+      clearTimeout(pending);
+      observer.disconnect();
+      motion.removeEventListener('change', check);
+    };
+  }, [placement, requested, main, chat]);
+
+  const mount = live && !failed && !reduced;
+  useEffect(() => {
+    if (!mount) {
+      setReady(false);
+      return;
+    }
+    const el = frame.current;
+    if (!el) return;
+    let win: PlayerWindow | null = null;
+    let timer = 0;
+    const reactWhenReady = () => {
+      if (!win?.Fluffy) return;
+      clearTimeout(timer);
+      const player = win.Fluffy;
+      if (mode === 'pro' || chat) react(player, greetings[placement]);
+      if (think) react(player, 'Think');
+      // Wait for the first rendered frame before removing the transparent V6 still.
+      win.requestAnimationFrame(() => win?.requestAnimationFrame(() => setReady(true)));
+    };
+    const loaded = () => {
+      win = el.contentWindow;
+      if (!win || win.location.pathname.endsWith('review.html')) {
+        setFailed(true);
+        return;
+      }
+      if (win.Fluffy) reactWhenReady();
+      else win.addEventListener('fluffy:ready', reactWhenReady, { once: true });
+    };
+    timer = window.setTimeout(() => setFailed(true), 55000);
+    el.addEventListener('load', loaded);
+    const params = new URLSearchParams({ embed: '1', mode });
+    if (placement === 'studio') params.set('view', 'back');
+    if (mode === 'hero' && placement !== 'about') params.set('quality', 'lite');
+    el.src = '/fluffy/index.html?' + params;
+    return () => {
+      clearTimeout(timer);
+      el.removeEventListener('load', loaded);
+      win?.removeEventListener('fluffy:ready', reactWhenReady);
+      win = null;
+    };
+  }, [mount, mode, placement, think]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const win = frame.current?.contentWindow as PlayerWindow | null;
+    const player = win?.Fluffy;
+    if (!win || !player) return;
+    const follow = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || !frame.current) return;
+      const rect = frame.current.getBoundingClientRect();
+      if (chat || e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+        win.dispatchEvent(new PointerEvent('pointermove', {
+          clientX: e.clientX - rect.x, clientY: e.clientY - rect.y, pointerType: 'mouse',
+        }));
+      }
+    };
+    window.addEventListener('pointermove', follow, { passive: true });
+    return () => window.removeEventListener('pointermove', follow);
+  }, [ready, chat]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const player = (frame.current?.contentWindow as PlayerWindow | null)?.Fluffy;
+    if (!player) return;
+    if (busy) { react(player, 'Think'); return; }
+    if (placement === 'chat' && reply) {
+      player.talk(Math.min(5, Math.max(1.4, reply.length * 0.04)));
+    } else if (cue !== lastCue.current) {
+      react(player, typeof cue === 'string' ? serviceActions[cue] : main ? 'Cheer' : greetings[placement]);
+    }
+    lastCue.current = cue;
+  }, [cue, busy, reply, ready, placement, main]);
+
+  return (
+    <span ref={host} data-fluffy={placement} data-ready={ready} className={'fluffy ' + className}
+      onPointerEnter={() => { if (placement === 'launcher') setRequested(true); }}>
+      {!ready && <img className="fluffy-poster" src={'/fluffy/poster-' + poster + '.webp'}
+        alt={chat ? '' : 'Fluffy, the Creatsify kitten'} fetchPriority={main ? 'high' : 'auto'} />}
+      {mount && <iframe ref={frame} title={chat ? 'Fluffy, chat assistant' : 'Fluffy — drag to turn, tap to play, Enter to wave'}
+        aria-hidden={chat} tabIndex={chat ? -1 : 0} style={{opacity: ready ? 1 : 0, pointerEvents: chat || !ready ? 'none' : 'auto'}} />}
+      {!chat && !ready && <button type="button" className="fluffy-activate" aria-label="Play with Fluffy"
+        onClick={() => { setRequested(true); setStill(value => !value); }} />}
+    </span>
+  );
+}

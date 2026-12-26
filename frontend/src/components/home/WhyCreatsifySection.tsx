@@ -1,45 +1,38 @@
 'use client';
 
 import React, { useRef } from 'react';
-import dynamic from 'next/dynamic';
+import { Fluffy } from '@/components/ui/Fluffy';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { useTheme } from '@/components/Providers';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const CreatsifyNekoCanvas = dynamic(
-  () => import('@/components/ui/CreatsifyNekoCanvas').then((m) => m.CreatsifyNekoCanvas),
-  { ssr: false }
-);
-
 const STRENGTHS = [
   {
     num: '01',
-    title: 'Build, design and market together',
-    desc: 'Developers, designers and marketers share one plan, so your site, brand and campaigns reinforce each other instead of pulling apart.',
+    title: 'One project team',
+    desc: 'Designers, developers and marketers work from the same brief.',
   },
   {
     num: '02',
-    title: 'Hand-built, not template-built',
-    desc: 'No heavy themes or page-builder plugins. We write clean, purposeful code so your site loads quickly and stays easy to maintain.',
+    title: 'Custom code',
+    desc: 'We build for speed and keep the code easy to maintain.',
   },
   {
     num: '03',
-    title: 'Talk to the people who build it',
-    desc: 'No account-manager middle layer. You speak directly with the developers and designers working on your project.',
+    title: 'Direct access',
+    desc: 'Speak directly with your team throughout the project.',
   },
   {
     num: '04',
-    title: 'You own everything',
-    desc: 'Full source code and commercial rights are yours at handover, with clear milestone pricing and a live staging link so you can follow progress every week.',
+    title: 'Full ownership',
+    desc: 'You get the source code and commercial rights at handover.',
   },
 ];
 
 export function WhyCreatsifySection() {
-  const { theme } = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -94,16 +87,13 @@ export function WhyCreatsifySection() {
     <section ref={sectionRef} id="why-us" className="om-agency-sec">
       <div className="wrap">
         <div className="om-sec-center">
-          <div className="om-sec-tag">
-            <span className="om-sec-dot" /> Why Creatsify
-          </div>
-          <h2 className="om-sec-heading">One team. Zero hand-off headaches.</h2>
-          <p className="om-sec-sub">
-            When developers, designers and marketers work together, your product, your brand and your growth all pull in the same direction.
-          </p>
+          <h2 className="om-sec-heading">Why Creatsify</h2>
+          <p className="om-sec-sub">You work directly with the people designing, building and marketing your product.</p>
         </div>
 
-        <div className="ag-strength-grid" style={{ marginTop: '40px' }}>
+        <div className="studio-principles">
+          <Fluffy placement="studio" className="aspect-square w-full max-w-[390px] mx-auto" />
+          <div className="ag-strength-grid">
           {STRENGTHS.map((s) => (
             <SpotlightCard key={s.num} className="ag-strength-card group">
               <div className="relative z-10">
@@ -115,34 +105,10 @@ export function WhyCreatsifySection() {
               </div>
             </SpotlightCard>
           ))}
-        </div>
-
-        {/* Container-Free Full-Stack Orbit 3D Showcase */}
-        <div className="mt-10 grid items-center gap-6 lg:grid-cols-12">
-          <div className="flex items-center justify-center lg:col-span-5">
-            <div className="relative h-[300px] w-full max-w-[380px] sm:h-[340px]">
-              <CreatsifyNekoCanvas
-                variant="full-stack-orbit"
-                mode="hover"
-                isDark={theme === 'dark'}
-                lazyMount={true}
-                globalPointer={true}
-                interactive={true}
-                className="h-full w-full"
-                ariaLabel="Interactive Full-Stack Orbit 3D Creatsify Neko with rotating tech rings"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <h3 className="font-display text-2xl font-extrabold tracking-tight text-[var(--text)] sm:text-3xl">
-              Every discipline orbiting one shared roadmap.
-            </h3>
-            <p className="mt-3 max-w-xl text-[15.5px] leading-relaxed text-[var(--muted)]">
-              Instead of splitting your website, mobile app, brand identity, and ad campaigns across four separate vendors, our senior team builds and ships them as one synchronized system.
-            </p>
           </div>
         </div>
+
+
 
         <div className="ag-compare-wrap" style={{ marginTop: '36px' }}>
           <div

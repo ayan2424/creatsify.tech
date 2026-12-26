@@ -180,13 +180,8 @@ export function ContactSection({
     <section ref={sectionRef} id="contact" className="om-contact-sec">
       <div className="wrap om-contact-wrap">
         <div className="om-contact-left">
-          <div className="om-sec-tag">
-            <span className="om-sec-dot" /> Get in touch
-          </div>
-          <h2 className="om-sec-heading">Tell us what you&apos;d like to build</h2>
-          <p className="om-sec-sub">
-            Choose a package, ask about customizing one of our ready-made platforms, or request a free website and SEO review. Prefer a quick chat? Message us on WhatsApp.
-          </p>
+          <h2 className="om-sec-heading">Start a project</h2>
+          <p className="om-sec-sub">Tell us what you need and when you want to launch.</p>
 
           <div className="om-whatsapp-card">
             <div className="om-wa-header">

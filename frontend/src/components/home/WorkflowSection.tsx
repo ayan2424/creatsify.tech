@@ -67,13 +67,8 @@ export function WorkflowSection() {
     <section ref={sectionRef} id="how" className="om-how-sec">
       <div className="wrap">
         <div className="om-sec-center">
-          <div className="om-sec-tag">
-            <span className="om-sec-dot" /> How it works
-          </div>
-          <h2 className="om-sec-heading">From first call to launch in four steps</h2>
-          <p className="om-sec-sub">
-            Clear milestones, a live staging link and no guesswork from day one.
-          </p>
+          <h2 className="om-sec-heading">How we work</h2>
+          <p className="om-sec-sub">Follow each milestone on a private staging site before launch.</p>
         </div>
 
         <div className="ag-workflow-4grid">

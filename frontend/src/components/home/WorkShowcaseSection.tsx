@@ -27,8 +27,8 @@ export function WorkShowcaseSection({
   categories,
   initialCategory = 'web-dev',
   showViewAllButton = true,
-  heading = 'Selected Work',
-  subcopy = 'Click Preview to inspect any project, or open live builds directly.',
+  heading = 'Selected work',
+  subcopy = 'Explore our projects by service, then open a preview.',
 }: WorkShowcaseSectionProps) {
   const categoryEntries = Object.entries(categories);
   const firstKey = categoryEntries[0]?.[0] || 'web-dev';
@@ -99,7 +99,7 @@ export function WorkShowcaseSection({
               href="/portfolio"
               className="inline-flex shrink-0 items-center gap-1.5 font-display text-sm font-bold text-[var(--accent)] hover:underline"
             >
-              <span>Full archive</span>
+              <span>All projects</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           )}
@@ -109,7 +109,7 @@ export function WorkShowcaseSection({
         <div
           role="group"
           aria-label="Filter case studies by discipline"
-          className="mt-7 flex flex-wrap items-center gap-2"
+          className="work-filters mt-7 flex flex-wrap items-center gap-2"
         >
           {categoryEntries.map(([key, label]) => {
             const active = activeCat === key;
@@ -132,7 +132,7 @@ export function WorkShowcaseSection({
                   <motion.span
                     layoutId="work-category-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 -z-0 rounded-full bg-[var(--accent)]"
+                    className="absolute inset-0 rounded-full bg-[var(--accent)]"
                   />
                 )}
                 <span className="relative z-10">{label}</span>
@@ -159,7 +159,7 @@ export function WorkShowcaseSection({
                   onClick={() =>
                     setTouchedSlug((prev) => (prev === project.slug ? null : project.slug))
                   }
-                  className="work-editorial-card group relative aspect-[16/10] min-h-[280px] overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-elevated)]"
+                  className="work-editorial-card group relative aspect-[16/10] min-h-[215px] sm:min-h-[260px] overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-elevated)]"
                 >
                   {project.image_resolved ? (
                     <img
@@ -276,9 +276,9 @@ export function WorkShowcaseSection({
                             setLightboxProject(project);
                           }}
                           aria-label={`Quick preview ${project.title}`}
-                          className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 p-2 text-white transition-colors hover:bg-white/20 active:scale-95 cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/20 active:scale-95 cursor-pointer"
                         >
-                          <Eye className="h-3.5 w-3.5" />
+                          <Eye className="h-3.5 w-3.5" /> Preview
                         </button>
                       )}
 

@@ -1,15 +1,9 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
+import { Fluffy } from '@/components/ui/Fluffy';
 import { AnimatePresence, motion } from 'motion/react';
-import { Send, X } from 'lucide-react';
-import { useTheme } from './Providers';
-
-const CreatsifyNekoCanvas = dynamic(
-  () => import('@/components/ui/CreatsifyNekoCanvas').then((m) => m.CreatsifyNekoCanvas),
-  { ssr: false }
-);
+import { MessageCircleMore, Send, X } from 'lucide-react';
 
 interface ChatMsg {
   id: number | string;
@@ -38,7 +32,6 @@ function getOrCreateToken(): string {
 }
 
 export function LiveChatWidget() {
-  const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState('');
@@ -59,7 +52,13 @@ export function LiveChatWidget() {
     });
   }, []);
 
-  // Allow Hero "Ask Creatsify AI" button to open the live chat smoothly
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', dismiss);
+    return () => window.removeEventListener('keydown', dismiss);
+  }, []);
+
   useEffect(() => {
     const onExternalOpen = () => {
       setOpen(true);
@@ -196,10 +195,9 @@ export function LiveChatWidget() {
     }
   };
 
-  const isDark = theme === 'dark';
 
   return (
-    <div className="fixed bottom-5 right-5 z-[65]">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[65]">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -208,34 +206,16 @@ export function LiveChatWidget() {
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: 'bottom right' }}
-            className="mb-3 flex h-[495px] w-[min(376px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]"
+            className="mb-3 flex h-[min(495px,calc(100dvh-7rem))] w-[min(376px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]"
             role="dialog"
             aria-label="Creatsify Live Chat"
           >
-            {/* Header with Directly Floating 3D Neko Mascot (No Circle Container) */}
             <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--bg-subtle)] px-4 py-2.5">
               <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setHeaderCheer((n) => n + 1)}
-                  title="Tap to boop Neko!"
-                  className="relative -my-1 -ml-1 h-[58px] w-[62px] shrink-0 overflow-visible bg-transparent border-0 p-0 cursor-pointer"
-                >
-                  <CreatsifyNekoCanvas
-                    variant="chatbot-icon"
-                    mode={sending ? 'think' : 'hover'}
-                    speaking={sending}
-                    isDark={isDark}
-                    boopSignal={headerCheer}
-                    globalPointer={true}
-                    interactive={false}
-                    className="h-full w-full"
-                    ariaLabel="Creatsify AI Neko Assistant"
-                  />
-                </button>
+                <Fluffy placement="chat" busy={sending} reply={messages.at(-1)?.sender_type === 'bot' ? messages.at(-1)?.message : undefined} cue={headerCheer} className="-my-1 -ml-1 h-[58px] w-[62px]" />
                 <div>
                   <p className="font-display text-sm font-bold text-[var(--text)]">
-                    Creatsify AI Desk
+                    Fluffy · Creatsify
                   </p>
                   <p className="text-[11.5px] text-[var(--muted)]">
                     {isHandoff
@@ -256,9 +236,9 @@ export function LiveChatWidget() {
               </button>
             </div>
 
-            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4 text-[13.5px]">
+            <div ref={scrollRef} data-lenis-prevent role="log" aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4 text-[13.5px]">
               <div className="rounded-2xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg-subtle)] px-3.5 py-2.5 leading-relaxed text-[var(--text)]">
-                Hi! I&apos;m the <strong>Creatsify</strong> studio assistant. Ask about custom websites, Flutter apps, branding, SEO/ads, packages, or our ready-made platforms.
+                Hi, I’m <strong>Fluffy</strong>, Creatsify’s studio assistant. What would you like to build?
               </div>
 
               {messages.length === 0 && (
@@ -325,7 +305,6 @@ export function LiveChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* Free-Floating 3D Neko Chatbot Launcher (Zero Circle / Container) */}
       <div className="group relative flex items-center justify-end">
         <button
           type="button"
@@ -333,28 +312,24 @@ export function LiveChatWidget() {
           onMouseEnter={() => {
             if (!open) setLauncherCheer((n) => n + 1);
           }}
-          aria-label={open ? 'Close live chat' : 'Open live chat with Creatsify AI Robot'}
+          onFocus={() => setLauncherCheer((n) => n + 1)}
+          aria-expanded={open}
+          aria-label={open ? 'Close live chat' : 'Open live chat'}
           className={`relative ml-auto flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
             open
               ? 'h-12 w-12 rounded-full bg-gradient-to-br from-[#00D2EE] to-[#0284C7] text-[#041021] shadow-[0_12px_28px_-8px_rgba(0,210,238,0.5)]'
-              : 'h-[92px] w-[100px] overflow-visible border-0 bg-transparent p-0 drop-shadow-[0_14px_22px_rgba(4,12,32,0.45)]'
+              : 'h-[62px] w-[78px] sm:h-[78px] sm:w-[98px] overflow-visible border-0 bg-transparent p-0 drop-shadow-[0_14px_22px_rgba(4,12,32,0.45)]'
           }`}
         >
           {open ? (
             <X className="h-5 w-5" />
           ) : (
-            <CreatsifyNekoCanvas
-              variant="chatbot-icon"
-              mode="hover"
-              isDark={isDark}
-              boopSignal={launcherCheer}
-              globalPointer={true}
-              interactive={false}
-              className="h-full w-full"
-              ariaLabel="Creatsify 3D Neko Chat Assistant"
-            />
+            <Fluffy placement="launcher" cue={launcherCheer} className="w-full h-full" />
           )}
 
+          {!unread && !open && (
+            <MessageCircleMore aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 size-6 fill-[#39dfff] text-[#041021] sm:size-7" />
+          )}
           {unread > 0 && !open && (
             <span className="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-bold text-white tabular-nums">
               {unread}

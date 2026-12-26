@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
+import { Fluffy } from '@/components/ui/Fluffy';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import gsap from 'gsap';
@@ -17,24 +17,10 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import type { ServiceItem } from '@/types/creatsify';
-import type { NekoExpression, NekoMode } from '@/lib/nekoRobotEngine';
-import { useTheme } from '@/components/Providers';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Magnetic } from '@/components/ui/Magnetic';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const CreatsifyNekoCanvas = dynamic(
-  () => import('@/components/ui/CreatsifyNekoCanvas').then((m) => m.CreatsifyNekoCanvas),
-  { ssr: false }
-);
-
-const DISCIPLINE_NEKO: Record<string, { expr: NekoExpression; mode: NekoMode }> = {
-  web: { expr: 'excited', mode: 'hover' },
-  mobile: { expr: 'joy', mode: 'wave' },
-  brand: { expr: 'love', mode: 'hover' },
-  growth: { expr: 'think', mode: 'think' },
-};
 
 const STUDIO_PILLARS = [
   {
@@ -101,12 +87,9 @@ export function ServicesSection({
   services?: ServiceItem[];
   onSelectOffering?: (offering: string) => void;
 }) {
-  const { theme } = useTheme();
   const [activeId, setActiveId] = useState<string>('web');
-  const [avatarBoop, setAvatarBoop] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const active = STUDIO_PILLARS.find((p) => p.id === activeId) || STUDIO_PILLARS[0];
-  const activeNeko = DISCIPLINE_NEKO[active.id] || DISCIPLINE_NEKO.web;
 
   useGSAP(
     () => {
@@ -147,10 +130,10 @@ export function ServicesSection({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-              Four disciplines. One senior team.
+              Our services
             </h2>
             <p className="mt-2 text-[15px] text-[var(--muted)]">
-              Hover or tap a capability to inspect deliverables — no agencies to coordinate.
+              Select a service to see what we deliver.
             </p>
           </div>
           <Link
@@ -174,6 +157,8 @@ export function ServicesSection({
                   type="button"
                   onClick={() => setActiveId(pillar.id)}
                   onMouseEnter={() => setActiveId(pillar.id)}
+                  onFocus={() => setActiveId(pillar.id)}
+                  aria-pressed={isActive}
                   className={`svc-track-row group relative flex w-full items-center justify-between gap-4 py-5 pl-4 text-left transition-colors cursor-pointer ${
                     isActive ? 'text-[var(--text)]' : 'text-[var(--muted)] hover:text-[var(--text)]'
                   }`}
@@ -209,31 +194,12 @@ export function ServicesSection({
             })}
           </div>
 
-          {/* Right: Morphing Spotlight Focus Theater + Container-Free Floating 3D Neko Bust */}
           <div className="lg:col-span-6">
             <SpotlightCard active className="rounded-2xl p-7 sm:p-8">
               <div className="relative z-10">
-                {/* Persistent Container-Free Neko Card Avatar Bust (never remounts WebGL on tab switch) */}
                 <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
                   <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setAvatarBoop((n) => n + 1)}
-                      title="Tap Neko"
-                      className="relative -my-3 -ml-2 h-[108px] w-[104px] shrink-0 overflow-visible border-0 bg-transparent p-0 cursor-pointer"
-                    >
-                      <CreatsifyNekoCanvas
-                        variant="card-avatar"
-                        mode={activeNeko.mode}
-                        expressionOverride={activeNeko.expr}
-                        isDark={theme === 'dark'}
-                        boopSignal={avatarBoop}
-                        lazyMount={true}
-                        globalPointer={true}
-                        className="h-full w-full"
-                        ariaLabel="Creatsify Neko discipline bust portrait"
-                      />
-                    </button>
+                    <Fluffy placement="services" cue={activeId} className="-my-3 -ml-2 h-[108px] w-[104px]" />
                     <div>
                       <h3 className="font-display text-xl font-bold text-[var(--text)] sm:text-2xl">
                         {active.title}

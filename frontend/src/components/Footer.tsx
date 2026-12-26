@@ -1,16 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import dynamic from 'next/dynamic';
+import { Fluffy } from '@/components/ui/Fluffy';
 import Link from 'next/link';
 import { whatsappLink } from '@/lib/utils';
 import { Magnetic } from '@/components/ui/Magnetic';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-
-const CreatsifyNekoCanvas = dynamic(
-  () => import('@/components/ui/CreatsifyNekoCanvas').then((m) => m.CreatsifyNekoCanvas),
-  { ssr: false }
-);
 
 interface FooterProps {
   whatsappNumber: string;
@@ -18,7 +13,7 @@ interface FooterProps {
 }
 
 export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
-  const [cornerBoop, setCornerBoop] = useState(0);
+  const [footerGreeting, setFooterGreeting] = useState(0);
   const year = new Date().getFullYear();
   const waHref = whatsappLink(
     whatsappNumber,
@@ -32,12 +27,9 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
         <ScrollReveal y={26}>
           <div className="om-ft-cta-box">
             <div className="om-ft-cta-left">
-              <div className="om-sec-tag dark">
-                <span className="om-sec-dot" /> Ready when you are
-              </div>
-              <h2 className="om-ft-cta-title">Let&apos;s build something your customers will love</h2>
+              <h2 className="om-ft-cta-title">Ready to build?</h2>
               <p className="om-ft-cta-desc">
-                Tell us about your idea &mdash; a new website, a mobile app, a redesign, a brand or a growth campaign &mdash; and we&apos;ll reply with a clear plan, timeline and quote.
+                Share your idea and we’ll send a plan, timeline and quote.
               </p>
               <div className="om-ft-proof-pills">
                 <span>&#10003; Websites &amp; mobile apps</span>
@@ -47,28 +39,13 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
               </div>
             </div>
             <div className="om-ft-cta-right">
-              <div
-                onClick={() => setCornerBoop((n) => n + 1)}
-                title="Tap Creatsify Mini Neko"
-                className="relative mx-auto mb-1 h-[126px] w-[126px] cursor-pointer"
-              >
-                <CreatsifyNekoCanvas
-                  variant="mini-corner"
-                  mode="wave"
-                  isDark={true}
-                  boopSignal={cornerBoop}
-                  lazyMount={true}
-                  globalPointer={true}
-                  interactive={true}
-                  className="h-full w-full"
-                  ariaLabel="Waving Creatsify Chibi Neko Robot"
-                />
-              </div>
+              <Fluffy placement="footer" cue={footerGreeting} className="mx-auto mb-1 h-[126px] w-[126px]" />
               <Magnetic>
                 <Link
                   className="om-btn-gold"
                   href="/contact"
-                  onMouseEnter={() => setCornerBoop((n) => n + 1)}
+                  onMouseEnter={() => setFooterGreeting((n) => n + 1)}
+                  onFocus={() => setFooterGreeting((n) => n + 1)}
                 >
                   <svg
                     width="15"

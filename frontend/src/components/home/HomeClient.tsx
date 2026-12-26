@@ -19,7 +19,7 @@ export function HomeClient({ data }: { data: HomePayload }) {
 
   const handleSelectOffering = (offering: string, note?: string) => {
     setSelectedOffering(offering);
-    if (note) setSelectedNote(note);
+    setSelectedNote(note || '');
     const el = document.getElementById('contact');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -31,17 +31,13 @@ export function HomeClient({ data }: { data: HomePayload }) {
 
   return (
     <>
-      {/* Stage 1: Exact PHP Hero */}
       <HeroSection
         avgRating={data.review_stats.avg_rating || '4.9'}
-        totalReviews={data.review_stats.total || 8}
-        whatsappNumber={data.site.whatsapp_number}
+        totalReviews={data.review_stats.total}
       />
 
-      {/* Stage 2: Exact PHP Arsenal Carousel & Facts Proof Bar */}
       <ArsenalAndFactsSection avgRating={data.review_stats.avg_rating || '4.9'} />
 
-      {/* Stage 3: KEPT NEW — Four disciplines. One senior team. */}
       <ServicesSection
         services={data.services}
         onSelectOffering={(title) =>
@@ -52,17 +48,14 @@ export function HomeClient({ data }: { data: HomePayload }) {
         }
       />
 
-      {/* Stage 4: KEPT NEW — Selected Work Card Design & Lightbox */}
       <WorkShowcaseSection
         projects={workProjects}
         categories={data.categories}
         initialCategory="web-dev"
       />
 
-      {/* Stage 5: Exact PHP Why Creatsify + Comparison Table */}
       <WhyCreatsifySection />
 
-      {/* Stage 6: Exact PHP Transparent Packages + Scope Estimator */}
       <PackagesAndEstimatorSection
         packagesByTrack={data.packages_by_track}
         onSelectOffering={handleSelectOffering}
@@ -70,7 +63,6 @@ export function HomeClient({ data }: { data: HomePayload }) {
         showCompareButton={true}
       />
 
-      {/* Stage 7: Exact PHP Ready-Made Commercial Software Platforms (clean symmetrical 3-card row) */}
       <ReadyMadeSoftwareSection
         products={data.ready_made_products}
         onSelectOffering={handleSelectOffering}
@@ -78,13 +70,10 @@ export function HomeClient({ data }: { data: HomePayload }) {
         limit={3}
       />
 
-      {/* Stage 8: Exact PHP 4-Step Agency Workflow */}
       <WorkflowSection />
 
-      {/* Stage 9: Exact PHP Verified Client Reviews Dual-Row Marquee */}
       <ReviewsMarqueeSection reviews={data.reviews} stats={data.review_stats} />
 
-      {/* Stage 10: Exact PHP Direct Consultation & WhatsApp Hub */}
       <ContactSection
         whatsappNumber={data.site.whatsapp_number}
         packagesByTrack={data.packages_by_track}

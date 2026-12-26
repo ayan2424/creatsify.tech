@@ -64,15 +64,8 @@ export function ReadyMadeSoftwareSection({
     <section ref={sectionRef} id="products" className="om-dark-showcase">
       <div className="wrap">
         <div className="om-showcase-header">
-          <div className="om-sec-tag dark">
-            <span className="om-sec-dot" /> Ready-made platforms
-          </div>
-          <h2 className="om-sec-heading light">Launch in days with a ready-made platform</h2>
-          <p className="om-sec-sub light">
-            Alongside custom builds, we offer tested commercial software.{' '}
-            <b>License a platform directly on Gumroad</b> with full source code, or{' '}
-            <b>have our team customize it</b> for your business.
-          </p>
+          <h2 className="om-sec-heading light">Ready-made software</h2>
+          <p className="om-sec-sub light">Buy source code on Gumroad or ask us to customize it.</p>
         </div>
 
         <div className="om-prod-grid">
