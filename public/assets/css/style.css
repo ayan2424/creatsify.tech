@@ -8392,3 +8392,30 @@ p{text-wrap:pretty}
 .om-prod-chips.on-light span{color:#334155!important;border-color:var(--line-strong)!important;background:transparent!important}
 [data-theme=dark] .om-prod-chips.on-light span{color:var(--muted)!important}
 [data-theme=light] .ag-svc-badge,[data-theme=light] .ag-str-num{color:#0369a1}
+
+.svc-card{scroll-margin-top:110px}
+
+/* ===================================================================
+
+
+
+/* ==========================================================================
+   WORK CARDS v2 — readable at rest, keyboard-reachable, touch-friendly
+   ========================================================================== */
+.ag-case-card{min-height:0;aspect-ratio:4/3.1}
+.ag-card-dots{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,9,16,.82)}
+/* hidden panel must stay focusable: fade with opacity only (visibility:hidden removed keyboard access) */
+.ag-card-body,.ag-case-card:hover .ag-card-body,.ag-case-card:focus-within .ag-card-body{visibility:visible}
+.ag-card-body{background:linear-gradient(180deg,rgba(6,9,18,.30) 0%,rgba(6,9,18,.66) 42%,rgba(6,9,18,.93) 75%,rgba(6,9,18,.99) 100%)}
+.ag-card-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:52px 20px 18px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(to top,rgba(5,8,16,.92),rgba(5,8,16,.55) 55%,transparent);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.ag-card-cap-cat{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7ee7f5}
+.ag-card-cap-title{font-family:Sora,sans-serif;font-size:17px;font-weight:700;line-height:1.25;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ag-case-card:hover .ag-card-cap,.ag-case-card:focus-within .ag-card-cap{opacity:0;transform:translateY(8px)}
+.ag-card-cap-link{display:none}
+@media (hover:none){
+  .ag-card-body{display:none}
+  .ag-case-card:hover .ag-card-cap,.ag-case-card:focus-within .ag-card-cap{opacity:1;transform:none}
+  .ag-card-cap{pointer-events:auto}
+  .ag-card-cap-link{display:block;position:absolute;inset:0;z-index:6}
+}
+.m-cta-main{text-decoration:none}

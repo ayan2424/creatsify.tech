@@ -11,7 +11,7 @@ $navItems = [
     ['href' => '/portfolio', 'label' => 'Work',     'on' => str_starts_with($currentPath, '/portfolio') || str_starts_with($currentPath, '/work')],
     ['href' => '/software',  'label' => 'Products', 'on' => str_starts_with($currentPath, '/software'), 'hot' => true],
     ['href' => '/reviews',   'label' => 'Reviews',  'on' => str_starts_with($currentPath, '/reviews')],
-    ['href' => '/support',   'label' => 'Support',  'on' => str_starts_with($currentPath, '/support')],
+    ['href' => '/about',     'label' => 'About',    'on' => str_starts_with($currentPath, '/about')],
 ];
 ?>
 <header>
@@ -32,7 +32,7 @@ $navItems = [
             </button>
             <a class="btn p desktop-cta<?= str_starts_with($currentPath, '/contact') ? ' act' : '' ?>" href="<?= url('/contact') ?>">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="btn-lead-icon"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>Free Consultation</span>
+                <span>Start a project</span>
             </a>
 
             <!-- Mobile Navigation Hamburger Toggle Button -->
@@ -65,12 +65,12 @@ $navItems = [
             </a>
         <?php endforeach; ?>
         <a href="<?= url('/contact') ?>" class="mobile-link <?= str_starts_with($currentPath, '/contact') ? 'act' : '' ?>">
-            <span>Contact &amp; Quote</span>
+            <span>Contact</span>
             <span class="mobile-link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></span>
         </a>
         <div class="mobile-more">
-            <a href="<?= url('/about') ?>">About Agency</a>
-            <a href="<?= url('/blog') ?>">Insights</a>
+            <a href="<?= url('/blog') ?>">Blog</a>
+            <a href="<?= url('/support') ?>">Support</a>
             <a href="<?= url('/privacy') ?>">Privacy</a>
         </div>
     </nav>
@@ -78,7 +78,7 @@ $navItems = [
     <div class="mobile-drawer-bottom">
         <a class="om-btn-gold" href="<?= url('/contact') ?>" style="width:100%; justify-content:center;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <span>Start Your Project</span>
+            <span>Start a project</span>
         </a>
         <div style="margin-top: 14px; text-align:center; font-size: 12px; color: var(--muted);">
             Web &bull; Mobile Apps &bull; Branding &bull; SEO &amp; Ads

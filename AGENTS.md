@@ -171,3 +171,66 @@ Before marking any task complete:
 3. Test route resolution and database operations end-to-end.
 4. Commit with descriptive semantic commit messages (`feat:`, `fix:`, `refactor:`, `chore:`).
 5. Push to both remotes: `git push origin main; git push old-creatsify main`.
+
+---
+
+## 11. Frontend Design Quality & Anti-Clutter Rules
+
+> [!CAUTION]
+> These rules are **binding for every AI agent** editing frontend code (Next.js components, CSS, Three.js scenes, or PHP views). Violations are instant defects — revert and redo.
+
+### A. Typography Discipline
+
+* **`Sora`** is strictly a **display / heading font** — use it ONLY on `h1`–`h4`, `.om-sec-heading`, `.om-hero-headline`, `.ag-pkg-tier`, `.ag-pkg-price`, `.om-prod-title`, and navigation brand text.
+* **`Plus Jakarta Sans`** is the **body text font** — apply it to `body`, all `<p>` paragraphs, form labels, input fields, table cells, breadcrumbs, tooltips, card descriptions, footer text, and every other UI copy that is NOT a heading.
+* **Never** set `font-family: 'Sora'` on `body`, `*`, or any broad reset selector. At small sizes Sora renders thin and uneven on Windows ClearType displays.
+* `JetBrains Mono` remains reserved for `<code>`, `<pre>`, terminal output, and monospaced contexts only.
+
+### B. Section Heading Length
+
+* Every section heading (`h2.om-sec-heading` or equivalent) MUST be **2–4 words** (e.g., "Selected work", "Simple pricing", "How we work"). Maximum 5 words — no exceptions.
+* Headings must **never wrap to a second line** on a 1280px desktop viewport.
+* Subtext / taglines below headings must be a **single concise sentence under 15 words**.
+* Study reference: Apple, Linear, Vercel, Raycast — none use 7–8 word section headings.
+
+### C. 3D Model Presentation (WebGL / Three.js / React Three Fiber)
+
+1. **No Containers:** 3D models (Neko robot or any future asset) MUST float directly in open layout space with a **transparent `<canvas>` background (`alpha: true`)**. NEVER wrap a 3D canvas inside:
+   - A bordered circle or pill shape
+   - A rounded-corner thumbnail box
+   - A radial-gradient or conic-gradient container
+   - Any visible frame, card, or decorative border
+
+   The 3D model IS the visual — it needs no container.
+
+2. **Visor / OLED Material Fidelity:** The Neko visor material must remain deep obsidian black (`#000000` to `#0a0a0a`) in both light and dark themes. Set `envMapIntensity ≤ 0.3` on glossy dark surfaces to prevent cyan/white glare patches.
+
+3. **Orbital Ring Positioning:** Any ring, arc, or orbital element around a 3D character must be positioned at a tilted Saturn-style angle that does **NOT** cross over the character's face or visor. Test visually from the default camera angle before shipping.
+
+4. **Small Canvas Rendering (< 100px):** Always enable full antialiasing (`antialias: true`). Use higher-contrast, thicker dot/ring materials so elements remain legible and don't appear jagged or pixelated at chatbot-icon sizes.
+
+### D. Anti-Clutter: Every Element Must Earn Its Place
+
+> [!IMPORTANT]
+> If a visible UI element does not serve a clear **functional or informational** purpose, it is clutter. Remove it.
+
+**Specifically BANNED decorative patterns:**
+1. Floating badge/tag cards that duplicate information already visible on-screen.
+2. Toy animation-mode toolbars or playback controls (unless the section's primary purpose is an animation showcase).
+3. Duplicate progress indicators (e.g., a numbered step-rail above cards that already carry numbered badges).
+4. Duplicate CTA button groups at both top AND bottom of the same section.
+5. Decorative glow/blur blobs placed beneath 3D models or cards with no interactive function.
+6. Conic-gradient or rotating rainbow border effects on standard content cards.
+7. Rim-light `box-shadow` borders stacked on top of existing card borders (pick ONE elevation method).
+
+### E. Ready-Made Products Grid Balance
+
+* The homepage Ready-Made Software grid must display items in **multiples of 3** on desktop (3-column layout). Never show 5 items in a 3-column grid leaving an asymmetric gap.
+* Use `limit={3}` or `limit={6}` when querying products for display. If fewer than 3 products exist, use a single centered row.
+
+### F. General Frontend Hygiene
+
+* **No `scale(0)` entry animations.** Elements must start from an already-visible baseline (e.g., `scale(0.96)` → `scale(1)`) with fast exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`, duration ≤ 250ms).
+* **No emoji icons** (🚀, 💡, ⚡) in production UI. All icons must be authentic drawn SVGs (Lucide, Heroicons, or custom) with uniform stroke width.
+* **No placeholder images** (`via.placeholder.com`, broken Unsplash URLs, gray boxes). Every image slot must resolve to a real, served asset.
+* **Scrollbar styling** must be applied on custom-scrolled containers (`::-webkit-scrollbar` with theme-appropriate track/thumb colors).

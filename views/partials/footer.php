@@ -47,7 +47,7 @@ $waMsg = urlencode("Hello! I would like to discuss a project or package with Cre
                     A digital studio for websites, mobile apps, branding and growth. We design, build and market products for businesses worldwide &mdash; with direct access to the people doing the work.</p>
                 <a href="<?= url('/reviews') ?>" class="om-ft-leadership-badge" style="text-decoration:none;">
                     <span class="om-pulse-dot"></span>
-                    <span>Read what our clients say</span>
+                    <span>Read client reviews</span>
                 </a>
                 <div class="om-ft-location-pill">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -59,13 +59,13 @@ $waMsg = urlencode("Hello! I would like to discuss a project or package with Cre
             <div class="om-ft-col">
                 <h4 class="om-ft-col-title">Services</h4>
                 <ul class="om-ft-links">
-                    <li><a href="<?= url('/services') ?>">Custom Web Development</a></li>
-                    <li><a href="<?= url('/services') ?>">Mobile apps</a></li>
-                    <li><a href="<?= url('/services') ?>">Website redesign</a></li>
-                    <li><a href="<?= url('/services') ?>">SaaS development</a></li>
-                    <li><a href="<?= url('/services') ?>">SEO</a></li>
-                    <li><a href="<?= url('/services') ?>">Social media &amp; ads</a></li>
-                    <li><a href="<?= url('/services') ?>">Branding &amp; logo design</a></li>
+                    <li><a href="<?= url('/services#custom-web-development') ?>">Custom web development</a></li>
+                    <li><a href="<?= url('/services#mobile-app-development') ?>">Mobile apps</a></li>
+                    <li><a href="<?= url('/services#website-redesign-modernization') ?>">Website redesign</a></li>
+                    <li><a href="<?= url('/services#saas-product-engineering') ?>">SaaS development</a></li>
+                    <li><a href="<?= url('/services#search-engine-optimization-seo') ?>">SEO</a></li>
+                    <li><a href="<?= url('/services#social-media-marketing-ads') ?>">Social media &amp; ads</a></li>
+                    <li><a href="<?= url('/services#branding-logo-graphic-design') ?>">Branding &amp; logo design</a></li>
                 </ul>
             </div>
 
@@ -73,9 +73,15 @@ $waMsg = urlencode("Hello! I would like to discuss a project or package with Cre
             <div class="om-ft-col">
                 <h4 class="om-ft-col-title">Ready-made platforms</h4>
                 <ul class="om-ft-links">
-                    <li><a href="<?= url('/portfolio/cheetah-enterprise') ?>">Cheetah Enterprise <span class="om-ft-price">$99</span></a></li>
-                    <li><a href="<?= url('/portfolio/cheetah-lite') ?>">Cheetah Lite Courier <span class="om-ft-price">$49</span></a></li>
-                    <li><a href="<?= url('/portfolio/cheezify') ?>">Cheezify Food &amp; POS <span class="om-ft-price">$59</span></a></li>
+                    <?php
+                    try {
+                        $ftProducts = db()->fetchAll("SELECT `slug`,`title`,`price` FROM `projects` WHERE `status` = 'For sale' ORDER BY `featured` DESC, `sort_order` ASC LIMIT 3");
+                    } catch (\Throwable $e) {
+                        $ftProducts = [];
+                    }
+                    foreach ($ftProducts as $ftp): ?>
+                    <li><a href="<?= url('/portfolio/' . $ftp['slug']) ?>"><?= e($ftp['title']) ?><?php if (!empty($ftp['price'])): ?> <span class="om-ft-price"><?= e($ftp['price']) ?></span><?php endif; ?></a></li>
+                    <?php endforeach; ?>
                     <li><a href="<?= url('/contact?kind=custom_tailoring&offering=Customize+Ready-Made+Software#inquiry-form') ?>">Request customization</a></li>
                     <li><a href="<?= url('/software') ?>">Browse all platforms</a></li>
                 </ul>
@@ -86,11 +92,12 @@ $waMsg = urlencode("Hello! I would like to discuss a project or package with Cre
                 <h4 class="om-ft-col-title">Company</h4>
                 <ul class="om-ft-links">
                     <li><a href="<?= url('/portfolio') ?>">Our work</a></li>
-                    <li><a href="<?= url('/#packages') ?>">Packages &amp; pricing</a></li>
+                    <li><a href="<?= url('/packages') ?>">Packages &amp; pricing</a></li>
                     <li><a href="<?= url('/reviews') ?>">Client reviews</a></li>
                     <li><a href="<?= url('/about') ?>">About Creatsify</a></li>
+                    <li><a href="<?= url('/blog') ?>">Blog</a></li>
                     <li><a href="<?= url('/support') ?>">Support</a></li>
-                    <li><a href="<?= url('/contact') ?>">Book a free consultation</a></li>
+                    <li><a href="<?= url('/contact') ?>">Contact us</a></li>
                     <li><a href="<?= url('/privacy') ?>">Privacy &amp; terms</a></li>
                 </ul>
             </div>

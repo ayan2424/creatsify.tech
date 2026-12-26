@@ -59,8 +59,7 @@
     var bar = document.createElement('div');
     bar.className = 'm-cta'; bar.setAttribute('aria-hidden', 'true'); bar.setAttribute('inert', '');
     bar.innerHTML = '<a class="m-cta-main" href="#contact">Start a project</a>' +
-      (wa && wa.href ? '<a class="m-cta-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer" href="' + wa.href + '">' +
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></a>' : '');
+      '';
     document.body.appendChild(bar);
     var pastHero = false, atContact = false;
     var sync = function () {

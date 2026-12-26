@@ -17,7 +17,8 @@ $imgFor = static function (string $slug) use ($assetDir) {
         'novagrowth-performance-ads' => 'images/novagrowth-preview.jpg',
     ];
     if (isset($map[$slug]) && is_file($assetDir . basename($map[$slug]))) {
-        return $map[$slug];
+        $webp = preg_replace('/\.jpg$/', '.webp', $map[$slug]);
+        return is_file($assetDir . basename($webp)) ? $webp : $map[$slug];
     }
     if (is_file($assetDir . $slug . '-preview.webp')) {
         return 'images/' . $slug . '-preview.webp';
@@ -563,6 +564,12 @@ $avgRating = $totalReviews > 0 ? number_format((float)($reviewStats['avg_rating'
                         <span class="ag-dot d-green"></span>
                     </div>
 
+                    <!-- 2b. Always-visible caption (title + category) so cards are readable without hover; tap target on touch -->
+                    <div class="ag-card-cap">
+                        <span class="ag-card-cap-cat"><?= e($catLabel) ?></span>
+                        <span class="ag-card-cap-title"><?= e($pr['title']) ?></span>
+                        <a class="ag-card-cap-link" href="<?= url('/portfolio/' . $slug) ?>" tabindex="-1" aria-hidden="true"></a>
+                    </div>
                     <!-- 3. Details & Action Buttons (Hidden by Default, Revealed on Hover & Focus with Progressive Blur) -->
                     <div class="ag-card-body">
                         <h3 class="ag-card-title">

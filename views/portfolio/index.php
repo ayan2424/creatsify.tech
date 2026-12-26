@@ -81,6 +81,12 @@ $thumb = static function (array $p) use ($assetDir) {
                         <span class="ag-dot d-green"></span>
                     </div>
 
+                    <div class="ag-card-cap">
+                        <span class="ag-card-cap-cat"><?= e($catLabel) ?></span>
+                        <span class="ag-card-cap-title"><?= e($project['title']) ?></span>
+                        <a class="ag-card-cap-link" href="<?= url('/portfolio/' . e($slug)) ?>" tabindex="-1" aria-hidden="true"></a>
+                    </div>
+
                     <!-- 3. Details & Action Buttons (Hidden by Default, Revealed on Hover & Focus with Progressive Blur) -->
                     <div class="ag-card-body">
                         <h3 class="ag-card-title">
