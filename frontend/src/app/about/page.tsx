@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Star } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 import { getBootstrap } from '@/lib/api';
 import { Fluffy } from '@/components/ui/Fluffy';
 
@@ -16,108 +16,50 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const boot = await getBootstrap();
-  const avg = boot.review_stats.avg_rating || '4.9';
-  const total = boot.review_stats.total || 8;
+  const stats = boot.review_stats;
+  const practices = [
+    ['Web & SaaS', 'We build storefronts, dashboards and subscription platforms with Next.js, PHP and MySQL.'],
+    ['Mobile apps', 'We design and develop Flutter apps for iOS and Android from a shared codebase.'],
+    ['Brand & UI design', 'We turn your identity into logos, reusable components and complete product interfaces.'],
+    ['Search & paid ads', 'We improve technical SEO and track which Google and Meta campaigns bring in customers.'],
+  ];
 
   return (
-    <div className="mx-auto max-w-[1220px] px-5 py-14 sm:px-6 lg:py-20">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-          Engineering, Brand Craft &amp; Growth Under One Roof
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-          Creatsify is a full-service software engineering, UI/UX branding, and digital growth studio. We help ambitious businesses ship high-speed web platforms, cross-platform Flutter apps, distinctive visual identities, and measurable SEO &amp; paid acquisition systems.
-        </p>
-      </header>
-
-      <div className="mt-12 grid gap-8 lg:grid-cols-12">
-        <div className="space-y-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8 lg:col-span-7">
-          <h2 className="font-display text-2xl font-bold text-[var(--text)]">
-            Our Non-Negotiable Standards
-          </h2>
-          <p className="text-[15px] leading-relaxed text-[var(--muted)]">
-            Most companies stall because their developer, designer, and marketer operate in disconnected silos. At Creatsify, engineers, designers, and growth strategists collaborate from day one so every architectural choice converts visitors into revenue.
+    <div className="studio-width studio-page">
+      <div className="grid items-center gap-5 sm:grid-cols-[1.6fr_1fr]">
+        <div>
+          <h1>About Creatsify</h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+            Our designers, developers and marketers work together from the first sketch through launch.
           </p>
-
-          <div className="space-y-3.5 pt-2">
-            {[
-              [
-                'Modern Multi-Stack Engineering',
-                'PHP 8.4 MVC, Next.js, Node.js, MySQL 8, and 60fps Flutter & Dart mobile apps engineered for speed and longevity.',
-              ],
-              [
-                'Distinctive Brand Identity & UI/UX Craft',
-                'Vector logos, dark/light design systems, CRO website redesigns, and cohesive creative kits that earn immediate trust.',
-              ],
-              [
-                'Measurable SEO & Paid Social ROAS',
-                'Technical JSON-LD schema and Core Web Vitals optimization paired with pixel/CAPI tracked Meta, Google, and TikTok ads.',
-              ],
-              [
-                '100% Ownership & Ready-Made Acceleration',
-                'Custom builds and tailored white-label platforms alike come with 100% unlocked source code and commercial IP rights.',
-              ],
-            ].map(([title, desc]) => (
-              <div
-                key={title}
-                className="rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-4"
-              >
-                <strong className="flex items-center gap-2 font-display text-sm font-bold text-[var(--text)]">
-                  <Check className="h-4 w-4 text-[var(--emerald)]" />
-                  {title}
-                </strong>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">{desc}</p>
-              </div>
-            ))}
+          <p className="mt-4 max-w-xl leading-relaxed text-[var(--muted)]">
+            We agree on milestones with you, share working previews and hand over the source code and design files.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/packages" className="btn-brand">See packages <ArrowUpRight size={17} /></Link>
+            {Number(stats.total) > 0 && (
+              <Link href="/reviews" className="btn-ghost">
+                <Star className="size-4 fill-amber-400 text-amber-400" />
+                {stats.avg_rating}/5 from {stats.total} reviews
+              </Link>
+            )}
           </div>
         </div>
-
-        <aside className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8 lg:col-span-5">
-          <Fluffy placement="about" className="mb-4 h-[108px] w-[104px]" />
-          <h2 className="font-display text-xl font-bold text-[var(--text)]">
-            Four Integrated Practice Divisions
-          </h2>
-          <p className="mt-2 text-sm text-[var(--muted)]">
-            Senior-led execution across engineering, mobile, brand craft, and growth with zero agency bloat.
-          </p>
-
-          <div className="mt-6 space-y-3">
-            {[
-              ['01', 'Web & SaaS Engineering', 'PHP 8.4 · Next.js · Node.js · Tailwind · MySQL'],
-              ['02', 'Mobile App Engineering', 'Flutter & Dart · iOS & Android Native Speed'],
-              ['03', 'Brand, Logo & UI/UX Studio', 'Identity Systems · Figma · CRO Redesigns'],
-              ['04', 'SEO & Paid Social Growth Desk', 'Technical SEO · Meta/IG Ads · Google PPC'],
-            ].map(([num, title, sub]) => (
-              <div
-                key={num}
-                className="flex items-center gap-3.5 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-4"
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] font-mono text-xs font-bold text-[var(--accent)] tabular-nums">
-                  {num}
-                </span>
-                <div>
-                  <strong className="block font-display text-sm font-bold text-[var(--text)]">
-                    {title}
-                  </strong>
-                  <span className="text-xs font-medium text-[var(--muted)]">{sub}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-7 space-y-3">
-            <Link href="/packages" className="btn-brand w-full">
-              <span>Explore Service Packages</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <Link href="/reviews" className="btn-ghost w-full">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-              <span className="tabular-nums">
-                {avg}/5 Client Reviews ({total}+)
-              </span>
-            </Link>
-          </div>
-        </aside>
+        <figure className="text-center">
+          <Fluffy placement="about" className="mx-auto h-[210px] w-full sm:h-[315px]" />
+          <figcaption className="mt-2 text-sm text-[var(--muted)]">Meet Fluffy, our studio mascot.</figcaption>
+        </figure>
+      </div>
+      <div className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:mt-20">
+        {practices.map(([title, description], index) => (
+          <section key={title} className="flex gap-5 border-t border-[var(--line)] py-7">
+            <span className="pt-1 font-mono text-sm text-[var(--accent)]">0{index + 1}</span>
+            <div>
+              <h2 className="text-xl font-bold">{title}</h2>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--muted)]">{description}</p>
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

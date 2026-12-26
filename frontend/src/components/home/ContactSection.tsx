@@ -15,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface ContactSectionProps {
   whatsappNumber: string;
+  standalone?: boolean;
   packagesByTrack: Record<string, PackageItem[]>;
   preselectedOffering?: string;
   preselectedMessage?: string;
@@ -37,6 +38,7 @@ const FAQS = [
 
 export function ContactSection({
   whatsappNumber,
+  standalone = false,
   packagesByTrack,
   preselectedOffering = '',
   preselectedMessage = '',
@@ -176,11 +178,12 @@ export function ContactSection({
     }
   };
 
+  const Heading = standalone ? 'h1' : 'h2';
   return (
     <section ref={sectionRef} id="contact" className="om-contact-sec">
       <div className="wrap om-contact-wrap">
         <div className="om-contact-left">
-          <h2 className="om-sec-heading">Start a project</h2>
+          <Heading className="om-sec-heading">Start a project</Heading>
           <p className="om-sec-sub">Tell us what you need and when you want to launch.</p>
 
           <div className="om-whatsapp-card">

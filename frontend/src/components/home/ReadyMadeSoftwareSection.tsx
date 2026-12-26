@@ -63,10 +63,10 @@ export function ReadyMadeSoftwareSection({
   return (
     <section ref={sectionRef} id="products" className="om-dark-showcase">
       <div className="wrap">
-        <div className="om-showcase-header">
+        {showBrowseAll && <div className="om-showcase-header">
           <h2 className="om-sec-heading light">Ready-made software</h2>
           <p className="om-sec-sub light">Buy source code on Gumroad or ask us to customize it.</p>
-        </div>
+        </div>}
 
         <div className="om-prod-grid">
           {visible.map((pr) => {

@@ -16,8 +16,9 @@ export default async function PackagesPage() {
   const data = await getPackagesData();
 
   return (
-    <div className="pt-6">
+    <div className="studio-page">
       <PackagesAndEstimatorSection
+        standalone
         packagesByTrack={data.packages_by_track}
         showEstimator={true}
         showCompareButton={false}

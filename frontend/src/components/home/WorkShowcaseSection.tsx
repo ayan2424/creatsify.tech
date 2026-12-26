@@ -30,6 +30,7 @@ export function WorkShowcaseSection({
   heading = 'Selected work',
   subcopy = 'Explore our projects by service, then open a preview.',
 }: WorkShowcaseSectionProps) {
+  const Heading = showViewAllButton ? 'h2' : 'h1';
   const categoryEntries = Object.entries(categories);
   const firstKey = categoryEntries[0]?.[0] || 'web-dev';
   const [activeCat, setActiveCat] = useState<string>(
@@ -89,9 +90,9 @@ export function WorkShowcaseSection({
       <div className="mx-auto max-w-[1220px] px-5 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+            <Heading className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
               {heading}
-            </h2>
+            </Heading>
             <p className="mt-2 text-[15px] text-[var(--muted)]">{subcopy}</p>
           </div>
           {showViewAllButton && (

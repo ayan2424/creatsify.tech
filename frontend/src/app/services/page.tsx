@@ -17,14 +17,10 @@ export default async function ServicesPage() {
   const services = await getServicesData();
 
   return (
-    <div className="mx-auto max-w-[1220px] px-5 py-14 sm:px-6 lg:py-20">
+    <div className="studio-width studio-page">
       <header className="max-w-3xl">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-          Full-spectrum engineering, design &amp; growth services
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-          Every engagement is led by senior builders with fixed milestones, transparent staging links, and 100% source code ownership on delivery.
-        </p>
+        <h1>Our services</h1>
+        <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">Choose a service to see deliverables and start a project.</p>
       </header>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -70,11 +66,11 @@ export default async function ServicesPage() {
                   href={`/contact?offering=${encodeURIComponent(svc.title)}`}
                   className="btn-brand"
                 >
-                  <span>Start {svc.title.split(' ')[0]} Project</span>
+                  <span>Start a project</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link href="/packages" className="btn-ghost">
-                  <span>View Packages</span>
+                  <span>View packages</span>
                 </Link>
               </div>
             </article>

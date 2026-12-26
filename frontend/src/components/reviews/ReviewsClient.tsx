@@ -109,16 +109,12 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
   };
 
   return (
-    <div className="mx-auto max-w-[1220px] px-5 py-14 sm:px-6 lg:py-20">
+    <div className="studio-width studio-page">
       {/* Header + Verified Rating Summary */}
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-            Verified client reviews &amp; real outcomes
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-            Unfiltered feedback from startup founders, e-commerce teams, and commercial software buyers across web engineering, Flutter apps, branding, and paid growth.
-          </p>
+          <h1>Client reviews</h1>
+          <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">Read what clients say about our work, or share your experience.</p>
           <div className="mt-6">
             <a href="#submit-review" className="btn-brand">
               <span>Share your experience</span>

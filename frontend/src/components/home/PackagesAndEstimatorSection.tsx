@@ -9,6 +9,7 @@ import { Magnetic } from '@/components/ui/Magnetic';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 interface PackagesAndEstimatorProps {
+  standalone?: boolean;
   packagesByTrack: Record<string, PackageItem[]>;
   onSelectOffering?: (offering: string, note?: string) => void;
   showEstimator?: boolean;
@@ -31,6 +32,7 @@ const BUNDLE_OPTIONS = [
 ];
 
 export function PackagesAndEstimatorSection({
+  standalone = false,
   packagesByTrack,
   onSelectOffering,
   showEstimator = true,
@@ -74,11 +76,12 @@ export function PackagesAndEstimatorSection({
     }
   };
 
+  const Heading = standalone ? 'h1' : 'h2';
   return (
     <section id="packages" className="ag-packages-sec">
       <div className="wrap">
         <div className="om-sec-center">
-          <h2 className="om-sec-heading">Project pricing</h2>
+          <Heading className="om-sec-heading">Project pricing</Heading>
           <p className="om-sec-sub">Pick a package or estimate the cost of combining services.</p>
 
           <div

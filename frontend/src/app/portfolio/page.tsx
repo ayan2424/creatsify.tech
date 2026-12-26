@@ -6,7 +6,7 @@ import { WorkShowcaseSection } from '@/components/home/WorkShowcaseSection';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Our Work & Case Studies',
+  title: 'Our work',
   description:
     'Recent websites, Flutter mobile apps, SaaS platforms, brand systems, and growth campaigns delivered by Creatsify Digital Agency.',
   alternates: { canonical: '/portfolio' },
@@ -22,14 +22,14 @@ export default async function PortfolioPage({
   const data = await getProjectsData();
 
   return (
-    <div className="pt-6">
+    <div className="studio-page">
       <WorkShowcaseSection
         projects={data.projects}
         categories={data.categories}
         initialCategory={requestedCat}
         showViewAllButton={false}
-        heading="Our Work & Case Studies"
-        subcopy="Explore real websites, Flutter apps, SaaS architectures, brand identities, and commercial platforms built by our senior team."
+        heading="Our work"
+        subcopy="Filter by service and open a project to see the details."
       />
     </div>
   );

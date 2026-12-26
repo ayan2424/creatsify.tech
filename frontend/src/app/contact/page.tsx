@@ -25,8 +25,9 @@ export default async function ContactPage({
   const offering = sp.offering || sp.service || sp.project || '';
 
   return (
-    <div id="inquiry-form" className="pt-4">
+    <div id="inquiry-form" className="studio-page">
       <ContactSection
+        standalone
         whatsappNumber={boot.site.whatsapp_number}
         packagesByTrack={pkgData.packages_by_track}
         preselectedOffering={offering}

@@ -368,7 +368,13 @@ main .om-sec-sub { font-size:16px; line-height:1.65; margin-top:12px; }
 #services .spotlight-card, .studio-principles .ag-strength-card, .om-contact-form, .ag-workflow-card, .ag-pkg-card { border:1px solid var(--line); box-shadow:none; border-radius:20px; background:var(--surface); }
 #services .spotlight-card .ag-str-num { color:var(--accent); }
 #work .work-filters button { padding:10px 15px; }
-#packages .ag-pkg-grid { padding-top:16px; }
+#packages .ag-pkg-card.popular { overflow:visible; border-color:var(--accent); }
+#packages .ag-pkg-pop-ribbon { top:0; transform:translateY(-50%); background:var(--accent); color:var(--on-accent); box-shadow:none; }
+.studio-page { padding-block:clamp(40px,5vw,76px); }
+.studio-page h1 { font:650 clamp(34px,4.3vw,60px)/1.12 Sora,sans-serif; letter-spacing:-.05em; }
+.studio-page > section:is(#work,#contact,#packages) { padding-block:0; }
+.studio-page > section > .wrap, main > div > #products > .wrap { width:min(var(--studio-width), 100% - 2 * var(--edge)); max-width:none; padding-inline:0; }
+main > div > #products { padding-top:clamp(32px,4vw,64px); }
 #work .work-editorial-card { border-radius:18px; }
 @media(max-width:960px) {
   body > header .bar { height:72px; }
