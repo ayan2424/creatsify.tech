@@ -105,9 +105,7 @@ $prefillMsg = request()->get('msg', '');
 
         <!-- Outbound Form with Canned Quick Chips -->
         <div style="padding: 14px 20px; border-top: 1px solid var(--line); background: var(--surface);">
-            <!-- Canned Responses (Cheetah Architecture) -->
-            <div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px;">
-                <span style="font-size: 11px; color: var(--muted); align-self: center; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; font-weight: 600;">Canned:</span>
+            <div class="desk-replies" role="group" aria-label="Quick replies">
                 <button type="button" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 10px; border-radius: 12px; white-space: nowrap;" onclick="setWaQuickMsg('Assalam-o-Alaikum! Thanks for connecting with Creatsify Studio. How can we help you today?')">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
                     <span>Salam & Welcome</span>

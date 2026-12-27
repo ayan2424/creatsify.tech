@@ -7,7 +7,7 @@ $this->layout('layouts/admin', ['page_title' => 'Add New Client', 'meta_title' =
         <a href="<?= url('/admin/crm/clients') ?>" class="btn btn-secondary btn-sm" style="margin-bottom: 10px; display: inline-flex; align-items: center; gap: 6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Clients Pipeline</span>
         </a>
-        <h1 class="page-title">Add New CRM Client File</h1>
+        <h1 class="page-title">Add a client</h1>
         <p class="page-subtitle">Register a prospective lead, enterprise account, or ongoing commercial client.</p>
     </div>
 </div>
@@ -33,7 +33,7 @@ $this->layout('layouts/admin', ['page_title' => 'Add New Client', 'meta_title' =
                 <span>1. Contact & Identity</span>
             </h4>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="name">Contact Person / Principal Name <span style="color:#ef4444;">*</span></label>
                     <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Tariq Rahim" value="<?= e($inquiry['name'] ?? '') ?>" required>
@@ -45,7 +45,7 @@ $this->layout('layouts/admin', ['page_title' => 'Add New Client', 'meta_title' =
                 </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="email">Direct Email Address <span style="color:#ef4444;">*</span></label>
                     <input type="email" id="email" name="email" class="form-control" placeholder="client@example.com" value="<?= e($inquiry['email'] ?? '') ?>" required>
@@ -70,7 +70,7 @@ $this->layout('layouts/admin', ['page_title' => 'Add New Client', 'meta_title' =
                 <span>2. Pipeline & Commercial Terms</span>
             </h4>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="stage">Pipeline Stage</label>
                     <select id="stage" name="stage" class="form-control">
@@ -119,7 +119,7 @@ $this->layout('layouts/admin', ['page_title' => 'Add New Client', 'meta_title' =
                 <span>3. Location & Web Presence</span>
             </h4>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="city">City</label>
                     <input type="text" id="city" name="city" class="form-control" placeholder="e.g. Karachi / Dubai / London">

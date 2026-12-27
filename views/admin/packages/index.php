@@ -6,7 +6,7 @@ $trackMeta = $tracks ?? [];
 
 <div class="content-header">
     <div>
-        <h1 class="page-title">Service Packages &amp; Pricing Manager</h1>
+        <h1 class="page-title">Packages and pricing</h1>
         <p class="page-subtitle">Manage the packages displayed on the Homepage (#packages) and the public /packages page across Web/App Dev, Branding/Redesign, and SEO/Ads tracks.</p>
     </div>
     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">

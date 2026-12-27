@@ -7,7 +7,7 @@ $counts = $counts ?? ['all' => 0, 'software' => 0, 'client_work' => 0, 'saas' =>
 
 <div class="content-header">
     <div>
-        <h1 class="page-title">Work &amp; Software Portfolio</h1>
+        <h1 class="page-title">Work and software</h1>
         <p class="page-subtitle">Publish and manage studio client case studies and ready-made commercial software platforms sold on Gumroad.</p>
     </div>
     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -101,58 +101,29 @@ $counts = $counts ?? ['all' => 0, 'software' => 0, 'client_work' => 0, 'saas' =>
                         ?>
                         <tr>
                             <td>
-                                <div style="display: flex; align-items: center; gap: 12px;">
-                                    <img src="<?= $img ?>" alt="<?= e($p['title']) ?>" style="width: 52px; height: 34px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0;">
+                                <div class="desk-identity">
+                                    <img src="<?= e($img) ?>" alt="" width="60" height="40" loading="lazy">
                                     <div>
-                                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                            <strong style="color:var(--text); font-size:14px;"><?= e($p['title']) ?></strong>
-                                            <span style="font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: rgba(0, 210, 238, 0.1); color: var(--accent); border: 1px solid rgba(0, 210, 238, 0.25);">
-                                                <?= e($subcat) ?>
-                                            </span>
-                                        </div>
-                                        <div style="font-size:11.5px; color:var(--muted); font-family:monospace; margin-top: 2px;">
-                                            /portfolio/<?= e($p['slug']) ?>
-                                        </div>
+                                        <strong><?= e($p['title']) ?></strong>
+                                        <small><?= e($subcat) ?></small>
+                                        <small>/portfolio/<?= e($p['slug']) ?></small>
                                     </div>
                                 </div>
                             </td>
                             <td>
-                                <?php if ($isSoftware): ?>
-                                    <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #f59e0b; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); padding: 3px 9px; border-radius: 999px;">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                                        <span>Ready-Made Software (<?= e($p['price'] ?: '$99') ?>)</span>
-                                    </span>
-                                <?php else: ?>
-                                    <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #3b82f6; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); padding: 3px 9px; border-radius: 999px;">
-                                        <span>Client Case Study</span>
-                                    </span>
+                                <?= $isSoftware ? 'Software' : 'Client work' ?>
+                                <?php if ($isSoftware && !empty($p['price'])): ?>
+                                    <strong><?= e($p['price']) ?></strong>
                                 <?php endif; ?>
                             </td>
-                            <td>
-                                <div style="display: flex; gap: 4px; flex-wrap: wrap; max-width: 200px;">
-                                    <?php foreach (explode(',', $p['tech_stack'] ?: 'PHP') as $tech): ?>
-                                        <span style="font-size: 11px; background: var(--bg); color: var(--text); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); font-weight: 500;">
-                                            <?= e(trim($tech)) ?>
-                                        </span>
-                                    <?php endforeach; ?>
-                                </div>
-                            </td>
-                            <td>
-                                <span style="font-size: 11px; font-weight: 700; color: #10b981; background: rgba(16, 185, 129, 0.1); padding: 3px 8px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.25);">
-                                    <?= e($p['status'] ?: 'Delivered') ?>
-                                </span>
-                            </td>
+                            <td><?= e($p['tech_stack'] ?: '—') ?></td>
+                            <td><?= e($p['status'] ?: 'Delivered') ?></td>
                             <td>
                                 <form action="<?= url('/admin/projects/' . $p['id'] . '/toggle-featured') ?>" method="POST" style="margin: 0;">
                                     <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-sm" style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 3px 8px; border-radius: 12px; <?= $p['featured'] ? 'background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); font-weight: 700;' : 'background: var(--bg); color: var(--muted); border: 1px solid var(--line);' ?>" title="Click to toggle featured state">
-                                        <?php if ($p['featured']): ?>
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                            <span>Featured</span>
-                                        <?php else: ?>
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                            <span>Standard</span>
-                                        <?php endif; ?>
+                                    <button type="submit" class="btn btn-secondary btn-sm"
+                                            aria-label="Feature <?= e($p['title']) ?>" aria-pressed="<?= $p['featured'] ? 'true' : 'false' ?>">
+                                        <?= $p['featured'] ? 'Featured' : 'Standard' ?>
                                     </button>
                                 </form>
                             </td>
