@@ -104,9 +104,7 @@ $this->layout('layouts/admin');
                 <?php endforeach; ?>
             </div>
 
-            <!-- Cheetah-Style Canned Response Chips -->
-            <div style="padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;">
-                <span style="font-size: 11px; color: var(--muted); align-self: center; margin-right: 4px;">Quick replies:</span>
+            <div class="desk-replies" role="group" aria-label="Quick replies">
                 <button type="button" class="btn btn-secondary btn-sm canned-chip" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 4px 10px; border-radius: 20px;" data-reply="Hi! We are the Creatsify Co-Founders team. How can we help you today?">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
                     <span>Greeting</span>

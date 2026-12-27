@@ -7,7 +7,7 @@ $this->layout('layouts/admin', ['page_title' => 'Create Ticket', 'meta_title' =>
         <a href="<?= url('/admin/crm/tickets') ?>" class="btn btn-secondary btn-sm" style="margin-bottom: 10px; display: inline-flex; align-items: center; gap: 6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Tickets Desk</span>
         </a>
-        <h1 class="page-title">Open Support or Milestone Ticket</h1>
+        <h1 class="page-title">Create a ticket</h1>
         <p class="page-subtitle">Track client deliverables, technical issues, change orders, or maintenance requests.</p>
     </div>
 </div>
@@ -29,7 +29,7 @@ $this->layout('layouts/admin', ['page_title' => 'Create Ticket', 'meta_title' =>
                 <span>1. Client Account Association</span>
             </h4>
             
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="client_id">CRM Client File (Autofill)</label>
                     <select id="client_id" name="client_id" class="form-control" onchange="fillClientFields(this)">
@@ -75,7 +75,7 @@ $this->layout('layouts/admin', ['page_title' => 'Create Ticket', 'meta_title' =>
                 <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Cheetah: Configure suburb geofence radius for branch dispatch" required>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="category">Category</label>
                     <select id="category" name="category" class="form-control">
@@ -109,7 +109,7 @@ $this->layout('layouts/admin', ['page_title' => 'Create Ticket', 'meta_title' =>
                 </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="assigned_to">Assigned Specialist</label>
                     <select id="assigned_to" name="assigned_to" class="form-control">

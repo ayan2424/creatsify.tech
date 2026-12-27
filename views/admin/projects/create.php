@@ -6,7 +6,7 @@ $this->layout('layouts/admin');
 <div class="card" style="max-width: 840px;">
     <div class="card-header">
         <div>
-            <h3 class="card-title">Publish New Work or Ready-Made Software</h3>
+            <h1 class="card-title">Publish a project</h1>
             <p style="font-size: 13px; color: var(--muted); margin-top: 2px;">Unified studio publishing: choose whether to publish as a commercial ready-made software script or an agency client case study.</p>
         </div>
         <a href="<?= url('/admin/projects') ?>" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Projects</span></a>
@@ -18,7 +18,7 @@ $this->layout('layouts/admin');
         <!-- 1. Publication Channel & Offering Type -->
         <div class="form-group" style="background: color-mix(in srgb, var(--surface) 90%, black); padding: 18px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 24px;">
             <label style="font-weight: 700; font-size: 14px; margin-bottom: 8px; display: block; color: var(--text);">Publication Channel &amp; Offering Type</label>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+            <div class="desk-fields">
                 <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg);" id="typeSoftwareLabel">
                     <input type="radio" name="is_software" value="1" id="typeSoftwareRadio" checked style="margin-top: 3px;">
                     <div>

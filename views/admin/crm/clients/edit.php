@@ -34,7 +34,7 @@ $this->layout('layouts/admin', ['page_title' => 'Edit Client', 'meta_title' => '
                 <span>1. Contact & Identity</span>
             </h4>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="name">Contact Person / Principal Name <span style="color:#ef4444;">*</span></label>
                     <input type="text" id="name" name="name" class="form-control" value="<?= e($client['name']) ?>" required>
@@ -46,7 +46,7 @@ $this->layout('layouts/admin', ['page_title' => 'Edit Client', 'meta_title' => '
                 </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="email">Direct Email Address <span style="color:#ef4444;">*</span></label>
                     <input type="email" id="email" name="email" class="form-control" value="<?= e($client['email']) ?>" required>
@@ -71,7 +71,7 @@ $this->layout('layouts/admin', ['page_title' => 'Edit Client', 'meta_title' => '
                 <span>2. Pipeline & Commercial Terms</span>
             </h4>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="stage">Pipeline Stage</label>
                     <select id="stage" name="stage" class="form-control">
@@ -113,7 +113,7 @@ $this->layout('layouts/admin', ['page_title' => 'Edit Client', 'meta_title' => '
                 <span>3. Location & Web Presence</span>
             </h4>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px;">
+            <div class="desk-fields">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="city">City</label>
                     <input type="text" id="city" name="city" class="form-control" value="<?= e($client['city'] ?? '') ?>">

@@ -139,7 +139,31 @@ class DashboardController
             $readyMadeProducts = Project::readyMadeProducts();
         } catch (\Throwable $e) {}
 
+        $monthlyInquiries = null;
+        try {
+            $rows = db()->fetchAll(
+                "SELECT DATE_FORMAT(created_at, '%Y-%m') AS month_key, COUNT(*) AS total
+                 FROM inquiries
+                 WHERE created_at >= DATE_SUB(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL 11 MONTH)
+                 GROUP BY month_key"
+            );
+            $counts = array_column($rows, 'total', 'month_key');
+            $monthlyInquiries = [];
+            $month = new \DateTimeImmutable('first day of this month');
+            for ($i = 11; $i >= 0; --$i) {
+                $date = $month->modify("-$i months");
+                $monthlyInquiries[] = [
+                    'label' => $date->format('M'),
+                    'date' => $date->format('F Y'),
+                    'count' => (int)($counts[$date->format('Y-m')] ?? 0),
+                ];
+            }
+        } catch (\Throwable $e) {
+            error_log('[dashboard] Monthly inquiries unavailable');
+        }
+
         return view('admin/dashboard/index', [
+            'monthlyInquiries' => $monthlyInquiries,
             'stats' => $stats,
             'recentInquiries' => $recentInquiries,
             'activeChats' => array_slice($activeChats, 0, 5),

@@ -5,7 +5,7 @@ $this->layout('layouts/admin', ['page_title' => 'Studio Services', 'meta_title' 
 
 <div class="content-header">
     <div>
-        <h1 class="page-title">Studio Engineering Services</h1>
+        <h1 class="page-title">Services</h1>
         <p class="page-subtitle">Manage custom software engineering offerings, architectural scopes, and deliverables.</p>
     </div>
     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">

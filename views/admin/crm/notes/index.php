@@ -4,7 +4,7 @@ $this->layout('layouts/admin', ['page_title' => 'Internal Notes & Logs', 'meta_t
 ?>
 <div class="content-header">
     <div>
-        <h1 class="page-title">CRM Notes, Call Logs & Reminders</h1>
+        <h1 class="page-title">Notes and reminders</h1>
         <p class="page-subtitle">Internal agency memos, phone conversation summaries, agreed deal terms, and scheduled follow-ups.</p>
     </div>
     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -27,7 +27,7 @@ $this->layout('layouts/admin', ['page_title' => 'Internal Notes & Logs', 'meta_t
                 <?= count($pendingFollowUps) ?> Action<?= count($pendingFollowUps) > 1 ? 's' : '' ?> Due
             </span>
         </div>
-        <div style="padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
+        <div class="desk-fields" style="padding:16px">
             <?php foreach ($pendingFollowUps as $fu): ?>
                 <?php
                 $isOverdue = strtotime($fu['follow_up_date']) < strtotime(date('Y-m-d'));

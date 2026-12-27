@@ -11,7 +11,7 @@ $total = $total ?? 0;
 <div class="card">
     <div class="card-header" style="flex-wrap: wrap; gap: 16px;">
         <div>
-            <h3 class="card-title">Security & Audit Logs</h3>
+            <h1 class="card-title">Audit log</h1>
             <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
                 Immutable security trail tracking user authentications, data mutations, and dispatches (<?= number_format($total) ?> total recorded events).
             </p>
@@ -23,7 +23,7 @@ $total = $total ?? 0;
     </div>
 
     <!-- Filters & Search Toolbar -->
-    <div style="padding: 16px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: var(--bg);">
+    <div class="crm-filter-bar">
         <!-- Quick Action Category Filter Tabs -->
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <a href="<?= url('/admin/audit-logs') ?>" class="btn btn-sm <?= empty($actionFilter) ? 'btn-primary' : 'btn-secondary' ?>" style="border-radius: 20px; font-size: 12px; padding: 4px 12px;">
@@ -44,11 +44,11 @@ $total = $total ?? 0;
         </div>
 
         <!-- Search Form -->
-        <form action="<?= url('/admin/audit-logs') ?>" method="GET" style="display: flex; gap: 8px; margin: 0;">
+        <form action="<?= url('/admin/audit-logs') ?>" method="GET" class="crm-search-form">
             <?php if (!empty($actionFilter)): ?>
                 <input type="hidden" name="action" value="<?= e($actionFilter) ?>">
             <?php endif; ?>
-            <input type="text" name="search" class="form-control form-control-sm" placeholder="Search IP, details, entity..." value="<?= e($search) ?>" style="width: 220px; font-size: 12px;">
+            <input type="text" name="search" class="form-control form-control-sm" placeholder="Search IP, details, entity..." value="<?= e($search) ?>" >
             <button type="submit" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 4px 10px;">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <span>Search</span>

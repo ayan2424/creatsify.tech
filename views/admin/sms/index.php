@@ -92,9 +92,7 @@ $prefillMsg = request()->get('msg', '');
 
         <!-- Outbound Form with Canned Quick Chips -->
         <div style="padding: 14px 20px; border-top: 1px solid var(--line); background: var(--surface);">
-            <!-- Canned Quick Chips -->
-            <div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px;">
-                <span style="font-size: 11px; color: var(--muted); align-self: center; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; font-weight: 600;">Canned:</span>
+            <div class="desk-replies" role="group" aria-label="Quick replies">
                 <button type="button" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 10px; border-radius: 12px; white-space: nowrap;" onclick="setSmsQuickMsg('Creatsify: Thank you for your inquiry. Our team will contact you shortly.')">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     <span>Inquiry Received</span>
