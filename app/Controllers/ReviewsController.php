@@ -12,36 +12,6 @@ use Core\Response;
  */
 class ReviewsController
 {
-    public function index(Request $request): Response
-    {
-        $activeCategory = trim((string)($request->get('category') ?: $request->get('cat', 'all')));
-        $serviceCategories = [
-            'Web Development',
-            'Mobile App Development',
-            'Website Redesign & UI/UX',
-            'SaaS & Custom Software',
-            'SEO & Social Media Ads',
-            'Branding & Graphic Design',
-            'White-Label Customization',
-        ];
-        if ($activeCategory !== 'all' && !in_array($activeCategory, $serviceCategories, true)) {
-            $activeCategory = 'all';
-        }
-
-        $reviews = ClientReview::allApproved($activeCategory);
-        $stats = ClientReview::stats();
-
-        return view('reviews/index', [
-            'reviews'         => $reviews,
-            'stats'           => $stats,
-            'activeCategory'  => $activeCategory,
-            'currentCategory' => $activeCategory,
-            'categories'      => $serviceCategories,
-            'meta_title'      => 'Client Reviews & Verified Testimonials | ' . setting('site_name', 'Creatsify'),
-            'meta_desc'       => 'Read verified client reviews and ratings for Creatsify across web development, mobile apps, redesign, branding, SEO and ads.',
-        ]);
-    }
-
     public function store(Request $request): Response
     {
         $isApi = $request->isAjax() || str_starts_with($request->getPath(), '/api');

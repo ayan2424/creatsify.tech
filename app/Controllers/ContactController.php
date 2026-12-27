@@ -4,8 +4,6 @@ namespace App\Controllers;
 
 use App\Helpers\NotificationDispatcher;
 use App\Models\Inquiry;
-use App\Models\Project;
-use App\Models\Service;
 use Core\Request;
 use Core\Response;
 
@@ -14,25 +12,6 @@ use Core\Response;
  */
 class ContactController
 {
-    public function index(Request $request): Response
-    {
-        $selectedOffering = $this->limit((string)$request->input('offering', $request->input('service', '')), 150);
-        $selectedKind = (string)$request->input('kind', 'custom_service');
-        if (!array_key_exists($selectedKind, $this->inquiryKinds())) {
-            $selectedKind = 'custom_service';
-        }
-
-        return view('contact/index', [
-            'meta_title' => 'Contact ' . setting('site_name', 'Creatsify') . ' | Start Your Project',
-            'meta_desc' => 'Start a project, ask about an agency service or get help choosing a ready-made platform. We reply within 24 hours.',
-            'services' => Service::allActive(),
-            'projects' => Project::all(),
-            'selectedOffering' => $selectedOffering,
-            'selectedKind' => $selectedKind,
-            'inquiryKinds' => $this->inquiryKinds(),
-        ]);
-    }
-
     public function submit(Request $request): Response
     {
         $isApi = $request->isAjax() || str_starts_with($request->getPath(), '/api');

@@ -8,7 +8,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>500 — Server Error | Creatsify Studio</title>
     <link rel="icon" href="<?= function_exists('url') ? url('/favicon.ico') : '/favicon.ico' ?>" sizes="32x32">
-    <link rel="stylesheet" href="<?= function_exists('asset') ? asset('css/style.css') : '/assets/css/style.css' ?>">
     <style>
         body {
             background: #0A1A33;

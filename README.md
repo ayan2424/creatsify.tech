@@ -3,13 +3,13 @@
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![MySQL Version](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
 [![Architecture](https://img.shields.io/badge/Architecture-Custom%20MVC%20Engine-8b7bff?style=for-the-badge)](https://creatsify.tech)
-[![Frontend](https://img.shields.io/badge/Frontend-Vanilla%20ES6%20%7C%20CSS%20Tokens-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://creatsify.tech)
+[![Frontend](https://img.shields.io/badge/Frontend-Next.js%2015%20%7C%20React%2019-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://creatsify.tech)
 [![Production](https://img.shields.io/badge/Deploy-aaPanel%20%7C%20Nginx%20%7C%20Apache-009639?style=for-the-badge&logo=nginx&logoColor=white)](https://creatsify.tech)
 [![License](https://img.shields.io/badge/License-Commercial%20Studio-ff4d6d?style=for-the-badge)](https://creatsify.tech)
 
 **Creatsify.tech** is an elite, high-velocity digital software studio and agency platform engineered for commercial performance, zero-bloat operation, and direct digital product licensing.
 
-Built from the ground up without heavy third-party framework overhead (zero Laravel/Symfony runtime dependency), Creatsify pairs a handcrafted **PHP 8.2+ MVC engine** with a pure **Vanilla ES6 / CSS Custom Properties** reactive frontend. It executes dynamic requests in **under 25ms**, consumes minimal server memory, and requires **no Node.js build or bundling step** for live production.
+The public site runs on **Next.js 15 and React 19**. PHP serves the API, dashboard and form handlers. See the [aaPanel migration guide](INSTALL_GUIDE.md) before updating an existing PHP-only site.
 
 ---
 
@@ -42,9 +42,9 @@ Built from the ground up without heavy third-party framework overhead (zero Lara
 
 ## ⚡ Architectural Philosophy
 
-1. **Zero Framework Bloat:** Traditional monolithic frameworks load hundreds of unused files and megabytes of abstractions on every cycle. Creatsify's front-controller core (`Core\App`, `Core\Router`, `Core\Database`, `Core\Session`, `Core\Request`, `Core\Response`, `Core\View`) boots in microseconds with clean, strictly typed PHP 8.2+.
-2. **Direct Relational Database Speed:** PDO with strict parameter binding throughout. Raw execution speed, zero ORM query bloat, zero N+1 query leaks, and self-healing schema migrations (`ensureColumnsExist()`).
-3. **Pure Native Reactive Frontend:** Native ES6 modules, CSS design tokens, and crisp vector SVG icons. No npm compile, Webpack, Vite, or Node.js runtime is needed on the production server.
+1. **Backend** — PHP routes serve the dashboard, APIs and webhooks.
+2. **Data** — PHP accesses the existing database through PDO.
+3. **Public site** — Next.js renders pages using the PHP API. Nginx routes requests on one domain.
 4. **Zero Third-Party Marketplace Leakage:** All external marketplace dependencies and links have been eliminated. Commercial software scripts are licensed directly through our official Gumroad checkout, keeping customer traffic and brand equity strictly within Creatsify.
 
 ---
@@ -53,9 +53,7 @@ Built from the ground up without heavy third-party framework overhead (zero Lara
 
 ### 1. Public Experience & Visual Engine
 - **Dark Luxury Aesthetic:** Immersive, clean interface featuring subtle glassmorphic panels, dynamic gradient accents, and synchronized Light/Dark theme switching with zero Flash of Unstyled Content (FOUC).
-- **Interactive Studio CLI Terminal:** Built-in interactive console on the homepage featuring custom commands (`help`, `cheetah`, `team`, `matrix`, `clear`, `contact`), live system latency telemetry, and clipboard copying.
 - **Dynamic Portfolio Showcase:** Filterable showcase across SaaS backbones, mobile apps, POS systems, and tools with tech stack badges, live external demos, and direct Gumroad purchase buttons.
-- **Multi-Tenant Agency Team Portfolios:** Dedicated creator portfolio profiles at `/team/{slug}` highlighting individual skills, case studies, roles, and direct social channels.
 - **Technical SEO & A11Y Engine:** Valid semantic HTML5, dynamic OpenGraph/Twitter social cards, canonical tag generation, `robots.txt`, and automated dynamic `/sitemap.xml` yielding real-time project and blog URLs.
 - **100% Vector SVG Icons:** Complete elimination of emojis across the UI in favor of clean, authentic SVG stroke icons.
 
@@ -105,8 +103,8 @@ Built from the ground up without heavy third-party framework overhead (zero Lara
 | **Core Backend** | PHP 8.2+ (Strictly Typed Object-Oriented MVC Architecture) |
 | **Framework Engine** | Handcrafted Native Kernel (`Core\App`, `Router`, `Database`, `Session`, `View`) |
 | **Database** | MySQL 8.0+ / MariaDB 10.3+ / SQLite 3 (via PDO Prepared Statements) |
-| **Frontend UI** | Vanilla JavaScript (ES6+ Modules), CSS3 Custom Variables, SVG 2.0 |
-| **Typography** | *Bricolage Grotesque* (Headings & Display), *DM Sans* (Body & Interface) |
+| **Frontend UI** | Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js |
+| **Typography** | Sora and Plus Jakarta Sans |
 | **Integrations** | Meta WhatsApp Cloud API v21.0, Twilio SMS REST API, Native TLS Socket SMTP |
 | **Web Servers** | Nginx (aaPanel / Linux VPS), Apache 2.4+ (mod_rewrite / .htaccess), cPanel |
 
@@ -117,17 +115,13 @@ Built from the ground up without heavy third-party framework overhead (zero Lara
 ```
 Creatsify.tech/
 ├── app/
-│   ├── Controllers/             # Frontend & API Controllers
-│   │   ├── AboutController.php
-│   │   ├── BlogController.php
+│   ├── Controllers/             # Dashboard and API controllers
+│   │   ├── Api/                 # Public Next.js data endpoints
+│   │   ├── ReviewsController.php
 │   │   ├── ChatController.php   # Intelligent live chat visitor engine
 │   │   ├── ContactController.php # Inquiry & honeypot spam handler
-│   │   ├── HomeController.php   # Landing page & section assembly
-│   │   ├── PortfolioController.php
-│   │   ├── ServicesController.php
 │   │   ├── SitemapController.php # Dynamic XML sitemap generator
 │   │   ├── SupportController.php # Commercial script support portal
-│   │   ├── TeamController.php   # Creator portfolio showcase
 │   │   ├── WebhookController.php # Meta WhatsApp webhook receiver
 │   │   └── Admin/               # Lumix Command Center Controllers
 │   │       ├── AuthController.php # Admin authentication & demo login
@@ -198,26 +192,20 @@ Creatsify.tech/
 │   ├── robots.txt               # Search engine crawl directives
 │   └── assets/
 │       ├── brand/               # Logos, wordmarks, and studio emblems
-│       ├── css/                 # Modern design tokens, chat, and admin styles
-│       ├── js/                  # ES6 modules, CLI terminal, and live chat
+│       ├── css/                 # Dashboard styles
+│       ├── js/                  # Dashboard scripts
 │       └── uploads/             # Managed media files (script-execution blocked)
 ├── storage/                     # Runtime storage (0755 permissions required)
 │   ├── cache/
 │   ├── logs/
 │   └── installed.lock           # Created upon successful installation
-├── views/                       # Template Views
-│   ├── about/
-│   ├── admin/                   # Lumix Command Center views & CRM desk
-│   ├── blog/
-│   ├── contact/
-│   ├── errors/                  # Custom 403, 404, and 500 error pages
-│   ├── home/                    # Modern landing page & CLI terminal
-│   ├── layouts/                 # Master layouts (admin.php, main.php)
-│   ├── partials/                # Navigation, footer, and chat widget
-│   ├── portfolio/               # Work showcase & case studies
-│   ├── services/
-│   ├── support/                 # Buyer script support desk
-│   └── team/                    # Agency talent & creator profiles
+├── deploy/                      # Nginx routing, PM2 config and smoke tests
+├── frontend/                    # Next.js public pages, components and Fluffy
+├── views/                       # PHP dashboard and backend errors
+│   ├── admin/
+│   ├── errors/
+│   ├── layouts/
+│   └── partials/admin/
 ├── .env.example                 # Environment configuration template
 ├── .htaccess                    # Root redirection & dotfile blocker
 ├── aapanel_url_rewrite.conf     # Verified Nginx rewrite rules for aaPanel
@@ -228,6 +216,8 @@ Creatsify.tech/
 ---
 
 ## 🚀 Quick Start & Installation
+
+For an existing PHP site follow [the migration sequence](INSTALL_GUIDE.md) first. Methods 1 and 3 below initialize a fresh backend. Both require a separate Next.js build.
 
 ### Method 1: 1-Click Graphical Web Installer (Recommended)
 
@@ -262,10 +252,18 @@ To run Creatsify instantly on a local machine using the built-in PHP development
 
 3. Launch the native PHP server pointing to the `public/` webroot:
    ```bash
-   php -S 127.0.0.1:8000 -t public
+   php -S 127.0.0.1:8090 -t public public/index.php
    ```
 
-4. Open `http://127.0.0.1:8000` in your browser. Access the Admin Desk at `http://127.0.0.1:8000/admin`.
+4. Start Next.js in a second terminal from the repository root using Node 22.
+
+   ```bash
+   cd frontend
+   npm ci
+   npm run dev
+   ```
+
+5. Open `http://127.0.0.1:3000` or `http://127.0.0.1:3000/admin`. Local rewrites forward backend traffic to PHP on port 8090.
 
 ---
 
@@ -292,51 +290,11 @@ To run Creatsify instantly on a local machine using the built-in PHP development
 
 ### aaPanel / Nginx (`creatsify.tech`)
 
-When deploying on **aaPanel** or standard **Nginx**:
-
-1. In aaPanel, navigate to **Websites &rarr; creatsify.tech &rarr; Site Directory**.
-2. Set **Running directory (Document Root)** to **`/public`** and save.
-3. Open the **URL rewrite** tab and paste the exact configuration from [`aapanel_url_rewrite.conf`](file:///c:/Users/ayans/OneDrive/Documents/A_Projects/Creatsify.tech/aapanel_url_rewrite.conf):
-
-```nginx
-# Security Headers
-add_header X-Frame-Options "SAMEORIGIN" always;
-add_header X-Content-Type-Options "nosniff" always;
-add_header X-XSS-Protection "1; mode=block" always;
-add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-
-# Front Controller Pattern - Route all dynamic requests to index.php
-location / {
-    try_files $uri $uri/ /index.php?$query_string;
-}
-
-# Custom Error Handling
-error_page 404 /index.php;
-
-# Protect sensitive internal application directories
-location ~ ^/(app|config|core|database|storage|views)/ {
-    deny all;
-    return 404;
-}
-
-# Protect sensitive deployment files
-location ~* (composer\.(json|lock)|\.lock|\.env|\.sql|\.sqlite|\.log)$ {
-    deny all;
-    return 404;
-}
-```
-
-> **Important aaPanel Notice:** Never include outer `server { ... }` blocks, duplicate `gzip on;` directives, or hardcoded PHP-FPM socket listeners inside the aaPanel URL rewrite box, as aaPanel includes this file directly within its managed server block.
-
----
+Use the [deployment guide](INSTALL_GUIDE.md) and [Nginx rules](deploy/aapanel-nginx-hybrid.conf). Build Next.js before removing a live PHP frontend. Keep the PHP site's document root at `public/`.
 
 ### Apache / XAMPP (Local Subfolder & VirtualHost)
 
-Creatsify includes native path resolution (`app_base_path()`) that automatically supports running from both root domains and subfolders (such as `http://localhost/creatsify.tech` or `http://localhost/creatsify.tech/public`).
-
-1. Ensure Apache `mod_rewrite` is enabled.
-2. Both the root `.htaccess` and `public/.htaccess` are pre-configured to automatically forward requests to the front controller without modifying code.
+Apache can serve the PHP backend. Run Next.js separately and configure `PHP_BACKEND_URL` for that backend. Use the Next.js origin for the public site.
 
 ---
 

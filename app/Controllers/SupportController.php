@@ -4,8 +4,6 @@ namespace App\Controllers;
 
 use App\Helpers\NotificationDispatcher;
 use App\Models\CrmTicket;
-use App\Models\Project;
-use App\Models\Service;
 use Core\Request;
 use Core\Response;
 
@@ -22,30 +20,6 @@ class SupportController
         'billing_license' => ['label' => 'License, billing, or purchase receipt', 'category' => 'billing_license', 'source' => 'Direct software customer', 'reference_required' => true],
         'general_support' => ['label' => 'Other existing-customer help', 'category' => 'general_support', 'source' => 'Existing customer', 'reference_required' => false],
     ];
-
-    public function index(Request $request): Response
-    {
-        $selectedOffering = $this->limit((string)$request->input('offering', $request->input('project', $request->input('script', ''))), 150);
-        $selectedType = (string)$request->input('type', 'software_support');
-        if (!isset(self::SUPPORT_TYPES[$selectedType])) {
-            $selectedType = 'software_support';
-        }
-
-        $ticketSuccess = $this->limit((string)$request->input('ticket', ''), 30);
-        $isSuccess = $request->input('success') === '1' && $ticketSuccess !== '';
-
-        return view('support/index', [
-            'meta_title' => 'Customer Support & Delivery Desk | ' . setting('site_name', 'Creatsify'),
-            'meta_desc' => 'Direct help for Creatsify agency services, ongoing client work, and licensed software products.',
-            'projects' => Project::all(),
-            'services' => Service::allActive(),
-            'selectedOffering' => $selectedOffering,
-            'selectedType' => $selectedType,
-            'supportTypes' => self::SUPPORT_TYPES,
-            'ticketSuccess' => $ticketSuccess,
-            'isSuccess' => $isSuccess,
-        ]);
-    }
 
     public function submit(Request $request): Response
     {

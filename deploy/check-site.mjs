@@ -1,0 +1,44 @@
+// Read-only smoke test for either the local Next server or the public Nginx URL.
+import assert from 'node:assert/strict';
+
+const origin = new URL(process.argv[2] || 'https://www.creatsify.tech').origin;
+
+async function check(path, type, inspect, options = {}) {
+  const response = await fetch(origin + path, { ...options, signal: AbortSignal.timeout(20000) });
+  try {
+    assert(response.ok, `${path} returned HTTP ${response.status}`);
+    assert.match(response.headers.get('content-type') || '', type, `${path} returned the wrong content type`);
+    if (inspect) await inspect(response);
+    console.log(response.status, path);
+  } finally {
+    if (!response.bodyUsed) await response.body?.cancel();
+  }
+}
+
+try {
+  await check('/api/v1/home', /application\/json/i, async r => {
+    const data = await r.json();
+    assert(data.success && data.site?.name && Array.isArray(data.projects), 'PHP home data missing');
+  });
+  await check('/', /text\/html/i, async r => {
+    const html = await r.text();
+    const chunk = html.match(/src="(\/_next\/static\/[^"]+\.js)"/)?.[1];
+    assert(chunk, 'Next.js scripts missing from homepage');
+    await check(chunk, /javascript/i);
+  });
+  await check('/admin/login', /text\/html/i);
+  await check('/sitemap.xml', /xml/i);
+  await check('/assets/brand/creatsify-logo-dark.svg', /image\/svg\+xml/i);
+  await check('/studio-base.css', /text\/css/i);
+  await check('/fonts/sora.woff2', /woff2|octet-stream/i);
+  await check('/fluffy/index.html', /text\/html/i);
+  await check('/fluffy/web-lite.glb', /model\/gltf-binary|octet-stream/i, async r => {
+    const reader = r.body.getReader();
+    const { value } = await reader.read();
+    await reader.cancel();
+    assert.equal(Buffer.from(value.subarray(0, 4)).toString(), 'glTF', 'Invalid Fluffy model');
+  }, { headers: { Range: 'bytes=0-3' } });
+} catch (error) {
+  console.error(origin, error.message, error.cause?.message || '');
+  process.exitCode = 1;
+}

@@ -14,26 +14,11 @@ if (!isset($router)) {
 /** @var Router $router */
 
 // --------------------------------------------------------------------------
-// Public Frontend & Visitor Routes (with Live Analytics middleware)
+// Public pages are rendered by Next.js. Keep older form submissions working.
 // --------------------------------------------------------------------------
 $router->group(['middleware' => ['analytics']], function (Router $r) {
-    $r->get('/', [\App\Controllers\HomeController::class, 'index']);
-    $r->get('/portfolio', [\App\Controllers\PortfolioController::class, 'index']);
-    $r->get('/portfolio/{slug}', [\App\Controllers\PortfolioController::class, 'show']);
-    $r->get('/work', [\App\Controllers\PortfolioController::class, 'index']);
-    $r->get('/work/{slug}', [\App\Controllers\PortfolioController::class, 'show']);
-    $r->get('/software', [\App\Controllers\SoftwareController::class, 'index']);
-    $r->get('/privacy', [\App\Controllers\LegalController::class, 'privacy']);
-    $r->get('/services', [\App\Controllers\ServicesController::class, 'index']);
-    $r->get('/packages', [\App\Controllers\PackagesController::class, 'index']);
-    $r->get('/reviews', [\App\Controllers\ReviewsController::class, 'index']);
     $r->post('/reviews', [\App\Controllers\ReviewsController::class, 'store'], ['csrf']);
-    $r->get('/about', [\App\Controllers\AboutController::class, 'index']);
-    $r->get('/blog', [\App\Controllers\BlogController::class, 'index']);
-    $r->get('/blog/{slug}', [\App\Controllers\BlogController::class, 'show']);
-    $r->get('/contact', [\App\Controllers\ContactController::class, 'index']);
     $r->post('/contact', [\App\Controllers\ContactController::class, 'submit'], ['csrf']);
-    $r->get('/support', [\App\Controllers\SupportController::class, 'index']);
     $r->post('/support', [\App\Controllers\SupportController::class, 'submit'], ['csrf']);
     $r->get('/sitemap.xml', [\App\Controllers\SitemapController::class, 'index']);
 });
