@@ -74,19 +74,6 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
         {/* Main Multi-Column Agency Footer */}
         <div className="om-ft-main-grid">
           <div className="om-ft-col brand-col">
-            <Link
-              href="/"
-              className="om-ft-brand-head"
-              aria-label="Creatsify Home"
-              style={{ display: 'inline-block', textDecoration: 'none' }}
-            >
-              <img
-                src="/assets/brand/creatsify-logo-dark.svg"
-                height={40}
-                alt="Creatsify"
-                style={{ height: '40px', width: 'auto', display: 'block' }}
-              />
-            </Link>
             <p className="om-ft-brand-desc">
               Design, development and marketing for web and mobile products.
             </p>
@@ -193,6 +180,9 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
             </a>
           </div>
         </div>
+        <Link className="footer-wordmark" href="/" aria-label="Creatsify home">
+          <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" alt="Creatsify" />
+        </Link>
       </div>
     </footer>
   );

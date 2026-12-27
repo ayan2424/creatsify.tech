@@ -1,7 +1,7 @@
 'use client';
 
 import { ProjectImage } from '@/components/ui/ProjectImage';
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Maximize2, Monitor, ShoppingBag } from 'lucide-react';
 import type { ProjectItem } from '@/types/creatsify';
@@ -33,6 +33,38 @@ export function WorkShowcaseSection({
     categories[initialCategory] ? initialCategory : firstKey
   );
   const [preview, setPreview] = useState<ProjectItem | null>(null);
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const shots = list.current!.querySelectorAll<HTMLElement>('.project-shot');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const height = window.innerHeight;
+      shots.forEach(shot => {
+        const rect = shot.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > height) return;
+        const progress = Math.sin(Math.PI * .5 * (height - 2 * rect.top - rect.height) / (height + rect.height));
+        shot.style.setProperty('--position', progress.toFixed(4));
+      });
+    };
+    const queue = () => {
+      if (!frame && !motion.matches) frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(queue);
+    observer.observe(list.current!);
+    window.addEventListener('scroll', queue, {passive:true});
+    window.addEventListener('resize', queue);
+    motion.addEventListener('change',queue);
+    queue();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll',queue);
+      window.removeEventListener('resize',queue);
+      motion.removeEventListener('change',queue);
+    };
+  }, [activeCat, projects]);
   const filtered = projects.filter(project => project.category === activeCat);
 
   return (
@@ -56,7 +88,7 @@ export function WorkShowcaseSection({
           {categoryEntries.map(([key,label]) => <option key={key} value={key}>{label}</option>)}
         </select>
         <span role="status" className="sr-only">{filtered.length} projects for {categories[activeCat]}</span>
-        <div className="project-list" key={activeCat}>
+        <div className="project-list" ref={list} key={activeCat}>
           {filtered.map(project => (
             <article className="work-editorial-card" key={project.slug}>
               <button className="project-shot" type="button" onClick={() => setPreview(project)} aria-label={'Preview ' + project.title}>
