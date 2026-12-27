@@ -77,16 +77,11 @@ export function ReadyMadeSoftwareSection({
             return (
               <SpotlightCard as="article" key={pr.slug} className="om-prod-card">
                 <div className="relative z-10 flex flex-1 flex-col">
-                  <div className="om-prod-media-frame">
+                  <Link href={`/portfolio/${pr.slug}`} aria-label={`View ${pr.title}`} className="om-prod-media-frame">
                     <div className="om-prod-bar">
-                      <div className="om-prod-dots">
-                        <span className="dot d-red" />
-                        <span className="dot d-yellow" />
-                        <span className="dot d-green" />
-                      </div>
                       <span className="om-prod-badge-price">
                         {priceStr !== ''
-                          ? `Direct: ${priceStr} \u2022 Or Customize`
+                          ? priceStr
                           : 'Custom quote available'}
                       </span>
                     </div>
@@ -108,7 +103,7 @@ export function ReadyMadeSoftwareSection({
                         </div>
                       </div>
                     )}
-                  </div>
+                  </Link>
 
                   <div className="om-prod-body">
                     <div className="om-prod-status-row">

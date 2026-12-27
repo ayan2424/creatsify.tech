@@ -17,6 +17,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import type { ServiceItem } from '@/types/creatsify';
+import { Contour } from '@/components/ui/Contour';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Magnetic } from '@/components/ui/Magnetic';
 
@@ -152,7 +153,7 @@ export function ServicesSection({
                   key={pillar.id}
                   type="button"
                   onClick={() => setActiveId(pillar.id)}
-                  onMouseEnter={() => setActiveId(pillar.id)}
+                  onPointerEnter={event => { if (event.pointerType === 'mouse') setActiveId(pillar.id); }}
                   onFocus={() => setActiveId(pillar.id)}
                   aria-pressed={isActive}
                   className={`svc-track-row group relative flex w-full items-center justify-between gap-4 py-5 pl-4 text-left transition-colors cursor-pointer ${
@@ -166,14 +167,8 @@ export function ServicesSection({
                       className="absolute bottom-3 left-0 top-3 w-[2.5px] rounded-full bg-[var(--accent)]"
                     />
                   )}
-                  <div className="flex items-baseline gap-4">
-                    <span
-                      className={`font-mono text-xs font-semibold tabular-nums transition-colors ${
-                        isActive ? 'text-[var(--accent)]' : 'opacity-60'
-                      }`}
-                    >
-                      {pillar.num}
-                    </span>
+                  <div className="flex items-center gap-4">
+                    <pillar.icon className="service-glyph" size={24} strokeWidth={1.65} aria-hidden />
                     <span className="font-display text-xl font-bold tracking-tight sm:text-2xl">
                       {pillar.title}
                     </span>
@@ -191,12 +186,14 @@ export function ServicesSection({
           </div>
 
           <div className="lg:col-span-6">
-            <SpotlightCard active className="rounded-2xl p-7 sm:p-8">
+            <SpotlightCard active className="service-detail rounded-2xl p-7 sm:p-8">
+              <Contour key={active.id} variant={Number(active.num)} />
               <div className="relative z-10">
                 <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-4">
                     <Fluffy placement="services" cue={activeId} className="-my-3 -ml-2 h-[108px] w-[104px]" />
                     <div>
+                      <span className="service-index">Service / {active.num}</span>
                       <h3 className="font-display text-xl font-bold text-[var(--text)] sm:text-2xl">
                         {active.title}
                       </h3>

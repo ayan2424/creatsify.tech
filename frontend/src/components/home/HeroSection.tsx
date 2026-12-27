@@ -11,10 +11,13 @@ export function HeroSection({ avgRating, totalReviews }: {avgRating: string; tot
 
   return (
     <section className="studio-hero" id="hero" aria-labelledby="agency-title">
+      <div className="hero-sky" aria-hidden="true"><i /><i /></div>
       <div className="studio-width hero-grid">
         <div className="hero-copy">
           <div className="studio-signature"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13 0 2 8 8-2-6 6 6 6-8-2-2 8-3-8-9 2 7-6-7-6 9 2Z"/></svg> Creatsify Digital Studio</div>
-          <h1 id="agency-title">Websites, apps<br />&amp; brands that<br /><span>grow with you.</span></h1>
+          <h1 id="agency-title"><span className="title-line">Websites, apps</span>{' '}
+            <span className="title-line">&amp; brands that</span>{' '}
+            <span className="title-line">grow with you.</span></h1>
           <p>One studio for brand identity, product design and development, from first sketch to launch.</p>
           <div className="hero-actions">
             <Magnetic>
@@ -37,17 +40,8 @@ export function HeroSection({ avgRating, totalReviews }: {avgRating: string; tot
         <div className="fluffy-stage">
           <svg className="sky-trail" viewBox="0 0 600 600" aria-hidden>
             <defs>
-              <linearGradient id="stream" x1="0" x2="1" y1=".8" y2=".2">
-                <stop stopColor="#2563eb" stopOpacity="0" />
-                <stop offset=".45" stopColor="#427dff" stopOpacity=".58" />
-                <stop offset="1" stopColor="#14dfff" stopOpacity=".16" />
-              </linearGradient>
               <path id="glint" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" />
             </defs>
-            <g fill="none" stroke="url(#stream)">
-              <ellipse cx="305" cy="304" rx="316" ry="116" transform="rotate(-29 305 304)" strokeDasharray="4 8" />
-              <path d="M38 438Q100 518 340 392T566 155" />
-            </g>
             <g fill="#54cfff">
               <use href="#glint" x="94" y="169" />
               <use href="#glint" x="515" y="398" />

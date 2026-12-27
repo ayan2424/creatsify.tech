@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import type { PackageItem } from '@/types/creatsify';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
 import { Magnetic } from '@/components/ui/Magnetic';
+import { Contour } from '@/components/ui/Contour';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 interface PackagesAndEstimatorProps {
@@ -124,7 +125,7 @@ export function PackagesAndEstimatorSection({
             className="ag-pkg-grid active"
             data-pkg-panel={activeTrack}
           >
-            {trackPackages.map((pkg) => {
+            {trackPackages.map((pkg, index) => {
               const isPop = Boolean(pkg.is_popular);
               const selectVal = `${pkg.title} (${pkg.price_label})`;
               const cycle = pkg.billing_cycle ? `/${pkg.billing_cycle.replace(/^\//, '')}` : '';
@@ -136,6 +137,7 @@ export function PackagesAndEstimatorSection({
                   key={pkg.slug || pkg.id}
                   className={`ag-pkg-card !overflow-visible${isPop ? ' popular' : ''}`}
                 >
+                  <Contour variant={index} />
                   {isPop && (
                     <div className="ag-pkg-pop-ribbon">
                       {(pkg.tier_badge || 'MOST POPULAR').toUpperCase()}

@@ -34,7 +34,7 @@ export default async function ServicesPage() {
             <article
               key={svc.slug}
               id={svc.slug}
-              className="scroll-mt-24 flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 transition-colors hover:border-[var(--line-strong)]"
+              className="capability-card scroll-mt-24 flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 transition-colors hover:border-[var(--line-strong)]"
             >
               <div>
                 <div className="flex items-baseline gap-3">

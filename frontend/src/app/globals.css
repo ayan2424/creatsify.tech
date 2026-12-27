@@ -328,8 +328,8 @@ body > header .desktop-cta:hover { border-color:var(--accent); color:var(--accen
 .hero-grid { display:grid; grid-template-columns: 51% 49%; align-items:center; padding-block:clamp(38px,5.5vh,84px) clamp(52px,7vh,96px); }
 .hero-copy { z-index:1; position:relative; }
 .hero-copy h1 { font-size:clamp(48px,5.78vw,80px); line-height:1.06; font-weight:700; letter-spacing:-.052em; text-wrap:nowrap; margin:0; }
-.hero-copy h1 span { background:linear-gradient(100deg,#4f8aff 3%,#32d9ff 82%); background-clip:text; color:transparent; padding-right:.04em; }
-[data-theme=light] .hero-copy h1 span { background-image:linear-gradient(100deg,#1848da,#007fa8); }
+.hero-copy h1 .title-line:last-child { background:linear-gradient(100deg,#4f8aff 3%,#32d9ff 82%); background-clip:text; color:transparent; padding-right:.04em; }
+[data-theme=light] .hero-copy h1 .title-line:last-child { background-image:linear-gradient(100deg,#1848da,#007fa8); }
 .hero-copy p { max-width:465px; font-size:clamp(16px,1.25vw,19px); line-height:1.65; margin:26px 0 32px; color:var(--muted); }
 .hero-actions { display:flex; gap:14px; margin-bottom:0; }
 .hero-actions a { display:inline-flex; align-items:center; justify-content:center; gap:18px; font-size:15px; font-weight:700; min-height:55px; padding:0 26px; border-radius:40px; border:1px solid var(--line-strong); transition:background .2s,border-color .2s; }
