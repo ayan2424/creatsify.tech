@@ -36,12 +36,6 @@ export function HomeClient({ data }: { data: HomePayload }) {
 
       <TechnologyStrip />
 
-      <WorkShowcaseSection
-        projects={workProjects}
-        categories={data.categories}
-        initialCategory="web-dev"
-      />
-
       <ServicesSection
         services={data.services}
         onSelectOffering={(title) =>
@@ -50,6 +44,12 @@ export function HomeClient({ data }: { data: HomePayload }) {
             `Hello Creatsify! I am interested in ${title}. Please share next steps.`
           )
         }
+      />
+
+      <WorkShowcaseSection
+        projects={workProjects}
+        categories={data.categories}
+        initialCategory="web-dev"
       />
 
       <WorkflowSection />

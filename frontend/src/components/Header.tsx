@@ -9,8 +9,8 @@ import { Magnetic } from '@/components/ui/Magnetic';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home' },
-  { href: '/portfolio', label: 'Work' },
   { href: '/services', label: 'Services' },
+  { href: '/portfolio', label: 'Work' },
   { href: '/packages', label: 'Packages' },
   { href: '/software', label: 'Products', hot: true },
   { href: '/reviews', label: 'Reviews' },
