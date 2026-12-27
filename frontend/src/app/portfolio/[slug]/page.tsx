@@ -61,7 +61,7 @@ export default async function ProjectDetailPage({
 
   return (
     <article className="pb-16 pt-10 lg:pt-14">
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
+      <div className="studio-width">
         <Link
           href="/portfolio"
           className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--muted)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--text)]"

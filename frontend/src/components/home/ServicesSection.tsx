@@ -26,9 +26,8 @@ const STUDIO_PILLARS = [
   {
     id: 'web',
     num: '01',
-    title: 'Web Platforms & SaaS',
-    tagline: 'Zero-bloat Next.js, PHP 8.4 MVC & multi-tenant web applications.',
-    metric: '99/100 Core Web Vitals',
+    title: 'Websites & SaaS',
+    tagline: 'From online stores to dashboards that run your business.',
     deliverables: [
       'Custom SaaS & Admin Dashboards',
       'E-Commerce & POS Storefronts',
@@ -40,9 +39,8 @@ const STUDIO_PILLARS = [
   {
     id: 'mobile',
     num: '02',
-    title: 'Flutter Mobile Apps',
-    tagline: '60fps native-speed iOS & Android apps from one unified Dart codebase.',
-    metric: '4.9★ Store Launches',
+    title: 'Mobile apps',
+    tagline: 'Reach iOS and Android customers with a single Flutter app.',
     deliverables: [
       'iOS & Android Consumer & Fleet Apps',
       'Live GPS Tracking & Push Alerts',
@@ -54,9 +52,8 @@ const STUDIO_PILLARS = [
   {
     id: 'brand',
     num: '03',
-    title: 'Brand Identity & UI/UX Redesign',
-    tagline: 'Modern interface overhauls and distinct identities built to convert.',
-    metric: '+184% Conversion Lift',
+    title: 'Brand & UI design',
+    tagline: 'Give your website and app a consistent visual identity.',
     deliverables: [
       'Website UX & CRO Overhauls',
       'Master Vector Logos & Brand Books',
@@ -68,9 +65,8 @@ const STUDIO_PILLARS = [
   {
     id: 'growth',
     num: '04',
-    title: 'Technical SEO & Paid Growth',
-    tagline: 'Compounding organic search rankings paired with tracked ad scale.',
-    metric: '3.8x Verified Ad ROAS',
+    title: 'SEO & paid ads',
+    tagline: 'Find the search terms and ads that bring you customers.',
     deliverables: [
       'Technical SEO & JSON-LD Schema',
       'Meta (FB/IG), Google & TikTok Ads',
@@ -140,7 +136,7 @@ export function ServicesSection({
             href="/services"
             className="inline-flex shrink-0 items-center gap-1.5 font-display text-sm font-bold text-[var(--accent)] hover:underline"
           >
-            <span>All 8 capabilities</span>
+            <span>All services</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -204,9 +200,7 @@ export function ServicesSection({
                       <h3 className="font-display text-xl font-bold text-[var(--text)] sm:text-2xl">
                         {active.title}
                       </h3>
-                      <span className="mt-2 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11.5px] font-semibold text-[var(--emerald)] tabular-nums">
-                        {active.metric}
-                      </span>
+
                     </div>
                   </div>
                 </div>
@@ -264,9 +258,6 @@ export function ServicesSection({
                           </Link>
                         )}
                       </Magnetic>
-                      <Link href="/services" className="btn-ghost">
-                        <span>Full scope</span>
-                      </Link>
                     </div>
                   </motion.div>
                 </AnimatePresence>

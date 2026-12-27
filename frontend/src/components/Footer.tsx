@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Fluffy } from '@/components/ui/Fluffy';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { whatsappLink } from '@/lib/utils';
 import { Magnetic } from '@/components/ui/Magnetic';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
@@ -14,6 +15,7 @@ interface FooterProps {
 
 export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
   const [footerGreeting, setFooterGreeting] = useState(0);
+  const path = usePathname();
   const year = new Date().getFullYear();
   const waHref = whatsappLink(
     whatsappNumber,
@@ -23,20 +25,14 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
   return (
     <footer className="om-footer">
       <div className="wrap">
-        {/* Pre-Footer Heroic Callout Box (Exact PHP Design + Smooth Reveal) */}
-        <ScrollReveal y={26}>
+        {path !== '/' && path !== '/contact' && <ScrollReveal y={26}>
           <div className="om-ft-cta-box">
             <div className="om-ft-cta-left">
               <h2 className="om-ft-cta-title">Ready to build?</h2>
               <p className="om-ft-cta-desc">
                 Share your idea and we’ll send a plan, timeline and quote.
               </p>
-              <div className="om-ft-proof-pills">
-                <span>&#10003; Websites &amp; mobile apps</span>
-                <span>&#10003; Brand &amp; UI/UX design</span>
-                <span>&#10003; SEO &amp; paid ads</span>
-                <span>&#10003; Full code ownership</span>
-              </div>
+
             </div>
             <div className="om-ft-cta-right">
               <Fluffy placement="footer" cue={footerGreeting} className="mx-auto mb-1 h-[126px] w-[126px]" />
@@ -73,7 +69,7 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
               </a>
             </div>
           </div>
-        </ScrollReveal>
+        </ScrollReveal>}
 
         {/* Main Multi-Column Agency Footer */}
         <div className="om-ft-main-grid">
@@ -92,7 +88,7 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
               />
             </Link>
             <p className="om-ft-brand-desc">
-              A digital studio for websites, mobile apps, branding and growth. We design, build and market products for businesses worldwide &mdash; with direct access to the people doing the work.
+              Design, development and marketing for web and mobile products.
             </p>
             <Link
               href="/reviews"
@@ -179,18 +175,6 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
             className="om-ft-copyright"
             style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}
           >
-            <Link
-              href="/"
-              aria-label="Creatsify Home"
-              style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}
-            >
-              <img
-                src="/assets/brand/creatsify-logo-dark.svg"
-                height={26}
-                alt="Creatsify"
-                style={{ height: '26px', width: 'auto', display: 'block' }}
-              />
-            </Link>
             <span>&copy; {year} Creatsify. All rights reserved.</span>
           </div>
           <div className="om-ft-bottom-right">

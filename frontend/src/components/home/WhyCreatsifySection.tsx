@@ -59,24 +59,6 @@ export function WhyCreatsifySection() {
           }
         );
 
-        gsap.fromTo(
-          sectionRef.current.querySelectorAll('.ag-compare-table tbody tr'),
-          { opacity: 0, x: -14 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.5,
-            stagger: 0.07,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: sectionRef.current.querySelector('.ag-compare-wrap'),
-              start: 'top 86%',
-              once: true,
-              fastScrollEnd: true,
-            },
-          }
-        );
       });
       return () => mm.revert();
     },
@@ -110,70 +92,6 @@ export function WhyCreatsifySection() {
 
 
 
-        <div className="ag-compare-wrap" style={{ marginTop: '36px' }}>
-          <div
-            className="ag-compare-table-scroll"
-            tabIndex={0}
-            role="region"
-            aria-label="Comparison table"
-          >
-            <table className="ag-compare-table">
-              <thead>
-                <tr>
-                  <th>What you get</th>
-                  <th className="highlight-col">
-                    <span className="ag-cmp-badge">Creatsify</span>
-                    Creatsify Digital Agency
-                  </th>
-                  <th>Large agencies</th>
-                  <th>Separate freelancers</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><b>Scope</b></td>
-                  <td className="highlight-col">
-                    &#10003; <b>Web, mobile, brand, SEO &amp; ads in one team</b>
-                  </td>
-                  <td>Separate departments, slower hand-offs</td>
-                  <td>One skill each &mdash; you coordinate the rest</td>
-                </tr>
-                <tr>
-                  <td><b>Build quality</b></td>
-                  <td className="highlight-col">
-                    &#10003; <b>Custom-built and performance-focused</b>
-                  </td>
-                  <td>Work is often passed to junior staff</td>
-                  <td>Often relies on templates and plugins</td>
-                </tr>
-                <tr>
-                  <td><b>Delivery</b></td>
-                  <td className="highlight-col">
-                    &#10003; <b>Short sprints, usually days to weeks</b>
-                  </td>
-                  <td>Long timelines with many meetings</td>
-                  <td>Timelines can be hard to predict</td>
-                </tr>
-                <tr>
-                  <td><b>Pricing</b></td>
-                  <td className="highlight-col">
-                    &#10003; <b>Clear packages and fixed milestones</b>
-                  </td>
-                  <td>Often high monthly retainers</td>
-                  <td>Scope changes can add surprise costs</td>
-                </tr>
-                <tr>
-                  <td><b>Ownership</b></td>
-                  <td className="highlight-col">
-                    &#10003; <b>Full source code and IP handed over</b>
-                  </td>
-                  <td>Often locked in to the agency</td>
-                  <td>Hand-over quality varies</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </section>
   );

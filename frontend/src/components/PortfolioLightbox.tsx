@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ExternalLink, ShoppingBag, X } from 'lucide-react';
@@ -13,27 +13,29 @@ interface PortfolioLightboxProps {
 }
 
 export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (!project) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
+    const el = dialog.current;
+    if (!project || !el) return;
+    const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
+    el.showModal();
     return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
+      el.close();
+      document.body.style.overflow = overflow;
     };
-  }, [project, onClose]);
+  }, [project]);
 
   const showLive = project ? hasValidLiveUrl(project.live_url) : false;
 
   return (
     <AnimatePresence>
       {project && (
-        <div
-          className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
-          role="dialog"
+        <dialog
+          ref={dialog}
+          onCancel={e => { e.preventDefault(); onClose(); }}
+          className="preview-dialog"
+          data-lenis-prevent
           aria-modal="true"
           aria-label={`${project.title} Preview`}
         >
@@ -84,7 +86,7 @@ export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) 
                   <img
                     src={project.image_resolved}
                     alt={project.title}
-                    className="max-h-[52vh] w-full object-cover object-top"
+                    className="max-h-[52vh] w-full object-contain"
                   />
                 ) : (
                   <div className="flex aspect-video items-center justify-center text-sm text-slate-400">
@@ -160,7 +162,7 @@ export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) 
               </div>
             </div>
           </motion.div>
-        </div>
+        </dialog>
       )}
     </AnimatePresence>
   );

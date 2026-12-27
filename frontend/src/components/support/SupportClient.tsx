@@ -107,13 +107,13 @@ export function SupportClient({
   };
 
   return (
-    <div className="mx-auto max-w-[1220px] px-5 py-14 sm:px-6 lg:py-20">
+    <div className="studio-width studio-page">
       <header className="max-w-3xl">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-          First-Party Script &amp; Client Support Desk
+          Client support
         </h1>
         <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-          Direct engineering support for Gumroad white-label software buyers and active Creatsify agency clients. Every ticket syncs straight into our CRM and alerts our senior desk on WhatsApp.
+          Open a ticket for a software purchase or an existing project.
         </p>
       </header>
 

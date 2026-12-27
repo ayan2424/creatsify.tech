@@ -13,8 +13,9 @@ export function HeroSection({ avgRating, totalReviews }: {avgRating: string; tot
     <section className="studio-hero" id="hero" aria-labelledby="agency-title">
       <div className="studio-width hero-grid">
         <div className="hero-copy">
+          <div className="studio-signature"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13 0 2 8 8-2-6 6 6 6-8-2-2 8-3-8-9 2 7-6-7-6 9 2Z"/></svg> Creatsify Digital Studio</div>
           <h1 id="agency-title">Websites, apps<br />&amp; brands that<br /><span>grow with you.</span></h1>
-          <p>Creatsify brings design, development and digital marketing together under one roof.</p>
+          <p>One studio for brand identity, product design and development, from first sketch to launch.</p>
           <div className="hero-actions">
             <Magnetic>
               <a className="hero-primary" href="#contact" onMouseEnter={greet} onFocus={greet}>

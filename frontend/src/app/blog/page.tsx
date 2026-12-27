@@ -17,13 +17,13 @@ export default async function BlogIndexPage() {
   const posts = await getPostsData();
 
   return (
-    <div className="mx-auto max-w-[1160px] px-5 py-14 sm:px-6 lg:py-20">
+    <div className="studio-width studio-page">
       <header className="max-w-2xl">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-          Engineering &amp; Growth Notes
+          Studio notes
         </h1>
         <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
-          Field notes from our builds across custom web platforms, Flutter apps, technical SEO, and white-label software engineering.
+          Lessons from designing, building and launching our products.
         </p>
       </header>
 
@@ -38,7 +38,7 @@ export default async function BlogIndexPage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {posts.map((post) => (
             <Link
               key={post.slug}

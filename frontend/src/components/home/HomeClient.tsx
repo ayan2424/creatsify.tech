@@ -3,14 +3,14 @@
 import React, { useState } from 'react';
 import type { HomePayload } from '@/types/creatsify';
 import { HeroSection } from './HeroSection';
-import { ArsenalAndFactsSection } from './ArsenalAndFactsSection';
+import { TechnologyStrip } from './TechnologyStrip';
 import { ServicesSection } from './ServicesSection';
 import { WorkShowcaseSection } from './WorkShowcaseSection';
 import { WhyCreatsifySection } from './WhyCreatsifySection';
 import { PackagesAndEstimatorSection } from './PackagesAndEstimatorSection';
 import { ReadyMadeSoftwareSection } from './ReadyMadeSoftwareSection';
 import { WorkflowSection } from './WorkflowSection';
-import { ReviewsMarqueeSection } from './ReviewsMarqueeSection';
+import { ClientStories } from './ClientStories';
 import { ContactSection } from './ContactSection';
 
 export function HomeClient({ data }: { data: HomePayload }) {
@@ -36,7 +36,13 @@ export function HomeClient({ data }: { data: HomePayload }) {
         totalReviews={data.review_stats.total}
       />
 
-      <ArsenalAndFactsSection avgRating={data.review_stats.avg_rating || '4.9'} />
+      <TechnologyStrip />
+
+      <WorkShowcaseSection
+        projects={workProjects}
+        categories={data.categories}
+        initialCategory="web-dev"
+      />
 
       <ServicesSection
         services={data.services}
@@ -48,18 +54,14 @@ export function HomeClient({ data }: { data: HomePayload }) {
         }
       />
 
-      <WorkShowcaseSection
-        projects={workProjects}
-        categories={data.categories}
-        initialCategory="web-dev"
-      />
-
       <WhyCreatsifySection />
+
+      <WorkflowSection />
 
       <PackagesAndEstimatorSection
         packagesByTrack={data.packages_by_track}
         onSelectOffering={handleSelectOffering}
-        showEstimator={true}
+        showEstimator={false}
         showCompareButton={true}
       />
 
@@ -70,9 +72,7 @@ export function HomeClient({ data }: { data: HomePayload }) {
         limit={3}
       />
 
-      <WorkflowSection />
-
-      <ReviewsMarqueeSection reviews={data.reviews} stats={data.review_stats} />
+      <ClientStories reviews={data.reviews} stats={data.review_stats} />
 
       <ContactSection
         whatsappNumber={data.site.whatsapp_number}
