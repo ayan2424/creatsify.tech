@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { renderingMode } from '@/lib/rendering';
 import { useTheme } from '@/components/Providers';
 
 type Placement = 'page' | 'hero' | 'services' | 'studio' | 'about' | 'footer' | 'lost' | 'launcher' | 'chat';
@@ -60,6 +61,8 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
   const [requested, setRequested] = useState(false);
   const [failed, setFailed] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [unsupported, setUnsupported] = useState(false);
+  const [standby, setStandby] = useState(false);
   const [still, setStill] = useState(false);
   const lastCue = useRef(cue);
   const chat = placement === 'launcher' || placement === 'chat';
@@ -79,11 +82,16 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
     // Avoid downloading extra scenes when a visitor scrolls past a section.
     let pending = 0;
     const observer = new IntersectionObserver(([entry]) => {
-      const automatic = !connection?.saveData && placement !== 'launcher';
+      const automatic = !connection?.saveData && placement !== 'launcher' && !motion.matches
+        && renderingMode() === 'accelerated';
+      if (entry.isIntersecting && !chat && !motion.matches) {
+        setStandby(!connection?.saveData);
+        setUnsupported(renderingMode() === 'unavailable');
+      }
       clearTimeout(pending);
       // The player suspends rendering offscreen. Allow a short scroll reversal
       // without destroying and recreating its WebGL context.
-      if (!entry.isIntersecting) pending = window.setTimeout(() => setLive(false), 600);
+      if (!entry.isIntersecting) pending = window.setTimeout(() => setLive(false), main ? 6500 : 1800);
       else if (!(automatic || requested)) setLive(false);
       else if (main || chat || requested) setLive(true);
       else pending = window.setTimeout(() => setLive(true), 350);
@@ -94,16 +102,17 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
       observer.disconnect();
       motion.removeEventListener('change', check);
     };
-  }, [placement, requested, main, chat]);
+  }, [placement, requested, main, chat, reduced]);
 
   // A page trick can be requested before the model is ready or on a data-saving connection.
   useEffect(() => {
     if (!gesture || !cue) return;
-    setRequested(true);
+    if (renderingMode() !== 'unavailable') setRequested(true);
     setStill(value => !value);
   }, [cue, gesture]);
 
-  const mount = live && !failed && !reduced;
+  const mount = live && !failed && (!reduced || requested);
+  const loop = standby && !reduced && !still && (main || (!chat && !live));
 
   useEffect(() => {
     const changed = previousTheme.current !== theme;
@@ -202,13 +211,22 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
 
   return (
     <span ref={host} data-fluffy={placement} data-ready={ready} className={'fluffy ' + className}
-      onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse') setRequested(true); }}>
-      {!ready && <img className="fluffy-poster" src={'/fluffy/poster-' + poster + '.webp'}
+      onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse' && !reduced && renderingMode() === 'accelerated') setRequested(true); }}>
+      {!ready && <img className="fluffy-poster" src={loop ? '/fluffy/welcome.webp' : '/fluffy/poster-' + poster + '.webp'}
         alt={chat ? '' : 'Fluffy, the Creatsify kitten'} decoding="async" loading={main || chat ? 'eager' : 'lazy'} fetchPriority={main ? 'high' : 'auto'} />}
       {mount && <iframe ref={frame} title={chat ? 'Fluffy, chat assistant' : 'Fluffy — drag to turn, tap to play, Enter to wave'}
         aria-hidden={chat} tabIndex={chat ? -1 : 0} style={{opacity: ready ? 1 : 0, pointerEvents: chat || !ready ? 'none' : 'auto'}} />}
       {!chat && !ready && <button type="button" className="fluffy-activate" aria-label="Play with Fluffy"
-        onClick={() => { setRequested(true); setStill(value => !value); }} />}
+        onClick={() => {
+          if (renderingMode() !== 'unavailable') {
+            setFailed(false);
+            setRequested(true);
+          }
+          if (!main || unsupported || reduced) setStill(value => !value);
+        }} />}
+      {main && !unsupported && !ready && !reduced && <span className="fluffy-loading" role="status">
+        {failed ? 'Retry 3D' : live ? 'Loading 3D…' : 'Tap Fluffy for 3D'}
+      </span>}
     </span>
   );
 }

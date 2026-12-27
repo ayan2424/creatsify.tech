@@ -3,11 +3,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import { MotionConfig } from 'motion/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
 type Theme = 'dark' | 'light';
 
 interface ThemeContextValue {
@@ -76,42 +71,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  // Use native touch scrolling and keep the desktop wheel smoother out of mobile JS.
-  useEffect(() => {
-    const desktop = matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
-    let version = 0;
-    let dispose: (() => void) | undefined;
-    const sync = async () => {
-      const current = ++version;
-      dispose?.();
-      dispose = undefined;
-      if (!desktop.matches) return;
-      const { default: Lenis } = await import('lenis');
-      if (current !== version) return;
-      const lenis = new Lenis({
-        duration: 0.92,
-        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        allowNestedScroll: true,
-      });
-      lenis.on('scroll', ScrollTrigger.update);
-      const tick = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(tick);
-      dispose = () => {
-        gsap.ticker.remove(tick);
-        lenis.destroy();
-      };
-    };
-    sync();
-    desktop.addEventListener('change', sync);
-    return () => {
-      ++version;
-      desktop.removeEventListener('change', sync);
-      dispose?.();
-    };
-  }, []);
-
-  // Scroll to top cleanly on route change & fire live analytics hit to PHP backend
+  // Keep wheel and touch input on the browser compositor even while a
+  // character is decoding. The effects observe native scroll positions.
   useEffect(() => {
     if (!pathname) return;
     fetch('/api/v1/analytics/hit', {

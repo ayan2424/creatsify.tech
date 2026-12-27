@@ -1,5 +1,6 @@
 'use client';
 
+import { renderingMode } from '@/lib/rendering';
 import { useEffect, useRef } from 'react';
 
 // The visible hemisphere is solved analytically, with a tilted polar axis.
@@ -42,6 +43,7 @@ void main() {
 }`;
 
 function globe(canvas: HTMLCanvasElement, maps: HTMLImageElement[]) {
+  const software = renderingMode() === 'software';
   const gl = canvas.getContext('webgl', { antialias: false, depth: false, premultipliedAlpha: false, powerPreference: 'low-power' });
   const program = gl?.createProgram();
   if (!gl || !program) return;
@@ -80,7 +82,7 @@ function globe(canvas: HTMLCanvasElement, maps: HTMLImageElement[]) {
   });
   const travel = uniform('travel'), time = uniform('time'), day = uniform('day');
   const resize = new ResizeObserver(([{contentRect: rect}]) => {
-    const factor = Math.min(devicePixelRatio, 1440 / rect.width, 1.65);
+    const factor = Math.min(devicePixelRatio, (software ? 660 : 1440) / rect.width, software ? 1 : 1.65);
     canvas.width = Math.round(rect.width * factor);
     canvas.height = Math.round(rect.height * factor);
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -88,13 +90,14 @@ function globe(canvas: HTMLCanvasElement, maps: HTMLImageElement[]) {
     gl.uniform1f(uniform('compact'), Number(matchMedia('(max-width:760px)').matches));
   });
   resize.observe(canvas);
+  canvas.dataset.active = 'true';
   let frame = 0, last = 0, seconds = 0, previous = -1, visible = false;
   function render(now: number) {
     frame = requestAnimationFrame(render);
     const position = window.scrollY;
-    if (now - last < 40 && position === previous) return;
+    if (now - last < (software ? 83 : 40) && position === previous) return;
     previous = position;
-    seconds += Math.min(now-last, 100)/1000;
+    seconds += Math.min(now-last, 240)/1000;
     last = now;
     gl!.uniform1f(time, seconds);
     gl!.uniform1f(travel, Math.min(1, position / Math.max(1,canvas.clientHeight)));
@@ -111,6 +114,7 @@ function globe(canvas: HTMLCanvasElement, maps: HTMLImageElement[]) {
   document.addEventListener('visibilitychange', toggle);
   return () => {
     cancelAnimationFrame(frame);
+    delete canvas.dataset.active;
     document.removeEventListener('visibilitychange', toggle);
     observer.disconnect();
     resize.disconnect();
@@ -131,7 +135,7 @@ export function OrbitalSky() {
       const ticket = ++revision;
       dispose?.();
       dispose = undefined;
-      if (motion.matches) return;
+      if (motion.matches || renderingMode() === 'unavailable') return;
       const maps = ['terrain','lights','clouds'].map(name => {
         const image = new Image();
         image.src = '/sky/' + name + '.webp';

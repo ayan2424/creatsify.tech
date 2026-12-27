@@ -1,16 +1,18 @@
 /* The sky moves independently of the interactive character and the copy. */
-:root {
+.hero-sky {
   --sky: url(/sky/horizon.webp);
   --compact-sky: url(/sky/horizon-compact.webp);
+}
+:root {
   --sky-edge: #060a12;
   --lift: cubic-bezier(.18,.78,.24,1);
   --glass: color-mix(in srgb, var(--surface) 94%, #458dff);
 }
-:root[data-theme=light] {
+:root[data-theme=light] .hero-sky {
   --sky: url(/sky/day.webp);
   --compact-sky: url(/sky/day-compact.webp);
-  --sky-edge: #f8faff;
 }
+:root[data-theme=light] { --sky-edge: #f8faff; }
 .studio-hero { background:var(--sky-edge); isolation:isolate; }
 .hero-sky {
   position:absolute; inset:0; z-index:-1; pointer-events:none;
@@ -98,7 +100,7 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
 #how .om-how-card { position:relative; padding-top:24px; }
 #how .om-how-card::after { content:""; position:absolute; left:0; top:-1px; width:100%; height:2px; background:linear-gradient(90deg,var(--accent),#316efc40); transform-origin:left; }
 #how .om-how-step-num { font-size:18px; }
-.om-ft-cta-box { background:linear-gradient(90deg,#060a12 20%,#060a1277),url(/sky/horizon.webp) center/cover; }
+.studio-footer .om-ft-cta-box { background:linear-gradient(117deg,#10192b,#0d1727 60%,#132845); }
 @media(max-width:960px) {
   #services .service-detail { min-height:auto; }
   .hero-details .guide-link { margin-left:0; }
@@ -113,7 +115,6 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
   #services .svc-track-row { min-height:62px; }
   #services .service-detail .contour { height:115px; opacity:.32; }
   #products .om-prod-grid { gap:24px; }
-  .om-ft-cta-box { background-image:linear-gradient(#060a12ad,#060a12b8),url(/sky/horizon-compact.webp); }
 }
 /* Motion uses transform and opacity. Static layout is the no-motion fallback. */
 @media(prefers-reduced-motion:no-preference) {
@@ -273,19 +274,11 @@ html[data-theme] footer.om-footer.studio-footer {
   .studio-footer .om-ft-top-btn { font-size:12px; gap:4px; }
 }
 
-/* Inner pages share the hero sky. Keep long-form text on a calm surface. */
+/* Route transitions use a single overlay, with no scene assets on inner pages. */
 .route-sweep {
   position:fixed; z-index:90; inset:0; pointer-events:none; opacity:0;
   background:linear-gradient(168deg,transparent 30%,#1388ff1a 46%,#7de9ff40 50%,#465fff22 51%,transparent 64%);
 }
-main:has(.page-fluffy, [data-fluffy="lost"]) { isolation:isolate; }
-main:has(.page-fluffy, [data-fluffy="lost"])::before {
-  content:""; position:absolute; inset:0 0 auto; height:clamp(425px,39vw,645px); pointer-events:none; z-index:-1;
-  background:var(--sky) center 58% / 100% 117% no-repeat;
-  mask-image:linear-gradient(#000 0%,#000b 53%,transparent 100%);
-}
-main:has([data-scene="services"],[data-scene="software"],[data-scene="blog"])::before { filter:hue-rotate(-14deg); }
-main:has([data-scene="packages"],[data-scene="portfolio"],[data-scene="about"])::before { filter:hue-rotate(18deg); }
 main:has(.small-scene) .scene-header h1 { font-size:clamp(32px,3.4vw,54px); }
 main:has(.page-fluffy) :is(#contact,#packages,#work) { background:transparent; }
 main:has(.page-fluffy) :is(.capability-card,.journal-card,#reviews-grid article,form,.ag-pkg-card) {
@@ -327,11 +320,6 @@ main:has(.page-fluffy) #reviews-grid article:hover { border-color:var(--accent);
   main > article:has(.page-fluffy) .scene-header h1 { font-size:clamp(37px,3.6vw,54px); }
 }
 @media(max-width:760px) {
-  main:has(.page-fluffy, [data-fluffy="lost"])::before {
-    background:var(--compact-sky) right top / 95% 100% no-repeat; height:340px;
-    mask-image:linear-gradient(90deg,transparent 8%,#000 90%),linear-gradient(black 15%,transparent 100%);
-    mask-composite:intersect;
-  }
   .scene-header,.scene-header.small-scene { grid-template-columns:minmax(0,1fr) clamp(95px,29vw,165px); gap:12px; }
   .page-fluffy .fluffy,.small-scene .page-fluffy .fluffy { height:clamp(108px,34vw,174px); }
   .page-fluffy > button { padding:7px 6px; min-height:44px; font-size:11px; width:100%; max-width:112px; gap:4px; }
@@ -347,11 +335,24 @@ main:has(.page-fluffy) #reviews-grid article:hover { border-color:var(--accent);
 @media(prefers-reduced-motion:no-preference) {
   .scene-header > div:first-child { animation:line-in .58s var(--lift) backwards; }
   .page-fluffy { animation:line-in .64s .09s var(--lift) backwards; }
-  main:has(.page-fluffy)::before { animation:sky-current 14s ease-in-out alternate infinite; }
   @supports (animation-timeline:view()) {
     main:has(.page-fluffy) :is(.capability-card,.journal-card,#reviews-grid article,main > article section) {
       animation:arrive linear both; animation-timeline:view(); animation-range:entry 0% entry 60%;
     }
   }
 }
-@keyframes sky-current { to { background-position:54% 73%; opacity:.82; } }
+
+.fluffy-loading {
+  position:absolute; left:50%; bottom:-20px; transform:translateX(-50%);
+  white-space:nowrap; font-size:12px; font-weight:550; color:var(--text);
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* Immediate motion before hydration, and for devices without a 3D context. */
+  .hero-sky:not(:has(canvas[data-active])) { animation:orbital-fallback 12s ease-in-out infinite alternate; }
+  .fluffy-stage .sky-trail { animation:constellation 7s ease-in-out infinite alternate; }
+  .fluffy-stage .fluffy-poster { animation:float-in 3s ease-in-out infinite alternate; }
+}
+@keyframes orbital-fallback { to { transform:scale(1.09) translate(-1.5%,2%); } }
+@keyframes constellation { from { rotate:-3deg; scale:.96; } to { rotate:5deg; scale:1.04; } }
+@keyframes float-in { from { translate:0 -4px; } to { translate:0 5px; } }
