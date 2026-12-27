@@ -1,4 +1,5 @@
-import { ProjectImage } from '@/components/ui/ProjectImage';
+import { resolveAvatarUrl } from '@/lib/utils';
+import { ProjectImage, isProjectArt } from '@/components/ui/ProjectImage';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -159,7 +160,7 @@ export default async function ProjectDetailPage({
               <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
             </div>
             <span className="font-mono text-xs text-slate-400">
-              {project.is_software ? 'Production Commercial Software' : 'Shipped Case Study'}
+              {isProjectArt(project.image_resolved) ? 'Project concept illustration' : 'Project preview'}
             </span>
           </div>
           {project.image_resolved && (
@@ -224,8 +225,10 @@ export default async function ProjectDetailPage({
                   &ldquo;{review.review_text}&rdquo;
                 </p>
                 <div className="mt-4 text-sm font-semibold text-[var(--muted)]">
+                  <img src={resolveAvatarUrl(review.id)} width="56" height="56" className="float-left mr-3 rounded-full" alt="" loading="lazy" />
                   {review.client_name} · {review.client_role || 'Verified Client'}
                   {review.company_name ? ` (${review.company_name})` : ''}
+                  <small className="block mt-1">AI-illustrated avatar</small>
                 </div>
               </section>
             )}

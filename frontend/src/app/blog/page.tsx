@@ -1,3 +1,4 @@
+import { journalCover } from '@/lib/journalCover';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -46,10 +47,10 @@ export default async function BlogIndexPage() {
               className="journal-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]"
             >
               <div>
-                {post.featured_image && (
+                {journalCover(post) && (
                   <div className="aspect-[16/10] overflow-hidden bg-[var(--bg-subtle)]">
                     <img
-                      src={post.featured_image}
+                      src={journalCover(post)}
                       alt={post.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

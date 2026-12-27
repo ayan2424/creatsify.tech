@@ -10,9 +10,9 @@ export function whatsappLink(phone: string, text: string): string {
   return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
 }
 
-export function resolveAvatarUrl(index: number): string {
-  const num = (Math.abs(index) % 12) + 1;
-  return `/assets/images/avatars/avatar-${num}.jpg`;
+export function resolveAvatarUrl(id: number): string {
+  const num = (Math.max(0, id - 1) % 8) + 1;
+  return `/assets/images/avatars/avatar-${num}.jpg?v=2`;
 }
 
 export function hasValidLiveUrl(url?: string | null): boolean {

@@ -1,6 +1,6 @@
 'use client';
 
-import { ProjectImage } from '@/components/ui/ProjectImage';
+import { ProjectImage, isProjectArt } from '@/components/ui/ProjectImage';
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
@@ -96,6 +96,7 @@ export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) 
                 )}
               </div>
 
+              {isProjectArt(project.image_resolved) && <p className="mt-2 text-xs text-slate-400">Project concept illustration</p>}
               {project.summary && (
                 <p className="mt-5 text-sm leading-relaxed text-slate-300">
                   {project.summary}

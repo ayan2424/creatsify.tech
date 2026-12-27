@@ -999,12 +999,13 @@ $avgRating = $totalReviews > 0 ? number_format((float)($reviewStats['avg_rating'
             $row2 = $row1;
         }
 
-        $getRevAvatar = function($idx) {
-            $num = ($idx % 12) + 1;
+        $getRevAvatar = function($id) {
+            $num = (max(0, (int)$id - 1) % 8) + 1;
             return asset('assets/images/avatars/avatar-' . $num . '.jpg');
         };
         ?>
 
+        <p class="text-center">AI-illustrated avatars</p>
         <!-- Dual-Row Continuous Marquee Stream (Inspired by Reference Video) -->
         <div class="om-reviews-marquee-container" id="reviewsMarqueeContainer">
             <!-- Row 1: Leftward Infinite Stream -->
@@ -1013,7 +1014,7 @@ $avgRating = $totalReviews > 0 ? number_format((float)($reviewStats['avg_rating'
                     <?php for ($rep = 0; $rep < 3; $rep++): ?>
                         <?php foreach ($row1 as $idx => $rev):
                             $stars = max(1, min(5, (int)($rev['rating'] ?? 5)));
-                            $avatarUrl = $getRevAvatar($idx);
+                            $avatarUrl = $getRevAvatar($rev['id'] ?? 1);
                         ?>
                             <article class="om-rev-card" <?= $rep > 0 ? 'aria-hidden="true"' : '' ?>>
                                 <div class="om-rev-header-row">
@@ -1029,7 +1030,7 @@ $avgRating = $totalReviews > 0 ? number_format((float)($reviewStats['avg_rating'
                                 </div>
                                 <p class="om-rev-text">“<?= e($rev['review_text']) ?>”</p>
                                 <div class="om-rev-author-row">
-                                    <img src="<?= $avatarUrl ?>" alt="<?= e($rev['client_name']) ?>" class="om-rev-avatar" width="44" height="44" loading="lazy">
+                                    <img src="<?= $avatarUrl ?>" alt="" class="om-rev-avatar" width="44" height="44" loading="lazy">
                                     <div class="om-rev-author-info">
                                         <strong class="om-rev-name"><?= e($rev['client_name']) ?></strong>
                                         <span class="om-rev-role"><?= e($rev['client_role'] ?: 'Verified Client') ?><?= !empty($rev['company_name']) ? ' &bull; ' . e($rev['company_name']) : '' ?></span>
@@ -1047,7 +1048,7 @@ $avgRating = $totalReviews > 0 ? number_format((float)($reviewStats['avg_rating'
                     <?php for ($rep = 0; $rep < 3; $rep++): ?>
                         <?php foreach ($row2 as $idx => $rev):
                             $stars = max(1, min(5, (int)($rev['rating'] ?? 5)));
-                            $avatarUrl = $getRevAvatar($idx + $half);
+                            $avatarUrl = $getRevAvatar($rev['id'] ?? 1);
                         ?>
                             <article class="om-rev-card" <?= $rep > 0 ? 'aria-hidden="true"' : '' ?>>
                                 <div class="om-rev-header-row">
@@ -1063,7 +1064,7 @@ $avgRating = $totalReviews > 0 ? number_format((float)($reviewStats['avg_rating'
                                 </div>
                                 <p class="om-rev-text">“<?= e($rev['review_text']) ?>”</p>
                                 <div class="om-rev-author-row">
-                                    <img src="<?= $avatarUrl ?>" alt="<?= e($rev['client_name']) ?>" class="om-rev-avatar" width="44" height="44" loading="lazy">
+                                    <img src="<?= $avatarUrl ?>" alt="" class="om-rev-avatar" width="44" height="44" loading="lazy">
                                     <div class="om-rev-author-info">
                                         <strong class="om-rev-name"><?= e($rev['client_name']) ?></strong>
                                         <span class="om-rev-role"><?= e($rev['client_role'] ?: 'Verified Client') ?><?= !empty($rev['company_name']) ? ' &bull; ' . e($rev['company_name']) : '' ?></span>

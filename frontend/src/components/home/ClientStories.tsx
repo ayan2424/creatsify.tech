@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { resolveAvatarUrl } from '@/lib/utils';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import type { ReviewItem, ReviewStats } from '@/types/creatsify';
@@ -20,7 +21,10 @@ export function ClientStories({ reviews, stats }: { reviews: ReviewItem[]; stats
         <div>
           <figure key={review.id} aria-live="polite" aria-atomic="true">
             <blockquote>“{review.review_text}”</blockquote>
-            <figcaption><strong>{review.client_name}</strong>{[review.client_role,review.company_name].filter(Boolean).join(' · ')}</figcaption>
+            <figcaption className="flex items-center gap-4">
+              <img src={resolveAvatarUrl(review.id)} width="64" height="64" className="rounded-full" alt="" loading="lazy" />
+              <span><strong>{review.client_name}</strong>{[review.client_role,review.company_name].filter(Boolean).join(' · ')}<small className="block mt-1">AI-illustrated avatar</small></span>
+            </figcaption>
           </figure>
           {reviews.length > 1 && <div className="story-controls">
             <button type="button" onClick={() => move(-1)} aria-label="Previous review"><ArrowLeft size={19}/></button>

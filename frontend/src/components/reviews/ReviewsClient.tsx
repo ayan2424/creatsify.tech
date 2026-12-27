@@ -192,9 +192,9 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
         })}
       </div>
 
-      {/* Reviews Grid */}
-      <div id="reviews-grid" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {visibleReviews.map((rev, idx) => (
+      <p className="mt-6 text-sm text-[var(--muted)]">AI-illustrated avatars</p>
+      <div id="reviews-grid" className="mt-3 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {visibleReviews.map((rev) => (
           <article
             key={rev.id}
             className="flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6"
@@ -227,12 +227,12 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
 
             <div className="mt-5 flex items-center gap-3 border-t border-[var(--line)] pt-4">
               <img
-                src={resolveAvatarUrl(idx)}
-                alt={rev.client_name}
-                width={40}
-                height={40}
+                src={resolveAvatarUrl(rev.id)}
+                alt=""
+                width={54}
+                height={54}
                 loading="lazy"
-                className="h-10 w-10 rounded-full border border-[var(--line-strong)] object-cover"
+                className="h-[54px] w-[54px] rounded-full border border-[var(--line-strong)] object-cover"
               />
               <div className="min-w-0">
                 <strong className="block truncate font-display text-sm font-bold text-[var(--text)]">

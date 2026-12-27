@@ -1,3 +1,4 @@
+import { journalCover } from '@/lib/journalCover';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -64,10 +65,10 @@ export default async function BlogDetailPage({
         </div>
       </header>
 
-      {post.featured_image && (
+      {journalCover(post) && (
         <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--line)]">
           <img
-            src={post.featured_image}
+            src={journalCover(post)}
             alt={post.title}
             className="w-full object-cover"
           />
