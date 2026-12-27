@@ -34,7 +34,7 @@ function getOrCreateToken(): string {
 
 export function LiveChatWidget() {
   const path = usePathname();
-  const [overForm, setOverForm] = useState(false);
+  const [overControls, setOverControls] = useState(false);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState('');
@@ -48,14 +48,18 @@ export function LiveChatWidget() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
-  // Keep the launcher clear of form fields and submit buttons as the page scrolls.
+  // Keep the launcher clear of forms and touch controls as the page scrolls.
   useEffect(() => {
     let observer: IntersectionObserver | undefined;
     const measure = () => {
       observer?.disconnect();
-      const forms = document.querySelectorAll('main form');
-      setOverForm(false);
-      if (!forms.length) return;
+      const controls = document.querySelectorAll(
+        window.innerWidth < 800
+          ? 'main form, .om-prod-actions, .guide-steps, .service-options, .work-select, .ag-faq-mini, .project-actions'
+          : 'main form'
+      );
+      setOverControls(false);
+      if (!controls.length) return;
       const hits = new Set<Element>();
       const top = Math.max(0, window.innerHeight - 106);
       const left = Math.max(0, window.innerWidth - 126);
@@ -64,9 +68,9 @@ export function LiveChatWidget() {
           if (entry.isIntersecting) hits.add(entry.target);
           else hits.delete(entry.target);
         });
-        setOverForm(hits.size > 0);
+        setOverControls(hits.size > 0);
       }, { rootMargin: `-${top}px 0px 0px -${left}px` });
-      forms.forEach(form => observer?.observe(form));
+      controls.forEach(control => observer?.observe(control));
     };
     measure();
     window.addEventListener('resize', measure);
@@ -234,7 +238,7 @@ export function LiveChatWidget() {
 
 
   return (
-    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[65]" hidden={!open && overForm}>
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[65]" hidden={!open && overControls}>
       <AnimatePresence>
         {open && (
           <motion.div

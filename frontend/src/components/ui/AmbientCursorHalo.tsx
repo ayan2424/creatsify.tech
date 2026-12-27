@@ -23,6 +23,7 @@ export function AmbientCursorHalo() {
     const onMove = (e: PointerEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(tick);
       if (!visible) {
         visible = true;
         curX = targetX;
@@ -42,12 +43,12 @@ export function AmbientCursorHalo() {
         curY += (targetY - curY) * 0.14;
         el.style.transform = `translate3d(${curX - 180}px, ${curY - 180}px, 0)`;
       }
-      rafId = requestAnimationFrame(tick);
+      const moving = Math.abs(curX - targetX) + Math.abs(curY - targetY) > 0.25;
+      rafId = visible && moving ? requestAnimationFrame(tick) : 0;
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);

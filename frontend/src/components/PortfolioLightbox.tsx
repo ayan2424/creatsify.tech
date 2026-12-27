@@ -1,5 +1,6 @@
 'use client';
 
+import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
@@ -83,7 +84,7 @@ export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) 
             <div className="flex-1 overflow-y-auto p-5 sm:p-6">
               <div className="overflow-hidden rounded-xl border border-white/10 bg-[#07090f]">
                 {project.image_resolved ? (
-                  <img
+                  <ProjectImage sizes="(max-width: 960px) 92vw, 880px"
                     src={project.image_resolved}
                     alt={project.title}
                     className="max-h-[52vh] w-full object-contain"

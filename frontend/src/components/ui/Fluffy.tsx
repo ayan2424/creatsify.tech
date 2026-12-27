@@ -9,8 +9,25 @@ type Player = {
   action: string;
   play: (name: string, message?: string, duration?: number) => void;
   talk: (seconds: number) => void;
-  reset: () => void;
 };
+// A single page-scoped promise survives iframe unmounts. Some mobile browsers
+// evict large GLBs from the HTTP cache between sections. Keep only the mobile
+// full-body blob here, never a scene, renderer, or a reference to an iframe.
+type PlayerFrame = HTMLIFrameElement & { mobileBody?: () => Promise<Blob> };
+let mobileBody: Promise<Blob> | undefined;
+function loadMobileBody() {
+  if (!mobileBody) {
+    mobileBody = fetch('/fluffy/web-lite.glb').then(response => {
+      if (!response.ok) throw new Error('Fluffy model unavailable');
+      return response.blob();
+    }).catch(error => {
+      mobileBody = undefined;
+      throw error;
+    });
+  }
+  return mobileBody;
+}
+
 type PlayerWindow = Window & { Fluffy?: Player };
 type Props = {
   placement: Placement;
@@ -35,7 +52,7 @@ function react(player: Player, action: string) {
 export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
   const { theme } = useTheme();
   const previousTheme = useRef(theme);
-  const frame = useRef<HTMLIFrameElement>(null);
+  const frame = useRef<PlayerFrame>(null);
   const host = useRef<HTMLSpanElement>(null);
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
@@ -63,7 +80,10 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
     const observer = new IntersectionObserver(([entry]) => {
       const automatic = !connection?.saveData && placement !== 'launcher';
       clearTimeout(pending);
-      if (!entry.isIntersecting || !(automatic || requested)) setLive(false);
+      // The player suspends rendering offscreen. Allow a short scroll reversal
+      // without destroying and recreating its WebGL context.
+      if (!entry.isIntersecting) pending = window.setTimeout(() => setLive(false), 600);
+      else if (!(automatic || requested)) setLive(false);
       else if (main || chat || requested) setLive(true);
       else pending = window.setTimeout(() => setLive(true), 350);
     });
@@ -91,6 +111,9 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
     }
     const el = frame.current;
     if (!el) return;
+    // Both lite body variants have identical geometry and textures. The larger
+    // animation set supports every hero-mode interaction and the guide.
+    if (!chat && matchMedia('(pointer: coarse)').matches) el.mobileBody = loadMobileBody;
     let win: PlayerWindow | null = null;
     let timer = 0;
     const reactWhenReady = () => {
@@ -118,11 +141,12 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
     el.src = '/fluffy/index.html?' + params;
     return () => {
       clearTimeout(timer);
+      delete el.mobileBody;
       el.removeEventListener('load', loaded);
       win?.removeEventListener('fluffy:ready', reactWhenReady);
       win = null;
     };
-  }, [mount, mode, placement, think]);
+  }, [mount, mode, placement, think, chat]);
 
   useEffect(() => {
     if (!ready) return;
@@ -169,9 +193,9 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
 
   return (
     <span ref={host} data-fluffy={placement} data-ready={ready} className={'fluffy ' + className}
-      onPointerEnter={() => { if (placement === 'launcher') setRequested(true); }}>
+      onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse') setRequested(true); }}>
       {!ready && <img className="fluffy-poster" src={'/fluffy/poster-' + poster + '.webp'}
-        alt={chat ? '' : 'Fluffy, the Creatsify kitten'} fetchPriority={main ? 'high' : 'auto'} />}
+        alt={chat ? '' : 'Fluffy, the Creatsify kitten'} decoding="async" loading={main || chat ? 'eager' : 'lazy'} fetchPriority={main ? 'high' : 'auto'} />}
       {mount && <iframe ref={frame} title={chat ? 'Fluffy, chat assistant' : 'Fluffy — drag to turn, tap to play, Enter to wave'}
         aria-hidden={chat} tabIndex={chat ? -1 : 0} style={{opacity: ready ? 1 : 0, pointerEvents: chat || !ready ? 'none' : 'auto'}} />}
       {!chat && !ready && <button type="button" className="fluffy-activate" aria-label="Play with Fluffy"

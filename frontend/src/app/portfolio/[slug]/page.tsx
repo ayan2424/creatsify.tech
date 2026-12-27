@@ -1,3 +1,4 @@
+import { ProjectImage } from '@/components/ui/ProjectImage';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -162,7 +163,7 @@ export default async function ProjectDetailPage({
             </span>
           </div>
           {project.image_resolved && (
-            <img
+            <ProjectImage sizes="(max-width: 1280px) 90vw, 1216px"
               src={project.image_resolved}
               alt={`${project.title} interface showcase`}
               className="max-h-[600px] w-full object-cover object-top"
@@ -291,7 +292,7 @@ export default async function ProjectDetailPage({
                 >
                   {item.image_resolved && (
                     <div className="aspect-[16/10] overflow-hidden bg-[#080a10]">
-                      <img
+                      <ProjectImage sizes="(max-width: 760px) 90vw, 380px"
                         src={item.image_resolved}
                         alt={item.title}
                         loading="lazy"

@@ -133,7 +133,7 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
     .studio-hero { view-timeline-name:--sky-scroll; }
     .hero-sky { animation:drift linear both; animation-timeline:--sky-scroll; animation-range:exit 0% exit 95%; }
     .project-shot img { animation:push-in linear both; animation-timeline:view(); animation-range:entry 0% cover 50%; }
-    .section-head,.om-sec-center,#services h2,.project-story,.guide-steps,.client-stories,.om-ft-main-grid,.workflow-grid,.om-showcase-header {
+    .section-head,.om-sec-center,#services h2,.project-story,.guide-steps,.client-stories,.om-ft-main-grid,.om-showcase-header {
       animation:arrive linear both; animation-timeline:view(); animation-range:entry 0% entry 85%;
     }
     #how .om-how-card::after { animation:trace linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; }
@@ -156,3 +156,54 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
 @keyframes arrive { from { opacity:.25; translate:0 26px; } to { opacity:1; translate:0 0; } }
 @keyframes trace { from { transform:scaleX(0); } }
 @keyframes draw { from { stroke-dasharray:650; stroke-dashoffset:650; } to { stroke-dasharray:650; stroke-dashoffset:0; } }
+
+/* Keep the selected service in reach without a second screen of scrolling. */
+@media(max-width:760px) {
+  body > header .bar { height:66px; }
+  .service-layout { gap:16px; margin-top:22px; }
+  .service-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; border:none; }
+  #services .svc-track-row {
+    min-width:0; min-height:66px; padding:12px; border:1px solid var(--line);
+    border-radius:14px; background:var(--surface); touch-action:manipulation;
+  }
+  #services .svc-track-row[aria-pressed=true] {
+    background:color-mix(in srgb,var(--accent) 9%, var(--surface));
+    border-color:var(--accent);
+  }
+  #services .svc-track-row > div { gap:9px; }
+  #services .svc-track-row > svg, #services .svc-track-row > span { display:none; }
+  #services .svc-track-row .font-display { font-size:14px; line-height:1.35; }
+  #services .service-glyph { margin:0; }
+  #services .service-detail { padding:20px; }
+  #services .fluffy { width:88px; height:108px; }
+  #services .service-detail h3 { font-size:19px; }
+  .service-index { font-size:10px; }
+  #services .service-detail .btn-brand { min-height:48px; }
+  #hero .guide-link, .guide-nav button, .story-controls button, .mobile-link { min-height:44px; }
+  .hero-details { row-gap:0; }
+  .hero-grid { gap:6px; }
+  #work .work-select { min-height:48px; }
+  .om-ft-main-grid { row-gap:28px; }
+  .studio-page :is(input,select,textarea) { font-size:16px; }
+  .om-prod-actions :is(a,button) { min-height:46px; }
+  .sky-trail { width:98%; left:1%; }
+  .om-contact-form, #services .service-detail, #products .om-prod-card { box-shadow:none; }
+}
+@media(max-width:365px) {
+  #services .svc-track-row { padding:10px; }
+  #services .svc-track-row .font-display { font-size:13px; }
+  #services .service-glyph { width:16px; }
+  .hero-actions a { gap:5px; }
+}
+@media(pointer:coarse) {
+  .ambient-cursor-halo { display:none; }
+  body > header { backdrop-filter:none; background:var(--bg); }
+  .spotlight-card::before { display:none; }
+  .om-filter-pill { min-height:44px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ag-arsenal-track { animation:none; }
+  .ag-arsenal-marquee { overflow-x:auto; mask-image:none; }
+  .ag-arsenal-track [aria-hidden=true] { display:none; }
+  .project-shot img,.om-prod-img,.spotlight-card,.hero-actions a { transition:none; }
+}

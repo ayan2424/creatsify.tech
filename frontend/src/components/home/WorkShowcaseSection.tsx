@@ -1,5 +1,6 @@
 'use client';
 
+import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Maximize2, Monitor, ShoppingBag } from 'lucide-react';
@@ -60,7 +61,7 @@ export function WorkShowcaseSection({
             <article className="work-editorial-card" key={project.slug}>
               <button className="project-shot" type="button" onClick={() => setPreview(project)} aria-label={'Preview ' + project.title}>
                 {project.image_resolved
-                  ? <img src={project.image_resolved} alt={project.title} loading="lazy" />
+                  ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.title} loading="lazy" />
                   : <Monitor size={48} />}
                 <span><Maximize2 size={15} /> Preview</span>
               </button>

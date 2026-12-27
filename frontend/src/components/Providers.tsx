@@ -3,7 +3,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import { MotionConfig } from 'motion/react';
-import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -77,31 +76,38 @@ export function Providers({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  // Lenis smooth scrolling synced to GSAP ScrollTrigger (respecting prefers-reduced-motion)
+  // Use native touch scrolling and keep the desktop wheel smoother out of mobile JS.
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
+    const desktop = matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+    let version = 0;
+    let dispose: (() => void) | undefined;
+    const sync = async () => {
+      const current = ++version;
+      dispose?.();
+      dispose = undefined;
+      if (!desktop.matches) return;
+      const { default: Lenis } = await import('lenis');
+      if (current !== version) return;
+      const lenis = new Lenis({
+        duration: 0.92,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        allowNestedScroll: true,
+      });
+      lenis.on('scroll', ScrollTrigger.update);
+      const tick = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(tick);
+      dispose = () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
     };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
+    sync();
+    desktop.addEventListener('change', sync);
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      ++version;
+      desktop.removeEventListener('change', sync);
+      dispose?.();
     };
   }, []);
 

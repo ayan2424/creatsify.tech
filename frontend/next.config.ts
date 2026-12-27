@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async headers() {
+    return ['/fluffy/:asset*', '/sky/:asset*', '/fonts/:asset*'].map(source => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+    }));
+  },
   async rewrites() {
     return [
       ...["/android-chrome-192x192.png", "/android-chrome-512x512.png", "/maskable-512x512.png", "/favicon.png", "/favicon-16x16.png", "/favicon-32x32.png", "/favicon-48x48.png"].map(source => ({ source, destination: PHP_BACKEND + source })),

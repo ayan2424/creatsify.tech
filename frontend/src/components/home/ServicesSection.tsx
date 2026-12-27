@@ -143,9 +143,9 @@ export function ServicesSection({
         </div>
 
         {/* Clean Split-Index — Replaces 2,200px 8-Box Wall */}
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div className="service-layout mt-10 grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Left: Architectural Hairline Track List */}
-          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)] lg:col-span-6">
+          <div className="service-options divide-y divide-[var(--line)] border-y border-[var(--line)] lg:col-span-6">
             {STUDIO_PILLARS.map((pillar) => {
               const isActive = pillar.id === activeId;
               return (

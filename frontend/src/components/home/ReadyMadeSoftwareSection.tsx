@@ -1,5 +1,6 @@
 'use client';
 
+import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
@@ -87,11 +88,11 @@ export function ReadyMadeSoftwareSection({
                     </div>
 
                     {pr.image_resolved ? (
-                      <img
+                      <ProjectImage sizes="(max-width: 700px) 90vw, (max-width: 1024px) 45vw, 375px"
                         src={pr.image_resolved}
                         width={1376}
                         height={768}
-                        loading="eager"
+                        loading="lazy"
                         alt={pr.title}
                         className="om-prod-img"
                       />
