@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async headers() {
-    return ['/fluffy/:asset*', '/sky/:asset*', '/fonts/:asset*'].map(source => ({
+    return ['/fluffy/:asset*', '/fonts/:asset*'].map(source => ({
       source,
       headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
     }));

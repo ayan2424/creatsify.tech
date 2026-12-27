@@ -1,6 +1,6 @@
 'use client';
 
-import { OrbitalSky } from './OrbitalSky';
+import { HeroRibbon } from './HeroRibbon';
 import { useState } from 'react';
 import { ArrowDown, ArrowUpRight, Rotate3D, Star } from 'lucide-react';
 import { Fluffy } from '@/components/ui/Fluffy';
@@ -12,7 +12,7 @@ export function HeroSection({ avgRating, totalReviews }: {avgRating: string; tot
 
   return (
     <section className="studio-hero" id="hero" aria-labelledby="agency-title">
-      <OrbitalSky />
+      <HeroRibbon />
       <div className="studio-width hero-grid">
         <div className="hero-copy">
           <div className="studio-signature"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13 0 2 8 8-2-6 6 6 6-8-2-2 8-3-8-9 2 7-6-7-6 9 2Z"/></svg> Creatsify Digital Studio</div>
