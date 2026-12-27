@@ -5,6 +5,7 @@ import { Fluffy } from '@/components/ui/Fluffy';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { whatsappLink } from '@/lib/utils';
+import { ArrowUpRight, ArrowUp, Globe2 } from 'lucide-react';
 import { Magnetic } from '@/components/ui/Magnetic';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
@@ -23,7 +24,7 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
   );
 
   return (
-    <footer className="om-footer">
+    <footer className="om-footer studio-footer">
       <div className="wrap">
         {path !== '/' && path !== '/contact' && <ScrollReveal y={26}>
           <div className="om-ft-cta-box">
@@ -71,51 +72,35 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
           </div>
         </ScrollReveal>}
 
-        {/* Main Multi-Column Agency Footer */}
-        <div className="om-ft-main-grid">
-          <div className="om-ft-col brand-col">
-            <p className="om-ft-brand-desc">
-              Design, development and marketing for web and mobile products.
-            </p>
-            <Link
-              href="/reviews"
-              className="om-ft-leadership-badge"
-              style={{ textDecoration: 'none' }}
-            >
-              <span className="om-pulse-dot" />
-              <span>Read client reviews</span>
-            </Link>
-            <div className="om-ft-location-pill">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>Working with clients worldwide</span>
-            </div>
-          </div>
-
+        <nav className="om-ft-main-grid" aria-label="Footer">
           <div className="om-ft-col">
-            <h4 className="om-ft-col-title">Services</h4>
+            <h3 className="om-ft-col-title">Studio</h3>
             <ul className="om-ft-links">
-              <li><Link href="/services#custom-web-development">Custom web development</Link></li>
-              <li><Link href="/services#mobile-app-development">Mobile apps</Link></li>
-              <li><Link href="/services#website-redesign-modernization">Website redesign</Link></li>
-              <li><Link href="/services#saas-product-engineering">SaaS development</Link></li>
-              <li><Link href="/services#search-engine-optimization-seo">SEO</Link></li>
-              <li><Link href="/services#social-media-marketing-ads">Social media &amp; ads</Link></li>
-              <li><Link href="/services#branding-logo-graphic-design">Branding &amp; logo design</Link></li>
+              <li><Link href="/about">About Creatsify</Link></li>
+              <li><Link href="/portfolio">Our work</Link></li>
+              <li><Link href="/packages">Packages &amp; pricing</Link></li>
+              <li><Link href="/reviews">Client reviews</Link></li>
+              <li><Link href="/blog">Studio notes</Link></li>
+              <li><Link href="/support">Client support</Link></li>
             </ul>
           </div>
 
           <div className="om-ft-col">
-            <h4 className="om-ft-col-title">Ready-made platforms</h4>
+            <h3 className="om-ft-col-title">Services</h3>
+            <ul className="om-ft-links">
+              <li><Link href="/services#custom-web-development">Web development</Link></li>
+              <li><Link href="/services#mobile-app-development">Mobile apps</Link></li>
+              <li><Link href="/services#website-redesign-modernization">Website redesign</Link></li>
+              <li><Link href="/services#saas-product-engineering">SaaS development</Link></li>
+              <li><Link href="/services#ecommerce-online-stores">E-commerce</Link></li>
+              <li><Link href="/services#search-engine-optimization-seo">SEO</Link></li>
+              <li><Link href="/services#social-media-marketing-ads">Social ads</Link></li>
+              <li><Link href="/services#branding-logo-graphic-design">Brand identity</Link></li>
+            </ul>
+          </div>
+
+          <div className="om-ft-col">
+            <h3 className="om-ft-col-title">Software</h3>
             <ul className="om-ft-links">
               {footerProducts.slice(0, 3).map((ftp) => (
                 <li key={ftp.slug}>
@@ -132,53 +117,27 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
               ))}
               <li>
                 <Link href="/contact?kind=custom_tailoring&offering=Customize+Ready-Made+Software">
-                  Request customization
+                  Customization
                 </Link>
               </li>
               <li>
-                <Link href="/software">Browse all platforms</Link>
+                <Link href="/software">All products</Link>
               </li>
             </ul>
           </div>
 
-          <div className="om-ft-col">
-            <h4 className="om-ft-col-title">Company</h4>
-            <ul className="om-ft-links">
-              <li><Link href="/portfolio">Our work</Link></li>
-              <li><Link href="/packages">Packages &amp; pricing</Link></li>
-              <li><Link href="/reviews">Client reviews</Link></li>
-              <li><Link href="/about">About Creatsify</Link></li>
-              <li><Link href="/blog">Blog</Link></li>
-              <li><Link href="/support">Support</Link></li>
-              <li><Link href="/contact">Contact us</Link></li>
-              <li><Link href="/privacy">Privacy &amp; terms</Link></li>
-            </ul>
+          <div className="om-ft-col footer-connect">
+            <h3 className="om-ft-col-title">Get in touch</h3>
+            <Link href="/contact" className="footer-inquiry">Let’s talk <ArrowUpRight /></Link>
+            <a href={waHref} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={16}/></a>
+            <span><Globe2 size={16}/> Working worldwide</span>
           </div>
-        </div>
+        </nav>
 
-        {/* Sub-Footer Bottom Bar */}
         <div className="om-ft-bottom-bar">
-          <div
-            className="om-ft-copyright"
-            style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}
-          >
-            <span>&copy; {year} Creatsify. All rights reserved.</span>
-          </div>
-          <div className="om-ft-bottom-right">
-            <a className="om-ft-top-btn" href="#top" aria-label="Back to top">
-              <span>Back to top</span>
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <polyline points="18 15 12 9 6 15" />
-              </svg>
-            </a>
-          </div>
+          <span>&copy; {year} Creatsify</span>
+          <Link href="/privacy">Privacy &amp; terms</Link>
+          <a className="om-ft-top-btn" href="#top">Back to top <ArrowUp size={15}/></a>
         </div>
         <Link className="footer-wordmark" href="/" aria-label="Creatsify home">
           <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" alt="Creatsify" />
