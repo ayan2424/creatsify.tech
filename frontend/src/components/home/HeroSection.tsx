@@ -6,7 +6,11 @@ import { ArrowDown, ArrowUpRight, Rotate3D, Star } from 'lucide-react';
 import { Fluffy } from '@/components/ui/Fluffy';
 import { Magnetic } from '@/components/ui/Magnetic';
 
-export function HeroSection({ avgRating, totalReviews }: {avgRating: string; totalReviews: number}) {
+export function HeroSection({ avgRating, totalReviews, onService }: {
+  avgRating: string;
+  totalReviews: number;
+  onService: (service: string) => void;
+}) {
   const [greeting, setGreeting] = useState(0);
   const greet = () => setGreeting(n => n + 1);
 
@@ -56,6 +60,22 @@ export function HeroSection({ avgRating, totalReviews }: {avgRating: string; tot
             </g>
           </svg>
           <Fluffy placement="hero" cue={greeting} />
+          <a href="#services" className="paw-link paw-web" onClick={() => onService('web')}
+            aria-label="Explore websites and SaaS">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3" />
+              <path d="M3 9h18M6 6.5h.1M9 6.5h.1M10 12l-2.5 2.5L10 17m4-5 2.5 2.5L14 17" />
+            </svg>
+            Web &amp; SaaS
+          </a>
+          <a href="#services" className="paw-link paw-mobile" onClick={() => onService('mobile')}
+            aria-label="Explore mobile apps">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5.5" y="2" width="13" height="20" rx="3" />
+              <path d="M10 4h4m-3 15h2" />
+            </svg>
+            Mobile apps
+          </a>
           <span className="fluffy-hint"><Rotate3D size={17} /> Drag to spin · Tap to play</span>
         </div>
       </div>

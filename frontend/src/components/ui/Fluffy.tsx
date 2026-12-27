@@ -113,6 +113,9 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
 
   const mount = live && !failed && (!reduced || requested);
   const loop = standby && !reduced && !still && (main || (!chat && !live));
+  // Only the software-rendered hero needs a full-size loop. Never race the
+  // live GLB with an HD preview on hardware-accelerated devices.
+  const hdLoop = main && loop && renderingMode() !== 'accelerated';
 
   useEffect(() => {
     const changed = previousTheme.current !== theme;
@@ -155,8 +158,9 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
     timer = window.setTimeout(() => setFailed(true), 55000);
     el.addEventListener('load', loaded);
     const params = new URLSearchParams({ embed: '1', mode });
+    if (main) params.set('paws', '1');
     if (mode === 'hero' && placement !== 'about') params.set('quality', 'lite');
-    el.src = '/fluffy/index.html?' + params;
+    el.src = '/fluffy/index.html?v=7&' + params;
     return () => {
       clearTimeout(timer);
       delete el.mobileBody;
@@ -164,7 +168,7 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
       win?.removeEventListener('fluffy:ready', reactWhenReady);
       win = null;
     };
-  }, [mount, mode, placement, think, chat, gesture]);
+  }, [mount, mode, placement, think, chat, gesture, main]);
 
   useEffect(() => {
     if (!ready) return;
@@ -179,6 +183,19 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
       });
     };
     win.addEventListener('fluffy:action', sparkle);
+    const tags = main ? host.current?.parentElement?.querySelectorAll<HTMLElement>('.paw-link') : null;
+    const positionTags = (event: Event) => {
+      const points = (event as CustomEvent<{x: number; y: number}[]>).detail;
+      tags?.forEach((tag, i) => {
+        if (tag.matches(':hover, :focus-visible, :active')) return;
+        const { x, y } = points[i];
+        const height = Math.min(64, Math.max(37, y * 100 - 8));
+        const inset = Math.max(0, Math.min(9, (i ? 1 - x : x) * 100 - 29));
+        tag.style.setProperty('--paw-height', height.toFixed(1) + '%');
+        tag.style.setProperty('--paw-edge', inset.toFixed(1) + '%');
+      });
+    };
+    if (tags?.length) win.addEventListener('fluffy:paws', positionTags);
     const follow = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || !frame.current) return;
       const rect = frame.current.getBoundingClientRect();
@@ -192,6 +209,11 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
     return () => {
       window.removeEventListener('pointermove', follow);
       win.removeEventListener('fluffy:action', sparkle);
+      win.removeEventListener('fluffy:paws', positionTags);
+      tags?.forEach(tag => {
+        tag.style.removeProperty('--paw-edge');
+        tag.style.removeProperty('--paw-height');
+      });
     };
   }, [ready, chat, main]);
 
@@ -213,6 +235,8 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
     <span ref={host} data-fluffy={placement} data-ready={ready} className={'fluffy ' + className}
       onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse' && !reduced && renderingMode() === 'accelerated') setRequested(true); }}>
       {!ready && <img className="fluffy-poster" src={loop ? '/fluffy/welcome.webp' : '/fluffy/poster-' + poster + '.webp'}
+        srcSet={hdLoop ? '/fluffy/welcome.webp 520w, /fluffy/welcome-hd.webp 896w' : undefined}
+        sizes={hdLoop ? '(max-width: 760px) 84vw, (max-width: 1120px) 45vw, 590px' : undefined}
         alt={chat ? '' : 'Fluffy, the Creatsify kitten'} decoding="async" loading={main || chat ? 'eager' : 'lazy'} fetchPriority={main ? 'high' : 'auto'} />}
       {mount && <iframe ref={frame} title={chat ? 'Fluffy, chat assistant' : 'Fluffy — drag to turn, tap to play, Enter to wave'}
         aria-hidden={chat} tabIndex={chat ? -1 : 0} style={{opacity: ready ? 1 : 0, pointerEvents: chat || !ready ? 'none' : 'auto'}} />}

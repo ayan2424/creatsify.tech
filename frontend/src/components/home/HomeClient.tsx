@@ -14,6 +14,7 @@ import { ClientStories } from './ClientStories';
 import { ContactSection } from './ContactSection';
 
 export function HomeClient({ data }: { data: HomePayload }) {
+  const [service, setService] = useState('web');
   const [selection, setSelection] = useState({ offering: '', note: '', revision: 0 });
 
   const handleSelectOffering = (offering: string, note?: string) => {
@@ -30,6 +31,7 @@ export function HomeClient({ data }: { data: HomePayload }) {
   return (
     <>
       <HeroSection
+        onService={setService}
         avgRating={data.review_stats.avg_rating || '4.9'}
         totalReviews={data.review_stats.total}
       />
@@ -37,6 +39,8 @@ export function HomeClient({ data }: { data: HomePayload }) {
       <TechnologyStrip />
 
       <ServicesSection
+        activeId={service}
+        setActiveId={setService}
         services={data.services}
         onSelectOffering={(title) =>
           handleSelectOffering(

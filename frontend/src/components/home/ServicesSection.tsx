@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { Fluffy } from '@/components/ui/Fluffy';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
@@ -79,12 +79,13 @@ const STUDIO_PILLARS = [
 ];
 
 export function ServicesSection({
-  onSelectOffering,
+  onSelectOffering, activeId, setActiveId,
 }: {
+  activeId: string;
+  setActiveId: (id: string) => void;
   services?: ServiceItem[];
   onSelectOffering?: (offering: string) => void;
 }) {
-  const [activeId, setActiveId] = useState<string>('web');
   const sectionRef = useRef<HTMLElement>(null);
   const active = STUDIO_PILLARS.find((p) => p.id === activeId) || STUDIO_PILLARS[0];
 

@@ -352,3 +352,34 @@ main:has(.page-fluffy) #reviews-grid article:hover { border-color:var(--accent);
 }
 @keyframes constellation { from { rotate:-3deg; scale:.96; } to { rotate:5deg; scale:1.04; } }
 @keyframes float-in { from { translate:0 -4px; } to { translate:0 5px; } }
+
+/* Keep paw links outside the face silhouette, including while turning. */
+.paw-link {
+  position:absolute; z-index:2; display:inline-flex; align-items:center; gap:9px;
+  padding:12px 15px; min-height:44px; white-space:nowrap;
+  font-size:clamp(12px,1vw,14px); font-weight:700; letter-spacing:-.02em;
+  border-radius:11px; color:var(--text); top:var(--paw-height,55%);
+  background:color-mix(in srgb,var(--surface) 94%,#5888ff);
+  border:1px solid color-mix(in srgb,var(--line) 77%,#66adff);
+  box-shadow:0 8px 24px -10px #061b4d42; transform:translateY(-100%);
+}
+.paw-link svg { width:20px; height:20px; fill:none; stroke:var(--accent); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.paw-web { left:var(--paw-edge,5%); rotate:-5deg; }
+.paw-mobile { right:var(--paw-edge,3%); rotate:5deg; top:var(--paw-height,44%); }
+.paw-link:is(:hover,:focus-visible) { border-color:var(--accent); rotate:0deg; animation-play-state:paused; }
+@media(prefers-reduced-motion:no-preference) {
+  .paw-link { transition:top .22s ease-out,left .22s ease-out,right .22s ease-out,rotate .2s,border-color .2s; }
+  .fluffy-stage:has([data-ready=false]) .paw-link:not(:hover,:focus-visible) { animation:paw-float 3.6s ease-in-out infinite alternate; }
+  .fluffy-stage .paw-mobile { animation-delay:-2s; }
+}
+@keyframes paw-float { from { translate:0 -4px; } to { translate:0 6px; } }
+@media(max-width:1050px) {
+  .paw-link { padding:8px; font-size:11px; gap:5px; border-radius:9px; }
+  .paw-link svg { width:16px; height:16px; }
+  .paw-web { left:0; }
+  .paw-mobile { right:0; }
+}
+@media(max-width:450px),(min-width:761px) and (max-width:900px) {
+  .paw-link { flex-direction:column; gap:4px; padding:6px 7px; font-size:10.5px; line-height:1.25; }
+  .paw-link svg { width:17px; height:17px; }
+}
