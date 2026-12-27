@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Fluffy } from '@/components/ui/Fluffy';
 import { AnimatePresence, motion } from 'motion/react';
 import { MessageCircleMore, Send, X } from 'lucide-react';
@@ -32,6 +33,8 @@ function getOrCreateToken(): string {
 }
 
 export function LiveChatWidget() {
+  const path = usePathname();
+  const [overForm, setOverForm] = useState(false);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState('');
@@ -43,6 +46,35 @@ export function LiveChatWidget() {
   const tokenRef = useRef<string>('');
   const lastIdRef = useRef<number>(0);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  // Keep the launcher clear of form fields and submit buttons as the page scrolls.
+  useEffect(() => {
+    let observer: IntersectionObserver | undefined;
+    const measure = () => {
+      observer?.disconnect();
+      const forms = document.querySelectorAll('main form');
+      setOverForm(false);
+      if (!forms.length) return;
+      const hits = new Set<Element>();
+      const top = Math.max(0, window.innerHeight - 106);
+      const left = Math.max(0, window.innerWidth - 126);
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) hits.add(entry.target);
+          else hits.delete(entry.target);
+        });
+        setOverForm(hits.size > 0);
+      }, { rootMargin: `-${top}px 0px 0px -${left}px` });
+      forms.forEach(form => observer?.observe(form));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [path]);
 
   const scrollToBottom = useCallback(() => {
     requestAnimationFrame(() => {
@@ -54,10 +86,15 @@ export function LiveChatWidget() {
 
   useEffect(() => {
     if (!open) return;
+    const opener = document.activeElement;
+    closeButton.current?.focus({ preventScroll: true });
     const dismiss = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     window.addEventListener('keydown', dismiss);
-    return () => window.removeEventListener('keydown', dismiss);
-  }, []);
+    return () => {
+      window.removeEventListener('keydown', dismiss);
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   useEffect(() => {
     const onExternalOpen = () => {
@@ -197,7 +234,7 @@ export function LiveChatWidget() {
 
 
   return (
-    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[65]">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[65]" hidden={!open && overForm}>
       <AnimatePresence>
         {open && (
           <motion.div
@@ -228,6 +265,7 @@ export function LiveChatWidget() {
               </div>
               <button
                 type="button"
+                ref={closeButton}
                 onClick={() => setOpen(false)}
                 aria-label="Close live chat"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text)] cursor-pointer"

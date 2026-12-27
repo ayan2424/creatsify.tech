@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '@/components/Providers';
 
 type Placement = 'hero' | 'services' | 'studio' | 'about' | 'footer' | 'lost' | 'launcher' | 'chat';
 type Player = {
@@ -32,6 +33,8 @@ function react(player: Player, action: string) {
 }
 
 export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
+  const { theme } = useTheme();
+  const previousTheme = useRef(theme);
   const frame = useRef<HTMLIFrameElement>(null);
   const host = useRef<HTMLSpanElement>(null);
   const [live, setLive] = useState(false);
@@ -45,7 +48,7 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
   const main = placement === 'hero';
   const think = placement === 'lost' || placement === 'services';
   const mode = chat ? 'chat' : main || placement === 'studio' ? 'pro' : 'hero';
-  const poster = chat ? 'face' : placement === 'studio' && !still ? 'back' : (think !== still) ? 'think' : 'wave';
+  const poster = chat ? 'face' : ((think || (placement === 'studio' && cue === 'Think')) !== still) ? 'think' : 'wave';
 
   useEffect(() => {
     const el = host.current;
@@ -73,6 +76,14 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
   }, [placement, requested, main, chat]);
 
   const mount = live && !failed && !reduced;
+
+  useEffect(() => {
+    const changed = previousTheme.current !== theme;
+    previousTheme.current = theme;
+    if (!changed || !ready || !main) return;
+    const player = (frame.current?.contentWindow as PlayerWindow | null)?.Fluffy;
+    if (player) react(player, theme === 'light' ? 'Stretch' : 'Yawn');
+  }, [theme, ready, main]);
   useEffect(() => {
     if (!mount) {
       setReady(false);
@@ -103,7 +114,6 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
     timer = window.setTimeout(() => setFailed(true), 55000);
     el.addEventListener('load', loaded);
     const params = new URLSearchParams({ embed: '1', mode });
-    if (placement === 'studio') params.set('view', 'back');
     if (mode === 'hero' && placement !== 'about') params.set('quality', 'lite');
     el.src = '/fluffy/index.html?' + params;
     return () => {
@@ -119,6 +129,14 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
     const win = frame.current?.contentWindow as PlayerWindow | null;
     const player = win?.Fluffy;
     if (!win || !player) return;
+    const sparkle = (event: Event) => {
+      if (!main || !['Cheer','Flip','HighFive','HighFiveR','Celebrate','Giggle'].includes((event as CustomEvent).detail)) return;
+      const stars = host.current?.parentElement?.querySelectorAll('.sky-trail use');
+      stars?.forEach((star, index) => {
+        star.animate([{ opacity: 1 }, { opacity: .1 }, { opacity: 1 }], { duration: 500, delay: index * 110, iterations: 2 });
+      });
+    };
+    win.addEventListener('fluffy:action', sparkle);
     const follow = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || !frame.current) return;
       const rect = frame.current.getBoundingClientRect();
@@ -129,8 +147,11 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
       }
     };
     window.addEventListener('pointermove', follow, { passive: true });
-    return () => window.removeEventListener('pointermove', follow);
-  }, [ready, chat]);
+    return () => {
+      window.removeEventListener('pointermove', follow);
+      win.removeEventListener('fluffy:action', sparkle);
+    };
+  }, [ready, chat, main]);
 
   useEffect(() => {
     if (!ready) return;
@@ -140,7 +161,8 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
     if (placement === 'chat' && reply) {
       player.talk(Math.min(5, Math.max(1.4, reply.length * 0.04)));
     } else if (cue !== lastCue.current) {
-      react(player, typeof cue === 'string' ? serviceActions[cue] : main ? 'Cheer' : greetings[placement]);
+      const action = typeof cue === 'string' ? (placement === 'studio' ? cue : serviceActions[cue]) : main ? 'Cheer' : greetings[placement];
+      if (action) react(player, action);
     }
     lastCue.current = cue;
   }, [cue, busy, reply, ready, placement, main]);

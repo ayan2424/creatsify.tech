@@ -17,6 +17,7 @@ interface ContactSectionProps {
   whatsappNumber: string;
   standalone?: boolean;
   packagesByTrack: Record<string, PackageItem[]>;
+  revision?: number;
   preselectedOffering?: string;
   preselectedMessage?: string;
 }
@@ -40,6 +41,7 @@ export function ContactSection({
   whatsappNumber,
   standalone = false,
   packagesByTrack,
+  revision = 0,
   preselectedOffering = '',
   preselectedMessage = '',
 }: ContactSectionProps) {
@@ -112,11 +114,21 @@ export function ContactSection({
         prev.includes(preselectedOffering) ? prev : [preselectedOffering, ...prev]
       );
     }
-  }, [preselectedOffering]);
+  }, [preselectedOffering, revision]);
 
+  const previousDraft = useRef(preselectedMessage);
   useEffect(() => {
-    if (preselectedMessage) setMessage(preselectedMessage);
-  }, [preselectedMessage]);
+    if (!revision) return;
+    const old = previousDraft.current;
+    previousDraft.current = preselectedMessage;
+    setStatus(null);
+    setMessage(current => {
+      if (!current || current === old) return preselectedMessage;
+      if (old && current.startsWith(old + '\n\n')) return preselectedMessage + current.slice(old.length);
+      if (!preselectedMessage || current.startsWith(preselectedMessage)) return current;
+      return preselectedMessage + '\n\n' + current;
+    });
+  }, [preselectedMessage, revision]);
 
   const waHref = whatsappLink(
     whatsappNumber,
@@ -261,7 +273,7 @@ export function ContactSection({
           </div>
         </div>
 
-        <form id="form" className="om-contact-form" onSubmit={handleSubmit}>
+        <form id="form" tabIndex={-1} aria-label="Review your project brief" className="om-contact-form" onSubmit={handleSubmit}>
           <input
             type="text"
             name="_hp_check"

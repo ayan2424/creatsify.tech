@@ -9,26 +9,10 @@ import { SpotlightCard } from '@/components/ui/SpotlightCard';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const STEPS = [
-  {
-    num: '01',
-    title: 'Discover & scope',
-    desc: 'We learn your goals, define the scope and agree on fixed milestones and a timeline before any work starts.',
-  },
-  {
-    num: '02',
-    title: 'Design',
-    desc: 'Our creative team shapes your brand, design system and key screens in Figma, so you can approve the look and feel before development begins.',
-  },
-  {
-    num: '03',
-    title: 'Build',
-    desc: 'We develop on a private staging server so you can review real progress every week and give feedback as we go.',
-  },
-  {
-    num: '04',
-    title: 'Launch & grow',
-    desc: 'We deploy to your production server, set up technical SEO and tracking, and \u2014 if you want \u2014 launch search and social campaigns.',
-  },
+  { num: '01', title: 'Scope', desc: 'Meet your project team and agree on deliverables, milestones and costs.' },
+  { num: '02', title: 'Design', desc: 'Review a clickable prototype and refine the key screens with your designer.' },
+  { num: '03', title: 'Build', desc: 'Test working features on a private site and share feedback directly with developers.' },
+  { num: '04', title: 'Handover', desc: 'We launch together and hand over your source code, design files and access.' },
 ];
 
 export function WorkflowSection() {
@@ -68,7 +52,7 @@ export function WorkflowSection() {
       <div className="wrap">
         <div className="om-sec-center">
           <h2 className="om-sec-heading">How we work</h2>
-          <p className="om-sec-sub">Follow each milestone on a private staging site before launch.</p>
+          <p className="om-sec-sub">Work directly with one team from the first meeting to handover.</p>
         </div>
 
         <div className="ag-workflow-4grid">

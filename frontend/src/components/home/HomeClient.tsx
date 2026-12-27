@@ -6,7 +6,7 @@ import { HeroSection } from './HeroSection';
 import { TechnologyStrip } from './TechnologyStrip';
 import { ServicesSection } from './ServicesSection';
 import { WorkShowcaseSection } from './WorkShowcaseSection';
-import { WhyCreatsifySection } from './WhyCreatsifySection';
+import { ProjectGuide } from './ProjectGuide';
 import { PackagesAndEstimatorSection } from './PackagesAndEstimatorSection';
 import { ReadyMadeSoftwareSection } from './ReadyMadeSoftwareSection';
 import { WorkflowSection } from './WorkflowSection';
@@ -14,16 +14,14 @@ import { ClientStories } from './ClientStories';
 import { ContactSection } from './ContactSection';
 
 export function HomeClient({ data }: { data: HomePayload }) {
-  const [selectedOffering, setSelectedOffering] = useState<string>('');
-  const [selectedNote, setSelectedNote] = useState<string>('');
+  const [selection, setSelection] = useState({ offering: '', note: '', revision: 0 });
 
   const handleSelectOffering = (offering: string, note?: string) => {
-    setSelectedOffering(offering);
-    setSelectedNote(note || '');
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    setSelection(previous => ({ offering, note: note || '', revision: previous.revision + 1 }));
+    const form = document.getElementById('form');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    form?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+    form?.focus({ preventScroll: true });
   };
 
   const workProjects =
@@ -54,8 +52,6 @@ export function HomeClient({ data }: { data: HomePayload }) {
         }
       />
 
-      <WhyCreatsifySection />
-
       <WorkflowSection />
 
       <PackagesAndEstimatorSection
@@ -74,11 +70,14 @@ export function HomeClient({ data }: { data: HomePayload }) {
 
       <ClientStories reviews={data.reviews} stats={data.review_stats} />
 
+      <ProjectGuide onApply={handleSelectOffering} />
+
       <ContactSection
         whatsappNumber={data.site.whatsapp_number}
         packagesByTrack={data.packages_by_track}
-        preselectedOffering={selectedOffering}
-        preselectedMessage={selectedNote}
+        preselectedOffering={selection.offering}
+        revision={selection.revision}
+        preselectedMessage={selection.note}
       />
     </>
   );

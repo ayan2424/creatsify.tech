@@ -26,10 +26,13 @@ export function HeroSection({ avgRating, totalReviews }: {avgRating: string; tot
               <a href="#work">See our work <ArrowDown size={17} /></a>
             </Magnetic>
           </div>
-          {totalReviews > 0 && <a className="hero-rating" href="#reviews">
-            <span aria-hidden>{Array.from({length:5}, (_, n) => <Star key={n} size={15} fill="currentColor" />)}</span>
-            <strong>{avgRating}/5</strong> from {totalReviews} client reviews
-          </a>}
+          <div className="hero-details">
+            {totalReviews > 0 && <a className="hero-rating" href="#reviews">
+              <span aria-hidden>{Array.from({length:5}, (_, n) => <Star key={n} size={15} fill="currentColor" />)}</span>
+              <strong>{avgRating}/5</strong> from {totalReviews} client reviews
+            </a>}
+            <a className="guide-link" href="#plan">Plan with Fluffy <ArrowUpRight size={15} /></a>
+          </div>
         </div>
         <div className="fluffy-stage">
           <svg className="sky-trail" viewBox="0 0 600 600" aria-hidden>
