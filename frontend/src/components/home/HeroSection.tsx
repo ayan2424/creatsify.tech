@@ -15,19 +15,23 @@ export function HeroSection({ avgRating, totalReviews }: {avgRating: string; tot
       <HeroRibbon />
       <div className="studio-width hero-grid">
         <div className="hero-copy">
-          <div className="studio-signature"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13 0 2 8 8-2-6 6 6 6-8-2-2 8-3-8-9 2 7-6-7-6 9 2Z"/></svg> Creatsify Digital Studio</div>
-          <h1 id="agency-title"><span className="title-line">Websites, apps</span>{' '}
-            <span className="title-line">&amp; brands that</span>{' '}
-            <span className="title-line">grow with you.</span></h1>
-          <p>One studio for brand identity, product design and development, from first sketch to launch.</p>
+          <h1 id="agency-title">
+            <span className="title-line">Websites &amp; apps</span>{' '}
+            <span className="title-line">that turn clicks</span>{' '}
+            <span className="title-line">into customers.</span>
+          </h1>
+          <p>
+            We’re Creatsify. We build online stores and mobile apps, design brands
+            and bring you leads with SEO and paid ads.
+          </p>
           <div className="hero-actions">
             <Magnetic>
-              <a className="hero-primary" href="#contact" onMouseEnter={greet} onFocus={greet}>
-                Start a project <ArrowUpRight size={19} />
+              <a className="hero-primary" href="#services" onMouseEnter={greet} onFocus={greet}>
+                Explore services <ArrowDown size={18} />
               </a>
             </Magnetic>
             <Magnetic strength={0.15}>
-              <a href="#work">See our work <ArrowDown size={17} /></a>
+              <a href="#work">See our work <ArrowUpRight size={17} /></a>
             </Magnetic>
           </div>
           <div className="hero-details">

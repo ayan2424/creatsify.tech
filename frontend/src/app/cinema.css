@@ -190,7 +190,7 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
   #services .svc-track-row { padding:10px; }
   #services .svc-track-row .font-display { font-size:13px; }
   #services .service-glyph { width:16px; }
-  .hero-actions a { gap:5px; }
+  .hero-actions a { gap:5px; padding-inline:10px; }
 }
 @media(pointer:coarse) {
   .ambient-cursor-halo { display:none; }
@@ -210,7 +210,11 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
   display:block; width:100%; margin:clamp(40px,5vw,82px) auto 0;
   mask-image:linear-gradient(180deg,#000 10%,#000b 53%,#0002 94%,transparent);
 }
-.footer-wordmark img { display:block; width:100%; height:auto; opacity:.34; }
+.footer-wordmark img {
+  display:block; width:100%; height:auto;
+  filter:brightness(0) invert(1);
+  opacity:.34;
+}
 @media(max-width:760px) {
   #work .project-shot { aspect-ratio:1.52; }
   .footer-wordmark { margin-top:30px; }

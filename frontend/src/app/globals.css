@@ -327,7 +327,7 @@ body > header .desktop-cta:hover { border-color:var(--accent); color:var(--accen
 .studio-hero { position:relative; overflow:clip; padding:0; background:radial-gradient(ellipse at 78% 50%, #1244a71e, transparent 52%); }
 .hero-grid { display:grid; grid-template-columns: 51% 49%; align-items:center; padding-block:clamp(38px,5.5vh,84px) clamp(52px,7vh,96px); }
 .hero-copy { z-index:1; position:relative; }
-.hero-copy h1 { font-size:clamp(48px,5.78vw,80px); line-height:1.06; font-weight:700; letter-spacing:-.052em; text-wrap:nowrap; margin:0; }
+.hero-copy h1 { font-size:clamp(48px,5.78vw,78px); line-height:1.06; font-weight:700; letter-spacing:-.052em; text-wrap:nowrap; margin:0; }
 .hero-copy h1 .title-line:last-child { background:linear-gradient(100deg,#4f8aff 3%,#32d9ff 82%); background-clip:text; color:transparent; padding-right:.04em; }
 [data-theme=light] .hero-copy h1 .title-line:last-child { background-image:linear-gradient(100deg,#1848da,#007fa8); }
 .hero-copy p { max-width:465px; font-size:clamp(16px,1.25vw,19px); line-height:1.65; margin:26px 0 32px; color:var(--muted); }
@@ -421,9 +421,7 @@ main .btn-brand,main .om-btn-gold,footer .om-btn-gold,.mobile-drawer-bottom .om-
 main .btn-brand:hover,main .om-btn-gold:hover { filter:brightness(1.08); box-shadow:none; transform:translateY(-2px); }
 main :is(.btn-ghost,.om-btn-glass,.btn-brand,.om-btn-gold) { min-height:45px; border-radius:40px; }
 .studio-hero { background:radial-gradient(ellipse at 76% 51%,#2267e420,transparent 47%); }
-.studio-signature,.project-story small { display:flex; gap:10px; align-items:center; font-size:11px; font-weight:750; text-transform:uppercase; color:var(--accent); letter-spacing:.16em; }
-.studio-signature { margin-bottom:22px; }
-.studio-signature svg { width:20px; height:20px; }
+.project-story small { display:flex; gap:10px; align-items:center; font-size:11px; font-weight:750; text-transform:uppercase; color:var(--accent); letter-spacing:.16em; }
 .hero-copy h1 { font-weight:650; }
 .hero-copy p { max-width:488px; }
 .hero-grid { padding-block:clamp(45px,6.8vh,88px) clamp(54px,7.5vh,98px); }
@@ -492,7 +490,6 @@ footer .om-ft-cta-box { box-shadow:none; border:0; }
   body > header .brand-logo { width:126px; }
   .hero-grid { padding-block:30px 40px; gap:14px; }
   .hero-copy p { max-width:360px; }
-  .studio-signature { font-size:10px; margin-bottom:15px; justify-content:center; }
   .hero-rating { margin-top:18px; }
   .ag-arsenal-marquee .om-partner-item { font-size:16px; }
   .section-head { flex-wrap:wrap; gap:4px; }
