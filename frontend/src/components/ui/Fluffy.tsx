@@ -18,7 +18,7 @@ type PlayerFrame = HTMLIFrameElement & { mobileBody?: () => Promise<Blob> };
 let mobileBody: Promise<Blob> | undefined;
 function loadMobileBody() {
   if (!mobileBody) {
-    mobileBody = fetch('/fluffy/web-lite.glb').then(response => {
+    mobileBody = fetch('/fluffy/web-lite.glb?v=7.1').then(response => {
       if (!response.ok) throw new Error('Fluffy model unavailable');
       return response.blob();
     }).catch(error => {
@@ -143,7 +143,7 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
       if (gesture) react(player, gesture);
       else if (mode === 'pro' || chat) react(player, greetings[placement]);
       if (think) react(player, 'Think');
-      // Wait for the first rendered frame before removing the transparent V6 still.
+      // Wait for the first rendered frame before removing the transparent poster.
       win.requestAnimationFrame(() => win?.requestAnimationFrame(() => setReady(true)));
     };
     const loaded = () => {
@@ -160,7 +160,7 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
     const params = new URLSearchParams({ embed: '1', mode });
     if (main) params.set('paws', '1');
     if (mode === 'hero' && placement !== 'about') params.set('quality', 'lite');
-    el.src = '/fluffy/index.html?v=7&' + params;
+    el.src = '/fluffy/index.html?v=7.1&' + params;
     return () => {
       clearTimeout(timer);
       delete el.mobileBody;
@@ -234,8 +234,8 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
   return (
     <span ref={host} data-fluffy={placement} data-ready={ready} className={'fluffy ' + className}
       onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse' && !reduced && renderingMode() === 'accelerated') setRequested(true); }}>
-      {!ready && <img className="fluffy-poster" src={loop ? '/fluffy/welcome.webp' : '/fluffy/poster-' + poster + '.webp'}
-        srcSet={hdLoop ? '/fluffy/welcome.webp 520w, /fluffy/welcome-hd.webp 896w' : undefined}
+      {!ready && <img className="fluffy-poster" src={loop ? '/fluffy/welcome.webp?v=7.1' : '/fluffy/poster-' + poster + '.webp?v=7.1'}
+        srcSet={hdLoop ? '/fluffy/welcome.webp?v=7.1 520w, /fluffy/welcome-hd.webp?v=7.1 896w' : undefined}
         sizes={hdLoop ? '(max-width: 760px) 84vw, (max-width: 1120px) 45vw, 590px' : undefined}
         alt={chat ? '' : 'Fluffy, the Creatsify kitten'} decoding="async" loading={main || chat ? 'eager' : 'lazy'} fetchPriority={main ? 'high' : 'auto'} />}
       {mount && <iframe ref={frame} title={chat ? 'Fluffy, chat assistant' : 'Fluffy — drag to turn, tap to play, Enter to wave'}

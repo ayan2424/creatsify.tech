@@ -54,7 +54,7 @@ export default async function BlogIndexPage() {
             >
               <div>
                 {journalCover(post) && (
-                  <div className="aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-subtle)]">
+                  <div className="journal-cover aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-subtle)]">
                     <img
                       src={journalCover(post)}
                       alt={post.title}

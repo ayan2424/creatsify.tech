@@ -70,7 +70,7 @@ $metrics = [
                 <p class="desk-empty">Inquiry history is unavailable.</p>
             <?php elseif (!array_sum(array_column($monthlyInquiries, 'count'))): ?>
                 <div class="desk-zero">
-                    <img src="<?= url('/fluffy/poster-wave.webp') ?>" alt="">
+                    <img src="<?= url('/fluffy/poster-wave.webp?v=7.1') ?>" alt="">
                     <p>No inquiries in the last year. New requests will appear here.</p>
                 </div>
             <?php else: ?>

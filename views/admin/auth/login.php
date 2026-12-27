@@ -27,7 +27,7 @@ $canShowDemo = env('DEMO_MODE', false) === true
     <main class="login-layout">
         <div class="login-art">
             <a href="<?= url('/') ?>"><img src="<?= asset_v('brand/creatsify-logo-dark.svg') ?>" alt="Creatsify" width="165"></a>
-            <img class="login-mascot" alt="" src="<?= url('/fluffy/poster-wave.webp') ?>">
+            <img class="login-mascot" alt="" src="<?= url('/fluffy/poster-wave.webp?v=7.1') ?>">
             <span>Studio desk</span>
         </div>
         <div class="login-panel">

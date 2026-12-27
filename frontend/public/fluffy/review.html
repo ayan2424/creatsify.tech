@@ -11,10 +11,10 @@ video{object-fit:contain;background:#bfc7de}nav{display:flex;flex-wrap:wrap;gap:
 @media(max-width:730px){main{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:16px 0;text-align:center}section{display:contents}.brand{width:112px;margin:0}small,p{display:none}h1{font-size:38px;margin:0}figure{width:min(90vw,42dvh,410px)}nav{justify-content:center;margin:0;gap:5px;order:3}button{font-size:12px;padding:9px 10px}a{order:4;font-size:14px;padding:10px 20px}}
 </style></head>
 <body><main><section><img class="brand" src="/assets/brand/creatsify-logo-dark.svg" alt="Creatsify">
-<small>MASCOT PREVIEW</small><h1>Fluffy<b>.</b></h1><p>Watch a quick blink and a slower, relaxed one. Pick a pose for a closer look, or try the interactive version with WebGL 2.</p>
+<small>MASCOT PREVIEW</small><h1>Fluffy<b>.</b></h1><p>Watch Fluffy wave and settle into a smile. Pick a pose for a closer look, or try the interactive version with WebGL 2.</p>
 <a href="index.html">Play with Fluffy <span aria-hidden="true">↗</span></a>
 <nav aria-label="Preview"><button aria-pressed="true">Motion</button><button>Think</button><button>Wave</button><button>Front</button><button>Side</button><button>Back</button></nav></section>
-<figure><video autoplay loop muted playsinline controls poster="Front.webp" src="motion.mp4" aria-label="Fluffy blinking and looking around"></video><img hidden alt="Fluffy"></figure>
+<figure><video autoplay loop muted playsinline controls poster="Front.webp" src="motion.mp4" aria-label="Fluffy waving and smiling"></video><img hidden alt="Fluffy"></figure>
 </main><script>
 const v=document.querySelector('video'), img=document.querySelector('figure img'), tabs=[...document.querySelectorAll('button')];
 for(const b of tabs)b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));v.hidden=b!==tabs[0];img.hidden=!v.hidden;if(v.hidden){v.pause();img.src=b.textContent+'.webp';img.alt='Fluffy · '+b.textContent}else v.play()}
