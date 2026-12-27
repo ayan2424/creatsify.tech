@@ -1,9 +1,10 @@
 'use client';
 
+import { ServiceFilter } from '@/components/ui/ServiceFilter';
+
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { CheckCircle2, Loader2, Quote, Send, Star } from 'lucide-react';
+import { CheckCircle2, Loader2, Send, Star } from 'lucide-react';
 import type { ReviewItem, ReviewStats } from '@/types/creatsify';
 import { fetchClientCsrfToken } from '@/lib/api';
 import { resolveAvatarUrl } from '@/lib/utils';
@@ -81,7 +82,7 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
               rating,
               review_title: reviewTitle,
               review_text: reviewText,
-              outcome_metric: outcomeMetric || 'Verified Delivery',
+              outcome_metric: outcomeMetric,
             },
             ...prev,
           ]);
@@ -111,159 +112,69 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
 
   return (
     <div className="studio-width studio-page">
-      {/* Header + Verified Rating Summary */}
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-7">
-          <div className="scene-header small-scene">
-            <div>
-              <h1>Client reviews</h1>
-              <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">Read what clients say about our work, or share your experience.</p>
-              <div className="mt-6">
-                <a href="#submit-review" className="btn-brand">
-                  <span>Share your experience</span>
-                </a>
-              </div>
-            </div>
-            <PageFluffy scene="reviews" />
+      <div className="scene-header">
+        <div>
+          <h1>Client reviews</h1>
+          <p className="mt-4 sm:text-lg">What changed for clients after launch, in their own words.</p>
+          <div className="review-summary">
+            <a href="#submit-review" className="btn-brand">Write a review</a>
+            {!!stats.total && (
+              <details>
+                <summary>{stats.avg_rating} / 5 from {stats.total} {stats.total === 1 ? 'review' : 'reviews'}</summary>
+                {[5, 4, 3, 2, 1].map(star => {
+                  const dist = stats.distribution?.[star] || { count: 0, percent: 0 };
+                  return (
+                    <div key={star}>
+                      <span>{star} ★</span>
+                      <meter value={dist.percent} max="100" aria-label={`${star} star reviews`} />
+                      <span>{dist.count}</span>
+                    </div>
+                  );
+                })}
+              </details>
+            )}
           </div>
         </div>
-
-        <div className="rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-6 lg:col-span-5">
-          <div className="flex items-center gap-4">
-            <span className="font-display text-5xl font-extrabold text-[var(--text)] tabular-nums">
-              {stats.avg_rating}
-            </span>
-            <div>
-              <div className="flex items-center gap-0.5 text-amber-400">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="h-4 w-4 fill-amber-400" />
-                ))}
-              </div>
-              <p className="mt-1 text-xs font-medium text-[var(--muted)] tabular-nums">
-                Based on {stats.total} verified client reviews
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-5 space-y-2">
-            {[5, 4, 3, 2, 1].map((star) => {
-              const dist = stats.distribution?.[star] || { count: 0, percent: 0 };
-              return (
-                <div key={star} className="flex items-center gap-3 text-xs">
-                  <span className="w-8 font-mono font-semibold text-[var(--muted)] tabular-nums">
-                    {star}★
-                  </span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
-                    <div
-                      className="h-full rounded-full bg-[var(--accent)]"
-                      style={{ width: `${dist.percent}%` }}
-                    />
-                  </div>
-                  <span className="w-8 text-right font-mono text-[var(--muted)] tabular-nums">
-                    {dist.count}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <PageFluffy scene="reviews" />
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label="Filter reviews by category">
-        {['all', ...categories].map((cat) => {
-          const active = activeCat === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCat(cat)}
-              aria-pressed={active}
-              className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-[13px] ${
-                active
-                  ? 'text-[var(--on-accent)]'
-                  : 'border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId="review-cat-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 -z-0 rounded-full bg-[var(--accent)]"
-                />
-              )}
-              <span className="relative z-10">{cat === 'all' ? 'All Categories' : cat}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <p className="mt-6 text-sm text-[var(--muted)]">AI-illustrated avatars</p>
-      <div id="reviews-grid" className="mt-3 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {visibleReviews.map((rev) => (
-          <article
-            key={rev.id}
-            className="flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-0.5 text-amber-400">
-                  {Array.from({ length: Math.max(1, Math.min(5, Number(rev.rating) || 5)) }).map(
-                    (_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-amber-400" />
-                    )
-                  )}
-                </div>
-                {rev.outcome_metric && (
-                  <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
-                    {rev.outcome_metric}
-                  </span>
-                )}
+      <ServiceFilter scope="review" label="Filter reviews by service"
+        options={[['all', 'All services'], ...categories.map((cat): [string, string] => [cat, cat])]}
+        value={activeCat} onChange={setActiveCat} />
+      <p role="status" className="my-5 text-sm text-[var(--muted)]">
+        {visibleReviews.length} {visibleReviews.length === 1 ? 'review' : 'reviews'} · AI-illustrated avatars
+      </p>
+      <div id="reviews-grid">
+        {visibleReviews.map(rev => (
+          <article key={rev.id}>
+            <div className="review-byline">
+              <img src={resolveAvatarUrl(rev.id)} width={54} height={54} loading="lazy" alt="" />
+              <div>
+                <strong>{rev.client_name}</strong>
+                <p>{[rev.client_role, rev.company_name].filter(Boolean).join(' · ')}</p>
               </div>
-
-              <h2 className="mt-4 font-display text-base font-bold text-[var(--text)]">
-                {rev.review_title}
-              </h2>
-
-              <div className="mt-2.5 flex items-start gap-2">
-                <Quote className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)] opacity-45" />
-                <p className="text-sm leading-relaxed text-[var(--muted)]">{rev.review_text}</p>
-              </div>
+              <span aria-label={`${rev.rating} out of 5 stars`} role="img">
+                <Star size={16} fill="currentColor" /> {rev.rating}/5
+              </span>
             </div>
-
-            <div className="mt-5 flex items-center gap-3 border-t border-[var(--line)] pt-4">
-              <img
-                src={resolveAvatarUrl(rev.id)}
-                alt=""
-                width={54}
-                height={54}
-                loading="lazy"
-                className="h-[54px] w-[54px] rounded-full border border-[var(--line-strong)] object-cover"
-              />
-              <div className="min-w-0">
-                <strong className="block truncate font-display text-sm font-bold text-[var(--text)]">
-                  {rev.client_name}
-                </strong>
-                <span className="block truncate text-xs text-[var(--muted)]">
-                  {rev.client_role || 'Verified Client'}
-                  {rev.company_name ? ` · ${rev.company_name}` : ''}
-                </span>
-              </div>
-            </div>
+            {rev.review_title && <h2>{rev.review_title}</h2>}
+            <blockquote>{rev.review_text}</blockquote>
+            {rev.outcome_metric && <p className="review-result">{rev.outcome_metric}</p>}
           </article>
         ))}
       </div>
+      {!visibleReviews.length && <p>No reviews yet for this selection.</p>}
 
       {/* Submit Review Form */}
       <section
         id="submit-review"
-        className="mx-auto mt-20 max-w-3xl scroll-mt-24 rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-6 sm:p-8"
+        className="mx-auto mt-16 max-w-3xl scroll-mt-24 border-t border-[var(--line-strong)] pt-10"
       >
         <h2 className="font-display text-2xl font-bold text-[var(--text)]">
-          Worked with Creatsify? Leave a verified review
+          Write a review
         </h2>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          Your honest feedback helps other founders understand how we deliver.
+          Tell us what we worked on together and how it turned out.
         </p>
 
         {feedback && (
@@ -294,14 +205,15 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
           {/* Interactive Star Picker */}
           <div>
             <span className="block text-xs font-semibold text-[var(--text)]">Your rating</span>
-            <div className="mt-2 flex items-center gap-1.5">
+            <div className="mt-2 flex flex-wrap items-center">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
                   type="button"
                   onClick={() => setRating(star)}
                   aria-label={`Rate ${star} out of 5 stars`}
-                  className="rounded-lg p-1.5 transition-transform hover:scale-110 active:scale-95 cursor-pointer"
+                  aria-pressed={rating === star}
+                  className="size-11 grid place-items-center rounded-lg transition-transform hover:scale-110 active:scale-95 cursor-pointer"
                 >
                   <Star
                     className={`h-6 w-6 ${

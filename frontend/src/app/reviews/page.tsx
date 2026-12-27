@@ -6,9 +6,9 @@ import { ReviewsClient } from '@/components/reviews/ReviewsClient';
 export const revalidate = 30;
 
 export const metadata: Metadata = {
-  title: 'Client Reviews & Verified Testimonials',
+  title: 'Client Reviews',
   description:
-    'Read verified 4.9/5 client reviews and submit feedback for Creatsify across web apps, Flutter mobile apps, SaaS, branding, and SEO/ads.',
+    'Read client reviews and submit feedback for Creatsify across web apps, Flutter mobile apps, SaaS, branding, and SEO/ads.',
   alternates: { canonical: '/reviews' },
 };
 

@@ -2,6 +2,7 @@ import { PageMotion } from '@/components/ui/PageMotion';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './cinema.css';
+import './studio.css';
 import { Providers } from '@/components/Providers';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';

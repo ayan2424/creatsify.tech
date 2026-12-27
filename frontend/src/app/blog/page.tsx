@@ -45,16 +45,16 @@ export default async function BlogIndexPage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-10 md:grid-cols-2">
           {posts.map((post, index) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="journal-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]"
+              className="journal-card group flex flex-col justify-between"
             >
               <div>
                 {journalCover(post) && (
-                  <div className="aspect-[16/10] overflow-hidden bg-[var(--bg-subtle)]">
+                  <div className="aspect-[16/10] rounded-xl overflow-hidden bg-[var(--bg-subtle)]">
                     <img
                       src={journalCover(post)}
                       alt={post.title}
@@ -63,13 +63,13 @@ export default async function BlogIndexPage() {
                     />
                   </div>
                 )}
-                <div className="p-6">
+                <div className="py-6">
                   {post.category && (
                     <span className="text-xs font-semibold text-[var(--accent)]">
                       {post.category}
                     </span>
                   )}
-                  <h2 className="mt-2 font-display text-lg font-bold text-[var(--text)] group-hover:text-[var(--accent)]">
+                  <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text)] group-hover:text-[var(--accent)]">
                     {post.title}
                   </h2>
                   {post.excerpt && (
@@ -79,12 +79,12 @@ export default async function BlogIndexPage() {
                   )}
                 </div>
               </div>
-              <div className="flex items-center justify-between border-t border-[var(--line)] px-6 py-4 text-xs text-[var(--muted)]">
+              <div className="flex items-center justify-between border-t border-[var(--line)] py-4 text-sm text-[var(--muted)]">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5" />
                   {post.published_at ? new Date(post.published_at).toLocaleDateString() : 'Recent'}
                 </span>
-                <span className="font-semibold text-[var(--accent)]">Read →</span>
+                <span className="font-semibold text-[var(--accent)]">Read article →</span>
               </div>
             </Link>
           ))}

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -20,6 +20,7 @@ const NAV_ITEMS = [
 export function Header() {
   const pathname = usePathname() || '/';
   const { toggleTheme } = useTheme();
+  const drawer = useRef<HTMLDialogElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -35,18 +36,19 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
-    };
-    const opener = document.getElementById('mobileMenuBtn');
-    document.getElementById('mobileDrawerClose')?.focus();
+    const panel = drawer.current;
+    if (!mobileOpen || !panel) return;
+    const overflow = document.body.style.overflow;
+    const desktop = window.matchMedia('(min-width: 1061px)');
+    const dismiss = () => setMobileOpen(false);
+    panel.showModal();
+    panel.querySelector<HTMLElement>('#mobileDrawerClose')?.focus();
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', dismiss);
     return () => {
-      document.body.style.overflow = '';
-      opener?.focus({preventScroll:true});
-      window.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', dismiss);
+      panel.close();
+      document.body.style.overflow = overflow;
     };
   }, [mobileOpen]);
 
@@ -189,16 +191,18 @@ export function Header() {
         </div>
       </header>
 
-      <div
-        className={`mobile-drawer-backdrop${mobileOpen ? ' active' : ''}`}
-        id="mobileDrawerBackdrop"
-        onClick={() => setMobileOpen(false)}
-      />
-      <div
-        className={`mobile-drawer-sheet${mobileOpen ? ' open' : ''}`}
+      <dialog
+        ref={drawer}
+        className="mobile-drawer-sheet open"
         id="mobileDrawer"
-        inert={!mobileOpen}
-        aria-hidden={!mobileOpen}
+        aria-label="Site navigation"
+        data-lenis-prevent
+        onCancel={e => { e.preventDefault(); setMobileOpen(false); }}
+        onClick={e => {
+          if ((e.target as Element).closest('a') || e.clientX < e.currentTarget.getBoundingClientRect().left) {
+            setMobileOpen(false);
+          }
+        }}
       >
         <div className="mobile-drawer-top">
           <Link href="/" className="brand-link" aria-label="Creatsify Home">
@@ -243,22 +247,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                aria-current={active ? "page" : undefined}
                 className={`mobile-link${active ? ' act' : ''}`}
               >
                 <span>{item.label}</span>
-                <span className="mobile-link-arrow">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                  >
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </span>
               </Link>
             );
           })}
@@ -275,30 +267,11 @@ export function Header() {
             href="/contact"
             style={{ width: '100%', justifyContent: 'center' }}
           >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            >
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
             <span>Start a project</span>
+            <ArrowUpRight size={18} />
           </Link>
-          <div
-            style={{
-              marginTop: '14px',
-              textAlign: 'center',
-              fontSize: '12px',
-              color: 'var(--muted)',
-            }}
-          >
-            Web &bull; Mobile Apps &bull; Branding &bull; SEO &amp; Ads
-          </div>
         </div>
-      </div>
+      </dialog>
     </>
   );
 }

@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Plus } from 'lucide-react';
+import { Plus, Send } from 'lucide-react';
 import type { PackageItem } from '@/types/creatsify';
 import { fetchClientCsrfToken } from '@/lib/api';
 import { whatsappLink } from '@/lib/utils';
@@ -205,20 +205,6 @@ export function ContactSection({
           </div>
 
           <div className="om-whatsapp-card">
-            <div className="om-wa-header">
-              <span className="om-wa-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.28 3.03 14.79 2 12.04 2z" />
-                </svg>
-              </span>
-              <div className="om-wa-header-info">
-                <b>Chat on WhatsApp</b>
-                <span>Talk directly with our senior team</span>
-              </div>
-              <span className="om-wa-active-pill">
-                <i className="om-pulse-dot" /> Quick replies
-              </span>
-            </div>
             <a
               href={waHref}
               target="_blank"
@@ -425,9 +411,7 @@ export function ContactSection({
               disabled={submitting}
               style={{ width: '100%', justifyContent: 'center', border: 'none', cursor: 'pointer' }}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
+              <Send size={16} />
               <span>{submitting ? 'Sending brief...' : 'Send your brief'}</span>
             </button>
           </Magnetic>

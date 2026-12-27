@@ -37,7 +37,7 @@ export default async function BlogDetailPage({
     <article className="mx-auto max-w-[780px] px-5 py-14 sm:px-6 lg:py-20">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)]"
+        className="text-link min-h-11"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Blog</span>
@@ -47,7 +47,7 @@ export default async function BlogDetailPage({
         <div>
           <header className="mt-7">
             {post.category && (
-              <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+              <span className="text-sm font-semibold text-[var(--accent)]">
                 {post.category}
               </span>
             )}

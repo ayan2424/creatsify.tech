@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <div className="scene-header">
         <div>
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-            Privacy Policy &amp; Commercial Terms
+            Privacy &amp; terms
           </h1>
           <p className="mt-3 text-sm text-[var(--muted)]">
             Effective Date: {new Date().getFullYear()} · Creatsify Digital Agency

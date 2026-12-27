@@ -67,27 +67,27 @@ export default async function ProjectDetailPage({
       <div className="studio-width">
         <Link
           href="/portfolio"
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--muted)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--text)]"
+          className="text-link min-h-11"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Portfolio</span>
+          <span>All projects</span>
         </Link>
 
         <div className="scene-header">
           <div>
             <header className="mt-7 max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent)]">
+              <div className="case-meta">
+                <span>
                   {project.subcategory || project.category_label}
                 </span>
                 {project.outcome_metric && (
-                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-emerald-500">
+                  <span>
                     {project.outcome_metric}
                   </span>
                 )}
                 {project.is_software && project.price && (
-                  <span className="rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 font-mono text-[var(--text)] tabular-nums">
-                    Direct License {project.price}
+                  <span>
+                    License {project.price}
                   </span>
                 )}
               </div>
@@ -100,16 +100,7 @@ export default async function ProjectDetailPage({
               </p>
 
               {project.tech_list.length > 0 && (
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tech_list.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--text)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <p className="tools-used">{project.tech_list.join(' · ')}</p>
               )}
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -133,7 +124,7 @@ export default async function ProjectDetailPage({
                     }
                     target={project.gumroad_url ? '_blank' : undefined}
                     rel={project.gumroad_url ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 font-display text-sm font-bold text-[#041021] transition-transform hover:brightness-110 active:scale-95"
+                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-display text-sm font-bold text-[#041021] transition-transform hover:brightness-110 active:scale-95"
                   >
                     <ShoppingBag className="h-4 w-4" />
                     <span>
@@ -158,30 +149,20 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Showcase Frame */}
-        <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[#0b0e16]">
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#080a10] px-4 py-3">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
-            </div>
-            <span className="font-mono text-xs text-slate-400">
-              {isProjectArt(project.image_resolved) ? 'Project concept illustration' : 'Project preview'}
-            </span>
-          </div>
-          {project.image_resolved && (
-            <ProjectImage sizes="(max-width: 1280px) 90vw, 1216px"
+        {project.image_resolved && (
+          <figure className="case-figure">
+            <ProjectImage sizes="(max-width: 960px) 94vw, 900px"
               src={project.image_resolved}
-              alt={`${project.title} interface showcase`}
-              className="max-h-[600px] w-full object-cover object-top"
+              alt={project.title}
             />
-          )}
-        </div>
+            {isProjectArt(project.image_resolved) && <figcaption>Project concept illustration</figcaption>}
+          </figure>
+        )}
 
         {/* Spec Grid */}
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-8">
-            <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7">
+            <section className="border-t border-[var(--line)] pt-7">
               <h2 className="font-display text-2xl font-bold text-[var(--text)]">
                 Architecture &amp; Delivery Overview
               </h2>
@@ -214,7 +195,7 @@ export default async function ProjectDetailPage({
             </section>
 
             {review && (
-              <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7">
+              <section className="border-t border-[var(--line)] pt-7">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1 text-amber-400">
                     {Array.from({ length: Math.max(1, Math.min(5, review.rating || 5)) }).map((_, i) => (
@@ -222,7 +203,7 @@ export default async function ProjectDetailPage({
                     ))}
                   </div>
                   {review.outcome_metric && (
-                    <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
+                    <span className="font-mono text-xs font-semibold text-[var(--accent)]">
                       {review.outcome_metric}
                     </span>
                   )}

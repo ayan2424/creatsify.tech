@@ -118,11 +118,7 @@ export function ReadyMadeSoftwareSection({
                     <p className="om-prod-desc">{pr.summary}</p>
 
                     {techList.length > 0 && (
-                      <div className="om-prod-chips">
-                        {techList.map((t) => (
-                          <span key={t}>{t}</span>
-                        ))}
-                      </div>
+                      <p className="tools-used">{techList.join(' · ')}</p>
                     )}
 
                     <div className="om-prod-actions">

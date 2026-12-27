@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Fluffy } from '@/components/ui/Fluffy';
 import { AnimatePresence, motion } from 'motion/react';
-import { MessageCircleMore, Send, X } from 'lucide-react';
+import { ArrowUpRight, MessageCircleMore, Send, X } from 'lucide-react';
 
 interface ChatMsg {
   id: number | string;
@@ -13,11 +13,11 @@ interface ChatMsg {
   created_at?: string;
 }
 
-const QUICK_CHIPS = [
-  'What are your service packages and pricing?',
-  'Tell me about SEO and Social Media Ads',
-  'What is your web and mobile app tech stack?',
-  'I want to talk to a human specialist',
+const TOPICS = [
+  { label: 'Packages and pricing', message: 'What are your service packages and pricing?' },
+  { label: 'SEO and paid ads', message: 'Tell me about SEO and Social Media Ads' },
+  { label: 'Web and app technology', message: 'What is your web and mobile app tech stack?' },
+  { label: 'Talk to a person', message: 'I want to talk to a human specialist' },
 ];
 
 function getOrCreateToken(): string {
@@ -54,9 +54,7 @@ export function LiveChatWidget() {
     const measure = () => {
       observer?.disconnect();
       const controls = document.querySelectorAll(
-        window.innerWidth < 800
-          ? 'main form, .om-prod-actions, .guide-steps, .service-options, .work-select, .ag-faq-mini, .project-actions'
-          : 'main form'
+        'main form, #reviews-grid, .service-links, .om-prod-actions, .guide-steps, .service-options, .work-select, .ag-faq-mini, .project-actions'
       );
       setOverControls(false);
       if (!controls.length) return;
@@ -92,7 +90,7 @@ export function LiveChatWidget() {
     if (!open) return;
     const opener = document.activeElement;
     closeButton.current?.focus({ preventScroll: true });
-    const dismiss = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const dismiss = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) setOpen(false); };
     window.addEventListener('keydown', dismiss);
     return () => {
       window.removeEventListener('keydown', dismiss);
@@ -139,7 +137,7 @@ export function LiveChatWidget() {
     if (open) {
       setUnread(0);
       setHeaderCheer((n) => n + 1);
-      scrollToBottom();
+      if (messages.length) scrollToBottom();
     }
   }, [open, messages.length, scrollToBottom]);
 
@@ -247,7 +245,7 @@ export function LiveChatWidget() {
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: 'bottom right' }}
-            className="mb-3 flex h-[min(495px,calc(100dvh-7rem))] w-[min(376px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]"
+            className="chat-sheet flex h-[min(510px,calc(100dvh-2.5rem))] w-[min(376px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]"
             role="dialog"
             aria-label="Creatsify Live Chat"
           >
@@ -260,10 +258,10 @@ export function LiveChatWidget() {
                   </p>
                   <p className="text-[11.5px] text-[var(--muted)]">
                     {isHandoff
-                      ? 'Connected to Senior Specialist'
+                      ? 'Specialist chat'
                       : sending
-                      ? 'Thinking...'
-                      : 'Online · Instant replies'}
+                      ? 'Typing…'
+                      : 'Studio assistant'}
                   </p>
                 </div>
               </div>
@@ -272,27 +270,21 @@ export function LiveChatWidget() {
                 ref={closeButton}
                 onClick={() => setOpen(false)}
                 aria-label="Close live chat"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text)] cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div ref={scrollRef} data-lenis-prevent role="log" aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4 text-[13.5px]">
-              <div className="rounded-2xl rounded-tl-sm border border-[var(--line)] bg-[var(--bg-subtle)] px-3.5 py-2.5 leading-relaxed text-[var(--text)]">
-                Hi, I’m <strong>Fluffy</strong>, Creatsify’s studio assistant. What would you like to build?
-              </div>
-
+              <p className="font-display text-lg font-semibold leading-snug text-[var(--text)]">
+                What would you like to build?
+              </p>
               {messages.length === 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {QUICK_CHIPS.map((chip) => (
-                    <button
-                      key={chip}
-                      type="button"
-                      onClick={() => sendMessage(chip)}
-                      className="rounded-full border border-[var(--line-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-left text-[12px] font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
-                    >
-                      {chip}
+                <div className="chat-topics">
+                  {TOPICS.map(({ label, message }) => (
+                    <button key={label} type="button" onClick={() => sendMessage(message)} disabled={sending}>
+                      {label} <ArrowUpRight size={16} />
                     </button>
                   ))}
                 </div>
@@ -330,15 +322,16 @@ export function LiveChatWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about web, apps, SEO, or pricing..."
-                className="flex-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 text-[13.5px] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                aria-label="Your message"
+                placeholder="Type a message…"
+                className="min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                 disabled={sending}
               />
               <button
                 type="submit"
                 disabled={sending || !input.trim()}
                 aria-label="Send message"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--on-accent)] transition-transform active:scale-95 disabled:opacity-40 cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--on-accent)] transition-transform active:scale-95 disabled:opacity-40 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -347,7 +340,7 @@ export function LiveChatWidget() {
         )}
       </AnimatePresence>
 
-      <div className="group relative flex items-center justify-end">
+      <div className={open ? "hidden" : "group relative flex items-center justify-end"}>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
@@ -357,18 +350,9 @@ export function LiveChatWidget() {
           onFocus={() => setLauncherCheer((n) => n + 1)}
           aria-expanded={open}
           aria-label={open ? 'Close live chat' : 'Open live chat'}
-          className={`relative ml-auto flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
-            open
-              ? 'h-12 w-12 rounded-full bg-gradient-to-br from-[#00D2EE] to-[#0284C7] text-[#041021] shadow-[0_12px_28px_-8px_rgba(0,210,238,0.5)]'
-              : 'h-[62px] w-[78px] sm:h-[78px] sm:w-[98px] overflow-visible border-0 bg-transparent p-0 drop-shadow-[0_14px_22px_rgba(4,12,32,0.45)]'
-          }`}
+          className="relative ml-auto flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer h-[62px] w-[78px] sm:h-[78px] sm:w-[98px] overflow-visible border-0 bg-transparent p-0 drop-shadow-[0_14px_22px_rgba(4,12,32,0.45)]"
         >
-          {open ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Fluffy placement="launcher" cue={launcherCheer} className="w-full h-full" />
-          )}
-
+          {!open && <Fluffy placement="launcher" cue={launcherCheer} className="w-full h-full" />}
           {!unread && !open && (
             <MessageCircleMore aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 size-6 fill-[#39dfff] text-[#041021] sm:size-7" />
           )}

@@ -23,13 +23,13 @@ export default async function ServicesPage() {
         <div>
           <header className="max-w-3xl">
             <h1>Our services</h1>
-            <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">Choose a service to see deliverables and start a project.</p>
+            <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">Explore what we build, what’s included and how to get started.</p>
           </header>
         </div>
         <PageFluffy scene="services" />
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+      <div className="service-directory">
         {services.map((svc, idx) => {
           const deliverables = (svc.deliverables || '')
             .split(',')
@@ -40,7 +40,7 @@ export default async function ServicesPage() {
             <article
               key={svc.slug}
               id={svc.slug}
-              className="capability-card scroll-mt-24 flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 transition-colors hover:border-[var(--line-strong)]"
+              className="capability-card scroll-mt-24"
             >
               <div>
                 <div className="flex items-baseline gap-3">
@@ -54,9 +54,10 @@ export default async function ServicesPage() {
                 <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">
                   {svc.full_description || svc.short_description}
                 </p>
-
+              </div>
+              <div>
                 {deliverables.length > 0 && (
-                  <ul className="mt-5 space-y-2 border-t border-[var(--line)] pt-4 text-sm text-[var(--text)]">
+                  <ul className="space-y-2 text-sm text-[var(--text)]">
                     {deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--emerald)]" />
@@ -67,15 +68,15 @@ export default async function ServicesPage() {
                 )}
               </div>
 
-              <div className="mt-7 flex flex-wrap gap-3 pt-2">
+              <div className="service-links">
                 <Link
                   href={`/contact?offering=${encodeURIComponent(svc.title)}`}
-                  className="btn-brand"
+                  aria-label={`Start a project in ${svc.title}`}
                 >
                   <span>Start a project</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
-                <Link href="/packages" className="btn-ghost">
+                <Link href="/packages">
                   <span>View packages</span>
                 </Link>
               </div>

@@ -1,5 +1,7 @@
 'use client';
 
+import { ServiceFilter } from '@/components/ui/ServiceFilter';
+
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useState, useRef, useEffect } from 'react';
@@ -79,17 +81,9 @@ export function WorkShowcaseSection({
           {!showViewAllButton && <PageFluffy scene="portfolio" />}
           {showViewAllButton && <Link className="text-link" href={'/portfolio?cat=' + activeCat}>All projects <ArrowRight size={17} /></Link>}
         </div>
-        <div role="group" className="work-filters" aria-label="Filter case studies by discipline">
-          {categoryEntries.map(([key, label]) => (
-            <button key={key} type="button" onClick={() => setActiveCat(key)} aria-pressed={activeCat === key}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <select className="work-select" aria-label="Choose a service" value={activeCat} onChange={event => setActiveCat(event.target.value)}>
-          {categoryEntries.map(([key,label]) => <option key={key} value={key}>{label}</option>)}
-        </select>
-        <span role="status" className="sr-only">{filtered.length} projects for {categories[activeCat]}</span>
+        <ServiceFilter scope="work" label="Choose a service" options={categoryEntries}
+        value={activeCat} onChange={setActiveCat} />
+      <span role="status" className="sr-only">{filtered.length} projects for {categories[activeCat]}</span>
         <div className="project-list" ref={list} key={activeCat}>
           {filtered.map((project, index) => (
             <article className="work-editorial-card" key={project.slug}>

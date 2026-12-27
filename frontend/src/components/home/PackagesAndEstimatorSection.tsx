@@ -109,9 +109,9 @@ export function PackagesAndEstimatorSection({
                 >
                   {active && (
                     <motion.span
-                      layoutId="pkg-active-tab-pill"
+                      layoutId="pkg-active-underline"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="pointer-events-none absolute inset-0 rounded-full bg-[var(--accent)]/15"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent)]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
