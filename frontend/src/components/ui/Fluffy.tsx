@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '@/components/Providers';
 
-type Placement = 'hero' | 'services' | 'studio' | 'about' | 'footer' | 'lost' | 'launcher' | 'chat';
+type Placement = 'page' | 'hero' | 'services' | 'studio' | 'about' | 'footer' | 'lost' | 'launcher' | 'chat';
 type Player = {
   clips: string[];
   action: string;
@@ -32,13 +32,14 @@ type PlayerWindow = Window & { Fluffy?: Player };
 type Props = {
   placement: Placement;
   cue?: string | number;
+  gesture?: string;
   busy?: boolean;
   reply?: string;
   className?: string;
 };
 
 const greetings: Record<Placement, string> = {
-  hero: 'Wave', services: 'Think', studio: 'Look', about: 'Wave', footer: 'Wave',
+  page: 'Wave', hero: 'Wave', services: 'Think', studio: 'Look', about: 'Wave', footer: 'Wave',
   lost: 'Think', launcher: 'EarWiggle', chat: 'Nod',
 };
 const serviceActions: Record<string, string> = {
@@ -49,7 +50,7 @@ function react(player: Player, action: string) {
   if (player.clips.includes(action)) player.play(action, '');
 }
 
-export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
+export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }: Props) {
   const { theme } = useTheme();
   const previousTheme = useRef(theme);
   const frame = useRef<PlayerFrame>(null);
@@ -95,6 +96,13 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
     };
   }, [placement, requested, main, chat]);
 
+  // A page trick can be requested before the model is ready or on a data-saving connection.
+  useEffect(() => {
+    if (!gesture || !cue) return;
+    setRequested(true);
+    setStill(value => !value);
+  }, [cue, gesture]);
+
   const mount = live && !failed && !reduced;
 
   useEffect(() => {
@@ -120,7 +128,8 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
       if (!win?.Fluffy) return;
       clearTimeout(timer);
       const player = win.Fluffy;
-      if (mode === 'pro' || chat) react(player, greetings[placement]);
+      if (gesture) react(player, gesture);
+      else if (mode === 'pro' || chat) react(player, greetings[placement]);
       if (think) react(player, 'Think');
       // Wait for the first rendered frame before removing the transparent V6 still.
       win.requestAnimationFrame(() => win?.requestAnimationFrame(() => setReady(true)));
@@ -146,7 +155,7 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
       win?.removeEventListener('fluffy:ready', reactWhenReady);
       win = null;
     };
-  }, [mount, mode, placement, think, chat]);
+  }, [mount, mode, placement, think, chat, gesture]);
 
   useEffect(() => {
     if (!ready) return;
@@ -185,11 +194,11 @@ export function Fluffy({ placement, cue, busy, reply, className = '' }: Props) {
     if (placement === 'chat' && reply) {
       player.talk(Math.min(5, Math.max(1.4, reply.length * 0.04)));
     } else if (cue !== lastCue.current) {
-      const action = typeof cue === 'string' ? (placement === 'studio' ? cue : serviceActions[cue]) : main ? 'Cheer' : greetings[placement];
+      const action = gesture || (typeof cue === 'string' ? (placement === 'studio' ? cue : serviceActions[cue]) : main ? 'Cheer' : greetings[placement]);
       if (action) react(player, action);
     }
     lastCue.current = cue;
-  }, [cue, busy, reply, ready, placement, main]);
+  }, [cue, busy, reply, ready, placement, main, gesture]);
 
   return (
     <span ref={host} data-fluffy={placement} data-ready={ready} className={'fluffy ' + className}

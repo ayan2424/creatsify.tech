@@ -1,3 +1,4 @@
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import { journalCover } from '@/lib/journalCover';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -19,14 +20,19 @@ export default async function BlogIndexPage() {
 
   return (
     <div className="studio-width studio-page">
-      <header className="max-w-2xl">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-          Studio notes
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
-          Lessons from designing, building and launching our products.
-        </p>
-      </header>
+      <div className="scene-header">
+        <div>
+          <header className="max-w-2xl">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
+              Studio notes
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
+              Lessons from designing, building and launching our products.
+            </p>
+          </header>
+        </div>
+        <PageFluffy scene="blog" />
+      </div>
 
       {posts.length === 0 ? (
         <div className="mt-12 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-10 text-center">
@@ -40,7 +46,7 @@ export default async function BlogIndexPage() {
         </div>
       ) : (
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
@@ -52,7 +58,7 @@ export default async function BlogIndexPage() {
                     <img
                       src={journalCover(post)}
                       alt={post.title}
-                      loading="lazy"
+                      loading={index < 2 ? "eager" : "lazy"}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>

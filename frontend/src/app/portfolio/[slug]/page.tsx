@@ -1,3 +1,4 @@
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import { resolveAvatarUrl } from '@/lib/utils';
 import { ProjectImage, isProjectArt } from '@/components/ui/ProjectImage';
 import React from 'react';
@@ -72,84 +73,89 @@ export default async function ProjectDetailPage({
           <span>Back to Portfolio</span>
         </Link>
 
-        <header className="mt-7 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent)]">
-              {project.subcategory || project.category_label}
-            </span>
-            {project.outcome_metric && (
-              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-emerald-500">
-                {project.outcome_metric}
-              </span>
-            )}
-            {project.is_software && project.price && (
-              <span className="rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 font-mono text-[var(--text)] tabular-nums">
-                Direct License {project.price}
-              </span>
-            )}
-          </div>
+        <div className="scene-header">
+          <div>
+            <header className="mt-7 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent)]">
+                  {project.subcategory || project.category_label}
+                </span>
+                {project.outcome_metric && (
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-emerald-500">
+                    {project.outcome_metric}
+                  </span>
+                )}
+                {project.is_software && project.price && (
+                  <span className="rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 font-mono text-[var(--text)] tabular-nums">
+                    Direct License {project.price}
+                  </span>
+                )}
+              </div>
 
-          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-            {project.title}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-            {project.summary}
-          </p>
+              <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
+                {project.title}
+              </h1>
+              <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+                {project.summary}
+              </p>
 
-          {project.tech_list.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {project.tech_list.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--text)]"
+              {project.tech_list.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tech_list.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--text)]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                {showLive && (
+                  <a
+                    href={project.live_url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-brand"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    <span>Open Live Demo</span>
+                  </a>
+                )}
+
+                {project.is_software && (
+                  <a
+                    href={
+                      project.gumroad_url ||
+                      `/contact?kind=software_presale&offering=${encodeURIComponent(project.title)}`
+                    }
+                    target={project.gumroad_url ? '_blank' : undefined}
+                    rel={project.gumroad_url ? 'noopener noreferrer' : undefined}
+                    className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 font-display text-sm font-bold text-[#041021] transition-transform hover:brightness-110 active:scale-95"
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                    <span>
+                      Buy White-Label License{project.price ? ` (${project.price})` : ''}
+                    </span>
+                  </a>
+                )}
+
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost"
                 >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          )}
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            {showLive && (
-              <a
-                href={project.live_url!}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-brand"
-              >
-                <ExternalLink className="h-4 w-4" />
-                <span>Open Live Demo</span>
-              </a>
-            )}
-
-            {project.is_software && (
-              <a
-                href={
-                  project.gumroad_url ||
-                  `/contact?kind=software_presale&offering=${encodeURIComponent(project.title)}`
-                }
-                target={project.gumroad_url ? '_blank' : undefined}
-                rel={project.gumroad_url ? 'noopener noreferrer' : undefined}
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 font-display text-sm font-bold text-[#041021] transition-transform hover:brightness-110 active:scale-95"
-              >
-                <ShoppingBag className="h-4 w-4" />
-                <span>
-                  Buy White-Label License{project.price ? ` (${project.price})` : ''}
-                </span>
-              </a>
-            )}
-
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost"
-            >
-              <MessageCircle className="h-4 w-4 text-emerald-500" />
-              <span>Chat on WhatsApp</span>
-            </a>
+                  <MessageCircle className="h-4 w-4 text-emerald-500" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            </header>
           </div>
-        </header>
+          <PageFluffy scene="project" />
+        </div>
 
         {/* Showcase Frame */}
         <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[#0b0e16]">

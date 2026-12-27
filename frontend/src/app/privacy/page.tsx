@@ -1,3 +1,4 @@
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import React from 'react';
 import type { Metadata } from 'next';
 
@@ -11,12 +12,17 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-[780px] px-5 py-14 sm:px-6 lg:py-20">
-      <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-        Privacy Policy &amp; Commercial Terms
-      </h1>
-      <p className="mt-3 text-sm text-[var(--muted)]">
-        Effective Date: {new Date().getFullYear()} · Creatsify Digital Agency
-      </p>
+      <div className="scene-header">
+        <div>
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+            Privacy Policy &amp; Commercial Terms
+          </h1>
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            Effective Date: {new Date().getFullYear()} · Creatsify Digital Agency
+          </p>
+        </div>
+        <PageFluffy scene="privacy" />
+      </div>
 
       <div className="mt-10 space-y-8 text-[15px] leading-[1.78] text-[var(--muted)]">
         <section>

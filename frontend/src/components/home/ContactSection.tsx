@@ -1,5 +1,6 @@
 'use client';
 
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import gsap from 'gsap';
@@ -195,8 +196,13 @@ export function ContactSection({
     <section ref={sectionRef} id="contact" className="om-contact-sec">
       <div className="wrap om-contact-wrap">
         <div className="om-contact-left">
-          <Heading className="om-sec-heading">Start a project</Heading>
-          <p className="om-sec-sub">Tell us what you need and when you want to launch.</p>
+          <div className={standalone ? 'scene-header small-scene' : 'scene-contents'}>
+            <div>
+              <Heading className="om-sec-heading">Start a project</Heading>
+              <p className="om-sec-sub">Tell us what you need and when you want to launch.</p>
+            </div>
+            {standalone && <PageFluffy scene="contact" />}
+          </div>
 
           <div className="om-whatsapp-card">
             <div className="om-wa-header">

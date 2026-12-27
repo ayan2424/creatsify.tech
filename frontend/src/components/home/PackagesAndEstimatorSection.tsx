@@ -1,5 +1,6 @@
 'use client';
 
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
@@ -82,8 +83,13 @@ export function PackagesAndEstimatorSection({
     <section id="packages" className="ag-packages-sec">
       <div className="wrap">
         <div className="om-sec-center">
-          <Heading className="om-sec-heading">Project pricing</Heading>
-          <p className="om-sec-sub">Pick a package or estimate the cost of combining services.</p>
+          <div className={standalone ? 'scene-header' : 'scene-contents'}>
+            <div>
+              <Heading className="om-sec-heading">Project pricing</Heading>
+              <p className="om-sec-sub">Pick a package or estimate the cost of combining services.</p>
+            </div>
+            {standalone && <PageFluffy scene="packages" />}
+          </div>
 
           <div
             className="om-filter-bar ag-pkg-tabs"

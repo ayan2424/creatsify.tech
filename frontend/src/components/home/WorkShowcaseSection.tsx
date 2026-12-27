@@ -1,5 +1,6 @@
 'use client';
 
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
@@ -70,11 +71,12 @@ export function WorkShowcaseSection({
   return (
     <section id="work" aria-labelledby="work-heading">
       <div>
-        <div className="section-head">
+        <div className={showViewAllButton ? 'section-head' : 'scene-header'}>
           <div>
             <Heading id="work-heading">{heading}</Heading>
             <p className="om-sec-sub">{subcopy}</p>
           </div>
+          {!showViewAllButton && <PageFluffy scene="portfolio" />}
           {showViewAllButton && <Link className="text-link" href={'/portfolio?cat=' + activeCat}>All projects <ArrowRight size={17} /></Link>}
         </div>
         <div role="group" className="work-filters" aria-label="Filter case studies by discipline">
@@ -89,11 +91,11 @@ export function WorkShowcaseSection({
         </select>
         <span role="status" className="sr-only">{filtered.length} projects for {categories[activeCat]}</span>
         <div className="project-list" ref={list} key={activeCat}>
-          {filtered.map(project => (
+          {filtered.map((project, index) => (
             <article className="work-editorial-card" key={project.slug}>
               <button className="project-shot" type="button" onClick={() => setPreview(project)} aria-label={'Preview ' + project.title}>
                 {project.image_resolved
-                  ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.title} loading="lazy" />
+                  ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.title} loading={!showViewAllButton && index === 0 ? 'eager' : 'lazy'} />
                   : <Monitor size={48} />}
                 <span><Maximize2 size={15} /> Preview</span>
               </button>

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { getBootstrap } from '@/lib/api';
-import { Fluffy } from '@/components/ui/Fluffy';
+import { PageFluffy } from '@/components/ui/PageFluffy';
 
 export const revalidate = 60;
 
@@ -46,7 +46,7 @@ export default async function AboutPage() {
           </div>
         </div>
         <figure className="text-center">
-          <Fluffy placement="about" className="mx-auto h-[210px] w-full sm:h-[315px]" />
+          <PageFluffy scene="about" />
           <figcaption className="mt-2 text-sm text-[var(--muted)]">Meet Fluffy, our studio mascot.</figcaption>
         </figure>
       </div>

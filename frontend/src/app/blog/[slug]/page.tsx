@@ -1,3 +1,4 @@
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import { journalCover } from '@/lib/journalCover';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -42,28 +43,33 @@ export default async function BlogDetailPage({
         <span>Back to Blog</span>
       </Link>
 
-      <header className="mt-7">
-        {post.category && (
-          <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
-            {post.category}
-          </span>
-        )}
-        <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-          {post.title}
-        </h1>
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
-          <span className="inline-flex items-center gap-1.5">
-            <User className="h-3.5 w-3.5" />
-            {post.author_name || 'Creatsify Engineering Team'}
-          </span>
-          {post.published_at && (
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5" />
-              {new Date(post.published_at).toLocaleDateString()}
-            </span>
-          )}
+      <div className="scene-header">
+        <div>
+          <header className="mt-7">
+            {post.category && (
+              <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+                {post.category}
+              </span>
+            )}
+            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+              {post.title}
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <User className="h-3.5 w-3.5" />
+                {post.author_name || 'Creatsify Engineering Team'}
+              </span>
+              {post.published_at && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5" />
+                  {new Date(post.published_at).toLocaleDateString()}
+                </span>
+              )}
+            </div>
+          </header>
         </div>
-      </header>
+        <PageFluffy scene="article" />
+      </div>
 
       {journalCover(post) && (
         <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--line)]">

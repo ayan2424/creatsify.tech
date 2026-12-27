@@ -1,5 +1,6 @@
 'use client';
 
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useState } from 'react';
 import { CheckCircle2, LifeBuoy, Loader2, Send, Terminal } from 'lucide-react';
 import type { ProjectItem, ServiceItem } from '@/types/creatsify';
@@ -108,14 +109,19 @@ export function SupportClient({
 
   return (
     <div className="studio-width studio-page">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-          Client support
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-          Open a ticket for a software purchase or an existing project.
-        </p>
-      </header>
+      <div className="scene-header">
+        <div>
+          <header className="max-w-3xl">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
+              Client support
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+              Open a ticket for a software purchase or an existing project.
+            </p>
+          </header>
+        </div>
+        <PageFluffy scene="support" />
+      </div>
 
       <div className="mt-12 grid gap-8 lg:grid-cols-12">
         <form

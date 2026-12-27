@@ -1,3 +1,4 @@
+import { PageFluffy } from '@/components/ui/PageFluffy';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -18,10 +19,15 @@ export default async function ServicesPage() {
 
   return (
     <div className="studio-width studio-page">
-      <header className="max-w-3xl">
-        <h1>Our services</h1>
-        <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">Choose a service to see deliverables and start a project.</p>
-      </header>
+      <div className="scene-header">
+        <div>
+          <header className="max-w-3xl">
+            <h1>Our services</h1>
+            <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">Choose a service to see deliverables and start a project.</p>
+          </header>
+        </div>
+        <PageFluffy scene="services" />
+      </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
         {services.map((svc, idx) => {

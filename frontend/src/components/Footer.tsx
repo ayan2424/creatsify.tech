@@ -134,14 +134,14 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
           </div>
         </nav>
 
+        <Link className="footer-wordmark" href="/" aria-label="Creatsify home">
+          <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" alt="Creatsify" />
+        </Link>
         <div className="om-ft-bottom-bar">
           <span>&copy; {year} Creatsify</span>
           <Link href="/privacy">Privacy &amp; terms</Link>
           <a className="om-ft-top-btn" href="#top">Back to top <ArrowUp size={15}/></a>
         </div>
-        <Link className="footer-wordmark" href="/" aria-label="Creatsify home">
-          <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" alt="Creatsify" />
-        </Link>
       </div>
     </footer>
   );

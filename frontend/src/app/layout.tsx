@@ -1,3 +1,4 @@
+import { PageMotion } from '@/components/ui/PageMotion';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './cinema.css';
@@ -81,6 +82,7 @@ export default async function RootLayout({
         <AmbientCursorHalo />
         <Providers>
           <ScrollProgress />
+          <PageMotion />
           <Header />
           <main id="top" className="relative">
             {children}
