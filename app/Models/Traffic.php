@@ -101,6 +101,7 @@ final class Traffic
         }
         $sources = db()->fetchAll("SELECT source, COUNT(*) sessions, SUM(converted) inquiries FROM traffic_sessions
             $where GROUP BY source ORDER BY sessions DESC",$params);
-        return compact('daysList','totals','recent','sources');
+        $devices = db()->fetchAll("SELECT device,COUNT(*) sessions FROM traffic_sessions $where GROUP BY device ORDER BY sessions DESC",$params);
+        return compact('daysList','totals','recent','sources','devices');
     }
 }

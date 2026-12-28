@@ -20,51 +20,12 @@ $this->layout('layouts/admin', ['page_title' => 'Support Desk Tickets', 'meta_ti
 </div>
 
 <!-- Ticket Metrics Ribbon -->
-<div class="metrics-grid">
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(239, 68, 68, 0.12); color: #ef4444;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Open / New</span>
-            <strong class="metric-value"><?= (int)($statusCounts['open'] ?? 0) ?></strong>
-            <span class="metric-sub">Awaiting first engineer triage</span>
-        </div>
-    </div>
-
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">In Progress</span>
-            <strong class="metric-value"><?= (int)($statusCounts['in_progress'] ?? 0) ?></strong>
-            <span class="metric-sub">Currently under active development</span>
-        </div>
-    </div>
-
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Waiting Client</span>
-            <strong class="metric-value"><?= (int)($statusCounts['waiting_client'] ?? 0) ?></strong>
-            <span class="metric-sub">Pending feedback or demo sign-off</span>
-        </div>
-    </div>
-
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Resolved / Closed</span>
-            <strong class="metric-value"><?= (int)($statusCounts['resolved'] ?? 0) + (int)($statusCounts['closed'] ?? 0) ?></strong>
-            <span class="metric-sub">Completed deliverables</span>
-        </div>
-    </div>
-</div>
+<?php $this->partial('partials/admin/metrics',['cards'=>[
+    ['ticket','New tickets',$statusCounts['open'] ?? 0,'Awaiting review','/admin/crm/tickets?status=open'],
+    ['tasks','In progress',$statusCounts['in_progress'] ?? 0,'Work underway','/admin/crm/tickets?status=in_progress'],
+    ['clock','Waiting on client',$statusCounts['waiting_client'] ?? 0,'Feedback needed','/admin/crm/tickets?status=waiting_client'],
+    ['done','Completed',($statusCounts['resolved'] ?? 0)+($statusCounts['closed'] ?? 0),'Resolved or closed'],
+]]); ?>
 
 <div class="card">
     <!-- Filter Tabs & Controls -->
@@ -73,6 +34,7 @@ $this->layout('layouts/admin', ['page_title' => 'Support Desk Tickets', 'meta_ti
             <?php
             $statuses = [
                 '' => ['label' => 'All Tickets', 'count' => $statusCounts['all'] ?? 0],
+                'unresolved' => ['label'=>'Unresolved','count'=>($statusCounts['open'] ?? 0)+($statusCounts['in_progress'] ?? 0)+($statusCounts['waiting_client'] ?? 0)],
                 'open' => ['label' => 'Open', 'count' => $statusCounts['open'] ?? 0],
                 'in_progress' => ['label' => 'In Progress', 'count' => $statusCounts['in_progress'] ?? 0],
                 'waiting_client' => ['label' => 'Waiting Client', 'count' => $statusCounts['waiting_client'] ?? 0],

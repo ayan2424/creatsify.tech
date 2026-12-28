@@ -10,10 +10,10 @@
     const small = matchMedia('(max-width:660px)');
     let key = 'sessions';
     let selected = rows.length - 1;
-    style.value = 'Line';
+    style.value = 'Area';
     try {
         const saved = localStorage.getItem('desk:chart');
-        if (['Line','Bars','Table'].includes(saved)) style.value = saved;
+        if (['Area','Line','Bars','Table'].includes(saved)) style.value = saved;
     } catch {}
 
     function render() {
@@ -58,7 +58,15 @@
             output.textContent = dates[i] + ' · ' + values[i];
             [...targets.children].forEach((button,j) => button.setAttribute('aria-pressed',i===j));
         }
-        let d = '';
+        let d = '', lastX = 0, firstX = 0, lastY = 0;
+        function finishCurve() {
+            if (!d) return;
+            if (style.value==='Area') {
+                draw('path',{d:d+' L'+lastX+' 250 L'+firstX+' 250 Z',fill:'var(--adm-accent)',opacity:0.14});
+            }
+            draw('path',{d,stroke:'var(--adm-accent)','stroke-width':2.5,fill:'none'});
+            d = '';
+        }
         nums.forEach((value,i) => {
             const x = step*(i+.5);
             const button = document.createElement('button');
@@ -76,18 +84,24 @@
                 label.textContent = dates[i];
                 button.append(label);
             }
-            if (!Number.isFinite(value)) return;
+            if (!Number.isFinite(value)) { finishCurve(); return; }
             const y = 250*(1-value/ceiling);
             button.style.setProperty('--value', y/2.5+'%');
             button.dataset.point = '';
             if (style.value === 'Bars') {
                 draw('rect',{x:x-step*.32,y,width:step*.64,height:250-y,rx:4,fill:'var(--adm-accent)'});
             } else {
-                d += (Number.isFinite(nums[i-1])?'L':'M')+x+' '+y+' ';
+                const mid = x - step/2;
+                if (!d) firstX=x;
+                d += !d ? 'M'+x+' '+y+' ' : style.value==='Area'
+                    ? 'C'+mid+' '+lastY+' '+mid+' '+y+' '+x+' '+y+' '
+                    : 'L'+x+' '+y+' ';
+                lastX = x;
+                lastY = y;
                 draw('circle',{cx:x,cy:y,r:3,fill:'var(--adm-accent)'});
             }
         });
-        if (d) draw('path',{d,stroke:'var(--adm-accent)','stroke-width':2.5,fill:'none'});
+        finishCurve();
         inspect(selected);
     }
     metrics.forEach(button=>button.onclick=()=>{key=button.dataset.metric;render()});
@@ -98,6 +112,25 @@
     small.addEventListener('change',render);
     render();
 
+    const expand = root.querySelector('[data-expand]');
+    const graph = root.querySelector('[data-graph]');
+    const modal = document.createElement('dialog');
+    modal.className = 'expanded-graph insights';
+    modal.setAttribute('aria-label','Daily activity');
+    graph.after(modal);
+    expand.hidden = false;
+    expand.onclick = () => {
+        if (modal.open) { modal.close(); return; }
+        modal.append(graph);
+        expand.textContent = 'Close view';
+        modal.showModal();
+        expand.focus();
+    };
+    modal.onclose = () => {
+        modal.before(graph);
+        expand.textContent = 'Full view';
+        expand.focus({preventScroll:true});
+    };
     const pulse = document.querySelector('[data-pulse]');
     let pending = false;
     async function refresh() {

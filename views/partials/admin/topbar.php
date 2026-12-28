@@ -125,7 +125,7 @@
             </div>
         </div>
 
-        <a class="desk-site" href="<?= url('/') ?>" target="_blank" rel="noopener">View site ↗</a>
+        <a class="desk-site" href="<?= url('/') ?>" target="_blank" rel="noopener">View site<svg class="desk-external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
 </header>
 

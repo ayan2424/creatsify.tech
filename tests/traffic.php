@@ -21,3 +21,5 @@ check(Traffic::report(14,'search','mobile')['totals']['sessions'] === 1,'Apply s
 check(Traffic::report(30,'social','tablet')['totals']['sessions'] === 0,'Empty cohort reports zero');
 check(Traffic::device('Android Tablet')==='tablet','Tablet detection');
 check(Traffic::report(7,'search','',true)===['recent'=>2],'Live count respects filters and omits trend queries');
+check(array_sum(array_column($report['devices'],'sessions'))===3,'Every session belongs to one device group');
+check(Traffic::report(7,'social','')['devices'][0]['device']==='desktop','Apply source selection to the device chart');

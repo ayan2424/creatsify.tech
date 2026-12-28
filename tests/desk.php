@@ -26,3 +26,13 @@ db()->query("INSERT INTO crm_notes VALUES(1,NULL,'Call','follow_up',0,?),(2,NULL
 $queue = DeskSearch::priorities('all',$pager);
 check($queue['todayCount']===1 && $queue['overdue']===1 && count($queue['items'])===2,'Exclude complete and future records');
 check(DeskSearch::priorities('late',$pager)['items'][0]['title']==='Call','Separate overdue work');
+db()->query("UPDATE inquiries SET archived_at=NOW() WHERE name='Section 0'");
+db()->query("CREATE TEMPORARY TABLE crm_tickets (id INT,created_at DATETIME)");
+db()->query("CREATE TEMPORARY TABLE chat_sessions (id INT,created_at DATETIME)");
+foreach (['crm_clients','agency_project_tasks','agency_projects'] as $table) {
+    db()->query("ALTER TABLE $table ADD COLUMN created_at DATETIME");
+}
+db()->query('UPDATE inquiries SET created_at=?',[date('Y-m-d H:i:s')]);
+$trends = DeskSearch::weeklyActivity();
+check(count($trends['inbox'])===7 && $trends['inbox'][6]===11,'Weekly dashboard trends exclude archived inquiries');
+check(array_sum($trends['ticket'])===0,'No invented activity for empty series');

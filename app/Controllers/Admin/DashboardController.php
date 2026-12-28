@@ -47,9 +47,10 @@ class DashboardController
         } catch (\Throwable $e) {}
 
         // 3. Active Chat Sessions
-        $activeChats = [];
+        $waitingChats = 0;
         try {
-            $activeChats = ChatSession::allActiveWithUnread();
+            ChatSession::ensure();
+            $waitingChats = (int)db()->fetchValue("SELECT COUNT(*) FROM chat_sessions WHERE status='handoff' AND owner_id IS NULL");
         } catch (\Throwable $e) {}
 
         // 4. Notifications
@@ -173,10 +174,11 @@ class DashboardController
         }
 
         return view('admin/dashboard/index', [
+            'trends' => \App\Models\DeskSearch::weeklyActivity(),
             'monthlyInquiries' => $monthlyInquiries,
             'stats' => $stats,
             'recentInquiries' => $recentInquiries,
-            'activeChats' => array_slice($activeChats, 0, 5),
+            'waitingChats' => $waitingChats,
             'unreadCount' => $unreadCount,
             'totalProjects' => $totalProjects,
             'readyMadeProducts' => $readyMadeProducts,

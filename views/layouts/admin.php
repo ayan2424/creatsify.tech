@@ -12,7 +12,7 @@ try {
     $topbarUnreadInquiries = (int)\App\Models\Inquiry::countByStatus('new');
     $topbarUnreadNotifs = (int)\App\Models\Notification::countUnread();
     $topbarTotalAlerts = $topbarUnreadInquiries + $topbarUnreadNotifs;
-    $topbarUnreadInquiriesList = db()->fetchAll("SELECT * FROM `inquiries` WHERE `status` = 'new' ORDER BY `id` DESC LIMIT 4");
+    $topbarUnreadInquiriesList = db()->fetchAll("SELECT * FROM `inquiries` WHERE archived_at IS NULL AND `status` = 'new' ORDER BY `id` DESC LIMIT 4");
     $topbarRecentNotifs = \App\Models\Notification::unread(4);
     if (empty($topbarRecentNotifs)) {
         $topbarRecentNotifs = \App\Models\Notification::all(4);

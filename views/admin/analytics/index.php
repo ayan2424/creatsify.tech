@@ -12,6 +12,7 @@ $series = ['sessions'=>'Sessions','views'=>'Page views','inquiries'=>'With inqui
 ?>
 <link rel="stylesheet" href="<?= asset_v('css/analytics.css') ?>">
 <div class="desk-dashboard insights">
+    <div class="desk-card desk-welcome">
     <header class="content-header">
         <div>
             <h1 class="page-title">Traffic and inquiries</h1>
@@ -32,41 +33,60 @@ $series = ['sessions'=>'Sessions','views'=>'Page views','inquiries'=>'With inqui
         <button class="btn btn-primary">Apply</button>
         <a href="<?= e(url('/admin/analytics')) ?>">Reset</a>
     </form>
-    <section class="desk-block" data-traffic>
-        <div class="report-metrics">
-            <?php foreach ($series as $key=>$label): ?>
-                <button type="button" data-metric="<?= e($key) ?>" aria-pressed="<?= $key==='sessions'?'true':'false' ?>">
-                    <span><?= e($label) ?></span>
-                    <strong><?= $key==='rate'?$rate($totals):number_format($totals[$key]) ?></strong>
-                </button>
-            <?php endforeach ?>
-        </div>
-        <header>
-            <h2>Daily activity</h2>
-            <output aria-live="polite"></output>
-            <select aria-label="Chart style" class="form-control" data-style>
-                <option>Line</option><option>Bars</option><option selected>Table</option>
-            </select>
-        </header>
-        <div data-plot hidden></div>
-        <div class="report-table">
-            <table>
-                <thead><tr><th scope="col">Date</th><?php foreach ($series as $label): ?><th scope="col"><?= e($label) ?></th><?php endforeach ?></tr></thead>
-                <tbody>
-                <?php foreach ($daysList as $row): ?>
-                    <tr>
-                        <th scope="row"><?= e(date('j M', strtotime($row['day']))) ?></th>
-                        <?php foreach ($series as $key=>$label): ?>
-                            <td data-value="<?= e($key) ?>"><?= $key==='rate'?$rate($row):(int)($row[$key] ?? 0) ?></td>
-                        <?php endforeach ?>
-                    </tr>
-                <?php endforeach ?>
-                </tbody>
-            </table>
-        </div>
-        <p>Sessions are grouped by start date. Conversion counts each session with a saved inquiry once. A dash means there were no sessions.</p>
-    </section>
+    </div>
+    <div data-traffic>
+        <?php $this->partial('partials/admin/metrics',['cards'=>[
+            ['sessions',$series['sessions'],$totals['sessions'],'',null,'sessions'],
+            ['views',$series['views'],$totals['views'],'',null,'views'],
+            ['inbox',$series['inquiries'],$totals['inquiries'],'',null,'inquiries'],
+            ['value',$series['rate'],$rate($totals),'',null,'rate'],
+        ]]); ?>
+        <section class="desk-block" data-graph>
+            <header>
+                <h2>Daily activity</h2>
+                <output aria-live="polite"></output>
+                <select aria-label="Chart style" class="form-control" data-style>
+                    <option>Area</option><option>Line</option><option>Bars</option><option selected>Table</option>
+                </select>
+                <button type="button" class="btn btn-secondary" data-expand hidden>Full view</button>
+            </header>
+            <div data-plot hidden></div>
+            <div class="report-table">
+                <table>
+                    <thead><tr><th scope="col">Date</th><?php foreach ($series as $label): ?><th scope="col"><?= e($label) ?></th><?php endforeach ?></tr></thead>
+                    <tbody>
+                    <?php foreach ($daysList as $row): ?>
+                        <tr>
+                            <th scope="row"><?= e(date('j M', strtotime($row['day']))) ?></th>
+                            <?php foreach ($series as $key=>$label): ?>
+                                <td data-value="<?= e($key) ?>"><?= $key==='rate'?$rate($row):(int)($row[$key] ?? 0) ?></td>
+                            <?php endforeach ?>
+                        </tr>
+                    <?php endforeach ?>
+                    </tbody>
+                </table>
+            </div>
+            <p>Sessions are grouped by start date. Conversion counts each session with a saved inquiry once. A dash means there were no sessions.</p>
+        </section>
+    </div>
+    <?php
+    $originCounts = $originLinks = $deviceCounts = $deviceLinks = [];
+    foreach ($sources as $source) {
+        $label = ucfirst($source['source']);
+        $originCounts[$label] = (int)$source['sessions'];
+        $originLinks[$label] = url('/admin/analytics?'.http_build_query(['source'=>$source['source']] + $filters));
+    }
+    foreach ($devices as $device) {
+        $label = ucfirst($device['device']);
+        $deviceCounts[$label] = (int)$device['sessions'];
+        $deviceLinks[$label] = url('/admin/analytics?'.http_build_query(['device'=>$device['device']] + $filters));
+    }
+    ?>
     <div class="desk-panels">
+        <?php $this->partial('partials/admin/distribution',['heading'=>'Traffic sources','mode'=>'Bars',
+            'unit'=>'sessions','segments'=>$originCounts,'links'=>$originLinks]); ?>
+        <?php $this->partial('partials/admin/distribution',['heading'=>'Devices','mode'=>'Ring',
+            'unit'=>'sessions','segments'=>$deviceCounts,'links'=>$deviceLinks]); ?>
         <section class="desk-block">
             <header><h2>Guided inquiries</h2></header>
             <p>Sessions that followed these steps in order</p>
@@ -79,7 +99,7 @@ $series = ['sessions'=>'Sessions','views'=>'Page views','inquiries'=>'With inqui
             <?php endforeach ?>
         </section>
         <section class="desk-block">
-            <header><h2>First visit source</h2></header>
+            <header><h2>Conversion by source</h2></header>
             <?php if (!$sources): ?><p>No recorded sessions for these filters.</p><?php endif ?>
             <?php foreach ($sources as $source): ?>
                 <a class="report-source" href="<?= e(url('/admin/analytics?'.http_build_query(['source'=>$source['source']] + $filters))) ?>">
@@ -91,4 +111,5 @@ $series = ['sessions'=>'Sessions','views'=>'Page views','inquiries'=>'With inqui
         </section>
     </div>
 </div>
+<script src="<?= asset_v('js/breakdown.js') ?>" defer></script>
 <script src="<?= asset_v('js/analytics.js') ?>" defer></script>

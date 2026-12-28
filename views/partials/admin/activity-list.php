@@ -1,7 +1,7 @@
 <section class="desk-block">
     <header>
         <h2><?= e($heading) ?></h2>
-        <a href="<?= url($path) ?>">View all ↗</a>
+        <a href="<?= url($path) ?>">View all<svg class="desk-external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </header>
     <?php if ($items): ?>
         <ul class="desk-list">

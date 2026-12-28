@@ -27,6 +27,30 @@ final class DeskSearch
         return $results;
     }
 
+    /** Daily creations, independent of the current backlog shown in each card. */
+    public static function weeklyActivity(): array
+    {
+        $days = [];
+        $today = new \DateTimeImmutable('today');
+        for ($offset=6;$offset>=0;$offset--) {
+            $days[$today->modify("-$offset days")->format('Y-m-d')] = 0;
+        }
+        $series = [];
+        foreach (['inbox'=>'inquiries','ticket'=>'crm_tickets','tasks'=>'agency_project_tasks','clients'=>'crm_clients',
+            'project'=>'agency_projects','discuss'=>'chat_sessions'] as $key=>$table) {
+            $filter = $key==='inbox' ? ' AND archived_at IS NULL' : '';
+            try {
+                $rows = db()->fetchAll("SELECT DATE(created_at) day,COUNT(*) hits FROM $table
+                    WHERE created_at>=? AND created_at<? $filter GROUP BY DATE(created_at)",
+                    [array_key_first($days),$today->modify('+1 day')->format('Y-m-d')]);
+                $series[$key] = array_values(array_replace($days,array_column($rows,'hits','day')));
+            } catch (\PDOException) {
+                error_log("Weekly totals unavailable for $key");
+            }
+        }
+        return $series;
+    }
+
     public static function priorities(string $when, DeskPage $page): array
     {
         $sql = "FROM (

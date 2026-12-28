@@ -12,7 +12,9 @@ class CrmTicket
         $params = [];
         $where = [];
 
-        if (!empty($status) && $status !== 'all') {
+        if ($status==='unresolved') {
+            $where[] = "t.status IN ('open','in_progress','waiting_client')";
+        } elseif (!empty($status) && $status !== 'all') {
             $where[] = "t.`status` = :status";
             $params['status'] = $status;
         }

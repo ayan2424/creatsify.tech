@@ -18,48 +18,12 @@ $statusLabels = [
     </a>
 </div>
 
-<div class="metrics-grid">
-    <div class="metric-card">
-        <div class="metric-icon" style="background: color-mix(in srgb,var(--accent) 12%,transparent); color: var(--adm-accent);">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Active delivery</span>
-            <strong class="metric-value"><?= (int)$metrics['counts']['active'] ?></strong>
-            <span class="metric-sub">Projects being delivered</span>
-        </div>
-    </div>
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">In planning</span>
-            <strong class="metric-value"><?= (int)$metrics['counts']['planning'] ?></strong>
-            <span class="metric-sub">Ready to scope and assign</span>
-        </div>
-    </div>
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Open tasks</span>
-            <strong class="metric-value"><?= (int)$metrics['open_tasks'] ?></strong>
-            <span class="metric-sub"><?= (int)$metrics['overdue_tasks'] ?> past due</span>
-        </div>
-    </div>
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Delivered</span>
-            <strong class="metric-value"><?= (int)$metrics['counts']['delivered'] ?></strong>
-            <span class="metric-sub">Completed agency engagements</span>
-        </div>
-    </div>
-</div>
+<?php $this->partial('partials/admin/metrics',['cards'=>[
+    ['project','In delivery',$metrics['counts']['active'],'Active projects','/admin/agency-projects?status=active'],
+    ['clock','Planning',$metrics['counts']['planning'],'Scope and staffing','/admin/agency-projects?status=planning'],
+    ['tasks','Open tasks',$metrics['open_tasks'],$metrics['overdue_tasks'].' overdue'],
+    ['done','Delivered',$metrics['counts']['delivered'],'Completed projects','/admin/agency-projects?status=delivered'],
+]]); ?>
 
 <div class="card">
     <div class="crm-filter-bar">

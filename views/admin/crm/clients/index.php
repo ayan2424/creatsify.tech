@@ -20,51 +20,12 @@ $this->layout('layouts/admin', ['page_title' => 'Clients & Pipeline', 'meta_titl
 </div>
 
 <!-- CRM Pipeline Metrics -->
-<div class="metrics-grid">
-    <div class="metric-card">
-        <div class="metric-icon" style="background: color-mix(in srgb,var(--accent) 12%,transparent); color: var(--adm-accent);">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Pipeline Value</span>
-            <strong class="metric-value">$<?= number_format($totalPipelineValue, 2) ?></strong>
-            <span class="metric-sub">Commercial contract pipeline</span>
-        </div>
-    </div>
-
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Active & Retained</span>
-            <strong class="metric-value"><?= (int)($stageCounts['active_client'] ?? 0) + (int)($stageCounts['retained'] ?? 0) ?></strong>
-            <span class="metric-sub"><?= (int)($stageCounts['retained'] ?? 0) ?> on monthly retainers</span>
-        </div>
-    </div>
-
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Discovery & Proposals</span>
-            <strong class="metric-value"><?= (int)($stageCounts['discovery'] ?? 0) + (int)($stageCounts['proposal_sent'] ?? 0) ?></strong>
-            <span class="metric-sub">Active deals in negotiation</span>
-        </div>
-    </div>
-
-    <div class="metric-card">
-        <div class="metric-icon" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-        </div>
-        <div class="metric-info">
-            <span class="metric-label">Total Leads</span>
-            <strong class="metric-value"><?= (int)($stageCounts['all'] ?? 0) ?></strong>
-            <span class="metric-sub">Across all pipeline stages</span>
-        </div>
-    </div>
-</div>
+<?php $this->partial('partials/admin/metrics',['cards'=>[
+    ['value','Pipeline value','$'.number_format($totalPipelineValue,2),'Total deal value'],
+    ['clients','Active clients',($stageCounts['active_client'] ?? 0)+($stageCounts['retained'] ?? 0),($stageCounts['retained'] ?? 0).' on retainer'],
+    ['discuss','In negotiation',($stageCounts['discovery'] ?? 0)+($stageCounts['proposal_sent'] ?? 0),'Discovery or proposal'],
+    ['inbox','CRM contacts',$stageCounts['all'] ?? 0,'All stages','/admin/crm/clients'],
+]]); ?>
 
 <div class="card">
     <!-- Filter Tabs & Search Bar -->
