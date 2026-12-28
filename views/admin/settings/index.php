@@ -17,6 +17,7 @@ $code = $settings['custom_code'] ?? [];
             <h1 class="card-title">Settings</h1>
             <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Configure themes, API gateways, SMTP servers, brand identities, and custom code.</p>
         </div>
+        <a class="btn btn-secondary" href="/admin/integrations">Integrations</a>
     </div>
 
     <!-- Tab Navigation -->

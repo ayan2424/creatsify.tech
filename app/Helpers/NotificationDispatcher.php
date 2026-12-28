@@ -41,6 +41,8 @@ class NotificationDispatcher
             '/admin/inquiries'
         );
 
+        if (StaffAlerts::schedule('inquiry',(int)($inquiry['id'] ?? 0))) return;
+
         // 2. WhatsApp Alert to Admin
         $adminWaPhone = (string)setting('wa_admin_notification_phone', '');
         if (!empty($adminWaPhone)) {
@@ -62,8 +64,7 @@ class NotificationDispatcher
         }
 
         // 4. Email Alert to Admin
-        $defaultHost = $_SERVER['HTTP_HOST'] ?? 'example.com';
-        $adminEmail = (string)setting('site_email', 'admin@' . $defaultHost);
+        $adminEmail = (string)setting('site_email', '');
         $siteName = (string)setting('site_name', 'Creatsify Studio');
         if (!empty($adminEmail)) {
             $html = "<p>A new prospective client submitted a project inquiry on <strong>" . e($siteName) . "</strong>.</p>"
@@ -88,15 +89,16 @@ class NotificationDispatcher
     public function dispatchChatHandoff(array $session, string $latestMessage): void
     {
         $name = $session['visitor_name'] ?? 'Visitor';
-        $ip = $session['ip_address'] ?? 'Unknown';
 
         // In-App Notification
         $this->recordInApp(
             'chat_handoff',
             "[URGENT] Human Support Requested in Live Chat",
-            "{$name} ({$ip}) is requesting a human agent: \"{$latestMessage}\"",
+            "{$name} is requesting a human agent: \"{$latestMessage}\"",
             '/admin/chat'
         );
+
+        if (StaffAlerts::schedule('handoff',(int)$session['id'])) return;
 
         // WhatsApp Alert to Admin
         $adminWaPhone = (string)setting('wa_admin_notification_phone', '');
@@ -148,8 +150,8 @@ class NotificationDispatcher
 
         // 2. WhatsApp Alert to Admin
         $adminWaPhone = (string)setting('wa_admin_notification_phone', '');
-        if (!empty($adminWaPhone)) {
-            $waText = "🛠️ *New Creatsify Customer Support Ticket!*\n\n"
+        if (!empty($adminWaPhone) && !StaffAlerts::schedule('ticket',(int)($ticket['id'] ?? 0))) {
+            $waText = "*New Creatsify Customer Support Ticket!*\n\n"
                     . "• *Ticket:* #{$ticketNumber}\n"
                     . "• *Request:* {$supportType}\n"
                     . "• *Product / service:* {$offeringName}\n"

@@ -56,7 +56,7 @@ final class SmsHelper
         };
         SmsMessage::outbound($phone,$text,$state,$id);
         $ok = !in_array($state,['failed','undelivered','canceled','unknown'],true);
-        return ['success'=>$ok,'sid'=>$id,'status'=>$state,'error'=>$state==='unknown'
+        return ['success'=>$ok,'http_code'=>$code,'sid'=>$id,'status'=>$state,'error'=>$state==='unknown'
             ? 'Delivery uncertain. Check your provider before retrying.' : 'Gateway declined the message.'];
     }
 }

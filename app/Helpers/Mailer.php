@@ -33,6 +33,7 @@ class Mailer
      */
     public function send(string $toEmail, string $subject, string $htmlBody, string $textBody = ''): bool
     {
+        if (!filter_var($toEmail,FILTER_VALIDATE_EMAIL) || !filter_var($this->fromEmail,FILTER_VALIDATE_EMAIL)) return false;
         // Wrap body in modern dark/light luxury email frame
         $fullHtml = $this->buildTemplate($subject, $htmlBody);
 
@@ -44,8 +45,8 @@ class Mailer
         try {
             return $this->sendSmtp($toEmail, $subject, $fullHtml, $textBody ?: strip_tags($htmlBody));
         } catch (\Throwable $e) {
-            @error_log("SMTP Error: " . $e->getMessage() . " - Falling back to native mail()");
-            return $this->sendNativeMail($toEmail, $subject, $fullHtml);
+            error_log('SMTP submission not confirmed');
+            return false;
         }
     }
 
@@ -71,11 +72,12 @@ class Mailer
             throw new \RuntimeException("Could not connect to SMTP host {$this->host}:{$this->port} ({$errstr})");
         }
 
-        $this->readSmtp($socket);
+        stream_set_timeout($socket,$timeout);
+        $this->readSmtp($socket,[220]);
         $this->writeSmtp($socket, "EHLO " . gethostname());
 
         if ($this->encryption === 'tls') {
-            $this->writeSmtp($socket, "STARTTLS");
+            $this->writeSmtp($socket, "STARTTLS",[220]);
             if (!stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) {
                 throw new \RuntimeException("Could not start TLS encryption.");
             }
@@ -83,14 +85,14 @@ class Mailer
         }
 
         if (!empty($this->username)) {
-            $this->writeSmtp($socket, "AUTH LOGIN");
-            $this->writeSmtp($socket, base64_encode($this->username));
-            $this->writeSmtp($socket, base64_encode($this->password));
+            $this->writeSmtp($socket, "AUTH LOGIN",[334]);
+            $this->writeSmtp($socket, base64_encode($this->username),[334]);
+            $this->writeSmtp($socket, base64_encode($this->password),[235]);
         }
 
         $this->writeSmtp($socket, "MAIL FROM: <{$this->fromEmail}>");
-        $this->writeSmtp($socket, "RCPT TO: <{$to}>");
-        $this->writeSmtp($socket, "DATA");
+        $this->writeSmtp($socket, "RCPT TO: <{$to}>",[250,251]);
+        $this->writeSmtp($socket, "DATA",[354]);
 
         $boundary = "==Multipart_Boundary_x" . md5((string)time()) . "x";
 
@@ -113,19 +115,19 @@ class Mailer
         $content .= "--{$boundary}--\r\n";
 
         $this->writeSmtp($socket, $headers . $content . "\r\n.");
-        $this->writeSmtp($socket, "QUIT");
+        @fwrite($socket, "QUIT\r\n");
         fclose($socket);
 
         return true;
     }
 
-    private function writeSmtp($socket, string $command): string
+    private function writeSmtp($socket, string $command, array $expected=[250]): string
     {
         fwrite($socket, $command . "\r\n");
-        return $this->readSmtp($socket);
+        return $this->readSmtp($socket,$expected);
     }
 
-    private function readSmtp($socket): string
+    private function readSmtp($socket, array $expected): string
     {
         $response = "";
         while ($str = fgets($socket, 515)) {
@@ -133,6 +135,9 @@ class Mailer
             if (substr($str, 3, 1) === " ") {
                 break;
             }
+        }
+        if (!isset($str) || !$str || !in_array((int)substr($str,0,3),$expected,true)) {
+            throw new \RuntimeException('Unexpected SMTP response');
         }
         return $response;
     }

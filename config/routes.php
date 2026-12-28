@@ -201,6 +201,9 @@ $router->group(['prefix' => '/admin', 'middleware' => ['auth', 'csrf', 'demo']],
     });
 
     $r->group(['middleware' => ['role:super_admin']], function (Router $r) {
+    $r->get('/integrations', [\App\Controllers\Admin\IntegrationsController::class, 'index']);
+    $r->post('/integrations/{id}/resume', [\App\Controllers\Admin\IntegrationsController::class, 'resume']);
+
     // Platform Settings, Theme Customizer & Custom Code
     $r->get('/settings', [\App\Controllers\Admin\SettingsController::class, 'index']);
     $r->post('/settings', [\App\Controllers\Admin\SettingsController::class, 'update']);
