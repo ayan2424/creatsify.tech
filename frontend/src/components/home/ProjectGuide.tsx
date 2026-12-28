@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock, useHomeLink } from './LayoutContext';
+
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, RotateCcw } from 'lucide-react';
 import { Fluffy } from '@/components/ui/Fluffy';
@@ -17,6 +19,8 @@ const questions = ['What would you like to do?', 'What’s your main priority?',
 const steps = ['Project', 'Priority', 'Timeline', 'Review'];
 
 export function ProjectGuide({ onApply }: { onApply: (service: string, message: string) => void }) {
+  const copy = useHomeBlock('plan');
+  const href = useHomeLink();
   const [answers, setAnswers] = useState<string[]>([]);
   const [reaction, setReaction] = useState('Wave');
   const question = useRef<HTMLHeadingElement>(null);
@@ -40,8 +44,8 @@ export function ProjectGuide({ onApply }: { onApply: (service: string, message: 
       <div className="wrap guide-layout">
         <div className="guide-intro">
           <div>
-            <h2 className="om-sec-heading" id="guide-title">Plan with Fluffy</h2>
-            <p className="om-sec-sub">Answer three questions to draft your project brief.</p>
+            <h2 className="om-sec-heading" id="guide-title">{copy?.title || 'Plan with Fluffy'}</h2>
+            <p className="om-sec-sub">{copy?.subtitle || 'Answer three questions to draft your project brief.'}</p>
           </div>
           <Fluffy placement="studio" cue={reaction} />
         </div>
@@ -69,7 +73,7 @@ export function ProjectGuide({ onApply }: { onApply: (service: string, message: 
           <div className="guide-nav">
             {step > 0 && <button type="button" onClick={() => move(answers.slice(0,-1), 'Look')}><ArrowLeft size={16} /> Back</button>}
             {step > 1 && <button type="button" onClick={() => move([], 'Wave')}><RotateCcw size={15} /> Start over</button>}
-            {step === 0 && <a href="#contact">Write my own brief <ArrowRight size={16} /></a>}
+            {step === 0 && <a href={href('contact', '/contact')}>Write my own brief <ArrowRight size={16} /></a>}
           </div>
         </div>
       </div>

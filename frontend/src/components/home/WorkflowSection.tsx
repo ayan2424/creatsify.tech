@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock } from './LayoutContext';
+
 import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -16,6 +18,7 @@ const STEPS = [
 ];
 
 export function WorkflowSection() {
+  const copy = useHomeBlock('workflow');
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -51,8 +54,8 @@ export function WorkflowSection() {
     <section ref={sectionRef} id="how" className="om-how-sec">
       <div className="wrap">
         <div className="om-sec-center">
-          <h2 className="om-sec-heading">How we work</h2>
-          <p className="om-sec-sub">Work directly with one team from the first meeting to handover.</p>
+          <h2 className="om-sec-heading">{copy?.title || 'How we work'}</h2>
+          <p className="om-sec-sub">{copy?.subtitle || 'Work directly with one team from the first meeting to handover.'}</p>
         </div>
 
         <div className="ag-workflow-4grid">

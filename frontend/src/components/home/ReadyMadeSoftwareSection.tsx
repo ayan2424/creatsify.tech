@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock } from './LayoutContext';
+
 import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useRef } from 'react';
 import Link from 'next/link';
@@ -25,6 +27,7 @@ export function ReadyMadeSoftwareSection({
   showBrowseAll = true,
   limit = 6,
 }: ReadyMadeSoftwareProps) {
+  const copy = useHomeBlock('products');
   const sectionRef = useRef<HTMLElement>(null);
   const visible = limit ? products.slice(0, limit) : products;
 
@@ -65,8 +68,8 @@ export function ReadyMadeSoftwareSection({
     <section ref={sectionRef} id="products" className="om-dark-showcase">
       <div className="wrap">
         {showBrowseAll && <div className="om-showcase-header">
-          <h2 className="om-sec-heading light">Ready-made software</h2>
-          <p className="om-sec-sub light">Buy source code on Gumroad or ask us to customize it.</p>
+          <h2 className="om-sec-heading light">{copy?.title || 'Ready-made software'}</h2>
+          <p className="om-sec-sub light">{copy?.subtitle || 'Buy source code on Gumroad or ask us to customize it.'}</p>
         </div>}
 
         <div className="om-prod-grid">

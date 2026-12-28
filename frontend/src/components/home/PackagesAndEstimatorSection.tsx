@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock } from './LayoutContext';
+
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -40,6 +42,7 @@ export function PackagesAndEstimatorSection({
   showEstimator = true,
   showCompareButton = true,
 }: PackagesAndEstimatorProps) {
+  const copy = useHomeBlock('packages');
   const [activeTrack, setActiveTrack] = useState<string>('dev');
   const [selectedIds, setSelectedIds] = useState<string[]>(
     BUNDLE_OPTIONS.filter((o) => o.defaultChecked).map((o) => o.id)
@@ -85,8 +88,8 @@ export function PackagesAndEstimatorSection({
         <div className="om-sec-center">
           <div className={standalone ? 'scene-header' : 'scene-contents'}>
             <div>
-              <Heading className="om-sec-heading">Project pricing</Heading>
-              <p className="om-sec-sub">Pick a package or estimate the cost of combining services.</p>
+              <Heading className="om-sec-heading">{copy?.title || 'Project pricing'}</Heading>
+              <p className="om-sec-sub">{copy?.subtitle || 'Pick a package or estimate the cost of combining services.'}</p>
             </div>
             {standalone && <PageFluffy scene="packages" />}
           </div>

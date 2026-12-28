@@ -74,7 +74,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   // Keep wheel and touch input on the browser compositor even while a
   // character is decoding. The effects observe native scroll positions.
   useEffect(() => {
-    if (!pathname) return;
+    if (!pathname || window.parent !== window) return;
     fetch('/api/v1/analytics/hit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

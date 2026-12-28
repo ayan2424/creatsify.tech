@@ -83,9 +83,7 @@ $router->group(['prefix' => '/admin', 'middleware' => ['auth', 'csrf', 'demo']],
     $r->group(['middleware' => ['role:super_admin,admin,editor']], function (Router $r) {
     // Homepage Section Builder (Cheezify Architecture)
     $r->get('/sections', [\App\Controllers\Admin\SectionsController::class, 'index']);
-    $r->get('/sections/{key}/edit', [\App\Controllers\Admin\SectionsController::class, 'edit']);
-    $r->post('/sections/{key}', [\App\Controllers\Admin\SectionsController::class, 'update']);
-    $r->post('/sections/{key}/toggle', [\App\Controllers\Admin\SectionsController::class, 'toggle']);
+    $r->post('/sections', [\App\Controllers\Admin\SectionsController::class, 'save']);
 
     // Agency Products & Systems (Cheetah, RestroMaster, etc.)
     $r->get('/projects', [\App\Controllers\Admin\ProjectsController::class, 'index']);

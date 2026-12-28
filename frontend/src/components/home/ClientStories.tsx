@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock } from './LayoutContext';
+
 import { useState } from 'react';
 import { resolveAvatarUrl } from '@/lib/utils';
 import Link from 'next/link';
@@ -7,6 +9,7 @@ import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import type { ReviewItem, ReviewStats } from '@/types/creatsify';
 
 export function ClientStories({ reviews, stats }: { reviews: ReviewItem[]; stats: ReviewStats }) {
+  const copy = useHomeBlock('reviews');
   const [index, setIndex] = useState(0);
   if (!reviews.length) return null;
   const review = reviews[index] || reviews[0];
@@ -15,7 +18,7 @@ export function ClientStories({ reviews, stats }: { reviews: ReviewItem[]; stats
     <section id="reviews" aria-labelledby="client-heading">
       <div className="wrap client-stories">
         <div>
-          <h2 id="client-heading" className="om-sec-heading">Client reviews</h2>
+          <h2 id="client-heading" className="om-sec-heading">{copy?.title || 'Client reviews'}</h2>
           <Link href="/reviews" className="text-link"><Star size={17} fill="currentColor" /> {stats.avg_rating}/5 from {stats.total} reviews <ArrowRight size={17} /></Link>
         </div>
         <div>

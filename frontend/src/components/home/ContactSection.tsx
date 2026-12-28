@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock } from './LayoutContext';
+
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -46,6 +48,7 @@ export function ContactSection({
   preselectedOffering = '',
   preselectedMessage = '',
 }: ContactSectionProps) {
+  const copy = useHomeBlock('contact');
   const sectionRef = useRef<HTMLElement>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -198,8 +201,8 @@ export function ContactSection({
         <div className="om-contact-left">
           <div className={standalone ? 'scene-header small-scene' : 'scene-contents'}>
             <div>
-              <Heading className="om-sec-heading">Start a project</Heading>
-              <p className="om-sec-sub">Tell us what you need and when you want to launch.</p>
+              <Heading className="om-sec-heading">{copy?.title || 'Start a project'}</Heading>
+              <p className="om-sec-sub">{copy?.subtitle || 'Tell us what you need and when you want to launch.'}</p>
             </div>
             {standalone && <PageFluffy scene="contact" />}
           </div>

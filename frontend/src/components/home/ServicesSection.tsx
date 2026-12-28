@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock } from './LayoutContext';
+
 import React, { useRef } from 'react';
 import { Fluffy } from '@/components/ui/Fluffy';
 import Link from 'next/link';
@@ -86,6 +88,7 @@ export function ServicesSection({
   services?: ServiceItem[];
   onSelectOffering?: (offering: string) => void;
 }) {
+  const copy = useHomeBlock('services');
   const sectionRef = useRef<HTMLElement>(null);
   const active = STUDIO_PILLARS.find((p) => p.id === activeId) || STUDIO_PILLARS[0];
 
@@ -128,10 +131,10 @@ export function ServicesSection({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-              Our services
+              {copy?.title || 'Our services'}
             </h2>
             <p className="mt-2 text-[15px] text-[var(--muted)]">
-              Select a service to see what we deliver.
+              {copy?.subtitle || 'Select a service to see what we deliver.'}
             </p>
           </div>
           <Link

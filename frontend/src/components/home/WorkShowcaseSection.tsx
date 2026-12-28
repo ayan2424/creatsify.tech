@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock } from './LayoutContext';
+
 import { ServiceFilter } from '@/components/ui/ServiceFilter';
 
 import { PageFluffy } from '@/components/ui/PageFluffy';
@@ -16,6 +18,8 @@ interface WorkShowcaseSectionProps {
   projects: ProjectItem[];
   categories: Record<string, string>;
   initialCategory?: string;
+  category?: string;
+  onCategory?: (category: string) => void;
   showViewAllButton?: boolean;
   heading?: string;
   subcopy?: string;
@@ -25,26 +29,40 @@ export function WorkShowcaseSection({
   projects,
   categories,
   initialCategory = 'web-dev',
+  category,
+  onCategory,
   showViewAllButton = true,
   heading = 'Selected work',
   subcopy = 'Explore our work by service.',
 }: WorkShowcaseSectionProps) {
+  const copy = useHomeBlock('work');
   const Heading = showViewAllButton ? 'h2' : 'h1';
   const categoryEntries = Object.entries(categories);
   const firstKey = categoryEntries[0]?.[0] || 'web-dev';
-  const [activeCat, setActiveCat] = useState<string>(
+  const [localCategory, setLocalCategory] = useState<string>(
     categories[initialCategory] ? initialCategory : firstKey
   );
+  const activeCat = category && categories[category] ? category : localCategory;
   const [preview, setPreview] = useState<ProjectItem | null>(null);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const shots = list.current!.querySelectorAll<HTMLElement>('.project-shot');
+    const visible = new Set<HTMLElement>();
+    const nearby = new IntersectionObserver(entries => {
+      entries.forEach(({target, isIntersecting}) => {
+        const shot = target as HTMLElement;
+        if (isIntersecting) visible.add(shot);
+        else visible.delete(shot);
+      });
+      queue();
+    }, {rootMargin: '15% 0px'});
+    shots.forEach(shot => nearby.observe(shot));
     let frame = 0;
     const update = () => {
       frame = 0;
       const height = window.innerHeight;
-      shots.forEach(shot => {
+      visible.forEach(shot => {
         const rect = shot.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > height) return;
         const progress = Math.sin(Math.PI * .5 * (height - 2 * rect.top - rect.height) / (height + rect.height));
@@ -52,7 +70,11 @@ export function WorkShowcaseSection({
       });
     };
     const queue = () => {
-      if (!frame && !motion.matches) frame = requestAnimationFrame(update);
+      if (motion.matches) {
+        visible.forEach(shot => shot.style.removeProperty('--position'));
+        return;
+      }
+      if (!frame && visible.size) frame = requestAnimationFrame(update);
     };
     const observer = new ResizeObserver(queue);
     observer.observe(list.current!);
@@ -62,6 +84,7 @@ export function WorkShowcaseSection({
     queue();
     return () => {
       cancelAnimationFrame(frame);
+      nearby.disconnect();
       observer.disconnect();
       window.removeEventListener('scroll',queue);
       window.removeEventListener('resize',queue);
@@ -75,14 +98,14 @@ export function WorkShowcaseSection({
       <div>
         <div className={showViewAllButton ? 'section-head' : 'scene-header'}>
           <div>
-            <Heading id="work-heading">{heading}</Heading>
-            <p className="om-sec-sub">{subcopy}</p>
+            <Heading id="work-heading">{copy?.title || heading}</Heading>
+            <p className="om-sec-sub">{copy?.subtitle || subcopy}</p>
           </div>
           {!showViewAllButton && <PageFluffy scene="portfolio" />}
           {showViewAllButton && <Link className="text-link" href={'/portfolio?cat=' + activeCat}>All projects <ArrowRight size={17} /></Link>}
         </div>
         <ServiceFilter scope="work" label="Choose a service" options={categoryEntries}
-        value={activeCat} onChange={setActiveCat} />
+        value={activeCat} onChange={onCategory ?? setLocalCategory} />
       <span role="status" className="sr-only">{filtered.length} projects for {categories[activeCat]}</span>
         <div className="project-list" ref={list} key={activeCat}>
           {filtered.map((project, index) => (

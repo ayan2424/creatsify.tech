@@ -1,5 +1,7 @@
 'use client';
 
+import { useHomeBlock, useHomeLink } from './LayoutContext';
+
 import { HeroRibbon } from './HeroRibbon';
 import { useState } from 'react';
 import { ArrowDown, ArrowUpRight, Rotate3D, Star } from 'lucide-react';
@@ -11,6 +13,8 @@ export function HeroSection({ avgRating, totalReviews, onService }: {
   totalReviews: number;
   onService: (service: string) => void;
 }) {
+  const copy = useHomeBlock('hero');
+  const href = useHomeLink();
   const [greeting, setGreeting] = useState(0);
   const greet = () => setGreeting(n => n + 1);
 
@@ -20,30 +24,31 @@ export function HeroSection({ avgRating, totalReviews, onService }: {
       <div className="studio-width hero-grid">
         <div className="hero-copy">
           <h1 id="agency-title">
+            {copy?.title ? <span>{copy.title}</span> : <>
             <span className="title-line">Websites &amp; apps</span>{' '}
             <span className="title-line">that turn clicks</span>{' '}
             <span className="title-line">into customers.</span>
+            </>}
           </h1>
           <p>
-            We’re Creatsify. We build online stores and mobile apps, design brands
-            and bring you leads with SEO and paid ads.
+            {copy?.subtitle || 'We’re Creatsify. We build online stores and mobile apps, design brands and bring you leads with SEO and paid ads.'}
           </p>
           <div className="hero-actions">
             <Magnetic>
-              <a className="hero-primary" href="#services" onMouseEnter={greet} onFocus={greet}>
+              <a className="hero-primary" href={href('services', '/services')} onMouseEnter={greet} onFocus={greet}>
                 Explore services <ArrowDown size={18} />
               </a>
             </Magnetic>
             <Magnetic strength={0.15}>
-              <a href="#work">See our work <ArrowUpRight size={17} /></a>
+              <a href={href('work', '/portfolio')}>See our work <ArrowUpRight size={17} /></a>
             </Magnetic>
           </div>
           <div className="hero-details">
-            {totalReviews > 0 && <a className="hero-rating" href="#reviews">
+            {totalReviews > 0 && <a className="hero-rating" href={href('reviews', '/reviews')}>
               <span aria-hidden>{Array.from({length:5}, (_, n) => <Star key={n} size={15} fill="currentColor" />)}</span>
               <strong>{avgRating}/5</strong> from {totalReviews} client reviews
             </a>}
-            <a className="guide-link" href="#plan">Plan with Fluffy <ArrowUpRight size={15} /></a>
+            <a className="guide-link" href={href('plan', '/contact')}>Plan with Fluffy <ArrowUpRight size={15} /></a>
           </div>
         </div>
         <div className="fluffy-stage">
@@ -60,7 +65,7 @@ export function HeroSection({ avgRating, totalReviews, onService }: {
             </g>
           </svg>
           <Fluffy placement="hero" cue={greeting} />
-          <a href="#services" className="paw-link paw-web" onClick={() => onService('web')}
+          <a href={href('services', '/services')} className="paw-link paw-web" onClick={() => onService('web')}
             aria-label="Explore websites and SaaS">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="3" />
@@ -68,7 +73,7 @@ export function HeroSection({ avgRating, totalReviews, onService }: {
             </svg>
             Web &amp; SaaS
           </a>
-          <a href="#services" className="paw-link paw-mobile" onClick={() => onService('mobile')}
+          <a href={href('services', '/services')} className="paw-link paw-mobile" onClick={() => onService('mobile')}
             aria-label="Explore mobile apps">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="5.5" y="2" width="13" height="20" rx="3" />

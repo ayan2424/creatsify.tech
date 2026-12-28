@@ -81,8 +81,10 @@ class PublicApiController
 
     public function home(Request $request): Response
     {
+        $layout = null;
         $sections = [];
         try {
+            $layout = array_map(static fn(array $block) => $block["active"] ? $block : ["key" => $block["key"], "active" => false, "title" => "", "subtitle" => ""], \App\Models\HomeLayout::current());
             foreach (Section::allActive() as $sec) {
                 if (!empty($sec['metadata']) && is_string($sec['metadata'])) {
                     $sec['metadata'] = json_decode($sec['metadata'], true) ?: [];
@@ -135,6 +137,7 @@ class PublicApiController
         return Response::json([
             'success'             => true,
             'site'                => $this->siteConfig(),
+            'layout'              => $layout,
             'sections'            => $sections,
             'categories'          => Project::categories(),
             'projects'            => $projects,

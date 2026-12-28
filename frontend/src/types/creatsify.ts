@@ -104,7 +104,15 @@ export interface PostItem {
   created_at?: string | null;
 }
 
+export interface HomeBlock {
+  key: string;
+  active: boolean;
+  title: string;
+  subtitle: string;
+}
+
 export interface HomePayload {
+  layout?: HomeBlock[] | null;
   success: boolean;
   site: SiteConfig;
   sections: Record<string, unknown>;
