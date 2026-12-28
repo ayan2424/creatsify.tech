@@ -31,6 +31,9 @@ class SettingsController
         // Filter internal tokens
         unset($data['_csrf_token'], $data['_group'], $data['_method']);
 
+        foreach (['wa_access_token','wa_verify_token','smtp_pass','sms_twilio_token','sms_pak_api_key'] as $secret) {
+            if (!isset($data[$secret]) || trim((string)$data[$secret])==='') unset($data[$secret]);
+        }
         Setting::bulkUpdate($data, $group);
 
         audit_log('update_settings', 'settings', null, "Updated settings for group: {$group}");

@@ -40,3 +40,6 @@
  .conversation-pane header div {flex:1 1 125px}
  .conversation-pane header small {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:150px}
 }
+.sms-compose :is(input,select) {flex:1 1 180px;min-width:0}
+.sms-compose :is(output,button) {order:4}
+.sms-compose output {font-size:.8rem;color:var(--muted)}

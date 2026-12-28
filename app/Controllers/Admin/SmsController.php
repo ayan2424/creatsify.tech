@@ -15,7 +15,8 @@ class SmsController
     public function index(Request $request): Response
     {
         $conversations = SmsMessage::recentConversations();
-        $selectedPhone = $request->get('phone', $conversations[0]['phone_number'] ?? '');
+        $selectedPhone = clean_phone_number((string)$request->get('phone', $conversations[0]['phone_number'] ?? ''),true);
+        $blocked = $selectedPhone && SmsMessage::blocked($selectedPhone);
 
         $messages = [];
         if (!empty($selectedPhone)) {
@@ -26,6 +27,7 @@ class SmsController
             'conversations' => $conversations,
             'selectedPhone' => $selectedPhone,
             'messages' => $messages,
+            'blocked' => $blocked,
             'meta_title' => 'SMS Inbox | Creatsify Admin'
         ]);
     }
@@ -44,7 +46,7 @@ class SmsController
         $res = $helper->sendSms($phone, $message);
 
         if ($res['success']) {
-            flash('success', 'SMS dispatched successfully via gateway!');
+            flash('success', 'SMS submitted. Check the thread for delivery status.');
         } else {
             flash('error', 'SMS failed: ' . ($res['error'] ?? 'Check gateway configuration.'));
         }

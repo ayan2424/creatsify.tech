@@ -1,145 +1,62 @@
 <?php
-
+declare(strict_types=1);
 namespace App\Helpers;
 
-/**
- * Creatsify Studio - Multi-Gateway SMS Engine
- * Supports Twilio and Pakistani local SMS gateways with automatic logging.
- */
-class SmsHelper
+use App\Models\SmsMessage;
+
+final class SmsHelper
 {
-    private string $gateway;
-
-    public function __construct()
+    public function sendSms(string $recipientPhone,string $message): array
     {
-        $this->gateway = (string)setting('sms_gateway', 'twilio');
-    }
-
-    /**
-     * Send SMS notification
-     */
-    public function sendSms(string $recipientPhone, string $message): array
-    {
-        $phone = clean_phone_number($recipientPhone, true);
-
-        if ($this->gateway === 'twilio') {
-            return $this->sendViaTwilio($phone, $message);
+        $phone = clean_phone_number($recipientPhone,true);
+        $text = trim($message);
+        if (!preg_match('/^\+[1-9]\d{6,14}$/D',$phone) || $text==='' || mb_strlen($text)>1600) {
+            return ['success'=>false,'error'=>'Use a phone number with country code and up to 1,600 characters.'];
         }
-
-        return $this->sendViaPakistaniGateway($phone, $message);
-    }
-
-    /**
-     * Twilio REST API integration
-     */
-    private function sendViaTwilio(string $to, string $message): array
-    {
-        $sid   = (string)setting('sms_twilio_sid', '');
-        $token = (string)setting('sms_twilio_token', '');
-        $from  = (string)setting('sms_twilio_from', '');
-
-        if (empty($sid) || empty($token) || empty($from)) {
-            $this->logSms('outbound', $to, $message, 'credentials_missing', 'Twilio SID/Token not set');
-            return [
-                'success' => false,
-                'error' => 'Twilio SMS credentials are not configured.'
-            ];
+        if (SmsMessage::blocked($phone)) return ['success'=>false,'error'=>'Recipient opted out.'];
+        if (!function_exists('curl_init')) return ['success'=>false,'error'=>'Enable PHP cURL for SMS.'];
+        $twilio = setting('sms_gateway','twilio')==='twilio';
+        $options = [];
+        if (!$twilio) {
+            $url = (string)env('SMS_PK_ENDPOINT','');
+            $key = (string)setting('sms_pak_api_key','');
+            if (!filter_var($url,FILTER_VALIDATE_URL) || !str_starts_with($url,'https://') || !$key) {
+                return ['success'=>false,'error'=>'Configure the regional HTTPS endpoint and key.'];
+            }
+            $data = ['key'=>$key,'receiver'=>substr($phone,1),'sender'=>setting('sms_pak_sender','Creatsify'),'msg'=>$text];
+        } else {
+            $sid = (string)setting('sms_twilio_sid','');
+            $token = (string)setting('sms_twilio_token','');
+            $from = clean_phone_number(setting('sms_twilio_from',''),true);
+            if (!preg_match('/^AC[a-f0-9]{32}$/iD',$sid) || !$token || !$from) {
+                return ['success'=>false,'error'=>'Configure the Twilio account, token and sender.'];
+            }
+            $url = "https://api.twilio.com/2010-04-01/Accounts/{$sid}/Messages.json";
+            $data = ['From'=>$from,'To'=>$phone,'Body'=>$text];
+            $callback = trim((string)env('TWILIO_SMS_CALLBACK',''));
+            if (str_starts_with($callback,'https://')) $data['StatusCallback'] = $callback;
+            $options[CURLOPT_USERPWD] = $sid.':'.$token;
         }
-
-        $url = "https://api.twilio.com/2010-04-01/Accounts/{$sid}/Messages.json";
-        $data = [
-            'From' => $from,
-            'To'   => $to,
-            'Body' => $message
-        ];
-
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => http_build_query($data),
-            CURLOPT_USERPWD => "{$sid}:{$token}",
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 15,
-            CURLOPT_SSL_VERIFYPEER => true
+        $handle = curl_init($url);
+        curl_setopt_array($handle,$options+[
+            CURLOPT_POST=>true, CURLOPT_POSTFIELDS=>http_build_query($data), CURLOPT_RETURNTRANSFER=>true,
+            CURLOPT_CONNECTTIMEOUT=>4, CURLOPT_TIMEOUT=>15, CURLOPT_SSL_VERIFYPEER=>true,
         ]);
-
-        $response = curl_exec($ch);
-        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $err = curl_error($ch);
-        curl_close($ch);
-
-        $json = json_decode((string)$response, true);
-        $status = ($httpCode >= 200 && $httpCode < 300) ? 'sent' : 'failed';
-        $this->logSms('outbound', $to, $message, $status, $response);
-
-        if ($httpCode >= 200 && $httpCode < 300) {
-            return [
-                'success' => true,
-                'sid' => $json['sid'] ?? null
-            ];
-        }
-
-        return [
-            'success' => false,
-            'error' => $json['message'] ?? $err ?: 'Twilio dispatch failed'
-        ];
-    }
-
-    /**
-     * Local Pakistani Gateway (e.g., Brandverse, SMS Gateway PK, etc.)
-     */
-    private function sendViaPakistaniGateway(string $to, string $message): array
-    {
-        // Clean to 923xx format without +
-        $localTo = clean_phone_number($to, false);
-        $apiKey = (string)setting('sms_pak_api_key', '');
-        $senderId = (string)setting('sms_pak_sender', 'Creatsify');
-
-        if (empty($apiKey)) {
-            $this->logSms('outbound', $to, $message, 'credentials_missing', 'Pakistani SMS API Key not configured');
-            return [
-                'success' => false,
-                'error' => 'Pakistani SMS gateway API key not set.'
-            ];
-        }
-
-        // Standard HTTP GET/POST API structure common to Pakistani aggregators
-        $url = "https://sms.gateway.pk/api/send?key=" . urlencode($apiKey) . "&receiver=" . urlencode($localTo) . "&sender=" . urlencode($senderId) . "&msg=" . urlencode($message);
-
-        $ch = curl_init($url);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 15
-        ]);
-        $response = curl_exec($ch);
-        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
-
-        $status = ($httpCode >= 200 && $httpCode < 300) ? 'sent' : 'failed';
-        $this->logSms('outbound', $to, $message, $status, $response);
-
-        return [
-            'success' => ($status === 'sent'),
-            'response' => $response
-        ];
-    }
-
-    /**
-     * Record SMS transaction
-     */
-    public function logSms(string $direction, string $phone, string $message, string $status = 'sent', ?string $gatewayResponse = null): void
-    {
-        try {
-            db()->insert('sms_messages', [
-                'direction' => $direction,
-                'phone_number' => $phone,
-                'message' => $message,
-                'status' => $status,
-                'gateway_response' => $gatewayResponse,
-                'created_at' => date('Y-m-d H:i:s')
-            ]);
-        } catch (\Throwable $e) {
-            @error_log("SMS log error: " . $e->getMessage());
-        }
+        $body = curl_exec($handle);
+        $code = curl_getinfo($handle,CURLINFO_RESPONSE_CODE);
+        $json = json_decode((string)$body,true);
+        $id = $twilio && preg_match('/^(SM|MM)[a-f0-9]{32}$/iD',$json['sid'] ?? '') ? $json['sid'] : null;
+        $state = match (true) {
+            !$code || $code>=500 => 'unknown',
+            $code<200 || $code>=300 => 'failed',
+            !$twilio => 'submitted',
+            !$id => 'unknown',
+            in_array($json['status'] ?? '',SmsMessage::STATES,true) => $json['status'],
+            default => 'accepted',
+        };
+        SmsMessage::outbound($phone,$text,$state,$id);
+        $ok = !in_array($state,['failed','undelivered','canceled','unknown'],true);
+        return ['success'=>$ok,'sid'=>$id,'status'=>$state,'error'=>$state==='unknown'
+            ? 'Delivery uncertain. Check your provider before retrying.' : 'Gateway declined the message.'];
     }
 }

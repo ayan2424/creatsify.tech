@@ -238,6 +238,7 @@ CREATE TABLE IF NOT EXISTS `whatsapp_messages` (
 
 CREATE TABLE IF NOT EXISTS `sms_messages` (
     `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `provider_id` VARCHAR(40) NULL UNIQUE,
     `direction` ENUM('inbound', 'outbound') NOT NULL,
     `phone_number` VARCHAR(50) NOT NULL,
     `message` TEXT NOT NULL,

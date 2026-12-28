@@ -181,7 +181,7 @@ $code = $settings['custom_code'] ?? [];
                     <div class="form-group">
                         <label for="smtp_pass">Password</label>
                         <div class="password-input-wrap">
-                            <input type="password" id="smtp_pass" name="smtp_pass" class="form-control" value="<?= e($m['smtp_pass'] ?? '') ?>" placeholder="••••••••">
+                            <input type="password" id="smtp_pass" name="smtp_pass" class="form-control" autocomplete="new-password" placeholder="Leave blank to keep saved value">
                             <button type="button" class="password-toggle-trigger" data-target="smtp_pass" title="Toggle password visibility">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="2" r="3"></circle></svg>
                             </button>
@@ -239,7 +239,7 @@ $code = $settings['custom_code'] ?? [];
 
             <div class="form-group">
                 <label for="wa_access_token">Permanent System User Access Token</label>
-                <textarea id="wa_access_token" name="wa_access_token" class="form-control" rows="3" placeholder="EAABw..."></textarea>
+                <textarea id="wa_access_token" name="wa_access_token" class="form-control" rows="3" placeholder="Leave blank to keep saved value"></textarea>
             </div>
 
             <div class="form-row">
@@ -250,7 +250,7 @@ $code = $settings['custom_code'] ?? [];
                 </div>
                 <div class="form-group">
                     <label for="wa_verify_token">Webhook Verify Token</label>
-                    <input type="text" id="wa_verify_token" name="wa_verify_token" class="form-control" value="<?= e($w['wa_verify_token'] ?? 'creatsify_wa_webhook_token_secure') ?>">
+                    <input type="password" id="wa_verify_token" name="wa_verify_token" class="form-control" autocomplete="new-password" placeholder="Leave blank to keep saved value">
                 </div>
             </div>
 
@@ -277,6 +277,13 @@ $code = $settings['custom_code'] ?? [];
     <?php if ($tab === 'sms'): ?>
         <form action="<?= url('/admin/settings') ?>" method="POST" style="max-width: 700px;">
             <?= csrf_field() ?>
+            <details class="form-group"><summary>Regional SMS provider</summary>
+                <p>Set SMS_PK_ENDPOINT to your provider’s HTTPS form endpoint on the server.</p>
+                <label for="sms_pak_api_key">API key</label>
+                <input type="password" id="sms_pak_api_key" name="sms_pak_api_key" class="form-control" autocomplete="new-password" placeholder="Leave blank to keep saved value">
+                <label for="sms_pak_sender">Sender ID</label>
+                <input id="sms_pak_sender" name="sms_pak_sender" class="form-control" value="<?= e($s['sms_pak_sender'] ?? 'Creatsify') ?>">
+            </details>
             <input type="hidden" name="_group" value="sms">
 
             <div class="form-group">
@@ -295,7 +302,7 @@ $code = $settings['custom_code'] ?? [];
                 <div class="form-group">
                     <label for="sms_twilio_token">Twilio Auth Token</label>
                     <div class="password-input-wrap">
-                        <input type="password" id="sms_twilio_token" name="sms_twilio_token" class="form-control" value="<?= e($s['sms_twilio_token'] ?? '') ?>" placeholder="••••••••">
+                        <input type="password" id="sms_twilio_token" name="sms_twilio_token" class="form-control" autocomplete="new-password" placeholder="Leave blank to keep saved value">
                         <button type="button" class="password-toggle-trigger" data-target="sms_twilio_token" title="Toggle token visibility">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="2" r="3"></circle></svg>
                         </button>
