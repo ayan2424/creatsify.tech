@@ -6,12 +6,7 @@ import { Fluffy } from '@/components/ui/Fluffy';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, MessageCircleMore, Send, X } from 'lucide-react';
 
-interface ChatMsg {
-  id: number | string;
-  sender_type: 'visitor' | 'bot' | 'admin' | string;
-  message: string;
-  created_at?: string;
-}
+import { useLiveChat } from './useLiveChat';
 
 const TOPICS = [
   { label: 'Packages and pricing', message: 'What are your service packages and pricing?' },
@@ -20,31 +15,14 @@ const TOPICS = [
   { label: 'Talk to a person', message: 'I want to talk to a human specialist' },
 ];
 
-function getOrCreateToken(): string {
-  try {
-    const existing = localStorage.getItem('creatsify_chat_token');
-    if (existing) return existing;
-    const fresh = 'cs_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-    localStorage.setItem('creatsify_chat_token', fresh);
-    return fresh;
-  } catch {
-    return 'cs_' + Math.random().toString(36).slice(2);
-  }
-}
-
 export function LiveChatWidget() {
   const path = usePathname();
   const [overControls, setOverControls] = useState(false);
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMsg[]>([]);
-  const [input, setInput] = useState('');
-  const [sending, setSending] = useState(false);
-  const [isHandoff, setIsHandoff] = useState(false);
-  const [unread, setUnread] = useState(0);
+  const {messages,status,rated,input,setInput,sending,unread,error,offline,sendMessage,restart,rate} = useLiveChat(open);
+  const isHandoff = status !== 'assistant';
   const [launcherCheer, setLauncherCheer] = useState(0);
   const [headerCheer, setHeaderCheer] = useState(0);
-  const tokenRef = useRef<string>('');
-  const lastIdRef = useRef<number>(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
@@ -108,132 +86,11 @@ export function LiveChatWidget() {
   }, []);
 
   useEffect(() => {
-    tokenRef.current = getOrCreateToken();
-    const loadInitial = async () => {
-      try {
-        const res = await fetch(
-          `/api/chat/messages?token=${encodeURIComponent(tokenRef.current)}`,
-          { headers: { Accept: 'application/json' } }
-        );
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data?.success && Array.isArray(data.messages)) {
-          setMessages(data.messages);
-          const maxId = data.messages.reduce(
-            (acc: number, m: ChatMsg) => Math.max(acc, Number(m.id) || 0),
-            0
-          );
-          lastIdRef.current = maxId;
-          if (data.session?.is_human_handoff) setIsHandoff(true);
-        }
-      } catch {
-        // Silent offline fallback
-      }
-    };
-    loadInitial();
-  }, []);
-
-  useEffect(() => {
-    if (open) {
-      setUnread(0);
-      setHeaderCheer((n) => n + 1);
-      if (messages.length) scrollToBottom();
-    }
-  }, [open, messages.length, scrollToBottom]);
-
-  useEffect(() => {
-    if (!open && !isHandoff) return;
-    const interval = setInterval(async () => {
-      if (!tokenRef.current) return;
-      try {
-        const res = await fetch(
-          `/api/chat/poll?token=${encodeURIComponent(tokenRef.current)}&last_id=${lastIdRef.current}`,
-          { headers: { Accept: 'application/json' } }
-        );
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data?.success && Array.isArray(data.messages) && data.messages.length > 0) {
-          setMessages((prev) => {
-            const seen = new Set(prev.map((p) => String(p.id)));
-            const incoming = data.messages.filter((m: ChatMsg) => !seen.has(String(m.id)));
-            if (incoming.length === 0) return prev;
-            if (!open) {
-              setUnread((u) => u + incoming.length);
-              setLauncherCheer((n) => n + 1);
-            } else {
-              setHeaderCheer((n) => n + 1);
-            }
-            return [...prev, ...incoming];
-          });
-          const maxId = data.messages.reduce(
-            (acc: number, m: ChatMsg) => Math.max(acc, Number(m.id) || 0),
-            lastIdRef.current
-          );
-          lastIdRef.current = maxId;
-          if (data.is_handoff) setIsHandoff(true);
-        }
-      } catch {
-        // Ignore transient poll error
-      }
-    }, 5500);
-
-    return () => clearInterval(interval);
-  }, [open, isHandoff]);
-
-  const sendMessage = async (text: string) => {
-    const trimmed = text.trim();
-    if (!trimmed || sending) return;
-    setSending(true);
-    setInput('');
-
-    const tempId = `local-${Date.now()}`;
-    setMessages((prev) => [...prev, { id: tempId, sender_type: 'visitor', message: trimmed }]);
-    scrollToBottom();
-
-    try {
-      const res = await fetch('/api/chat/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ token: tokenRef.current, message: trimmed }),
-      });
-      const data = await res.json();
-      if (data?.handoff) setIsHandoff(true);
-      if (data?.reply) {
-        setHeaderCheer((n) => n + 1);
-        setMessages((prev) => [
-          ...prev,
-          { id: `bot-${Date.now()}`, sender_type: 'bot', message: data.reply },
-        ]);
-      }
-      const sync = await fetch(
-        `/api/chat/messages?token=${encodeURIComponent(tokenRef.current)}`,
-        { headers: { Accept: 'application/json' } }
-      );
-      if (sync.ok) {
-        const synced = await sync.json();
-        if (synced?.success && Array.isArray(synced.messages)) {
-          setMessages(synced.messages);
-          lastIdRef.current = synced.messages.reduce(
-            (acc: number, m: ChatMsg) => Math.max(acc, Number(m.id) || 0),
-            0
-          );
-        }
-      }
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `err-${Date.now()}`,
-          sender_type: 'bot',
-          message: 'Connection issue — please try again or reach us directly on WhatsApp.',
-        },
-      ]);
-    } finally {
-      setSending(false);
+    if (open && messages.length) {
       scrollToBottom();
+      if (!isHandoff) setHeaderCheer(n=>n+1);
     }
-  };
-
+  }, [open, messages.length, scrollToBottom, isHandoff]);
 
   return (
     <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[65]" hidden={!open && overControls}>
@@ -251,17 +108,16 @@ export function LiveChatWidget() {
           >
             <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--bg-subtle)] px-4 py-2.5">
               <div className="flex items-center gap-2.5">
-                <Fluffy placement="chat" busy={sending} reply={messages.at(-1)?.sender_type === 'bot' ? messages.at(-1)?.message : undefined} cue={headerCheer} className="-my-1 -ml-1 h-[58px] w-[62px]" />
+                <Fluffy placement="chat" busy={sending && !isHandoff} reply={!isHandoff && messages.at(-1)?.sender_type === 'bot' ? messages.at(-1)?.message : undefined} cue={headerCheer} className="-my-1 -ml-1 h-[58px] w-[62px]" />
                 <div>
                   <p className="font-display text-sm font-bold text-[var(--text)]">
-                    Fluffy · Creatsify
+                    {isHandoff ? 'Creatsify support' : 'Fluffy · Creatsify'}
                   </p>
                   <p className="text-[11.5px] text-[var(--muted)]">
-                    {isHandoff
-                      ? 'Specialist chat'
-                      : sending
-                      ? 'Typing…'
-                      : 'Studio assistant'}
+                    {offline ? 'Reconnecting…' : {
+                      assistant: sending ? 'Typing…' : 'Studio assistant',
+                      waiting: 'Waiting for the team', assigned: 'A specialist has joined', closed: 'Resolved'
+                    }[status]}
                   </p>
                 </div>
               </div>
@@ -280,7 +136,7 @@ export function LiveChatWidget() {
               <p className="font-display text-lg font-semibold leading-snug text-[var(--text)]">
                 What would you like to build?
               </p>
-              {messages.length === 0 && (
+              {messages.length === 0 && !isHandoff && (
                 <div className="chat-topics">
                   {TOPICS.map(({ label, message }) => (
                     <button key={label} type="button" onClick={() => sendMessage(message)} disabled={sending}>
@@ -298,20 +154,33 @@ export function LiveChatWidget() {
                     className={`flex ${isVisitor ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 leading-relaxed ${
+                      className={`max-w-[85%] [overflow-wrap:anywhere] whitespace-pre-line rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                         isVisitor
                           ? 'rounded-tr-sm bg-[var(--accent)] font-medium text-[var(--on-accent)]'
                           : 'rounded-tl-sm border border-[var(--line)] bg-[var(--bg-subtle)] text-[var(--text)]'
                       }`}
                     >
-                      {m.message.replace(/\*\*/g, '')}
+                      {m.sender_type === 'bot' ? m.message.replace(/\*\*/g, '').split(/(\/(?:services|packages|contact|software)\b)/).map((part,i) =>
+                        /^\/(services|packages|contact|software)$/.test(part) ?
+                          <a key={i} href={part} className="underline">{part.slice(1)}</a> : part
+                      ) : m.message}
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <form
+            {error && <p role="alert" className="px-4 py-1 text-sm">{error}</p>}
+            {status === 'closed' ? (
+              <div className="border-t border-[var(--line)] p-3 text-center text-sm">
+                <p>{rated ? 'Thanks for your private feedback.' : 'Rate your support privately (optional)'}</p>
+                {!rated && <div className="flex justify-center gap-1 my-2">
+                  {[1,2,3,4,5].map(n=><button key={n} disabled={sending} type="button" onClick={()=>rate(n)}
+                    aria-label={n+' out of 5'} className="rounded-full size-11 border border-[var(--line)]">{n}</button>)}
+                </div>}
+                <button type="button" disabled={sending} onClick={restart} className="py-2 underline">Start a new chat</button>
+              </div>
+            ) : <form
               onSubmit={(e) => {
                 e.preventDefault();
                 sendMessage(input);
@@ -322,7 +191,7 @@ export function LiveChatWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                aria-label="Your message"
+                maxLength={1000} aria-label="Your message"
                 placeholder="Type a message…"
                 className="min-w-0 flex-1 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                 disabled={sending}
@@ -335,7 +204,7 @@ export function LiveChatWidget() {
               >
                 <Send className="h-4 w-4" />
               </button>
-            </form>
+            </form>}
           </motion.div>
         )}
       </AnimatePresence>
@@ -352,7 +221,7 @@ export function LiveChatWidget() {
           aria-label={open ? 'Close live chat' : 'Open live chat'}
           className="relative ml-auto flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer h-[62px] w-[78px] sm:h-[78px] sm:w-[98px] overflow-visible border-0 bg-transparent p-0 drop-shadow-[0_14px_22px_rgba(4,12,32,0.45)]"
         >
-          {!open && <Fluffy placement="launcher" cue={launcherCheer} className="w-full h-full" />}
+          {!open && <Fluffy placement="launcher" cue={launcherCheer + unread} className="w-full h-full" />}
           {!unread && !open && (
             <MessageCircleMore aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 size-6 fill-[#39dfff] text-[#041021] sm:size-7" />
           )}

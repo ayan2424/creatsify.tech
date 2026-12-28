@@ -193,6 +193,9 @@ CREATE TABLE IF NOT EXISTS `inquiries` (
 CREATE TABLE IF NOT EXISTS `chat_sessions` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `session_token` VARCHAR(64) NOT NULL UNIQUE,
+    `owner_id` INT NULL,
+    `rating` TINYINT NULL,
+    `waiting_since` DATETIME NULL,
     `visitor_name` VARCHAR(120) DEFAULT 'Guest Visitor',
     `visitor_email` VARCHAR(150) NULL,
     `visitor_phone` VARCHAR(50) NULL,
@@ -209,6 +212,7 @@ CREATE TABLE IF NOT EXISTS `chat_sessions` (
 CREATE TABLE IF NOT EXISTS `chat_messages` (
     `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
     `session_id` INT NOT NULL,
+    `request_id` VARCHAR(64) NULL,
     `sender_type` ENUM('visitor', 'bot', 'admin') NOT NULL,
     `sender_name` VARCHAR(100) NOT NULL,
     `message` TEXT NOT NULL,

@@ -41,7 +41,8 @@ $router->post('/api/contact', [\App\Controllers\ContactController::class, 'submi
 $router->post('/api/support', [\App\Controllers\SupportController::class, 'submit'], ['csrf']);
 $router->post('/api/chat/send', [\App\Controllers\ChatController::class, 'send']);
 $router->get('/api/chat/messages', [\App\Controllers\ChatController::class, 'messages']);
-$router->get('/api/chat/poll', [\App\Controllers\ChatController::class, 'poll']);
+$router->get('/api/chat/poll', [\App\Controllers\ChatController::class, 'messages']);
+$router->post('/api/chat/rate', [\App\Controllers\ChatController::class, 'rate']);
 
 // WhatsApp Cloud API Webhook Handshake (GET) & Incoming Messages (POST)
 $router->get('/api/webhooks/whatsapp', [\App\Controllers\WebhookController::class, 'whatsapp']);
@@ -69,6 +70,8 @@ $router->group(['prefix' => '/admin', 'middleware' => ['auth', 'csrf', 'demo']],
 
     // Live Chat Desk (Cheetah Architecture)
     $r->get('/chat', [\App\Controllers\Admin\ChatController::class, 'index']);
+    $r->post('/chat/action', [\App\Controllers\Admin\ChatController::class, 'action']);
+    $r->post('/chat/draft', [\App\Controllers\Admin\ChatController::class, 'draft']);
     $r->post('/chat/reply', [\App\Controllers\Admin\ChatController::class, 'reply']);
     $r->get('/chat/fetch', [\App\Controllers\Admin\ChatController::class, 'fetchMessages']);
     $r->post('/chat/{id}/close', [\App\Controllers\Admin\ChatController::class, 'close']);
