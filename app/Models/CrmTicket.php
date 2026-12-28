@@ -7,7 +7,7 @@ namespace App\Models;
  */
 class CrmTicket
 {
-    public static function all(?string $status = null, ?string $priority = null, ?string $search = null): array
+    public static function all(?string $status = null, ?string $priority = null, ?string $search = null, ?DeskPage $pager = null): array
     {
         $params = [];
         $where = [];
@@ -23,12 +23,12 @@ class CrmTicket
         }
 
         if (!empty($search)) {
-            $where[] = "(t.`ticket_number` LIKE :search OR t.`subject` LIKE :search OR t.`client_name` LIKE :search OR t.`client_email` LIKE :search)";
-            $params['search'] = '%' . $search . '%';
+            $where[] = DeskPage::matchColumns(['t.`ticket_number`', 't.`subject`', 't.`client_name`', 't.`client_email`'], $search, $params);
         }
 
         $whereClause = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
 
+        $limit = $pager?->limit("FROM crm_tickets t {$whereClause}", $params) ?? '';
         return db()->fetchAll(
             "SELECT t.*, 
                 c.company as client_company,
@@ -48,7 +48,7 @@ class CrmTicket
                     WHEN 'low' THEN 4 
                     ELSE 5 
                 END,
-                t.`id` DESC",
+                t.`id` DESC $limit",
             $params
         );
     }

@@ -116,3 +116,7 @@ $statusLabels = [
         </div>
     <?php endif; ?>
 </div>
+
+<?php $this->partial('partials/admin/pagination', [
+    'path'=>'/admin/agency-projects', 'pager'=>$pager, 'filters'=>['status'=>$activeStatus,'search'=>$search],
+]); ?>

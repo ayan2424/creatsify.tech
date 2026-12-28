@@ -238,3 +238,7 @@ $this->layout('layouts/admin', ['page_title' => 'Clients & Pipeline', 'meta_titl
         </div>
     <?php endif; ?>
 </div>
+
+<?php $this->partial('partials/admin/pagination', [
+    'path'=>'/admin/crm/clients', 'pager'=>$pager, 'filters'=>['stage'=>$activeStage,'search'=>$search],
+]); ?>

@@ -247,3 +247,7 @@ $this->layout('layouts/admin', ['page_title' => 'Internal Notes & Logs', 'meta_t
         </div>
     <?php endif; ?>
 </div>
+
+<?php $this->partial('partials/admin/pagination', [
+    'path'=>'/admin/crm/notes', 'pager'=>$pager, 'filters'=>['type'=>$activeType,'client_id'=>$activeClientId,'search'=>$search],
+]); ?>

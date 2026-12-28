@@ -115,7 +115,7 @@ class AgencyProject
         self::$schemaChecked = true;
     }
 
-    public static function all(?string $status = null, ?string $search = null): array
+    public static function all(?string $status = null, ?string $search = null, ?DeskPage $pager = null): array
     {
         self::ensureSchema();
         $where = [];
@@ -126,11 +126,11 @@ class AgencyProject
             $params['status'] = $status;
         }
         if ($search !== null && $search !== '') {
-            $where[] = '(p.title LIKE :search OR p.project_code LIKE :search OR c.name LIKE :search OR c.company LIKE :search)';
-            $params['search'] = '%' . $search . '%';
+            $where[] = DeskPage::matchColumns(['p.title', 'p.project_code', 'c.name', 'c.company'], $search, $params);
         }
 
         $whereClause = $where ? 'WHERE ' . implode(' AND ', $where) : '';
+        $limit = $pager?->limit("FROM agency_projects p LEFT JOIN crm_clients c ON c.id=p.client_id {$whereClause}", $params) ?? '';
         return db()->fetchAll("SELECT p.*, c.name AS client_name, c.company AS client_company,
                     (SELECT COUNT(*) FROM agency_project_members pm WHERE pm.agency_project_id = p.id) AS member_count,
                     (SELECT COUNT(*) FROM agency_project_milestones mm WHERE mm.agency_project_id = p.id) AS milestone_count,
@@ -138,7 +138,7 @@ class AgencyProject
                 FROM agency_projects p
                 LEFT JOIN crm_clients c ON c.id = p.client_id
                 {$whereClause}
-                ORDER BY FIELD(p.status, 'active', 'planning', 'on_hold', 'delivered', 'archived'), p.target_date IS NULL, p.target_date ASC, p.id DESC", $params);
+                ORDER BY FIELD(p.status, 'active', 'planning', 'on_hold', 'delivered', 'archived'), p.target_date IS NULL, p.target_date ASC, p.id DESC $limit", $params);
     }
 
     public static function metrics(): array

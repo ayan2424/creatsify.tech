@@ -7,7 +7,7 @@ namespace App\Models;
  */
 class CrmClient
 {
-    public static function all(?string $stage = null, ?string $search = null): array
+    public static function all(?string $stage = null, ?string $search = null, ?DeskPage $pager = null): array
     {
         $params = [];
         $where = [];
@@ -18,12 +18,12 @@ class CrmClient
         }
 
         if (!empty($search)) {
-            $where[] = "(`name` LIKE :search OR `company` LIKE :search OR `email` LIKE :search OR `phone` LIKE :search OR `tags` LIKE :search)";
-            $params['search'] = '%' . $search . '%';
+            $where[] = DeskPage::matchColumns(['`name`', '`company`', '`email`', '`phone`', '`tags`'], $search, $params);
         }
 
         $whereClause = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
 
+        $limit = $pager?->limit("FROM crm_clients c {$whereClause}", $params) ?? '';
         return db()->fetchAll(
             "SELECT c.*, 
                 (SELECT COUNT(*) FROM `crm_tickets` t WHERE t.client_id = c.id) as tickets_count,
@@ -31,7 +31,7 @@ class CrmClient
                 (SELECT COUNT(*) FROM `crm_notes` n WHERE n.client_id = c.id) as notes_count
              FROM `crm_clients` c 
              {$whereClause} 
-             ORDER BY c.`id` DESC",
+             ORDER BY c.`id` DESC $limit",
             $params
         );
     }

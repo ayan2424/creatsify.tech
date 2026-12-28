@@ -65,6 +65,7 @@ $router->group(['prefix' => '/admin', 'middleware' => ['auth', 'csrf', 'demo']],
     // Dashboard & Live System Poll
     $r->get('', [\App\Controllers\Admin\DashboardController::class, 'index']);
     $r->get('/', [\App\Controllers\Admin\DashboardController::class, 'index']);
+    $r->get('/search', [\App\Controllers\Admin\DashboardController::class, 'search']);
     $r->get('/poll', [\App\Controllers\Admin\DashboardController::class, 'poll']);
 
     // Live Chat Desk (Cheetah Architecture)

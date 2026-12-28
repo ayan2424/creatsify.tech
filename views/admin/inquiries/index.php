@@ -21,27 +21,20 @@ $counts = $counts ?? ['all' => 0, 'new' => 0, 'in_discussion' => 0, 'converted' 
 <div class="card">
     <div class="crm-filter-bar">
         <div class="crm-filter-pills">
-            <a href="<?= url('/admin/inquiries') ?>" class="crm-filter-pill <?= empty($activeStatus) ? 'active' : '' ?>">
-                <span>All Inquiries</span>
-                <span class="pill-count"><?= $counts['all'] ?></span>
-            </a>
-            <a href="<?= url('/admin/inquiries?status=new') ?>" class="crm-filter-pill <?= $activeStatus === 'new' ? 'active' : '' ?>">
-                <span>New</span>
-                <span class="pill-count" style="<?= $activeStatus !== 'new' ? 'background: rgba(16, 185, 129, 0.2); color: #10b981;' : '' ?>"><?= $counts['new'] ?></span>
-            </a>
-            <a href="<?= url('/admin/inquiries?status=in_discussion') ?>" class="crm-filter-pill <?= $activeStatus === 'in_discussion' ? 'active' : '' ?>">
-                <span>In Discussion</span>
-                <span class="pill-count"><?= $counts['in_discussion'] ?></span>
-            </a>
-            <a href="<?= url('/admin/inquiries?status=converted') ?>" class="crm-filter-pill <?= $activeStatus === 'converted' ? 'active' : '' ?>">
-                <span>Converted</span>
-                <span class="pill-count"><?= $counts['converted'] ?></span>
-            </a>
-            <a href="<?= url('/admin/inquiries?status=closed') ?>" class="crm-filter-pill <?= $activeStatus === 'closed' ? 'active' : '' ?>">
-                <span>Closed</span>
-                <span class="pill-count"><?= $counts['closed'] ?></span>
-            </a>
+            <?php foreach (['all'=>'All','new'=>'New','in_discussion'=>'In discussion','converted'=>'Converted','closed'=>'Closed'] as $key=>$label):
+                $query = array_filter(['status'=>$key==='all'?null:$key,'search'=>$search,'size'=>$pager->size]); ?>
+                <a href="<?= e(url('/admin/inquiries?'.http_build_query($query))) ?>" class="crm-filter-pill <?= ($activeStatus ?: 'all')===$key?'active':'' ?>">
+                    <?= e($label) ?> <span class="pill-count"><?= (int)$counts[$key] ?></span>
+                </a>
+            <?php endforeach ?>
         </div>
+        <form class="crm-search-form" method="get">
+            <input type="hidden" name="status" value="<?= e((string)$activeStatus) ?>">
+            <input type="hidden" name="size" value="<?= $pager->size ?>">
+            <input type="search" class="form-control" name="search" value="<?= e($search) ?>" placeholder="Client, email or project" aria-label="Search inquiries">
+            <button class="btn btn-secondary">Search</button>
+            <?php if ($search || $activeStatus): ?><a href="<?= e(url('/admin/inquiries')) ?>">Reset</a><?php endif ?>
+        </form>
     </div>
 
     <?php if (empty($inquiries)): ?>
@@ -136,3 +129,7 @@ $counts = $counts ?? ['all' => 0, 'new' => 0, 'in_discussion' => 0, 'converted' 
         </div>
     <?php endif; ?>
 </div>
+
+<?php $this->partial('partials/admin/pagination', [
+    'path'=>'/admin/inquiries', 'pager'=>$pager, 'filters'=>['status'=>$activeStatus,'search'=>$search],
+]); ?>

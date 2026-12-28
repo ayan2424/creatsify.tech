@@ -14,7 +14,7 @@
         <!-- Desktop Executive Command Search Bar -->
         <div class="command-search-wrap">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" class="command-search-input" id="adminGlobalSearch" aria-label="Search admin" placeholder="Search..." autocomplete="off">
+            <button type="button" class="command-search-input" id="adminGlobalSearch" aria-haspopup="dialog">Search desk</button>
             <span class="command-kbd">Ctrl+K</span>
         </div>
 
@@ -129,9 +129,12 @@
     </div>
 </header>
 
-<!-- Mobile Search Dropdown Bar -->
-<div class="mobile-search-bar" id="mobileSearchBar">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-    <input type="text" class="mobile-search-input" id="adminMobileSearchInput" aria-label="Search the desk" placeholder="Search projects, client leads...">
-    <button type="button" class="mobile-search-close" id="mobileSearchClose" aria-label="Close search">&times;</button>
-</div>
+<dialog class="desk-find" id="deskFinder" data-user="<?= (int)auth()['id'] ?>" data-role="<?= e(auth()['role']) ?>" data-endpoint="<?= e(url('/admin/search')) ?>" aria-label="Search desk">
+    <form method="dialog" class="desk-actions">
+        <input type="search" class="form-control" placeholder="Find a page or record" aria-label="Search pages and records" autocomplete="off" autofocus>
+        <button class="btn btn-secondary">Close</button>
+    </form>
+    <p role="status"></p>
+    <div data-results></div>
+</dialog>
+<script defer src="<?= asset_v('js/desk-search.js') ?>"></script>

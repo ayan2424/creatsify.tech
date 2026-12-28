@@ -23,6 +23,7 @@ $metrics = [
             <?php $this->partial('partials/admin/metric', compact('label', 'value', 'detail', 'path')); ?>
         <?php endforeach; ?>
     </div>
+    <?php if ($priorities !== null): $this->partial('partials/admin/priorities', $priorities); endif ?>
     <div class="desk-panels">
         <section class="desk-block desk-traffic">
             <header><h2>Website activity</h2><span>Last 7 days</span></header>

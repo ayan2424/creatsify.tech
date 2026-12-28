@@ -42,13 +42,20 @@ class Inquiry
         }
     }
 
-    public static function all(?string $status = null): array
+    public static function all(?string $status = null, ?string $search = null, ?DeskPage $pager = null): array
     {
         self::ensureColumnsExist();
-        if ($status && in_array($status, ['new', 'in_discussion', 'converted', 'closed'], true)) {
-            return db()->fetchAll("SELECT * FROM `inquiries` WHERE `status` = :s ORDER BY `id` DESC", ['s' => $status]);
+        $where = $params = [];
+        if ($status && $status !== 'all') {
+            $where[] = 'status = :status';
+            $params['status'] = $status;
         }
-        return db()->fetchAll("SELECT * FROM `inquiries` ORDER BY `id` DESC");
+        if ($search !== null && $search !== '') {
+            $where[] = DeskPage::matchColumns(['name','email','company','project_type'], $search, $params);
+        }
+        $from = 'FROM inquiries' . ($where ? ' WHERE '.implode(' AND ', $where) : '');
+        $limit = $pager?->limit($from,$params) ?? '';
+        return db()->fetchAll("SELECT * $from ORDER BY id DESC $limit", $params);
     }
 
     public static function statusCounts(): array

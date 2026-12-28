@@ -219,3 +219,7 @@ $this->layout('layouts/admin', ['page_title' => 'Support Desk Tickets', 'meta_ti
         </div>
     <?php endif; ?>
 </div>
+
+<?php $this->partial('partials/admin/pagination', [
+    'path'=>'/admin/crm/tickets', 'pager'=>$pager, 'filters'=>['status'=>$activeStatus,'priority'=>$activePriority,'search'=>$search],
+]); ?>

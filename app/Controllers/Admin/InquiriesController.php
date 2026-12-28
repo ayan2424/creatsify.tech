@@ -15,11 +15,15 @@ class InquiriesController
     {
         $status = $request->get('status');
         $status = !empty($status) ? trim((string)$status) : null;
-        $inquiries = Inquiry::all($status);
+        $search = trim((string)$request->get('search',''));
+        $pager = new \App\Models\DeskPage($request);
+        $inquiries = Inquiry::all($status, $search, $pager);
         $counts = Inquiry::statusCounts();
 
         return view('admin/inquiries/index', [
+            'pager' => $pager,
             'inquiries' => $inquiries,
+            'search' => $search,
             'counts' => $counts,
             'activeStatus' => $status,
             'meta_title' => 'Client Inquiries | Creatsify Admin'

@@ -15,9 +15,11 @@ class AgencyProjectsController
     {
         $status = trim((string)$request->get('status', ''));
         $search = trim((string)$request->get('search', ''));
-        $projects = AgencyProject::all($status ?: null, $search ?: null);
+        $pager = new \App\Models\DeskPage($request);
+        $projects = AgencyProject::all($status ?: null, $search ?: null, $pager);
 
         return view('admin/agency-projects/index', [
+            'pager' => $pager,
             'projects' => $projects,
             'metrics' => AgencyProject::metrics(),
             'activeStatus' => $status,

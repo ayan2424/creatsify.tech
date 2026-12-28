@@ -30,10 +30,12 @@ class CrmController
         $stage = !empty($stage) ? trim((string)$stage) : null;
         $search = !empty($search) ? trim((string)$search) : null;
 
-        $clients = CrmClient::all($stage, $search);
+        $pager = new \App\Models\DeskPage($request);
+        $clients = CrmClient::all($stage, $search, $pager);
         $stageMeta = CrmClient::stageCounts();
 
         return view('admin/crm/clients/index', [
+            'pager' => $pager,
             'clients' => $clients,
             'stageCounts' => $stageMeta['counts'],
             'totalPipelineValue' => $stageMeta['total_value'],
@@ -227,10 +229,12 @@ class CrmController
         $priority = !empty($priority) ? trim((string)$priority) : null;
         $search = !empty($search) ? trim((string)$search) : null;
 
-        $tickets = CrmTicket::all($status, $priority, $search);
+        $pager = new \App\Models\DeskPage($request);
+        $tickets = CrmTicket::all($status, $priority, $search, $pager);
         $statusCounts = CrmTicket::statusCounts();
 
         return view('admin/crm/tickets/index', [
+            'pager' => $pager,
             'tickets' => $tickets,
             'statusCounts' => $statusCounts,
             'activeStatus' => $status,
@@ -432,12 +436,14 @@ class CrmController
         $clientId = !empty($clientId) ? (int)$clientId : null;
         $search = !empty($search) ? trim((string)$search) : null;
 
-        $notes = CrmNote::all($type, $clientId, $search);
+        $pager = new \App\Models\DeskPage($request);
+        $notes = CrmNote::all($type, $clientId, $search, $pager);
         $typeCounts = CrmNote::typeCounts();
         $pendingFollowUps = CrmNote::pendingFollowUps();
         $clients = CrmClient::all();
 
         return view('admin/crm/notes/index', [
+            'pager' => $pager,
             'notes' => $notes,
             'typeCounts' => $typeCounts,
             'pendingFollowUps' => $pendingFollowUps,

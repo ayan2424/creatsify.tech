@@ -300,3 +300,22 @@ body.desk-login { background:var(--desk-bg); display:grid; place-items:center; p
   #homeEditor>.desk-actions{display:grid;grid-template-columns:1fr 1fr}
   #homeEditor>.desk-actions .btn{padding-inline:6px;font-size:12px}
 }
+
+#adminGlobalSearch {text-align:left;color:var(--adm-muted);cursor:pointer}
+.desk-find {margin:8vh auto auto;background:var(--adm-card);color:var(--adm-text);border:1px solid var(--adm-line);border-radius:26px;padding:20px;width:min(92vw,600px);max-height:80dvh;overflow:auto}
+.desk-find::backdrop {background:#030914b8;backdrop-filter:blur(6px)}
+.desk-find .desk-actions {flex-wrap:nowrap}
+.desk-find input {flex:1;min-width:0}
+.desk-find [data-results]>div,.desk-find a,.desk-paging,.priority-task {display:flex;align-items:center;gap:12px}
+.desk-find a,.priority-task {justify-content:space-between;flex:1;overflow-wrap:anywhere;color:inherit;text-decoration:none;padding:12px;border-radius:14px}
+.desk-find small,.priority-task small,.desk-paging {display:block;color:var(--adm-muted);font-size:12px}
+.desk-find [data-results] button,.desk-paging select {background:transparent;color:var(--adm-accent);border:1px solid var(--adm-line);border-radius:22px;min-height:42px;padding:0 12px;cursor:pointer}
+.desk-paging select option {background:var(--adm-card)}
+.desk-find a:hover,.priority-task:hover {background:color-mix(in srgb,var(--adm-accent) 8%,transparent)}
+.desk-paging {display:flex;flex-wrap:wrap;justify-content:flex-end;margin:16px 0}
+.desk-paging>span {margin-right:auto}
+.desk-priorities {margin-block:var(--desk-gap);scroll-margin-top:90px}
+.desk-priorities header {flex-wrap:wrap;gap:14px}
+.desk-priorities [aria-current],.priority-task time {color:var(--adm-accent)}
+.priority-task time {font-size:12px;flex-shrink:0}
+@media(max-width:540px){.priority-task{align-items:flex-start;flex-direction:column;gap:6px}.desk-priorities .desk-actions{flex-wrap:wrap}}

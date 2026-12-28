@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+use App\Models\DeskPage;
+use App\Models\DeskSearch;
+use App\Models\Inquiry;
+require __DIR__.'/bootstrap.php';
+require 'core/Request.php';
+require 'app/Models/Inquiry.php';
+require 'app/Models/DeskPage.php';
+require 'app/Models/DeskSearch.php';
+$_GET = ['page'=>'999','size'=>'10'];
+$pager = new DeskPage(new Core\Request());
+$ddl = db()->fetchOne("SHOW CREATE TABLE inquiries")['Create Table'];
+db()->query(preg_replace('/^CREATE TABLE/', 'CREATE TEMPORARY TABLE', $ddl));
+for ($i=0;$i<12;$i++) db()->insert('inquiries',['name'=>'Section '.$i,'email'=>'example@example.invalid','message'=>'Sample']);
+$rows = Inquiry::all('new','Section',$pager);
+check(count($rows)===2 && $pager->page===2 && $pager->total===12,'Clamp pagination without dropping search');
+check(!Inquiry::all('new','%',$pager),'Search escapes SQL wildcards');
+db()->query("CREATE TEMPORARY TABLE crm_notes (id INT,client_id INT,title TEXT,type TEXT,is_follow_up_done INT,follow_up_date DATE)");
+db()->query("CREATE TEMPORARY TABLE crm_clients (id INT, company TEXT,name TEXT)");
+db()->query("CREATE TEMPORARY TABLE agency_project_tasks (id INT,agency_project_id INT,title TEXT,status TEXT,due_date DATE)");
+db()->query("CREATE TEMPORARY TABLE agency_projects (id INT,title TEXT)");
+db()->query("INSERT INTO agency_projects VALUES(1,'New app')");
+db()->query("INSERT INTO agency_project_tasks VALUES (1,1,'Design','todo',?),(2,1,'Review','done',?)",[date('Y-m-d'),date('Y-m-d')]);
+db()->query("INSERT INTO crm_notes VALUES(1,NULL,'Call','follow_up',0,?),(2,NULL,'Quote','follow_up',0,?)",[date('Y-m-d',strtotime('-1 day')),date('Y-m-d',strtotime('+1 day'))]);
+$queue = DeskSearch::priorities('all',$pager);
+check($queue['todayCount']===1 && $queue['overdue']===1 && count($queue['items'])===2,'Exclude complete and future records');
+check(DeskSearch::priorities('late',$pager)['items'][0]['title']==='Call','Separate overdue work');

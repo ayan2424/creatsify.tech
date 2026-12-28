@@ -102,42 +102,7 @@
         });
     }
 
-    // Mobile Search Controls
-    const mobileSearchToggle = document.getElementById('mobileSearchToggle');
-    const mobileSearchBar = document.getElementById('mobileSearchBar');
-    const mobileSearchClose = document.getElementById('mobileSearchClose');
-    const mobileSearchInput = document.getElementById('adminMobileSearchInput');
-
-    if (mobileSearchToggle && mobileSearchBar) {
-        mobileSearchToggle.addEventListener('click', function() {
-            mobileSearchBar.classList.toggle('active');
-            if (mobileSearchBar.classList.contains('active') && mobileSearchInput) {
-                setTimeout(() => mobileSearchInput.focus(), 100);
-            }
-        });
-    }
-
-    if (mobileSearchClose && mobileSearchBar) {
-        mobileSearchClose.addEventListener('click', function() {
-            mobileSearchBar.classList.remove('active');
-        });
-    }
-
-    // Global Keyboard Shortcuts
     document.addEventListener('keydown', function(e) {
-        // Ctrl+K / Cmd+K for search
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
-            if (window.innerWidth <= 900) {
-                if (mobileSearchBar) {
-                    mobileSearchBar.classList.add('active');
-                    if (mobileSearchInput) mobileSearchInput.focus();
-                }
-            } else {
-                const s = document.getElementById('adminGlobalSearch');
-                if (s) s.focus();
-            }
-        }
         // Ctrl+B / Cmd+B for sidebar toggle
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
             e.preventDefault();
@@ -154,73 +119,9 @@
         // ESC to close drawer & search
         if (e.key === 'Escape') {
             closeMobileSidebar();
-            if (mobileSearchBar) mobileSearchBar.classList.remove('active');
+
         }
     });
-
-    // Fast Executive Quick-Jump Search Handler
-    function executeDeskSearch(query) {
-        const q = (query || '').trim().toLowerCase();
-        if (!q) return;
-        const routes = {
-            'chat': base + '/chat',
-            'client': base + '/crm/clients',
-            'ticket': base + '/crm/tickets',
-            'note': base + '/crm/notes',
-            'delivery': base + '/agency-projects',
-            'inquir': base + '/inquiries',
-            'lead': base + '/inquiries',
-            'project': base + '/projects',
-            'product': base + '/projects',
-            'post': base + '/posts',
-            'blog': base + '/posts',
-            'service': base + '/services',
-            'package': base + '/packages',
-            'pric': base + '/packages',
-            'review': base + '/reviews',
-            'feedback': base + '/reviews',
-            'media': base + '/media',
-            'asset': base + '/media',
-            'user': base + '/users',
-            'role': base + '/users',
-            'setting': base + '/settings',
-            'smtp': base + '/settings?tab=mail',
-            'mail': base + '/settings?tab=mail',
-            'theme': base + '/settings?tab=appearance',
-            'color': base + '/settings?tab=appearance',
-            'whatsapp': base + '/whatsapp',
-            'sms': base + '/sms',
-            'section': base + '/sections',
-            'home': base + '/sections',
-            'log': base + '/audit-logs',
-            'audit': base + '/audit-logs'
-        };
-        for (const [key, dest] of Object.entries(routes)) {
-            if (q.includes(key)) {
-                window.location.href = dest;
-                return;
-            }
-        }
-        window.location.href = base + '/audit-logs?search=' + encodeURIComponent(q);
-    }
-
-    const deskGlobalSearch = document.getElementById('adminGlobalSearch');
-    if (deskGlobalSearch) {
-        deskGlobalSearch.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                executeDeskSearch(this.value);
-            }
-        });
-    }
-    if (mobileSearchInput) {
-        mobileSearchInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                executeDeskSearch(this.value);
-            }
-        });
-    }
 
     // Theme Toggle Controller (Light / Dark Mode)
     const admThemeToggleBtn = document.getElementById('admThemeToggleBtn');

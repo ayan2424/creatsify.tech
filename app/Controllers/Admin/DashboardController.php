@@ -20,6 +20,12 @@ use Core\Response;
  */
 class DashboardController
 {
+    public function search(Request $request): Response
+    {
+        return Response::json(\App\Models\DeskSearch::find((string)$request->get('q','')))
+            ->header('Cache-Control','private, no-store');
+    }
+
     public function index(Request $request): Response
     {
         // 0. Ensure all schemas and admin credentials exist
@@ -124,15 +130,18 @@ class DashboardController
             $recentTickets = db()->fetchAll("SELECT t.*, c.company as client_company FROM `crm_tickets` t LEFT JOIN `crm_clients` c ON c.id = t.client_id ORDER BY t.id DESC LIMIT 4");
         } catch (\Throwable $e) {}
 
-        $pendingFollowUps = [];
-        try {
-            $pendingFollowUps = CrmNote::pendingFollowUps();
-        } catch (\Throwable $e) {}
-
         $deliveryMetrics = ['counts' => [], 'open_tasks' => 0, 'overdue_tasks' => 0];
         try {
             $deliveryMetrics = AgencyProject::metrics();
         } catch (\Throwable $e) {}
+
+        $priorities = null;
+        try {
+            $when = (string)$request->get('due','all');
+            $priorities = \App\Models\DeskSearch::priorities($when, new \App\Models\DeskPage($request));
+        } catch (\Throwable $e) {
+            error_log('Priority queue unavailable');
+        }
 
         $readyMadeProducts = [];
         try {
@@ -182,7 +191,7 @@ class DashboardController
             'totalPipelineValue' => $crmStageMeta['total_value'] ?? 0.0,
             'openTicketsCount' => $openTicketsCount,
             'recentTickets' => $recentTickets,
-            'pendingFollowUps' => $pendingFollowUps,
+            'priorities' => $priorities,
             'deliveryMetrics' => $deliveryMetrics,
             'meta_title' => 'Dashboard | Creatsify Admin'
         ]);

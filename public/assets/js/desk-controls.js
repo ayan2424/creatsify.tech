@@ -39,3 +39,7 @@ document.querySelectorAll('table.data-table').forEach(table => {
     }
     table.classList.add('desk-records');
 });
+
+document.querySelectorAll('[data-page-size]').forEach(select => {
+    select.addEventListener('change', () => select.form.requestSubmit());
+});

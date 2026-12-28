@@ -7,7 +7,7 @@ namespace App\Models;
  */
 class CrmNote
 {
-    public static function all(?string $type = null, ?int $clientId = null, ?string $search = null): array
+    public static function all(?string $type = null, ?int $clientId = null, ?string $search = null, ?DeskPage $pager = null): array
     {
         $params = [];
         $where = [];
@@ -23,12 +23,12 @@ class CrmNote
         }
 
         if (!empty($search)) {
-            $where[] = "(n.`title` LIKE :search OR n.`content` LIKE :search OR n.`author_name` LIKE :search)";
-            $params['search'] = '%' . $search . '%';
+            $where[] = DeskPage::matchColumns(['n.`title`', 'n.`content`', 'n.`author_name`'], $search, $params);
         }
 
         $whereClause = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
 
+        $limit = $pager?->limit("FROM crm_notes n {$whereClause}", $params) ?? '';
         return db()->fetchAll(
             "SELECT n.*, 
                 c.name as client_name,
@@ -38,7 +38,7 @@ class CrmNote
              LEFT JOIN `crm_clients` c ON c.id = n.client_id
              LEFT JOIN `crm_tickets` t ON t.id = n.ticket_id
              {$whereClause}
-             ORDER BY n.`is_pinned` DESC, n.`id` DESC",
+             ORDER BY n.`is_pinned` DESC, n.`id` DESC $limit",
             $params
         );
     }
