@@ -16,12 +16,10 @@ if (!isset($router)) {
 // --------------------------------------------------------------------------
 // Public pages are rendered by Next.js. Keep older form submissions working.
 // --------------------------------------------------------------------------
-$router->group(['middleware' => ['analytics']], function (Router $r) {
-    $r->post('/reviews', [\App\Controllers\ReviewsController::class, 'store'], ['csrf']);
-    $r->post('/contact', [\App\Controllers\ContactController::class, 'submit'], ['csrf']);
-    $r->post('/support', [\App\Controllers\SupportController::class, 'submit'], ['csrf']);
-    $r->get('/sitemap.xml', [\App\Controllers\SitemapController::class, 'index']);
-});
+$router->post('/reviews', [\App\Controllers\ReviewsController::class, 'store'], ['csrf']);
+$router->post('/contact', [\App\Controllers\ContactController::class, 'submit'], ['csrf']);
+$router->post('/support', [\App\Controllers\SupportController::class, 'submit'], ['csrf']);
+$router->get('/sitemap.xml', [\App\Controllers\SitemapController::class, 'index']);
 
 // --------------------------------------------------------------------------
 // Public API Endpoints (Next.js Headless Bridge, Chat Engine, Contact AJAX, Meta Webhooks)
@@ -65,6 +63,7 @@ $router->group(['prefix' => '/admin', 'middleware' => ['auth', 'csrf', 'demo']],
     // Dashboard & Live System Poll
     $r->get('', [\App\Controllers\Admin\DashboardController::class, 'index']);
     $r->get('/', [\App\Controllers\Admin\DashboardController::class, 'index']);
+    $r->get('/analytics', [\App\Controllers\Admin\AnalyticsController::class, 'index']);
     $r->get('/search', [\App\Controllers\Admin\DashboardController::class, 'search']);
     $r->get('/poll', [\App\Controllers\Admin\DashboardController::class, 'poll']);
 

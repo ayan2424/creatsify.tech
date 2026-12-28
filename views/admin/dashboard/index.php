@@ -26,7 +26,7 @@ $metrics = [
     <?php if ($priorities !== null): $this->partial('partials/admin/priorities', $priorities); endif ?>
     <div class="desk-panels">
         <section class="desk-block desk-traffic">
-            <header><h2>Website activity</h2><span>Last 7 days</span></header>
+            <header><h2>Website activity</h2><a href="<?= url('/admin/analytics') ?>">Full analytics ↗</a></header>
             <?php if (isset($stats['today_visits'])): ?>
                 <div class="desk-visits">
                     <strong><?= number_format($stats['today_visits']) ?></strong> visits today

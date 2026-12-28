@@ -1,0 +1,106 @@
+<?php
+declare(strict_types=1);
+namespace App\Models;
+
+/** First-touch session cohorts. The random key never leaves the server. */
+final class Traffic
+{
+    public const SOURCES = ['direct','search','social','referral','campaign'];
+    public const DEVICES = ['mobile','tablet','desktop'];
+    public const EVENTS = ['pageview','service','work','brief','whatsapp'];
+
+    private static function ensure(): void
+    {
+        try {
+            db()->query('SELECT id FROM traffic_sessions LIMIT 0');
+        } catch (\Throwable) {
+            db()->query("CREATE TABLE IF NOT EXISTS traffic_sessions (
+                id CHAR(32) PRIMARY KEY, started_at DATETIME NOT NULL, last_seen DATETIME NOT NULL,
+                source VARCHAR(12) NOT NULL, device VARCHAR(12) NOT NULL,
+                views INT UNSIGNED NOT NULL DEFAULT 0, stage TINYINT NOT NULL DEFAULT 0,
+                converted TINYINT NOT NULL DEFAULT 0, whatsapp TINYINT NOT NULL DEFAULT 0,
+                INDEX traffic_date(started_at), INDEX traffic_seen(last_seen)
+            ) ENGINE=InnoDB");
+        }
+    }
+
+    public static function device(string $agent): string
+    {
+        if (preg_match('/tablet|ipad|android(?!.*mobile)/i',$agent)) return 'tablet';
+        return preg_match('/mobile|android|iphone/i',$agent) ? 'mobile' : 'desktop';
+    }
+
+    public static function record(string $event, string $source = 'direct', string $path = '/'): void
+    {
+        try {
+            $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+            if (auth() || ($_SERVER['HTTP_DNT'] ?? '') === '1' || ($_SERVER['HTTP_SEC_GPC'] ?? '') === '1'
+                || preg_match('/bot|spider|crawler|headless|preview/i',$ua)) return;
+            $path = AnalyticsVisit::normalize($path);
+            $now = time();
+            $state = session()->get('traffic',[]);
+            if ($now - ($state['time'] ?? 0) >= 1800) {
+                $state = ['id'=>bin2hex(random_bytes(16)), 'source'=>in_array($source,self::SOURCES,true)?$source:'direct'];
+            }
+            if ($event !== 'accepted' && ($state['last'] ?? '') === $event.$path && $now === $state['time']) return;
+            $state['time'] = $now;
+            $state['last'] = $event.$path;
+            session()->set('traffic',$state);
+            self::save($state['id'],$state['source'],self::device($ua),$event);
+            if ($event === 'pageview') {
+                AnalyticsVisit::log($path,'',null,$ua);
+            }
+        } catch (\Throwable $e) {
+            error_log('Traffic capture unavailable');
+        }
+    }
+
+    public static function save(string $id, string $source, string $device, string $event): void
+    {
+        self::ensure();
+        $at = date('Y-m-d H:i:s');
+        $step = ['service'=>1,'work'=>2,'brief'=>3,'accepted'=>4][$event] ?? 0;
+        db()->query("INSERT INTO traffic_sessions (id,started_at,last_seen,source,device,views,stage,converted,whatsapp)
+            VALUES (?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE
+            last_seen=?, views=views+?, stage=IF(stage+1=?,stage+1,stage),
+            converted=GREATEST(converted,?), whatsapp=GREATEST(whatsapp,?)", [
+            $id,$at,$at,$source,$device,(int)($event==='pageview'),(int)($step===1),
+            (int)($event==='accepted'),(int)($event==='whatsapp'),
+            $at,(int)($event==='pageview'),$step,(int)($event==='accepted'),(int)($event==='whatsapp'),
+        ]);
+    }
+
+    public static function report(int $days, string $source, string $device, bool $pulseOnly = false): array
+    {
+        self::ensure();
+        $days = in_array($days,[7,14,30],true) ? $days : 7;
+        $start = new \DateTimeImmutable('today -'.($days-1).' days');
+        $params = [$start->format('Y-m-d')];
+        $where = ' WHERE started_at>=?';
+        foreach (['source'=>[$source,self::SOURCES],'device'=>[$device,self::DEVICES]] as $field=>[$value,$allowed]) {
+            if (!in_array($value,$allowed,true)) continue;
+            $where .= " AND $field=?";
+            $params[] = $value;
+        }
+        $recent = (int)db()->fetchValue("SELECT COUNT(*) FROM traffic_sessions $where AND last_seen>=?",
+            [...$params,date('Y-m-d H:i:s',time()-300)]);
+        if ($pulseOnly) return compact('recent');
+        $data = db()->fetchAll("SELECT DATE(started_at) day,COUNT(*) sessions,SUM(views) views,
+            SUM(converted) inquiries,SUM(whatsapp) whatsapp,SUM(stage>=1) service,
+            SUM(stage>=2) work,SUM(stage>=3) brief,SUM(stage>=4) completed
+            FROM traffic_sessions $where GROUP BY DATE(started_at)",$params);
+        $series = array_column($data,null,'day');
+        $daysList = [];
+        for ($i=0;$i<$days;$i++) {
+            $date = $start->modify("+$i days")->format('Y-m-d');
+            $daysList[] = $series[$date] ?? ['day'=>$date];
+        }
+        $totals = [];
+        foreach (['sessions','views','inquiries','whatsapp','service','work','brief','completed'] as $key) {
+            $totals[$key] = (int)array_sum(array_column($data,$key));
+        }
+        $sources = db()->fetchAll("SELECT source, COUNT(*) sessions, SUM(converted) inquiries FROM traffic_sessions
+            $where GROUP BY source ORDER BY sessions DESC",$params);
+        return compact('daysList','totals','recent','sources');
+    }
+}

@@ -89,6 +89,7 @@ class ContactController
             'ip_address' => $request->getIp()
         ]);
 
+        \App\Models\Traffic::record('accepted');
         $inquiryData = [
             'id' => $inquiryId,
             'name' => $name,

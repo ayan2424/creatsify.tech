@@ -7,6 +7,7 @@ require 'app/Models/WhatsAppMessage.php';
 require 'app/Models/WhatsAppEvents.php';
 require 'app/Models/ServicePackage.php';
 require 'app/Models/AnalyticsVisit.php';
+require 'app/Models/Traffic.php';
 foreach (['whatsapp_messages','service_packages','analytics_visits'] as $table) {
     $ddl = db()->fetchOne("SHOW CREATE TABLE $table")['Create Table'];
     db()->query(preg_replace('/^CREATE TABLE/', 'CREATE TEMPORARY TABLE', $ddl));

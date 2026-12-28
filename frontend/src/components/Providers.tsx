@@ -1,4 +1,5 @@
 'use client';
+import { track } from '@/lib/traffic';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
@@ -75,15 +76,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
   // character is decoding. The effects observe native scroll positions.
   useEffect(() => {
     if (!pathname || window.parent !== window) return;
-    fetch('/api/v1/analytics/hit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        path: pathname,
-        referrer: typeof document !== 'undefined' ? document.referrer : '',
-      }),
-      keepalive: true,
-    }).catch(() => {});
+    track('pageview');
+    const outbound = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest('a[href^="https://wa.me/"]')) track('whatsapp');
+    };
+    document.addEventListener('click', outbound);
+    return () => document.removeEventListener('click', outbound);
   }, [pathname]);
 
   return (

@@ -1,4 +1,5 @@
 'use client';
+import { track } from '@/lib/traffic';
 
 import { useHomeBlock } from './LayoutContext';
 
@@ -110,7 +111,7 @@ export function WorkShowcaseSection({
         <div className="project-list" ref={list} key={activeCat}>
           {filtered.map((project, index) => (
             <article className="work-editorial-card" key={project.slug}>
-              <button className="project-shot" type="button" onClick={() => setPreview(project)} aria-label={'Preview ' + project.title}>
+              <button className="project-shot" type="button" onClick={() => { track('work'); setPreview(project); }} aria-label={'Preview ' + project.title}>
                 {project.image_resolved
                   ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.title} loading={!showViewAllButton && index === 0 ? 'eager' : 'lazy'} />
                   : <Monitor size={48} />}

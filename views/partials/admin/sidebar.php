@@ -25,6 +25,14 @@
                 <span>Overview</span>
             </span>
         </a>
+        <?php if (in_array($user['role'], ['admin','super_admin'], true)): ?>
+        <a href="<?= url('/admin/analytics') ?>" class="nav-link <?= $currentPath==='/admin/analytics'?'active':'' ?>">
+            <span class="nav-link-content">
+                <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18M7 16l5-6 4 3 5-8"/></svg>
+                <span>Analytics</span>
+            </span>
+        </a>
+        <?php endif ?>
         <a href="<?= url('/admin/inquiries') ?>" class="nav-link <?= str_starts_with($currentPath, '/admin/inquiries') ? 'active' : '' ?>" <?= str_starts_with($currentPath, '/admin/inquiries') ? 'aria-current="page"' : '' ?> data-title="Inquiries" title="Inquiries">
             <span class="nav-link-content">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>

@@ -1,4 +1,5 @@
 'use client';
+import { track } from '@/lib/traffic';
 
 import { useHomeBlock, useHomeLink } from './LayoutContext';
 
@@ -58,7 +59,10 @@ export function ProjectGuide({ onApply }: { onApply: (service: string, message: 
           {options ? (
             <div className="guide-options">
               {options.map((label,index) => (
-                <button key={label} type="button" onClick={() => move([...answers, label], step === 0 ? goals[index].action : step === 1 ? 'Think' : 'Celebrate')}>
+                <button key={label} type="button" onClick={() => {
+                  if (step === 0) track('brief');
+                  move([...answers, label], step === 0 ? goals[index].action : step === 1 ? 'Think' : 'Celebrate');
+                }}>
                   {label} <ArrowUpRight size={17} />
                 </button>
               ))}

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Api;
 
-use App\Models\AnalyticsVisit;
+use App\Models\Traffic;
 use App\Models\ClientReview;
 use App\Models\Post;
 use App\Models\Project;
@@ -330,16 +330,10 @@ class PublicApiController
         if ($path === '' || !str_starts_with($path, '/')) {
             $path = '/';
         }
+        $event = (string)$request->input('event','pageview');
+        if (!in_array($event, Traffic::EVENTS, true)) return Response::json(['success'=>false],422);
         if (!str_starts_with($path, '/admin')) {
-            try {
-                AnalyticsVisit::log(
-                    mb_substr($path, 0, 255),
-                    $request->getIp(),
-                    $request->input('referrer') ? mb_substr((string)$request->input('referrer'), 0, 255) : $request->getReferrer(),
-                    $request->getUserAgent()
-                );
-            } catch (\Throwable $e) {
-            }
+            Traffic::record($event,(string)$request->input('source','direct'),$path);
         }
 
         return Response::json(['success' => true]);

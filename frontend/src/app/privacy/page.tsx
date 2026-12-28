@@ -32,6 +32,11 @@ export default function PrivacyPage() {
           <p className="mt-2">
             When you submit a project inquiry, open a support ticket, leave a review, or message our live chat desk, we collect only the contact details and project specifications you explicitly submit. We never sell or rent client contact data to third parties.
           </p>
+          <p className="mt-2">
+            We measure visits, broad referral channels, device types, service choices, portfolio previews,
+            project guide starts, WhatsApp clicks and successful inquiries. A random analytics identifier
+            expires after 30 minutes of inactivity. We respect Do Not Track and Global Privacy Control.
+          </p>
         </section>
 
         <section>

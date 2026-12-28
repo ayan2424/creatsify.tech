@@ -1,4 +1,5 @@
 'use client';
+import { track } from '@/lib/traffic';
 
 import React, { useEffect, useState } from 'react';
 import { LayoutContext } from './LayoutContext';
@@ -32,6 +33,7 @@ export function HomeClient({ data }: { data: HomePayload }) {
   }, []);
 
   const chooseService = (id: string) => {
+    track('service');
     setService(id);
     const mapping: Record<string, string> = { web: 'web-dev', mobile: 'mobile-app', brand: 'ui-ux-branding', growth: 'seo-geo' };
     if (data.categories[mapping[id]]) setCategory(mapping[id]);
