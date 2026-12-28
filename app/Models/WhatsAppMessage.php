@@ -31,7 +31,7 @@ class WhatsAppMessage
              FROM whatsapp_messages
              WHERE id IN (
                  SELECT MAX(id) FROM whatsapp_messages 
-                 GROUP BY CASE WHEN direction = 'inbound' THEN from_number ELSE to_number END
+                 GROUP BY TRIM(LEADING '+' FROM CASE WHEN direction = 'inbound' THEN from_number ELSE to_number END)
              )
              ORDER BY created_at DESC"
         );
@@ -40,14 +40,10 @@ class WhatsAppMessage
     public static function forContact(string $phone): array
     {
         $clean = clean_phone_number($phone, false);
-        if (strlen($clean) < 7) {
-            return [];
-        }
-        return db()->fetchAll(
-            "SELECT * FROM whatsapp_messages 
-             WHERE from_number LIKE :p1 OR to_number LIKE :p2 
-             ORDER BY created_at ASC",
-            ['p1' => "%{$clean}%", 'p2' => "%{$clean}%"]
-        );
+        if (!preg_match('/^[1-9]\d{6,14}$/D',$clean)) return [];
+        return db()->fetchAll("SELECT * FROM whatsapp_messages
+            WHERE (direction='inbound' AND from_number IN (?,?))
+               OR (direction='outbound' AND to_number IN (?,?))
+            ORDER BY created_at,id",[$clean,'+'.$clean,$clean,'+'.$clean]);
     }
 }

@@ -6,15 +6,17 @@ $resolved = $active && $active['status']==='closed';
 $states = ['assistant'=>'Fluffy','waiting'=>'Waiting','assigned'=>'Assigned','closed'=>'Resolved'];
 ?>
 <link rel="stylesheet" href="<?= asset_v('css/conversations.css') ?>">
-<header class="content-header">
+<header class="content-header conversation-title">
     <h1 class="page-title">Live chat</h1>
     <nav class="conversation-tabs" aria-label="Chat history">
+        <button type="button" data-show-list>Threads</button>
         <a href="/admin/chat" aria-current="<?= $closed?'false':'page' ?>">Open</a>
         <a href="/admin/chat?view=closed" aria-current="<?= $closed?'page':'false' ?>">Resolved</a>
     </nav>
 </header>
 <div class="conversation-desk">
     <nav aria-label="Conversations" class="conversation-list">
+        <?php $this->partial('partials/admin/thread-search'); ?>
         <?php if (!$sessions): ?><p>No <?= $closed?'resolved':'open' ?> conversations.</p><?php endif ?>
         <?php foreach ($sessions as $row):
             $state = ChatSession::state($row)['status'];
@@ -22,7 +24,7 @@ $states = ['assistant'=>'Fluffy','waiting'=>'Waiting','assigned'=>'Assigned','cl
             $minutes = $row['waiting_since'] ? max(0,(int)((time()-strtotime($row['waiting_since']))/60)) : 0; ?>
             <a aria-current="<?= $selected?'page':'false' ?>" href="/admin/chat?session_id=<?= (int)$row['id'] ?><?= $closed?'&amp;view=closed':'' ?>">
                 <strong><?= e($row['visitor_name']) ?> #<?= (int)$row['id'] ?></strong>
-                <span><?= e($row['last_message']) ?></span>
+                <span><?= e(mb_substr($row['last_message'],0,120)) ?></span>
                 <small><?= e($row['owner'] ?: $states[$state]) ?>
                     <?= $state==='waiting' ? " · {$minutes} min" : '' ?>
                     <?= $row['unread_count']?' · '.(int)$row['unread_count'].' unread':'' ?>
@@ -47,24 +49,22 @@ $states = ['assistant'=>'Fluffy','waiting'=>'Waiting','assigned'=>'Assigned','cl
                     <?php if ($mine): ?><button data-action="close">Resolve</button><?php endif ?>
                 <?php endif ?>
             </header>
-            <div class="conversation-log" role="log" aria-label="Messages">
-            <?php foreach ($messages as $msg): ?>
-                <article data-from="<?= e($msg['sender_type']) ?>" data-id="<?= (int)$msg['id'] ?>">
-                    <small><?= e($msg['sender_name'].' · '.substr($msg['created_at'],11,5)) ?></small>
-                    <p><?= e($msg['message']) ?></p>
-                </article>
-            <?php endforeach ?>
-            </div>
+            <?php $this->partial('partials/admin/transcript',['messages'=>$messages,'channel'=>'chat']); ?>
             <div class="conversation-feedback" role="status"></div>
             <?php if ($mine && !$resolved): ?>
                 <form class="conversation-compose">
-                    <button type="button" data-draft="local">Suggest reply</button>
+                    <div class="compose-tools">
+                        <button type="button" data-draft="local">Suggest reply</button>
                     <?php if ($ai): ?><button type="button" data-draft="ai">AI rewrite</button><?php endif ?>
-                    <textarea rows="2" required maxlength="2000" aria-label="Reply" placeholder="Write a reply…"></textarea>
-                    <button type="submit">Send reply</button>
+                    </div>
+                    <div class="compose-line">
+                        <textarea rows="1" dir="auto" required maxlength="2000" aria-label="Reply" placeholder="Write a reply…"></textarea>
+                        <?php $this->partial('partials/admin/send-message',['label'=>'Send reply']); ?>
+                    </div>
                 </form>
             <?php endif ?>
         </section>
     <?php endif ?>
 </div>
+<script defer src="<?= asset_v('js/inbox.js') ?>"></script>
 <script defer src="<?= asset_v('js/conversations.js') ?>"></script>

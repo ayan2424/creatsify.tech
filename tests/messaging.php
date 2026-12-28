@@ -1,8 +1,12 @@
 <?php
 declare(strict_types=1);
 use App\Models\WhatsAppEvents;
+use App\Models\WhatsAppMessage;
+use App\Helpers\MessageChannel;
+require_once 'app/Helpers/MessageChannel.php';
 use App\Models\ServicePackage;
 require __DIR__.'/bootstrap.php';
+require 'app/Helpers/functions.php';
 require 'app/Models/WhatsAppMessage.php';
 require 'app/Models/WhatsAppEvents.php';
 require 'app/Models/ServicePackage.php';
@@ -24,6 +28,13 @@ check(count(WhatsAppEvents::receive($batch,'other')) === 0,'Ignore other account
 check(array_column(WhatsAppEvents::receive($batch,'test'),'message') === ['Hi','Logo'],'Handle interactive replies, multiple changes and messages');
 check(!WhatsAppEvents::receive($batch,'test'),'Suppress duplicate alerts');
 db()->query("INSERT INTO whatsapp_messages (direction,from_number,to_number,message,message_id) VALUES ('outbound','1','2','Hello','out')");
+db()->query("INSERT INTO whatsapp_messages (direction,from_number,to_number,message,message_id) VALUES
+    ('inbound','+15550100101','2','Question','q1'),
+    ('outbound','2','15550100101','Answer','a3'),
+    ('outbound','15550100101','155501001011','Different contact','a4')");
+check(array_column(WhatsAppMessage::forContact('+15550100101'),'message_id')===['q1','a3'],'Only show the exact WhatsApp recipient and sender');
+check(count(WhatsAppMessage::recentConversations())===5,'Group the same WhatsApp contact with or without +');
+check(MessageChannel::label('credentials_missing')==='Not sent · setup needed','Explain unconfigured delivery');
 WhatsAppEvents::reconcile('out');
 WhatsAppEvents::receive(['entry'=>[['changes'=>[$change(['statuses'=>[['id'=>'out','status'=>'delivered']]])]]]], 'test');
 check(db()->fetchValue("SELECT status FROM whatsapp_messages WHERE message_id='out'")==='read','Early and late receipts preserve read state');

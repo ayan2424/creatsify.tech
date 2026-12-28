@@ -23,7 +23,8 @@ class SmsController
             $messages = SmsMessage::forContact($selectedPhone);
         }
 
-        return view('admin/sms/index', [
+        return view('admin/messages/index', [
+            'channel'=>'sms',
             'conversations' => $conversations,
             'selectedPhone' => $selectedPhone,
             'messages' => $messages,

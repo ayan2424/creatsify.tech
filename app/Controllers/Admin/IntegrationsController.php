@@ -13,16 +13,10 @@ final class IntegrationsController
     {
         $queue = DeliveryQueue::overview();
         $enabled = DeliveryQueue::enabled();
-        $available = function_exists('curl_init');
-        $configured = static function (array $keys): bool {
-            foreach ($keys as $key) if (!trim((string)setting($key,''))) return false;
-            return true;
-        };
-        $wa = $available && $configured(['wa_phone_number_id','wa_access_token']);
+        $wa = \App\Helpers\MessageChannel::ready('whatsapp');
         $meta = $wa && env('WHATSAPP_APP_SECRET') && env('WHATSAPP_VERIFY_TOKEN',setting('wa_verify_token'));
         $twilio = setting('sms_gateway','twilio')==='twilio';
-        $sms = $available && ($twilio ? $configured(['sms_twilio_sid','sms_twilio_token','sms_twilio_from'])
-            : $configured(['sms_pak_api_key']) && str_starts_with((string)env('SMS_PK_ENDPOINT',''),'https://'));
+        $sms = \App\Helpers\MessageChannel::ready('sms');
         $callback = preg_match('~^https://[^?#]+/api/webhooks/twilio/sms$~D',(string)env('TWILIO_SMS_CALLBACK',''));
         $channels = [
             'email'=>['Email',setting('smtp_host') && setting('smtp_host')!=='localhost'?'SMTP configured':'Native mail selected','mail'],

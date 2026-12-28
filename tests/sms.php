@@ -35,3 +35,7 @@ check(!SmsMessage::forContact('5551234567'),'Avoid matching a different recipien
 SmsMessage::outbound($number,'second','queued','next');
 SmsMessage::receipt('next',$number,'undelivered');
 check(db()->fetchValue("SELECT status FROM sms_messages WHERE provider_id='next'")==='undelivered','Record confirmed delivery failures');
+SmsMessage::outbound('+12025550169','First message','sent');
+SmsMessage::outbound('12025550169','Second message','sent');
+$threads = array_filter(SmsMessage::recentConversations(),fn($row)=>clean_phone_number($row['phone_number'])==='12025550169');
+check(count($threads)===1 && count(SmsMessage::forContact('+12025550169'))===2,'Merge SMS history with and without +');

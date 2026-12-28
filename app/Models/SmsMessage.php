@@ -95,7 +95,7 @@ final class SmsMessage
     public static function recentConversations(): array
     {
         return db()->fetchAll("SELECT phone_number,message,direction,status,created_at FROM sms_messages
-            WHERE id IN (SELECT MAX(id) FROM sms_messages GROUP BY phone_number) ORDER BY id DESC LIMIT 100");
+            WHERE id IN (SELECT MAX(id) FROM sms_messages GROUP BY TRIM(LEADING '+' FROM phone_number)) ORDER BY id DESC LIMIT 100");
     }
 
     public static function forContact(string $phone): array

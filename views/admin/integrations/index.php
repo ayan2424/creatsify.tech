@@ -26,7 +26,7 @@ $health = !$enabled?'Inline alerts':(!$worker?'Waiting for first run':($worker['
             <strong><?= e($label) ?></strong>
             <div><?= e($state) ?>
                 <?php if (!empty($activity[$key])): ?>
-                    <small>Latest message · <?= e($activity[$key]['status'].' · '.$activity[$key]['created_at']) ?></small>
+                    <small>Latest message · <?= e(\App\Helpers\MessageChannel::label($activity[$key]['status']).' · '.$activity[$key]['created_at']) ?></small>
                 <?php endif ?>
                 <?php if (isset($accepted[$key])): ?><small>Last worker submission · <?= e($accepted[$key]) ?></small><?php endif ?>
             </div>

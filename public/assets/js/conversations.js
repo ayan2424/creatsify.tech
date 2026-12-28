@@ -1,6 +1,5 @@
 (() => {
     const panel = document.querySelector('[data-chat]');
-    document.querySelector('.conversation-list [aria-current=page]')?.scrollIntoView({block:"nearest",inline:"center"});
     if (!panel || panel.dataset.status === 'closed') return;
     const {chat: session_id, owner, status, agent} = panel.dataset;
     const feedback = panel.querySelector('[role=status]');
@@ -15,6 +14,7 @@
         try {
             pending = JSON.parse(sessionStorage.getItem(storage));
             input.value = pending?.message || '';
+            if (input.value) input.dispatchEvent(new Event('input'));
         } catch { /* Storage unavailable */ }
         input.addEventListener('input', () => {
             pending = {message:input.value, request_id:crypto.randomUUID()};
@@ -53,10 +53,20 @@
                 const article = document.createElement('article');
                 const label = document.createElement('small');
                 const text = document.createElement('p');
+                article.dataset.id = msg.id;
                 article.dataset.from = msg.sender_type;
                 label.textContent = msg.sender_name+' · '+msg.created_at.slice(11,16);
                 text.textContent = msg.message;
-                article.append(label,text);
+                const day = msg.created_at.slice(0,10);
+                if ([...log.querySelectorAll('time')].at(-1)?.dateTime!==day) {
+                    const stamp = document.createElement('time');
+                    stamp.dateTime = day;
+                    stamp.className = 'conversation-day';
+                    stamp.textContent = new Date(day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+                    log.append(stamp);
+                }
+                text.dir = 'auto';
+                article.append(text,label);
                 log.append(article);
                 last = Number(msg.id);
             }
@@ -109,6 +119,7 @@
             await request('reply',sent);
             if (pending===sent) {
                 input.value = '';
+                input.style.height = '';
                 pending = null;
                 try { sessionStorage.removeItem(storage); } catch {}
             }
