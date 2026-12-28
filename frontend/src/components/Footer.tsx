@@ -1,5 +1,6 @@
 'use client';
 
+import Newsletter from './Newsletter';
 import React, { useState } from 'react';
 import { Fluffy } from '@/components/ui/Fluffy';
 import Link from 'next/link';
@@ -134,6 +135,7 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
           </div>
         </nav>
 
+        <Newsletter/>
         <Link className="footer-wordmark" href="/" aria-label="Creatsify home">
           <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" alt="Creatsify" />
         </Link>

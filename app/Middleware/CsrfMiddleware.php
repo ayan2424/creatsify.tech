@@ -30,15 +30,16 @@ class CsrfMiddleware
 
         // Whitelisted endpoints
         foreach ($this->except as $exempt) {
-            if ($path === $exempt || str_starts_with($path, $exempt)) {
+            if ($path === $exempt) {
                 return $next($request);
             }
         }
 
-        $token = $request->input('_csrf_token') ?? $request->getHeader('X-CSRF-Token');
+        $token = $request->getHeader('X-CSRF-Token') ?? $request->post('_csrf_token');
+        if (!is_string($token)) $token=null;
 
         if (!session()->validateToken($token)) {
-            if ($request->isAjax()) {
+            if ($request->isAjax() || str_starts_with($path,'/api/')) {
                 return Response::json(['success' => false, 'error' => 'Invalid or expired CSRF token.'], 419);
             }
             flash('error', 'Session expired. Please try again.');

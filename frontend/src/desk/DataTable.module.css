@@ -1,0 +1,59 @@
+.root,.root>* {min-width:0}
+.root {container:records / inline-size;font-size:.875rem;max-width:100%;--table-fill:#132036}
+:global([data-theme=light]) .root {--table-fill:#f5f8ff}
+.root select,.root input,.option select {width:auto;max-width:100%;min-width:0}
+.root input[type=checkbox] {accent-color:var(--accent);width:17px;height:17px;cursor:pointer;vertical-align:middle}
+.root select {max-width:min(100%,210px)}
+.root button:disabled {cursor:default;opacity:.42}
+.search {position:relative;flex:1 1 170px;max-width:340px}
+.search>svg {position:absolute;top:50%;left:14px;transform:translateY(-50%);pointer-events:none;opacity:.75}
+.root .search input {width:100%;padding-left:41px}
+.scroller {overflow:auto;max-height:min(66vh,800px);border-radius:17px;border:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.scroller table {table-layout:fixed;min-width:100%;border-spacing:0;border-collapse:separate;text-align:left;font-size:.835rem;line-height:1.55}
+.scroller :is(th,td){padding:14px 12px;vertical-align:middle;overflow-wrap:anywhere}
+.scroller[data-density=compact] td{padding-block:7px}
+.scroller[data-density=spacious] td{padding-block:23px}
+.scroller th {position:sticky;top:0;z-index:3;background:var(--table-fill);font-weight:650;text-align:left;letter-spacing:.01em;font-size:.78rem}
+.scroller td {border-top:1px solid var(--line)}
+.scroller tr:hover{background:color-mix(in srgb,currentColor 4%,transparent)}
+.scroller td>span:not(.state) {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.scroller td[style*=sticky],.scroller th[style*=sticky] {background:var(--table-fill);z-index:2}
+.scroller th[style*=sticky]{z-index:4}
+.sort,.open,.footer nav button {border:none;cursor:pointer;color:inherit;background:none;font:inherit;padding:0;text-align:inherit}
+.sort {display:inline-flex;align-items:center;gap:8px;max-width:100%}
+.sort svg{opacity:.65;flex-shrink:0}
+.open,.sort:hover {color:var(--accent);font-weight:650}
+.open:hover {text-decoration:underline}
+.grip {position:absolute;right:0;top:18%;bottom:18%;width:10px;cursor:col-resize;touch-action:none;border-right:2px solid var(--line)}
+.grip:hover,.grip:focus {border-color:var(--accent)}
+.state{color:var(--accent);font-weight:650}
+.empty {text-align:center;padding:40px 16px}
+.footer {font-size:.8rem}
+.footer nav,.footer label,.footer form {display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.footer nav button {border-radius:50%;height:34px;width:34px;display:grid;place-items:center}
+.footer nav button:hover:not(:disabled),.footer nav [aria-current=page]{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+.footer input[name=jump] {width:84px}
+.options {max-height:47vh;overflow:auto;scrollbar-width:thin}
+.option {display:flex;align-items:center;gap:6px;padding:8px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.option>span{cursor:grab}
+.option>label{flex:1 1 115px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:15px}
+@container records (max-width:650px){
+  .search {max-width:none;flex-basis:100%}
+  .scroller{max-height:none;border:none;border-radius:0}
+  .scroller table,.scroller tbody,.scroller tr,.scroller td {display:block}
+  .scroller table {width:100%!important}
+  .scroller thead{display:flex;gap:7px;align-items:center;overflow:auto;scrollbar-width:thin}
+  .scroller thead tr{display:flex}
+  .scroller th{display:flex;position:static!important;width:auto!important;white-space:nowrap;background:transparent!important;padding:12px 9px}
+  .scroller td,.scroller tbody tr{width:100%!important;position:static!important;background:transparent!important}
+  .scroller tbody tr{border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
+  .scroller td {border:none;padding:6px;min-width:0}
+  .scroller td[data-label] {display:grid;grid-template-columns:minmax(66px,35%) minmax(0,1fr);gap:9px}
+  .scroller td[data-label]::before {content:attr(data-label);opacity:.7;font-size:.76rem}
+  .scroller td>span:not(.state){display:block}
+  .grip{display:none}
+  .footer nav{flex-basis:100%;justify-content:center}
+  .footer nav button:not([aria-label],[aria-current]){display:none}
+  .footer nav button{width:39px;height:39px}
+}

@@ -34,7 +34,7 @@ class User
     public static function create(array $data): int
     {
         if (isset($data['password'])) {
-            $data['password'] = password_hash($data['password'], PASSWORD_BCRYPT);
+            $data['password'] = self::hashPassword($data['password']);
         }
         $data['created_at'] = date('Y-m-d H:i:s');
         return (int)db()->insert('users', $data);
@@ -43,7 +43,7 @@ class User
     public static function update(int $id, array $data): int
     {
         if (!empty($data['password'])) {
-            $data['password'] = password_hash($data['password'], PASSWORD_BCRYPT);
+            $data['password'] = self::hashPassword($data['password']);
         } else {
             unset($data['password']);
         }
@@ -70,6 +70,25 @@ class User
     {
         // Never put the stored password hash in the session or public user data.
         return hash('sha256', implode("\0", [$user['id'], $user['email'], $user['role'], $user['password']]));
+    }
+
+    public static function validNewPassword(string $password): bool
+    {
+        return mb_strlen($password) >= 12 && strlen($password) <= 72
+            && !str_contains($password, "\0") && !preg_match('/^admin[0-9]*$/iD', $password);
+    }
+
+    public static function hashPassword(string $password): string
+    {
+        return defined('PASSWORD_ARGON2ID')
+            ? password_hash($password, PASSWORD_ARGON2ID)
+            : password_hash($password, PASSWORD_BCRYPT, ['cost'=>12]);
+    }
+
+    public static function needsRehash(string $hash): bool
+    {
+        if (defined('PASSWORD_ARGON2ID')) return password_needs_rehash($hash, PASSWORD_ARGON2ID);
+        return (password_get_info($hash)['options']['cost'] ?? 12) < 12;
     }
 
     public static function verifyPassword(string $plain, string $hash): bool

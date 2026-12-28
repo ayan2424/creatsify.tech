@@ -2,7 +2,6 @@
 
 namespace App\Controllers\Admin;
 
-use App\Models\User;
 use Core\Request;
 use Core\Response;
 
@@ -24,71 +23,23 @@ class AuthController
 
     public function login(Request $request): Response
     {
-        $email = trim((string)$request->input('email', ''));
-        $password = (string)$request->input('password', '');
-        $user = User::findByEmail($email);
-        if (!$user || !User::verifyPassword($password, $user['password'])) {
-            flash('error', 'Invalid email address or password.');
+        $response = (new \App\Controllers\Api\DeskAuthController())->login($request);
+        $data = json_decode($response->getContent(), true);
+        if (empty($data['user'])) {
+            flash('error', $data['error'] ?? 'Use the new desk to verify your authenticator code.');
             return Response::redirect('/admin/login');
         }
-
-        if ($user['status'] !== 'active') {
-            flash('error', 'Your account has been deactivated. Please contact the administrator.');
-            return Response::redirect('/admin/login');
-        }
-
-        $this->startSession($user);
-        audit_log('user_login', 'user', (int)$user['id'], 'User logged into admin desk.');
-
-        flash('success', "Welcome back, {$user['name']}!");
-        $redirectUrl = ($user['role'] ?? '') === 'editor' ? '/admin/posts' : '/admin';
-        return Response::redirect($redirectUrl);
+        return Response::redirect($data['user']['role'] === 'editor' ? '/admin/posts' : '/admin');
     }
 
-    /**
-     * 1-Click Demo Login for marketplace buyers/evaluators (Gated by DEMO_MODE)
-     */
     public function demoLogin(Request $request): Response
     {
-        if (!User::demoLoginEnabled()) {
-            flash('error', 'Demo access is disabled on this server.');
-            return Response::redirect('/admin/login');
-        }
-
-        $superAdmin = User::findByRole('super_admin');
-        if ($superAdmin && $superAdmin['status'] === 'active') {
-            $this->startSession($superAdmin);
-            audit_log('demo_login', 'user', (int)$superAdmin['id'], 'Logged in via 1-click demo access.');
-            flash('success', 'Logged in successfully as Super Admin (Demo Mode)!');
-        }
-
-        return Response::redirect('/admin');
-    }
-
-    private function startSession(array $user): void
-    {
-        session()->regenerate();
-        session()->set('auth_version', User::sessionVersion($user));
-        session()->set('auth_user', [
-            'id' => (int)$user['id'],
-            'name' => $user['name'],
-            'email' => $user['email'],
-            'role' => $user['role'],
-            'avatar' => $user['avatar'] ?: '/assets/brand/creatsify-icon.png'
-        ]);
+        return Response::redirect('/admin/login');
     }
 
     public function logout(Request $request): Response
     {
-        if (auth_id()) {
-            audit_log('user_logout', 'user', auth_id(), 'User logged out.');
-        }
-
-        session()->remove('auth_user');
-        session()->remove('auth_version');
-        session()->regenerate();
-
-        flash('success', 'You have been securely logged out.');
+        (new \App\Controllers\Api\DeskAuthController())->logout();
         return Response::redirect('/admin/login');
     }
 }

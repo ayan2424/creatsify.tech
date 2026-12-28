@@ -1,0 +1,11 @@
+{
+    "name": "creatsify/report-writers",
+    "description": "Private PDF and streaming Excel report worker dependencies",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4",
+        "mpdf/mpdf": "^8.2",
+        "openspout/openspout": "^4.32"
+    },
+    "config": { "allow-plugins": false, "platform": {"php":"8.4.0"} }
+}

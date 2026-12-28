@@ -35,6 +35,10 @@ class DemoProtectMiddleware
             return $next($request);
         }
 
+        if (str_starts_with($path,'/api/v1/admin/')) {
+            return Response::json(['error'=>'Demo mode is read-only.'],403);
+        }
+
         // Always permit staff/admin live chat replies and internal notes in demo mode
         if (str_starts_with($path, '/admin/chat/reply') || str_starts_with($path, '/admin/crm/tickets/') && str_ends_with($path, '/reply')) {
             return $next($request);

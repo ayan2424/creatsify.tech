@@ -12,6 +12,7 @@ if (!isset($router)) {
 }
 
 /** @var Router $router */
+require __DIR__.'/desk.php';
 
 // --------------------------------------------------------------------------
 // Public pages are rendered by Next.js. Keep older form submissions working.

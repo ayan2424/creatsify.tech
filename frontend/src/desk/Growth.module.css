@@ -1,0 +1,12 @@
+.wrap,.wrap article,.form,.preview{min-width:0;overflow-wrap:anywhere}
+.summary small,.wrap small,.form small{opacity:.82;font-size:.82rem}
+.totals,.fields{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.totals>div{display:grid;gap:3px;min-width:85px}
+.totals strong{font-size:1.8rem;letter-spacing:-.05em}
+.totals span{font-size:.78rem;text-transform:capitalize}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.fields label{flex:1 1 180px}
+.form label,.fields label{display:grid;gap:7px;min-width:0;font-size:.87rem;font-weight:600}
+.form textarea{resize:vertical}
+.preview{background:#0f2447;color:#fff;padding:clamp(16px,4vw,32px);border-radius:20px;display:grid;gap:15px}
+.preview p{white-space:pre-wrap;color:#c4c8da;line-height:1.55}

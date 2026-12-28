@@ -70,13 +70,14 @@ final class Traffic
         ]);
     }
 
-    public static function report(int $days, string $source, string $device, bool $pulseOnly = false): array
+    public static function report(int $days, string $source, string $device, bool $pulseOnly = false, ?\DateTimeImmutable $end = null): array
     {
         self::ensure();
-        $days = in_array($days,[7,14,30],true) ? $days : 7;
-        $start = new \DateTimeImmutable('today -'.($days-1).' days');
-        $params = [$start->format('Y-m-d')];
-        $where = ' WHERE started_at>=?';
+        $days = $end ? min(366,max(1,$days)) : (in_array($days,[7,14,30],true) ? $days : 7);
+        $end ??= new \DateTimeImmutable('today');
+        $start = $end->modify('-'.($days-1).' days');
+        $params = [$start->format('Y-m-d'),$end->modify('+1 day')->format('Y-m-d')];
+        $where = ' WHERE started_at>=? AND started_at<?';
         foreach (['source'=>[$source,self::SOURCES],'device'=>[$device,self::DEVICES]] as $field=>[$value,$allowed]) {
             if (!in_array($value,$allowed,true)) continue;
             $where .= " AND $field=?";
@@ -93,7 +94,7 @@ final class Traffic
         $daysList = [];
         for ($i=0;$i<$days;$i++) {
             $date = $start->modify("+$i days")->format('Y-m-d');
-            $daysList[] = $series[$date] ?? ['day'=>$date];
+            $daysList[] = ($series[$date] ?? ['day'=>$date]) + array_fill_keys(['sessions','views','inquiries','whatsapp','service','work','brief','completed'],0);
         }
         $totals = [];
         foreach (['sessions','views','inquiries','whatsapp','service','work','brief','completed'] as $key) {

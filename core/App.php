@@ -99,7 +99,7 @@ class App
         if (is_dir($configDir)) {
             foreach (glob($configDir . '/*.php') as $configFile) {
                 $key = basename($configFile, '.php');
-                if ($key === 'routes') {
+                if ($key === 'routes' || $key === 'desk' || str_starts_with($key,'desk-')) {
                     continue;
                 }
                 $this->config[$key] = require $configFile;
@@ -174,6 +174,9 @@ class App
 
             // Dispatch request
             $response = $this->router->dispatch($this->request);
+            if (str_starts_with($this->request->getPath(),'/api/v1/admin/')) {
+                $response->header('Cache-Control','private, no-store')->header('X-Content-Type-Options','nosniff');
+            }
             $response->send();
         } catch (\Throwable $e) {
             $this->handleException($e);
@@ -182,7 +185,7 @@ class App
 
     private function handleException(\Throwable $e): void
     {
-        $debug = (bool)($this->config('app.debug', false)) || (!empty($_GET['debug']) && $_GET['debug'] === '1');
+        $debug = (bool)($this->config('app.debug', false));
         $logPath = $this->basePath . '/storage/logs/error.log';
         @error_log("[" . date('Y-m-d H:i:s') . "] " . $e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine() . "\n" . $e->getTraceAsString() . "\n", 3, $logPath);
 

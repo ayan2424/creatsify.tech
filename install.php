@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 $baseDir = file_exists(__DIR__ . '/core/App.php') ? __DIR__ : dirname(__DIR__);
+require_once $baseDir.'/app/Models/User.php';
 $lockFile = $baseDir . '/storage/installed.lock';
 
 $step = (int)($_GET['step'] ?? 1);
@@ -79,8 +80,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') ? 'https://' : 'http://';
         $siteUrl = rtrim($_POST['site_url'] ?? ($protocol . ($_SERVER['HTTP_HOST'] ?? 'localhost')), '/');
 
-        if (!filter_var($adminEmail, FILTER_VALIDATE_EMAIL) || strlen($adminPass) < 8 || strlen($adminPass) > 72 || preg_match('/^admin[0-9]*$/D', $adminPass)) {
-            $error = "Enter a valid admin email and a unique password of 8 to 72 bytes.";
+        if (!filter_var($adminEmail, FILTER_VALIDATE_EMAIL) || !\App\Models\User::validNewPassword($adminPass)) {
+            $error = "Enter a valid admin email and a unique password of at least 12 characters and at most 72 bytes.";
         } else {
             try {
                 // Connect to DB
@@ -142,7 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 // 3. Update Super Admin & Title (100% Idempotent and fail-safe)
-                $hashedPass = password_hash($adminPass, PASSWORD_BCRYPT);
+                $hashedPass = \App\Models\User::hashPassword($adminPass);
                 $cleanEmail = strtolower(trim($adminEmail));
 
                 // Find ANY user matching this email (case-insensitive)

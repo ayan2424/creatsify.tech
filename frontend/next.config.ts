@@ -32,14 +32,6 @@ const nextConfig: NextConfig = {
         destination: `${PHP_BACKEND}/uploads/:path*`,
       },
       {
-        source: '/admin',
-        destination: `${PHP_BACKEND}/admin`,
-      },
-      {
-        source: '/admin/:path*',
-        destination: `${PHP_BACKEND}/admin/:path*`,
-      },
-      {
         source: '/sitemap.xml',
         destination: `${PHP_BACKEND}/sitemap.xml`,
       },

@@ -1,0 +1,21 @@
+.band {
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;
+  margin-block:clamp(24px,4vw,54px) 0;padding-block:30px;
+  border-block:1px solid #ffffff24;gap:20px;scroll-margin-block:25vh;position:relative;z-index:1;
+}
+.band h3 {font-size:1.1rem;font-weight:650;color:#fff;margin:0 0 6px}
+.band p {font-size:.87rem;color:#aebdce;line-height:1.6;margin:0}
+.band form,.feedback {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.band :is(button,select,input[type=email]){
+  border-radius:32px;color:#fff;background:#111a29;border:1px solid #ffffff29;
+  padding:0 16px;min-height:46px;font:inherit;font-size:.875rem;
+}
+.band input[type=email]{flex:1 1 180px;min-width:0;width:200px}
+.band input::placeholder{color:#bfcbdb}
+.band button {display:flex;align-items:center;justify-content:center;gap:9px;border:none;background:#71e9fa;color:#041421;font-weight:700;cursor:pointer}
+.band button:disabled{opacity:.7;cursor:wait}
+.band :focus-visible {outline:2px solid #71e9fa;outline-offset:2px}
+.feedback:not(:empty){font-size:.86rem;line-height:1.6;color:#bcf6ff;margin-top:10px}
+@media(max-width:640px){
+  .band>div,.band :is(button,select,input[type=email]) {width:100%;font-size:1rem}
+}

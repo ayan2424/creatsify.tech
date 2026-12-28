@@ -57,13 +57,13 @@ try {
     }
 
     $password = rtrim((string)fgets(STDIN), "\r\n");
-    if (strlen(trim($password)) < 8 || strlen($password) > 72 || preg_match('/^admin[0-9]*$/D', $password)) {
-        stopRecovery('Use a unique password of 8 to 72 bytes. The legacy default is blocked.');
+    if (!\App\Models\User::validNewPassword($password)) {
+        stopRecovery('Use a unique password of at least 12 characters and at most 72 bytes. The legacy default is blocked.');
     }
     $changed = $db->query("UPDATE users SET email = :email, password = :hash, updated_at = CURRENT_TIMESTAMP
         WHERE id = :id AND status = 'active' AND role = :role AND email = :previous", [
         'email' => $email,
-        'hash' => password_hash($password, PASSWORD_BCRYPT),
+        'hash' => \App\Models\User::hashPassword($password),
         'id' => $id,
         'role' => $account['role'],
         'previous' => $account['email'],

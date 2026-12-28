@@ -1,0 +1,6 @@
+.banner{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:16px;z-index:110;
+  display:flex;align-items:center;gap:6px;padding:2px 9px;max-width:calc(100% - 32px);
+  font-size:.8rem;color:#e6f8ff;border:1px solid #7ec9ed46;background:#071729f2;border-radius:32px}
+.banner button{padding:0 7px;min-height:42px;background:transparent;color:inherit;border:0;
+  display:flex;font:inherit;align-items:center;gap:8px;cursor:pointer}
+.banner button:hover{color:#75e7fa}
