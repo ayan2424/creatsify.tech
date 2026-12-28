@@ -41,7 +41,7 @@ final class StaffAlerts
         $to = trim((string)setting(self::SETTINGS[$channel],''));
         if (!$to || hash('sha256',$to)!==$job['destination']) return 'skipped';
         [$title,$path,$query] = match ($event) {
-            'inquiry'=>['New project inquiry','/admin/inquiries','SELECT 1 FROM inquiries WHERE id=?'],
+            'inquiry'=>['New project inquiry','/admin/inquiries','SELECT 1 FROM inquiries WHERE id=? AND archived_at IS NULL'],
             'ticket'=>['New support ticket',"/admin/crm/tickets/$id",'SELECT 1 FROM crm_tickets WHERE id=?'],
             'handoff'=>['Visitor waiting for support',"/admin/chat?session_id=$id",
                 "SELECT 1 FROM chat_sessions WHERE id=? AND status='handoff' AND owner_id IS NULL"],

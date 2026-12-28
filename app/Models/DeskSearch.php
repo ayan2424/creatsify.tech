@@ -19,6 +19,7 @@ final class DeskSearch
         foreach ($sources as [$group,$table,$path,$label,$columns]) {
             $params = [];
             $where = DeskPage::matchColumns($columns,mb_substr($term,0,90),$params);
+            if ($table==='inquiries') $where .= ' AND archived_at IS NULL';
             foreach (db()->fetchAll("SELECT id,$label AS label FROM $table WHERE $where ORDER BY id DESC LIMIT 5",$params) as $row) {
                 $results[] = ['group'=>$group,'label'=>$row['label'],'href'=>url('/admin/'.$path.'/'.(int)$row['id'])];
             }

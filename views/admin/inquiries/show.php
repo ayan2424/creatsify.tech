@@ -17,7 +17,7 @@ $waText = urlencode("Hello " . $inquiry['name'] . "! This is the Creatsify Studi
     <!-- Top Action Bar -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 14px;">
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <a href="<?= url('/admin/inquiries') ?>" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 8px 16px;">
+            <a href="<?= e(url('/admin/inquiries?'.$context)) ?>" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 8px 16px;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                 <span>Back to Inquiries</span>
             </a>
@@ -45,13 +45,13 @@ $waText = urlencode("Hello " . $inquiry['name'] . "! This is the Creatsify Studi
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <span>Reply via Email</span>
             </a>
-            <form action="<?= url('/admin/inquiries/' . $inquiry['id'] . '/convert-to-client') ?>" method="POST" style="margin: 0;">
+            <?php if ($status!=='closed'): ?><form action="<?= url('/admin/inquiries/' . $inquiry['id'] . '/convert-to-client') ?>" method="POST" style="margin: 0;">
                 <?= csrf_field() ?>
                 <button type="submit" class="btn" style="min-height: 38px; padding: 8px 16px; background: color-mix(in srgb,var(--accent) 18%,transparent); color: var(--adm-accent); border: 1px solid color-mix(in srgb,var(--accent) 45%,transparent); font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     <span>Convert to CRM Client</span>
                 </button>
-            </form>
+            </form><?php endif ?>
             <a href="<?= url('/admin/crm/tickets/create?client_name=' . urlencode($inquiry['name']) . '&client_email=' . urlencode($inquiry['email']) . '&client_phone=' . urlencode($inquiry['phone'] ?? '') . '&subject=' . urlencode($inquiry['project_type'] ?? 'Project Inquiry')) ?>" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 8px 14px;">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
                 <span>Open Ticket</span>
@@ -109,15 +109,17 @@ $waText = urlencode("Hello " . $inquiry['name'] . "! This is the Creatsify Studi
                 <p style="font-size: 12px; color: var(--muted); margin: 4px 0 0 0;">Update the inquiry status to keep your CRM pipeline organized.</p>
             </div>
 
-            <form action="<?= url('/admin/inquiries/' . $inquiry['id'] . '/status') ?>" method="POST" style="display: flex; align-items: center; gap: 10px;">
+            <form action="<?= url('/admin/inquiries/' . $inquiry['id'] . '/status?'.e($context)) ?>" method="POST" style="display: flex; align-items: center; gap: 10px;">
                 <?= csrf_field() ?>
-                <select name="status" class="form-control" style="width: 170px; font-size: 13px;">
-                    <option value="new" <?= $status === 'new' ? 'selected' : '' ?>>New</option>
-                    <option value="in_discussion" <?= $status === 'in_discussion' ? 'selected' : '' ?>>In Discussion</option>
-                    <option value="converted" <?= $status === 'converted' ? 'selected' : '' ?>>Converted (Client)</option>
-                    <option value="closed" <?= $status === 'closed' ? 'selected' : '' ?>>Closed</option>
+                <input type="hidden" name="revision" value="<?= (int)$inquiry['revision'] ?>">
+                <?php $next = \App\Models\Inquiry::NEXT[$status] ?? []; ?>
+                <select aria-label="Next status" name="status" class="form-control" style="width:170px" <?= !$next?'disabled':'' ?>>
+                    <?php if (!$next): ?><option>Converted</option><?php endif ?>
+                    <?php foreach ($next as $state): ?>
+                        <option value="<?= e($state) ?>"><?= e(\App\Models\Inquiry::STATES[$state]) ?></option>
+                    <?php endforeach ?>
                 </select>
-                <button type="submit" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; min-height: 36px; padding: 6px 14px;">
+                <button <?= !$next?'disabled':'' ?> type="submit"  class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; min-height: 36px; padding: 6px 14px;">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                     <span>Save Status</span>
                 </button>
@@ -125,3 +127,13 @@ $waText = urlencode("Hello " . $inquiry['name'] . "! This is the Creatsify Studi
         </div>
     </div>
 </div>
+
+<?php if ($history): ?>
+<section class="card" style="padding:22px;margin-top:18px">
+    <h2 class="card-title">Change history</h2>
+    <?php foreach ($history as $event): ?>
+        <p style="margin-top:12px"><?= e($event['description']) ?> · <?= e($event['name'] ?? 'Former teammate') ?>
+            <small><?= e($event['created_at']) ?></small></p>
+    <?php endforeach ?>
+</section>
+<?php endif ?>

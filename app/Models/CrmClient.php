@@ -131,11 +131,27 @@ class CrmClient
     public static function createFromInquiry(int $inquiryId): int
     {
         Inquiry::ensureColumnsExist();
-        $inquiry = db()->fetchOne("SELECT * FROM `inquiries` WHERE `id` = :id LIMIT 1", ['id' => $inquiryId]);
-        if (!$inquiry) {
-            return 0;
+        db()->beginTransaction();
+        try {
+            $inquiry = db()->fetchOne('SELECT * FROM inquiries WHERE id=? AND archived_at IS NULL FOR UPDATE',[$inquiryId]);
+            if (!$inquiry || $inquiry['status']==='closed') {
+                db()->rollback();
+                return 0;
+            }
+            $clientId = self::linkInquiry($inquiryId,$inquiry);
+            if ($inquiry['status']!=='converted') {
+                Inquiry::saveChange($inquiry,['status'=>'converted'],'Linked CRM client #'.$clientId,(int)auth_id());
+            }
+            db()->commit();
+            return $clientId;
+        } catch (\Throwable $e) {
+            db()->rollback();
+            throw $e;
         }
+    }
 
+    private static function linkInquiry(int $inquiryId,array $inquiry): int
+    {
         // Check if already converted
         $existing = db()->fetchOne("SELECT `id` FROM `crm_clients` WHERE `inquiry_id` = :iid OR `email` = :email LIMIT 1", [
             'iid' => $inquiryId,
@@ -152,7 +168,7 @@ class CrmClient
             'whatsapp' => !empty($inquiry['phone']) ? clean_phone_number($inquiry['phone'], false) : null,
             'company' => $inquiry['company'] ?? null,
             'stage' => 'lead',
-            'deal_value' => (float)preg_replace('/[^0-9.]/', '', $inquiry['budget'] ?? '0'),
+            'deal_value' => preg_match('/^\s*\$?([0-9]+(?:\.[0-9]{1,2})?)\s*$/D',$inquiry['budget'] ?? '',$amount) ? (float)$amount[1] : 0,
             'currency' => 'USD',
             'source' => 'Website Inquiry #' . $inquiry['id'],
             'inquiry_id' => $inquiry['id'],
@@ -171,9 +187,6 @@ class CrmClient
             'content' => "Original Inquiry Details:\nIntent: " . ($inquiry['inquiry_kind'] ?? 'N/A') . "\nProject Focus: " . ($inquiry['project_type'] ?? 'N/A') . "\nTimeline: " . ($inquiry['timeline'] ?? 'N/A') . "\nBudget: " . ($inquiry['budget'] ?? 'N/A') . "\nMessage: " . $inquiry['message'],
             'is_pinned' => 1
         ]);
-
-        // Update inquiry status to converted
-        Inquiry::updateStatus($inquiryId, 'converted');
 
         return $clientId;
     }

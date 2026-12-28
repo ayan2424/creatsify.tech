@@ -175,6 +175,9 @@ CREATE TABLE IF NOT EXISTS `pages` (
 
 CREATE TABLE IF NOT EXISTS `inquiries` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `owner_id` INT NULL,
+    `archived_at` DATETIME NULL,
+    `revision` INT NOT NULL DEFAULT 0,
     `name` VARCHAR(120) NOT NULL,
     `email` VARCHAR(150) NOT NULL,
     `phone` VARCHAR(50) NULL,

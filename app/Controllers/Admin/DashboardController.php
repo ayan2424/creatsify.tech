@@ -42,7 +42,8 @@ class DashboardController
         // 2. Inquiries
         $recentInquiries = [];
         try {
-            $recentInquiries = db()->fetchAll("SELECT * FROM `inquiries` ORDER BY id DESC LIMIT 5");
+            Inquiry::ensureColumnsExist();
+            $recentInquiries = db()->fetchAll("SELECT * FROM `inquiries` WHERE archived_at IS NULL ORDER BY id DESC LIMIT 5");
         } catch (\Throwable $e) {}
 
         // 3. Active Chat Sessions
@@ -104,8 +105,8 @@ class DashboardController
         $totalInquiries = 0;
         $newInquiries = 0;
         try {
-            $totalInquiries = (int)db()->fetchValue("SELECT COUNT(*) FROM `inquiries`");
-            $newInquiries = (int)db()->fetchValue("SELECT COUNT(*) FROM `inquiries` WHERE `status` = 'new'");
+            $totalInquiries = (int)db()->fetchValue("SELECT COUNT(*) FROM `inquiries` WHERE archived_at IS NULL");
+            $newInquiries = (int)db()->fetchValue("SELECT COUNT(*) FROM `inquiries` WHERE archived_at IS NULL AND `status` = 'new'");
         } catch (\Throwable $e) {}
 
         // 10. CRM Telemetry
@@ -153,7 +154,7 @@ class DashboardController
             $rows = db()->fetchAll(
                 "SELECT DATE_FORMAT(created_at, '%Y-%m') AS month_key, COUNT(*) AS total
                  FROM inquiries
-                 WHERE created_at >= DATE_SUB(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL 11 MONTH)
+                 WHERE archived_at IS NULL AND created_at >= DATE_SUB(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL 11 MONTH)
                  GROUP BY month_key"
             );
             $counts = array_column($rows, 'total', 'month_key');

@@ -136,6 +136,9 @@ $router->group(['prefix' => '/admin', 'middleware' => ['auth', 'csrf', 'demo']],
     $r->group(['middleware' => ['role:super_admin,admin']], function (Router $r) {
     // Inquiries
     $r->get('/inquiries', [\App\Controllers\Admin\InquiriesController::class, 'index']);
+    $r->get('/inquiries/export', [\App\Controllers\Admin\InquiriesController::class, 'export']);
+    $r->post('/inquiries/assign', [\App\Controllers\Admin\InquiriesController::class, 'assign']);
+    $r->post('/inquiries/{id}/restore', [\App\Controllers\Admin\InquiriesController::class, 'restore']);
     $r->get('/inquiries/{id}', [\App\Controllers\Admin\InquiriesController::class, 'show']);
     $r->post('/inquiries/{id}/status', [\App\Controllers\Admin\InquiriesController::class, 'updateStatus']);
     $r->post('/inquiries/{id}/delete', [\App\Controllers\Admin\InquiriesController::class, 'delete']);
