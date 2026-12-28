@@ -6,10 +6,21 @@ Welcome to the **Creatsify Studio** administration desk. This guide details how 
 
 ## 1. Accessing the Admin Desk
 
-- **URL:** `https://yourdomain.com/admin` (or `/admin/login`)
-- **Default Super Admin:** `ayan@creatsify.tech`
-- **Default Password:** `admin123`
-- **1-Click Demo Login:** For marketplace evaluators, click the **⚡ 1-Click Super Admin Login** button on the login screen.
+Open `/admin/login` on the PHP site's domain. Use the email and password set during installation. Production has no shared administrator password. One-click demo login requires both a local or development environment and explicit demo mode. Never enable this on a public server.
+
+### Recover an existing administrator
+
+Deploy the authentication and schema changes together before resetting passwords. Older releases could overwrite an administrator password during a request. Review every administrator created by an older release, rotate credentials and check the audit log for unexpected access. Existing sessions expire at the next authenticated request after this update.
+
+From a private terminal in the PHP project directory containing the production `.env`, run the following with the account's intended email.
+
+```bash
+bash tools/admin-password.sh owner@example.com
+```
+
+Check the displayed account list and enter the ID you own. Press Enter at the ID prompt to cancel. An unused target email renames the selected account. An existing email can only be used for its current owner. The two hidden password prompts keep secrets out of command history. The tool only updates an active administrator and leaves roles and account status unchanged. Set `PHP_BIN` to the site's PHP CLI executable if necessary.
+
+Without a terminal, use the hosting provider's file manager to install the matching PHP release. In phpMyAdmin, back up the database and edit only the intended active admin row of `users`. Store a unique bcrypt hash generated privately with PHP's `password_hash` in the password column. Never save the plain password or publish a recovery file in the web root. Use the installer to set up a fresh installation. The reset tool cannot create accounts.
 
 ---
 

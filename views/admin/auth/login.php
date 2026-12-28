@@ -1,8 +1,3 @@
-<?php
-$canShowDemo = env('DEMO_MODE', false) === true
-    || in_array(env('APP_ENV', ''), ['development', 'local'], true)
-    || env('APP_DEBUG', false) === true;
-?>
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -47,7 +42,7 @@ $canShowDemo = env('DEMO_MODE', false) === true
                 ]); ?>
                 <button type="submit" class="btn btn-primary">Sign in</button>
             </form>
-            <?php if ($canShowDemo): ?>
+            <?php if (\App\Models\User::demoLoginEnabled()): ?>
                 <a href="<?= url('/admin/demo-login') ?>" class="btn btn-secondary">Explore the demo</a>
             <?php endif; ?>
             <p class="access-note">Need an account? Ask your studio administrator.</p>

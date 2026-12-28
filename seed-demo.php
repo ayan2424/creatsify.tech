@@ -55,6 +55,8 @@ try {
     // Remove trailing commas before closing parenthesis
     $sqliteSchema = preg_replace('/,\s*\)/', ')', $sqliteSchema);
 
+    $sqliteSchema = preg_replace('/ON DUPLICATE KEY UPDATE [^;]+;/i', ';', $sqliteSchema);
+    $sqliteSchema = str_replace('INSERT INTO `roles`', 'INSERT OR IGNORE INTO `roles`', $sqliteSchema);
     $pdo->exec($sqliteSchema);
     echo "Database schema migrated successfully.\n";
 
@@ -77,14 +79,21 @@ try {
     }
     echo "Seed data loaded successfully.\n";
 
+    // Isolated local demo only. No shared password is shipped with the project.
+    if (!(int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn()) {
+        $stmt = $pdo->prepare("INSERT INTO users (name,email,password,role,status) VALUES (?,?,?,'super_admin','active')");
+        $stmt->execute(['Local demo', 'demo@example.test', password_hash(bin2hex(random_bytes(32)), PASSWORD_BCRYPT)]);
+    }
+
     // Generate .env if not exists
     $envPath = $baseDir . '/.env';
     if (!file_exists($envPath)) {
         $env = <<<ENV
 APP_NAME="Creatsify Studio"
 APP_ENV=development
+DEMO_MODE=true
 APP_DEBUG=true
-APP_URL="http://localhost:8000"
+APP_URL="http://localhost:8090"
 APP_TIMEZONE="Asia/Karachi"
 
 DB_CONNECTION=sqlite
@@ -99,10 +108,8 @@ ENV;
     echo "Created storage/installed.lock file.\n\n";
 
     echo "Demo ready!\n";
-    echo "Super Admin Credentials:\n";
-    echo "Email:    ayan@creatsify.tech\n";
-    echo "Password: admin123\n";
-    echo "Start server with: php -S localhost:8000 -t public\n";
+    echo "Use the demo button in the local development environment.\n";
+    echo "Start server with: php -S localhost:8090 -t public\n";
     echo "========================================\n";
 
 } catch (Throwable $e) {

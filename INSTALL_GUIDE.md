@@ -93,7 +93,7 @@ For a new server, configure the PHP site with its running directory set to `/pub
 
 ## Alternative: Direct `.env` Configuration (No Installer)
 
-If you already imported `database/schema.sql` and `database/seeds.sql` directly via phpMyAdmin:
+This option assumes an existing database with a provisioned administrator. The SQL imports alone do not create the owner. Use the installer on a new database. For an existing account see [administrator recovery](ADMIN_GUIDE.md).
 1. In **aaPanel -> Files**, open `/www/wwwroot/creatsify.tech/`.
 2. Create or edit `.env`:
 ```env

@@ -14,7 +14,8 @@ Creatsify.tech is an elite full-stack digital software studio and agency platfor
 
 * **Backend Core:** PHP 8.2+ / 8.4 (strictly typed, zero third-party framework overhead like Laravel or Symfony). Handcrafted, high-velocity MVC engine (`public/index.php` -> `Core\App` -> `Core\Router` -> `Core\Database` -> Controllers -> Models -> Views) powering the Admin Desk (`/admin/*`), Agency CRM, WhatsApp Cloud API, Live Chat (`/api/chat/*`), Support Portal (`/api/support`), Contact Engine (`/api/contact`), and the Headless Public JSON API v1 (`App\Controllers\Api\PublicApiController` at `/api/v1/*`).
 * **Database Layer:** MySQL 8.0+ / MariaDB via PDO with prepared statements exclusively. Direct execution speed, zero ORM query bloat.
-* **Frontend Layer (Hybrid Next.js 15 App Router):** Located in `frontend/` (Next.js 15 App Router SSR/ISR, React 19, TypeScript, Tailwind CSS v4, Motion v12, GSAP ScrollTrigger, Lenis Smooth Scroll, React Three Fiber WebGL, Lucide SVG icons). Runs via Node/PM2 on `127.0.0.1:3000` behind aaPanel Nginx (`deploy/aapanel-nginx-hybrid.conf` + `deploy/ecosystem.config.cjs`), while `/admin`, `/api`, `/assets`, `/uploads`, `/sitemap.xml`, and `/install.php` remain served directly by PHP 8.4 FPM on the same origin. Legacy PHP views remain intact as an automatic fallback.
+* **Public frontend** — The migration to Next.js is complete. Build every public page, form, layout and interaction in `frontend/` using the Next.js 15 App Router, React 19 and TypeScript. Reuse components in `frontend/src/components/`. Fluffy's player and assets live in `frontend/public/fluffy/`.
+* **PHP boundary** — Keep PHP for backend operations, APIs, form submissions, webhooks, the existing admin desk, installer, sitemap and backend errors. Do not create public PHP page templates, parallel public page controllers or a PHP fallback for Next.js. Public forms submit to the PHP API.
 * **Dual Remote Repositories:**
   - `origin`: `https://github.com/ayan2424/creatsify.tech.git` (Primary)
   - `old-creatsify`: `https://github.com/ayan2424/creatsify.git` (Secondary mirror)
@@ -40,9 +41,8 @@ Creatsify.tech is an elite full-stack digital software studio and agency platfor
 
 Creatsify provides direct, first-party technical support for buyers of our Gumroad white-label scripts:
 
-* **Endpoint:** `GET /support` & `POST /support` (and `POST /api/support`).
-* **Controller:** `App\Controllers\SupportController`
-* **View:** `views/support/index.php`
+* Next.js renders `GET /support` through `frontend/src/app/support/page.tsx` and `frontend/src/components/support/SupportClient.tsx`.
+* PHP handles `POST /api/support` in `App\Controllers\SupportController`. The older `POST /support` remains available for existing forms.
 * **Automated Agency CRM Integration:**
   1. Locates or creates client in `crm_clients` (source set to `"Gumroad Direct Store"`).
   2. Generates ticket number (`TCK-XXXX`) and inserts into `crm_tickets` with category `script_support`, priority, license/order verification, and server diagnostics.
@@ -80,28 +80,11 @@ Creatsify operates as both a software studio and a multi-creator agency. Maintai
 4. **NO duplicate static asset caching** (`location ~* \.(jpg|css|js)...`) or `.well-known` blocks.
 5. **NO duplicate access/error log paths**.
 
-### What MUST be in aaPanel URL Rewrite:
-```nginx
-# Front Controller Pattern - Route all dynamic requests to index.php
-location / {
-    try_files $uri $uri/ /index.php?$query_string;
-}
+### Production routing
 
-# Custom Error Pages
-error_page 404 /index.php;
+Follow [INSTALL_GUIDE.md](INSTALL_GUIDE.md) and use [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf) for the existing site. Keep the document root at `public/`. Nginx forwards public pages, Next.js chunks, fonts and Fluffy to the Node process on `127.0.0.1:3000`. Preserve the PHP routes and static asset locations in that configuration.
 
-# Protect internal application directories
-location ~ ^/(app|config|core|database|storage|views)/ {
-    deny all;
-    return 404;
-}
-
-# Protect sensitive deployment files
-location ~* (composer\.(json|lock)|\.lock|\.env|\.sql|\.sqlite|\.log)$ {
-    deny all;
-    return 404;
-}
-```
+Do not route the entire site or public 404s to `index.php`. Verify routing with `node deploy/check-site.mjs <origin>`.
 
 ---
 
@@ -177,7 +160,7 @@ Before marking any task complete:
 ## 11. Frontend Design Quality & Anti-Clutter Rules
 
 > [!CAUTION]
-> These rules are **binding for every AI agent** editing frontend code (Next.js components, CSS, Three.js scenes, or PHP views). Violations are instant defects — revert and redo.
+> Apply these rules to public Next.js pages, shared components, CSS and Three.js scenes. Follow section 6 for the existing PHP admin desk.
 
 ### A. Typography Discipline
 

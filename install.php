@@ -79,8 +79,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') ? 'https://' : 'http://';
         $siteUrl = rtrim($_POST['site_url'] ?? ($protocol . ($_SERVER['HTTP_HOST'] ?? 'localhost')), '/');
 
-        if (empty($adminEmail) || empty($adminPass)) {
-            $error = "Admin email and password are required.";
+        if (!filter_var($adminEmail, FILTER_VALIDATE_EMAIL) || strlen($adminPass) < 8 || strlen($adminPass) > 72 || preg_match('/^admin[0-9]*$/D', $adminPass)) {
+            $error = "Enter a valid admin email and a unique password of 8 to 72 bytes.";
         } else {
             try {
                 // Connect to DB
@@ -158,16 +158,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         VALUES (:n, :e, :p, 'super_admin', 'active') 
                         ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `password` = VALUES(`password`), `role` = 'super_admin', `status` = 'active'");
                     $stmt->execute(['n' => $adminName, 'e' => $cleanEmail, 'p' => $hashedPass]);
-                }
-
-                // Ensure 'admin@creatsify.tech' also exists as a standby super_admin
-                if ($cleanEmail !== 'admin@creatsify.tech') {
-                    try {
-                        $stmt = $pdo->prepare("INSERT INTO `users` (`name`, `email`, `password`, `role`, `status`) 
-                            VALUES ('Creatsify Admin', 'admin@creatsify.tech', :p, 'super_admin', 'active') 
-                            ON DUPLICATE KEY UPDATE `role` = 'super_admin', `status` = 'active'");
-                        $stmt->execute(['p' => $hashedPass]);
-                    } catch (\Throwable $ignored) {}
                 }
 
                 try {

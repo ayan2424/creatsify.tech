@@ -7,17 +7,6 @@ namespace App\Models;
  */
 class User
 {
-    public static function ensureAdminExists(): void
-    {
-        static $checked = false;
-        if ($checked) return;
-        $checked = true;
-
-        try {
-            \App\Database\SchemaMigrator::ensureAll();
-        } catch (\Throwable $e) {}
-    }
-
     public static function findById(int $id): ?array
     {
         return db()->fetchOne("SELECT * FROM `users` WHERE `id` = :id LIMIT 1", ['id' => $id]);
@@ -25,7 +14,6 @@ class User
 
     public static function findByEmail(string $email): ?array
     {
-        self::ensureAdminExists();
         $cleanEmail = strtolower(trim($email));
         if ($cleanEmail === 'admin' || $cleanEmail === 'superadmin' || $cleanEmail === 'super_admin') {
             $cleanEmail = 'admin@creatsify.tech';
@@ -35,7 +23,6 @@ class User
 
     public static function findByRole(string $role): ?array
     {
-        self::ensureAdminExists();
         return db()->fetchOne("SELECT * FROM `users` WHERE `role` = :role ORDER BY `id` ASC LIMIT 1", ['role' => $role]);
     }
 
@@ -73,15 +60,21 @@ class User
         return db()->delete('users', '`id` = :id', ['id' => $id]);
     }
 
+    public static function demoLoginEnabled(): bool
+    {
+        return env('DEMO_MODE', false) === true
+            && in_array(env('APP_ENV', 'production'), ['development', 'local'], true);
+    }
+
+    public static function sessionVersion(array $user): string
+    {
+        // Never put the stored password hash in the session or public user data.
+        return hash('sha256', implode("\0", [$user['id'], $user['email'], $user['role'], $user['password']]));
+    }
+
     public static function verifyPassword(string $plain, string $hash): bool
     {
-        if (password_verify($plain, $hash)) {
-            return true;
-        }
-        // Fallback check for legacy MD5/SHA1 if migrated
-        if (md5($plain) === $hash || sha1($plain) === $hash) {
-            return true;
-        }
-        return false;
+        // Reject the legacy public seed password, even on databases migrated in place.
+        return !preg_match('/^admin[0-9]*$/D', $plain) && password_verify($plain, $hash);
     }
 }

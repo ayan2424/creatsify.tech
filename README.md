@@ -279,7 +279,7 @@ To run Creatsify instantly on a local machine using the built-in PHP development
    mysql -u your_user -p your_database < database/seeds.sql
    ```
 3. Update your database credentials and `APP_URL` inside `.env`.
-4. Create the lock file to finalize setup:
+4. Use the installer to configure the first owner on a fresh database. Only create the lock file manually if an administrator has already been provisioned securely.
    ```bash
    touch storage/installed.lock
    ```
@@ -340,8 +340,8 @@ WA_ADMIN_PHONE=""
 ## 🔐 Admin Desk & Authentication
 
 - **Admin URL:** `https://yourdomain.com/admin` (or `/admin/login`)
-- **Default Super Admin:** Configured during installation via `install.php` (or loaded via `database/seeds.sql`).
-- **1-Click Demo Evaluation:** When evaluating locally or when `DEMO_MODE=true` is enabled, the login screen provides an instant 1-click login button to explore the command center without entering credentials.
+- The installer creates the owner account. Database seeds do not create privileged users. See [administrator recovery](ADMIN_GUIDE.md) for the private CLI and phpMyAdmin options.
+- Demo login requires `DEMO_MODE=true` and `APP_ENV=local` or `development` on an isolated demo installation.
 
 ---
 

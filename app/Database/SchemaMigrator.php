@@ -237,20 +237,7 @@ class SchemaMigrator
                 } catch (\Throwable $e2) {}
             }
 
-            // 5. Ensure Super Admin Account with Guaranteed Password 'admin123'
-            $hash = password_hash('admin123', PASSWORD_BCRYPT);
-            try {
-                $db->query("INSERT INTO `users` (`name`, `email`, `password`, `role`, `phone`, `status`, `created_at`) 
-                    VALUES ('Creatsify Admin', 'admin@creatsify.tech', '{$hash}', 'super_admin', '+923000000000', 'active', NOW())
-                    ON DUPLICATE KEY UPDATE `password` = '{$hash}', `role` = 'super_admin', `status` = 'active'");
-            } catch (\Throwable $e) {}
-
-            try {
-                $db->query("INSERT INTO `users` (`name`, `email`, `password`, `role`, `phone`, `status`, `created_at`) 
-                    VALUES ('Muhammad Ayan Shamim', 'ayan@creatsify.tech', '{$hash}', 'super_admin', '+923000000000', 'active', NOW())
-                    ON DUPLICATE KEY UPDATE `password` = '{$hash}', `role` = 'super_admin', `status` = 'active'");
-            } catch (\Throwable $e) {}
-
+            // Schema maintenance must never create or overwrite staff credentials.
             self::healColumnDrift($db);
 
         } catch (\Throwable $outer) {
