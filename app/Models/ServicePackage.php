@@ -267,7 +267,7 @@ class ServicePackage
     private static function normalizeRow(array $row): array
     {
         $track = (string)($row['track'] ?? $row['category_track'] ?? 'dev');
-        $price = (string)($row['price_label'] ?? $row['price'] ?? '$299');
+        $price = (string)($row['price_label'] ?? $row['price'] ?? '');
         $rawUnit = trim((string)($row['billing_cycle'] ?? $row['billing_unit'] ?? 'project'));
         $cleanUnit = ltrim($rawUnit, '/');
         if ($cleanUnit === '+') {
@@ -393,6 +393,27 @@ class ServicePackage
             }
         }
         return array_map([self::class, 'normalizeRow'], $rows);
+    }
+
+    public static function chatPrices(string $query): string
+    {
+        $track = match (true) {
+            (bool)preg_match('/\b(logo|brand|branding|graphic|ui|ux)\b/i', $query) => 'design',
+            (bool)preg_match('/\b(seo|ads|marketing|growth)\b/i', $query) => 'growth',
+            (bool)preg_match('/\b(web|website|app|mobile|saas)\b/i', $query) => 'dev',
+            default => null,
+        };
+        if (preg_match('/\b(license|cheetah|white label)\b/i', $query)) {
+            return 'Current licenses and product prices are listed at /software.';
+        }
+        $lines = [];
+        foreach (self::allActive() as $row) {
+            if ($track !== null && $row['track'] !== $track) continue;
+            if (empty($row['title']) || trim($row['price']) === '') continue;
+            $lines[] = $row['title'] . ' — ' . $row['price'] . ' / ' . $row['billing_cycle'];
+        }
+        return $lines ? "Current packages\n" . implode("\n", $lines) . "\nCompare scope at /packages."
+            : 'Please ask our team for a current quote at /contact.';
     }
 
     public static function allActiveGroupedByTrack(): array

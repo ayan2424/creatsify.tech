@@ -2,7 +2,7 @@
 
 namespace App\Helpers;
 
-use App\Models\WhatsAppMessage;
+use App\Models\WhatsAppEvents;
 
 /**
  * Creatsify Studio - Meta WhatsApp Cloud API v21.0 Driver
@@ -70,11 +70,18 @@ class WhatsAppHelper
 
         $resData = json_decode((string)$response, true);
         $messageId = $resData['messages'][0]['id'] ?? null;
-        $status = ($httpCode >= 200 && $httpCode < 300) ? 'sent' : 'failed';
+        $status = ($messageId && $httpCode >= 200 && $httpCode < 300) ? 'sent' : 'failed';
 
         $this->logMessage('outbound', $this->phoneNumberId, $to, $message, $status, $messageId);
 
-        if ($httpCode >= 200 && $httpCode < 300) {
+        if ($messageId && $status === 'sent') {
+            try {
+                WhatsAppEvents::reconcile($messageId);
+            } catch (\Throwable $error) {
+                error_log('WhatsApp receipt reconciliation unavailable');
+            }
+        }
+        if ($status === 'sent') {
             return [
                 'success' => true,
                 'message_id' => $messageId,
@@ -87,54 +94,6 @@ class WhatsAppHelper
             'http_code' => $httpCode,
             'error' => $resData['error']['message'] ?? $curlError ?: 'Unknown Meta API error'
         ];
-    }
-
-    /**
-     * Parse incoming webhook payload from Meta Cloud API
-     */
-    public function parseIncomingWebhook(array $payload): ?array
-    {
-        try {
-            $entry = $payload['entry'][0]['changes'][0]['value'] ?? null;
-            if (!$entry || empty($entry['messages'][0])) {
-                return null;
-            }
-
-            $msg = $entry['messages'][0];
-            $sender = $msg['from'] ?? '';
-            $text = '';
-
-            if (isset($msg['text']['body'])) {
-                $text = $msg['text']['body'];
-            } elseif (isset($msg['button']['text'])) {
-                $text = $msg['button']['text'];
-            } elseif (isset($msg['interactive']['button_reply']['title'])) {
-                $text = $msg['interactive']['button_reply']['title'];
-            }
-
-            $messageId = $msg['id'] ?? '';
-            $to = $entry['metadata']['display_phone_number'] ?? 'creatsify';
-
-            // Meta may retry a delivery. Do not create duplicate CRM alerts,
-            // stored messages, or automatic replies for the same message.
-            if (WhatsAppMessage::existsByMessageId($messageId)) {
-                return null;
-            }
-
-            // Store in database
-            $this->logMessage('inbound', $sender, $to, $text, 'received', $messageId);
-
-            return [
-                'from' => $sender,
-                'to' => $to,
-                'message' => $text,
-                'message_id' => $messageId,
-                'name' => $entry['contacts'][0]['profile']['name'] ?? 'WhatsApp Contact'
-            ];
-        } catch (\Throwable $e) {
-            @error_log("Error parsing WhatsApp webhook: " . $e->getMessage());
-            return null;
-        }
     }
 
     /**

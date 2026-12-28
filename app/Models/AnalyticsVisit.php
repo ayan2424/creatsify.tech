@@ -31,7 +31,7 @@ class AnalyticsVisit
                 'referrer' => $referrer ? substr($referrer, 0, 255) : null,
                 'user_agent' => $userAgent ? substr($userAgent, 0, 255) : null,
                 'device_type' => $device,
-                'country' => 'PK',
+                'country' => null,
                 'visited_at' => date('Y-m-d H:i:s')
             ]);
         } catch (\Throwable $e) {

@@ -50,9 +50,14 @@ class WebhookController
             return Response::json(['error' => 'Invalid JSON payload.'], 400);
         }
         $helper = new WhatsAppHelper();
-        $parsed = $helper->parseIncomingWebhook($payload);
-
-        if ($parsed) {
+        try {
+            $messages = \App\Models\WhatsAppEvents::receive($payload, (string)setting('wa_phone_number_id', ''));
+        } catch (\Throwable $e) {
+            error_log('WhatsApp batch could not be persisted');
+            return Response::json(['error' => 'Retry later'], 503);
+        }
+        $replied = [];
+        foreach ($messages as $parsed) {
             // Trigger in-app alert for admin
             $dispatcher = new NotificationDispatcher();
             $dispatcher->recordInApp(
@@ -63,7 +68,8 @@ class WebhookController
             );
 
             // Optional: Auto-reply if enabled
-            if ((int)setting('wa_auto_reply_enabled', 1) === 1) {
+            if (!isset($replied[$parsed['from']]) && (int)setting('wa_auto_reply_enabled', 1) === 1) {
+                $replied[$parsed['from']] = true;
                 $autoReply = "Hello {$parsed['name']}! Thank you for messaging Creatsify Studio. An engineer has received your message and will reply shortly.";
                 $helper->sendMessage($parsed['from'], $autoReply);
             }

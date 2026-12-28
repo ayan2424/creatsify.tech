@@ -14,7 +14,7 @@ class WhatsAppMessage
         }
 
         return db()->fetchOne(
-            'SELECT id FROM whatsapp_messages WHERE message_id = :message_id LIMIT 1',
+            'SELECT id FROM whatsapp_messages WHERE BINARY message_id = :message_id LIMIT 1',
             ['message_id' => $messageId]
         ) !== null;
     }

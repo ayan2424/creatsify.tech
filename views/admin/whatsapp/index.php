@@ -86,13 +86,7 @@ $prefillMsg = request()->get('msg', '');
                             <span>&bull;</span>
                             <span><?= date('H:i', strtotime($m['created_at'])) ?></span>
                             <?php if ($isOut): ?>
-                                <?php if ($st === 'read' || $st === 'delivered'): ?>
-                                    <span style="color: #25D366; font-weight: bold; font-size: 13px;" title="Delivered & Read">✓✓</span>
-                                <?php elseif ($st === 'sent'): ?>
-                                    <span style="color: var(--muted); font-weight: bold; font-size: 13px;" title="Sent">✓✓</span>
-                                <?php else: ?>
-                                    <span style="color: #ef4444; font-size: 10px; background: rgba(239, 68, 68, 0.1); padding: 1px 5px; border-radius: 4px;">Sandbox/Failed</span>
-                                <?php endif; ?>
+                                <span><?= e(ucfirst(str_replace('_', ' ', $st))) ?></span>
                             <?php endif; ?>
                         </span>
                         <div style="max-width: 72%; padding: 12px 16px; border-radius: 14px; font-size: 14px; line-height: 1.5; <?= $isOut ? 'background: #25D366; color: #000; border-bottom-right-radius: 2px; font-weight: 500;' : 'background: var(--surface); border: 1px solid var(--line); color: var(--text); border-bottom-left-radius: 2px;' ?>">

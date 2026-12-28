@@ -262,7 +262,7 @@ CREATE TABLE IF NOT EXISTS `analytics_visits` (
     `referrer` VARCHAR(255) NULL,
     `user_agent` VARCHAR(255) NULL,
     `device_type` VARCHAR(50) DEFAULT 'desktop',
-    `country` VARCHAR(10) DEFAULT 'PK',
+    `country` VARCHAR(10) DEFAULT NULL,
     `visited_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
     INDEX `idx_analytics_path` (`path`),
     INDEX `idx_analytics_visited` (`visited_at`)
