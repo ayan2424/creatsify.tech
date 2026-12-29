@@ -11,10 +11,16 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async headers() {
-    return ['/fluffy/:asset*', '/fonts/:asset*'].map(source => ({
-      source,
-      headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
-    }));
+    return [
+      ...['/fluffy/:asset*', '/fonts/:asset*'].map(source => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      })),
+      ...['/studio-sw.js', '/studio.webmanifest', '/creatsify.webmanifest', '/offline.html'].map(source => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'no-cache, max-age=0, must-revalidate' }],
+      })),
+    ];
   },
   async rewrites() {
     return [

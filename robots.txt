@@ -1,11 +1,11 @@
 # Creatsify Robots.txt
-# https://creatsify.tech
+# https://www.creatsify.tech
 
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://creatsify.tech/sitemap.xml
+Sitemap: https://www.creatsify.tech/sitemap.xml
 
 # Disallow private backend logs if hosted on same server
 Disallow: /backend/logs/

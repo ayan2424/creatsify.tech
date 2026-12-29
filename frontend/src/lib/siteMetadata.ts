@@ -5,7 +5,7 @@ type Overrides = {
   title?:string; description?:string; image?:string; alt?:string; verification?:string;
   noindex?:boolean; nofollow?:boolean; canonical?:string; redirect?:string;
 };
-export const publicOrigin=(process.env.NEXT_PUBLIC_SITE_URL || 'https://creatsify.tech').replace(/\/$/,'');
+export const publicOrigin=(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.creatsify.tech').replace(/\/$/,'');
 const backend=(process.env.PHP_BACKEND_URL || 'http://127.0.0.1:8090').replace(/\/$/,'');
 
 export async function searchSettings(path:string):Promise<Overrides>{

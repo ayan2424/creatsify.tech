@@ -84,7 +84,9 @@ Mobile Contact par background mein do 503 aaye. Form submit ko alag check karein
 
 **Jaanch** — Do clicks, internet band aur provider fail hone par sirf aik record save hona chahiye.
 
-### P0.6 [planned] PWA aur search
+### P0.6 [active] PWA aur search
+
+**Tabdeeli** — Public manifest ka type, worker revalidation, reconnect update aur www sitemap links theek kiye. Local Nginx, dono apps, offline recovery aur headers pass huay. Live sitemap ke 23 pages, titles aur social images dekhe. Edge cache, purana aaPanel rule, installed device upgrade aur Search Console baqi hain.
 
 Public manifest ka type application/manifest+json ho. Service worker ki chaar ghantay ki cache ko har update par dobara check karein. Public aur staff installs alag, offline recovery sahi aur private data cache se bahar ho. Robots, www sitemap, canonical, redirects, titles, social images, schema, links aur Search Console indexing dekhein.
 

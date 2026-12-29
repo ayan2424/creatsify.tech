@@ -17,6 +17,10 @@ export function InstallApp({staff=false}:{staff?:boolean}){
     let alive=true;
     let requestReload=false;
     const network=()=>setOffline(!navigator.onLine);
+    const reconnect=()=>{
+      network();
+      navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
+    };
     const installed=()=>setOffer(undefined);
     const before=(e:Event)=>{
       if (matchMedia('(display-mode: standalone)').matches) return;
@@ -27,7 +31,7 @@ export function InstallApp({staff=false}:{staff?:boolean}){
     const activate=()=>{requestReload=true};
     window.addEventListener('beforeinstallprompt',before);
     window.addEventListener('appinstalled',installed);
-    window.addEventListener('online',network);
+    window.addEventListener('online',reconnect);
     window.addEventListener('offline',network);
     window.addEventListener('creatsify-update',activate);
     navigator.serviceWorker.addEventListener('controllerchange',switched);
@@ -48,7 +52,7 @@ export function InstallApp({staff=false}:{staff?:boolean}){
       alive=false;
       window.removeEventListener('beforeinstallprompt',before);
       window.removeEventListener('appinstalled',installed);
-      window.removeEventListener('online',network);
+      window.removeEventListener('online',reconnect);
       window.removeEventListener('offline',network);
       window.removeEventListener('creatsify-update',activate);
       navigator.serviceWorker.removeEventListener('controllerchange',switched);

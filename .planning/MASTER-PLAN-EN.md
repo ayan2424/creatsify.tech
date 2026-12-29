@@ -84,7 +84,9 @@ Trace two background mobile Contact 503s separately from form submission. Inspec
 
 **Acceptance** — Simulate double submit, offline retry and provider failure. Confirm one persisted record.
 
-### P0.6 [planned] PWA and discovery
+### P0.6 [active] PWA and discovery
+
+**Release** — Added a correctly typed public manifest, worker revalidation, reconnect update and www sitemap URLs. Nginx syntax, both app identities, offline recovery and headers passed locally. Crawled 23 live sitemap URLs, titles and social images. Edge cache, legacy aaPanel rule, installed device upgrade and Search Console still need verification.
 
 Serve the public manifest as application/manifest+json. Replace the observed four-hour service worker cache with revalidation. Separate public and staff installs, offline recovery and private cache exclusions. Audit robots, www canonical sitemap, redirects, titles, social images, structured data, broken links and Search Console indexing.
 

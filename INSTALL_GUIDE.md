@@ -134,3 +134,17 @@ DB_PASSWORD="your_database_password_here"
 ```bash
 touch /www/wwwroot/creatsify.tech/storage/installed.lock
 ```
+
+### PWA and search verification
+
+Public pages link to `/creatsify.webmanifest`, built from `public/site.webmanifest` in the shared checkout. Staff use `/studio.webmanifest`. Existing installations retain their IDs. The original static URL also works with the latest [URL rewrite](deploy/aapanel-nginx-hybrid.conf). Keep the site Config separate. For a server still serving the old URL as binary, replace only its existing rule in **URL rewrite** with the following block.
+
+```nginx
+location = /site.webmanifest {
+    types { application/manifest+json webmanifest; }
+    expires -1;
+    try_files $uri =404;
+}
+```
+
+Check response headers at the origin and edge after the deploy. Manifests should use application/manifest+json. Exclude /studio-sw.js, /offline.html and the manifests from forced edge TTLs. Purge stale copies once if needed. The worker should revalidate on each update. Test offline navigation to a staff page and reconnect without caching staff responses. Submit https://www.creatsify.tech/sitemap.xml in the verified Search Console property and check indexing there.

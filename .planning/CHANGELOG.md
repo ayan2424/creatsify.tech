@@ -1,5 +1,11 @@
 # Release history
 
+## P0.6 · creatsify-p0.6 · active
+
+Added a correctly typed public manifest, worker revalidation, reconnect update and www sitemap URLs. Nginx syntax, both app identities, offline recovery and headers passed locally. Crawled 23 live sitemap URLs, titles and social images. Edge cache, legacy aaPanel rule, installed device upgrade and Search Console still need verification.
+
+Baseline `10ec67e`. Run `git revert creatsify-p0.6` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P0.5 · creatsify-p0.5 · active
 
 Contact and support now save once before dispatch, reuse receipts on retry and offer optional Turnstile. Tested rollback, provider outage and mobile draft retention after a failed request. Two live mobile loads returned 200 with no observed background failure. Original 503 cause needs edge and origin logs. Turnstile keys are optional and untested live.

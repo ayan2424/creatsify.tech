@@ -60,7 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
       apple: '/apple-touch-icon.png',
     },
-    manifest: '/site.webmanifest',
+    manifest: '/creatsify.webmanifest',
   };
 }
 
