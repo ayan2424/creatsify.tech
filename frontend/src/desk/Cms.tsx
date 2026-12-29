@@ -113,6 +113,11 @@ function Editor({
           const value = result.row[key] ?? spec.default;
           values[key] = spec.type === 'checkbox' ? Number(value) : value;
         }
+        if (kind === 'reviews') {
+          for (const key of ['evidence_ref', 'case_slug', 'photo_path', 'video_url']) {
+            values[key] = String(result.row[key] ?? '');
+          }
+        }
         set(values);
         load(result);
       })
@@ -284,6 +289,18 @@ function Editor({
               </b>
               {publish && (
                 <div className="row">
+                  {row.status !== 'approved' && <fieldset className="grid w-full gap-3">
+                    <legend>Publication checks</legend>
+                    {Object.entries({
+                      evidence_ref: 'Private project or order reference',
+                      case_slug: 'Related project slug (optional)',
+                      photo_path: 'Approved photo path under /uploads/ (optional)',
+                      video_url: 'Approved HTTPS testimonial video (optional)',
+                    }).map(([key, text]) => <label key={key}>{text}
+                      <input className="field" value={fields[key] ?? ''} onChange={e => update(key, e.target.value)} />
+                    </label>)}
+                    <label><input type="checkbox" checked={fields.consent === 1} onChange={e => update('consent', Number(e.target.checked))} /> I verified the outcome, evidence and permission to publish this review and its media.</label>
+                  </fieldset>}
                   {['approved', 'rejected', 'pending']
                     .filter((s) => s !== row.status)
                     .map((s) => (
@@ -453,6 +470,16 @@ function Catalog({ section }: { section: string }) {
     <div className="stack">
       <div className="row spread">
         <h1>{names[section]}</h1>
+        {section === 'reviews' && can('reviews.publish') && (
+          <button className="btn" onClick={async () => {
+            try {
+              await navigator.clipboard.writeText('Please share your experience working with Creatsify. We welcome honest feedback. ' + location.origin + '/reviews#submit-review');
+              toast('Invitation copied.');
+            } catch {
+              toast('Share the link to /reviews#submit-review.');
+            }
+          }}><Copy size={16} /> Copy review invitation</button>
+        )}
         {create && (
           <button className="btn primary" onClick={() => go('create')}>
             <FilePlus size={17} />

@@ -68,7 +68,9 @@ Sample 923000000000 hataein. Public WhatsApp E.164 format mein ho aur internal a
 
 **Jaanch** — Khali, ghalat aur verified settings ke sath footer, links, chat aur metadata dekhein.
 
-### P0.4 [planned] Asli reviews aur daawon ki tasdeeq
+### P0.4 [done] Asli reviews aur daawon ki tasdeeq
+
+**Tabdeeli** — Ab har review, media aur case link ke liye saboot aur ijazat chahiye. Purane reviews jaanch tak private hain. Banawati daaway, public private fields, sample seeding aur rating cap hata diye. Manual invitation, zero, aath perfect, mixed ratings, wapsi aur chaar mobile views test huay. Purane saboot ka owner review baqi hai.
 
 Aath reviews sample se milte thay. Live par sample khud se add na hon. Mashkook entries delete kiye baghair review ke liye alag rakhein. Saboot, approval aur tasveer ki ijazat lein. Illustration ko wazeh likhein. 4.95 ki limit hataein jis se aath 5-star reviews ka score 4.9 tha. Ginti, distribution, schema, project ke nataij aur purchase links milayein. Invitations, spam control, video aur case studies rakhein.
 

@@ -73,20 +73,20 @@ class ReviewsController
             $serviceCategory = 'Web Development';
         }
 
-        $status = ($rating >= 4) ? 'approved' : 'pending';
+        $status = 'pending';
 
         $newId = ClientReview::create([
             'client_name'      => mb_substr($clientName, 0, 120),
             'client_email'     => mb_substr($clientEmail, 0, 150),
-            'client_role'      => mb_substr($clientRole ?: 'Verified Client', 0, 120),
+            'client_role'      => mb_substr($clientRole, 0, 120),
             'company_name'     => mb_substr($companyName, 0, 150),
             'service_category' => $serviceCategory,
             'rating'           => $rating,
             'review_title'     => mb_substr($reviewTitle, 0, 200),
             'review_text'      => mb_substr($reviewText, 0, 2000),
-            'outcome_metric'   => mb_substr($outcomeMetric ?: 'Verified Delivery', 0, 120),
-            'is_verified'      => 1,
-            'is_featured'      => ($rating === 5) ? 1 : 0,
+            'outcome_metric'   => mb_substr($outcomeMetric, 0, 120),
+            'is_verified'      => 0,
+            'is_featured'      => 0,
             'status'           => $status,
             'ip_address'       => $request->getIp(),
         ]);
@@ -104,9 +104,7 @@ class ReviewsController
         } catch (\Throwable $e) {
         }
 
-        $msg = ($status === 'approved')
-            ? 'Thank you for your feedback! Your verified review is now live.'
-            : 'Thank you for your feedback! Your review has been submitted to our quality desk.';
+        $msg = 'Thank you. Your review is awaiting verification and approval.';
 
         if ($isApi) {
             return Response::json([

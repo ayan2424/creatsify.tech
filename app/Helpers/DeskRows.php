@@ -56,12 +56,21 @@ final class DeskRows
     private string $order;
     private array $params = [];
 
+    private static function source(string $section): string
+    {
+        if ($section !== 'reviews') return '`'.self::LISTS[$section][0].'`';
+        \App\Models\ClientReview::ensureTableExists();
+        return "(SELECT id, client_name, review_title, rating, is_featured, created_at, company_name,
+            service_category, client_email, CASE WHEN status='approved' AND (COALESCE(evidence_ref,'')='' OR is_verified=0)
+            THEN 'pending' ELSE status END AS status FROM client_reviews) review_queue";
+    }
+
     public function __construct(string $section, array $filters)
     {
         if (!self::allowed($section)) throw new \DomainException('List unavailable.');
         if ($section==='inquiries') Inquiry::ensureColumnsExist();
         if (in_array($section,['newsletter','campaigns','jobs'],true)) \App\Models\StudioJobs::ensure();
-        [$table,$fields,$this->facet] = self::LISTS[$section];
+        [, $fields,$this->facet] = self::LISTS[$section];
         $this->columns = [...explode(' ',$fields),'id'];
         $where = [self::where($section)];
         $search = mb_substr(trim((string)($filters['q'] ?? '')),0,120);
@@ -77,7 +86,7 @@ final class DeskRows
             $ids = array_map('intval',array_slice((array)$filters['ids'],0,100));
             $where[] = $ids ? 'id IN ('.implode(',',$ids).')' : '1=0';
         }
-        $this->from = " FROM `$table` WHERE ".implode(' AND ',$where);
+        $this->from = " FROM ".self::source($section)." WHERE ".implode(' AND ',$where);
         $column = in_array($filters['sort'] ?? '',$this->columns,true) ? $filters['sort'] : 'id';
         $dir = ($filters['dir'] ?? '')==='asc'?'ASC':'DESC';
         $this->order = " ORDER BY `$column` $dir".($column==='id'?'':', id DESC');
@@ -90,9 +99,9 @@ final class DeskRows
 
     public function options(string $section): array
     {
-        $table = self::LISTS[$section][0];
+        $table = self::source($section);
         $scope = self::where($section);
-        return db()->query("SELECT DISTINCT `$this->facet` FROM `$table` WHERE $scope AND `$this->facet` IS NOT NULL ORDER BY 1 LIMIT 100")
+        return db()->query("SELECT DISTINCT `$this->facet` FROM $table WHERE $scope AND `$this->facet` IS NOT NULL ORDER BY 1 LIMIT 100")
             ->fetchAll(\PDO::FETCH_COLUMN);
     }
 

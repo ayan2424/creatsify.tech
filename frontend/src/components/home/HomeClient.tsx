@@ -59,7 +59,7 @@ export function HomeClient({ data }: { data: HomePayload }) {
     hero: (
       <HeroSection
         onService={chooseService}
-        avgRating={data.review_stats.avg_rating || '4.9'}
+        avgRating={data.review_stats.avg_rating}
         totalReviews={data.review_stats.total}
       />
     ),

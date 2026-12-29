@@ -198,8 +198,8 @@ export default async function ProjectDetailPage({
                   &ldquo;{review.review_text}&rdquo;
                 </p>
                 <div className="mt-4 text-sm font-semibold text-[var(--muted)]">
-                  <img src={resolveAvatarUrl(review.id)} width="56" height="56" className="float-left mr-3 rounded-full" alt="" loading="lazy" />
-                  {review.client_name} · {review.client_role || 'Verified Client'}
+                  <img src={review.photo_path || resolveAvatarUrl(review.id)} width="56" height="56" className="float-left mr-3 rounded-full" alt="" loading="lazy" />
+                  {review.client_name} {review.client_role} {!review.photo_path && <small> · Illustrated avatar</small>}
                   {review.company_name ? ` (${review.company_name})` : ''}
                   <small className="block mt-1">AI-illustrated avatar</small>
                 </div>

@@ -34,6 +34,7 @@ final class DeskCmsController
         if ($section==='reviews') {
             $review=ClientReview::findById($id);
             if (!$review) return $this->error('Review not found.',404);
+            if ($review['status']==='approved' && empty($review['evidence_ref'])) $review['status']='pending';
             unset($review['ip_address']);
             return Response::json(['row'=>$review]);
         }
@@ -128,7 +129,7 @@ final class DeskCmsController
                 if ($kind==='posts') $model::togglePublish($id);
                 else $model::toggleActive($id);
             } elseif ($action==='status' && $kind==='reviews' && in_array($request->input('status'),['approved','pending','rejected'],true)) {
-                ClientReview::updateStatus($id,$request->input('status'));
+                ClientReview::updateStatus($id,$request->input('status'),(array)$request->input('fields',[]));
             } else return $this->error('Unsupported action.',422);
             audit_log('cms_'.$action,$kind,$id);
             return Response::json(['success'=>true,'id'=>$id]);

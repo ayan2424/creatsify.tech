@@ -34,16 +34,16 @@ const DEFAULT_SITE = {
 };
 
 const DEFAULT_STATS: ReviewStats = {
-  average: '4.9',
-  avg_rating: '4.9',
-  total: 8,
-  five_star: 8,
+  average: '0.0',
+  avg_rating: '0.0',
+  total: 0,
+  five_star: 0,
   four_star: 0,
   three_star: 0,
   two_star: 0,
   one_star: 0,
   distribution: {
-    5: { count: 8, percent: 100 },
+    5: { count: 0, percent: 0 },
     4: { count: 0, percent: 0 },
     3: { count: 0, percent: 0 },
     2: { count: 0, percent: 0 },
@@ -189,7 +189,7 @@ export async function getReviewsData(category = 'all'): Promise<{
     categories: string[];
     reviews: ReviewItem[];
     stats: ReviewStats;
-  }>(`/api/v1/reviews${qs}`, 30);
+  }>(`/api/v1/reviews${qs}`, 0);
 
   if (data?.success) {
     return {

@@ -1,5 +1,11 @@
 # Release history
 
+## P0.4 · creatsify-p0.4 · done
+
+Evidence and consent now gate all reviews, media and case links. Legacy reviews remain private until checked. Removed invented claims, exposed private fields, automatic seeds and the rating cap. Added manual invitations. Tested zero, eight perfect, mixed ratings, withdrawal and four mobile views. Owner review of existing evidence is outstanding.
+
+Baseline `9180268`. Run `git revert creatsify-p0.4` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P0.3 · creatsify-p0.3 · done
 
 Public WhatsApp now requires owner confirmation, suppresses the sample and never inherits internal numbers. Validated email, social links, hours and location. Tested invalid and confirmed settings plus mobile fallbacks on home, contact and detail. The owner still needs to confirm a real number to show WhatsApp.

@@ -68,7 +68,9 @@ Suppress the sample 923000000000. Separate public E.164 WhatsApp from internal a
 
 **Acceptance** — Check footer, links, chat and metadata with absent, invalid and verified settings.
 
-### P0.4 [planned] Evidence and reviews
+### P0.4 [done] Evidence and reviews
+
+**Release** — Evidence and consent now gate all reviews, media and case links. Legacy reviews remain private until checked. Removed invented claims, exposed private fields, automatic seeds and the rating cap. Added manual invitations. Tested zero, eight perfect, mixed ratings, withdrawal and four mobile views. Owner review of existing evidence is outstanding.
 
 Eight reviews matched sample data. Disable automatic production seeds, quarantine suspect entries without deleting them, and require evidence, moderation and photo consent. Label illustrations. Remove the 4.95 cap that displayed eight five-star reviews as 4.9. Align counts, distribution, schema, project results and purchase links. Support invitations, spam handling, video and case studies.
 

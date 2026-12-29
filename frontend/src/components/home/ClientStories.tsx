@@ -25,8 +25,8 @@ export function ClientStories({ reviews, stats }: { reviews: ReviewItem[]; stats
           <figure key={review.id} aria-live="polite" aria-atomic="true">
             <blockquote>“{review.review_text}”</blockquote>
             <figcaption className="flex items-center gap-4">
-              <img src={resolveAvatarUrl(review.id)} width="64" height="64" className="rounded-full" alt="" loading="lazy" />
-              <span><strong>{review.client_name}</strong>{[review.client_role,review.company_name].filter(Boolean).join(' · ')}<small className="block mt-1">AI-illustrated avatar</small></span>
+              <img src={review.photo_path || resolveAvatarUrl(review.id)} width="64" height="64" className="rounded-full" alt="" loading="lazy" />
+              <span><strong>{review.client_name}</strong>{[review.client_role,review.company_name].filter(Boolean).join(' · ')}{!review.photo_path && <small className="block mt-1">AI-illustrated avatar</small>}</span>
             </figcaption>
           </figure>
           {reviews.length > 1 && <div className="story-controls">

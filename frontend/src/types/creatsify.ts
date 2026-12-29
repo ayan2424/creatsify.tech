@@ -71,6 +71,9 @@ export interface PackageItem {
 }
 
 export interface ReviewItem {
+  case_slug?: string;
+  photo_path?: string;
+  video_url?: string;
   id: number;
   client_name: string;
   client_role?: string | null;

@@ -17,7 +17,7 @@ interface ReviewsClientProps {
 
 export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClientProps) {
   const [activeCat, setActiveCat] = useState<string>('all');
-  const [reviews, setReviews] = useState<ReviewItem[]>(initialReviews);
+  const reviews = initialReviews;
 
   // Review submission state
   const [clientName, setClientName] = useState('');
@@ -71,22 +71,6 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
       const json = await res.json();
       if (res.ok && json?.success) {
         setFeedback({ type: 'success', text: json.message });
-        if (json.status === 'approved') {
-          setReviews((prev) => [
-            {
-              id: json.id || Date.now(),
-              client_name: clientName,
-              client_role: clientRole || 'Verified Client',
-              company_name: companyName,
-              service_category: serviceCategory,
-              rating,
-              review_title: reviewTitle,
-              review_text: reviewText,
-              outcome_metric: outcomeMetric,
-            },
-            ...prev,
-          ]);
-        }
         setClientName('');
         setClientEmail('');
         setClientRole('');
@@ -142,15 +126,16 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
         options={[['all', 'All services'], ...categories.map((cat): [string, string] => [cat, cat])]}
         value={activeCat} onChange={setActiveCat} />
       <p role="status" className="my-5 text-sm text-[var(--muted)]">
-        {visibleReviews.length} {visibleReviews.length === 1 ? 'review' : 'reviews'} · AI-illustrated avatars
+        {visibleReviews.length} {visibleReviews.length === 1 ? 'review' : 'reviews'}
       </p>
       <div id="reviews-grid">
         {visibleReviews.map(rev => (
           <article key={rev.id}>
             <div className="review-byline">
-              <img src={resolveAvatarUrl(rev.id)} width={54} height={54} loading="lazy" alt="" />
+              <img src={rev.photo_path || resolveAvatarUrl(rev.id)} width={54} height={54} loading="lazy" alt="" />
               <div>
                 <strong>{rev.client_name}</strong>
+                {!rev.photo_path && <small className="block">Illustrated avatar</small>}
                 <p>{[rev.client_role, rev.company_name].filter(Boolean).join(' · ')}</p>
               </div>
               <span aria-label={`${rev.rating} out of 5 stars`} role="img">
@@ -159,6 +144,8 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
             </div>
             {rev.review_title && <h2>{rev.review_title}</h2>}
             <blockquote>{rev.review_text}</blockquote>
+            {rev.case_slug && <a className="text-link" href={'/portfolio/' + encodeURIComponent(rev.case_slug)}>View project</a>}
+            {rev.video_url && <a className="text-link" href={rev.video_url} target="_blank" rel="noopener noreferrer">Watch testimonial</a>}
             {rev.outcome_metric && <p className="review-result">{rev.outcome_metric}</p>}
           </article>
         ))}

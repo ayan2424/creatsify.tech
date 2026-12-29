@@ -22,19 +22,6 @@ use Core\Response;
  */
 class PublicApiController
 {
-    private const OUTCOME_MAP = [
-        'apex-retail-redesign'       => '+184% Conversion Lift',
-        'lumina-fleet-app'           => '4.9★ App Store Rating',
-        'kinetix-brand-system'       => '3.8x Meta & Google ROAS',
-        'cheetah-enterprise'         => '120k+ Parcels/Mo SLA',
-        'cheetah-lite'               => '12-Day Custom Launch',
-        'cheezify'                   => '+92% Repeat Order Rate',
-        'restromaster-kds-interface' => '0.8s Kitchen Order Sync',
-        'viddmate-video-suite'       => '4.2x Faster Encoding',
-        'pulserank-geo-seo'          => '+310% AI Citation Lift',
-        'novagrowth-performance-ads' => '4.1x Verified Ad ROAS',
-    ];
-
     private const IMAGE_MAP = [
         'cheetah-enterprise'         => '/assets/images/cheetah-showcase.webp',
         'cheetah-lite'               => '/assets/images/cheetah-lite-preview.webp',
@@ -358,16 +345,16 @@ class PublicApiController
             return ClientReview::stats();
         } catch (\Throwable $e) {
             return [
-                'average'      => '4.9',
-                'avg_rating'   => '4.9',
-                'total'        => 8,
-                'five_star'    => 8,
+                'average'      => '0.0',
+                'avg_rating'   => '0.0',
+                'total'        => 0,
+                'five_star'    => 0,
                 'four_star'    => 0,
                 'three_star'   => 0,
                 'two_star'     => 0,
                 'one_star'     => 0,
                 'distribution' => [
-                    5 => ['count' => 8, 'percent' => 100],
+                    5 => ['count' => 0, 'percent' => 0],
                     4 => ['count' => 0, 'percent' => 0],
                     3 => ['count' => 0, 'percent' => 0],
                     2 => ['count' => 0, 'percent' => 0],
@@ -391,7 +378,7 @@ class PublicApiController
         $project = Project::offer($project);
         $project['tech_list']      = $techList;
         $project['image_resolved'] = $imageUrl;
-        $project['outcome_metric'] = self::OUTCOME_MAP[$slug] ?? '';
+        $project['outcome_metric'] = '';
 
         return $project;
     }
