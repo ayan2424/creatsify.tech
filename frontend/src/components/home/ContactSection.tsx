@@ -9,7 +9,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Plus, Send } from 'lucide-react';
-import type { PackageItem } from '@/types/creatsify';
+import type { PackageItem, ProjectItem } from '@/types/creatsify';
 import { fetchClientCsrfToken } from '@/lib/api';
 import { whatsappLink } from '@/lib/utils';
 import { Magnetic } from '@/components/ui/Magnetic';
@@ -17,6 +17,7 @@ import { Magnetic } from '@/components/ui/Magnetic';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface ContactSectionProps {
+  products: ProjectItem[];
   whatsappNumber: string;
   standalone?: boolean;
   packagesByTrack: Record<string, PackageItem[]>;
@@ -42,6 +43,7 @@ const FAQS = [
 
 export function ContactSection({
   whatsappNumber,
+  products,
   standalone = false,
   packagesByTrack,
   revision = 0,
@@ -53,7 +55,20 @@ export function ContactSection({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [projectType, setProjectType] = useState(preselectedOffering || 'Custom Web Development');
+  const licenses = products.filter(p => p.available !== false).map(p => ({
+    product: p,
+    label: p.title + ' License' + (p.price ? ' (' + p.price + ')' : ''),
+  }));
+  // Bookmarks from the old form include the old price in their option label.
+  const query = preselectedOffering.replace(/\s+license(?:\s+\(.*\))?$/i, '').toLowerCase();
+  const match = licenses.find(({ product: p }) =>
+    [p.title.toLowerCase(), p.slug, p.slug.replaceAll('-', ' ')].includes(query) ||
+    (p.slug === 'cheezify' && query === 'cheezify food & pos'));
+  const requested = match?.label ?? (/\blicense\b/i.test(preselectedOffering) ||
+    products.some(p => p.title.toLowerCase() === query || p.slug === query)
+    ? 'Customize Ready-Made Software For My Business' : preselectedOffering);
+  const [projectType, setProjectType] = useState(requested || 'Custom Web Development');
+  const selected = licenses.find(item => item.label === projectType)?.product;
   const [customOptions, setCustomOptions] = useState<string[]>([]);
   const [message, setMessage] = useState(preselectedMessage || '');
   const [honeypot, setHoneypot] = useState('');
@@ -95,8 +110,8 @@ export function ContactSection({
   );
 
   useEffect(() => {
-    if (!preselectedOffering) return;
-    setProjectType(preselectedOffering);
+    if (!requested) return;
+    setProjectType(requested);
     const knownStatic = [
       'Custom Web Development',
       'Mobile App Development (Flutter & Dart)',
@@ -107,18 +122,16 @@ export function ContactSection({
       'Branding, Logo & Graphic Design',
       'E-Commerce & Online Store Build',
       'Customize Ready-Made Software For My Business',
-      'Cheetah Enterprise License ($99)',
-      'Cheetah Lite License ($49)',
-      'Cheezify Food & POS License ($59)',
+      ...licenses.map(item => item.label),
       'Free Website, UX & SEO Teardown Audit',
       ...allPackageOptions,
     ];
-    if (!knownStatic.includes(preselectedOffering)) {
+    if (!knownStatic.includes(requested)) {
       setCustomOptions((prev) =>
-        prev.includes(preselectedOffering) ? prev : [preselectedOffering, ...prev]
+        prev.includes(requested) ? prev : [requested, ...prev]
       );
     }
-  }, [preselectedOffering, revision]);
+  }, [requested, revision]);
 
   const previousDraft = useRef(preselectedMessage);
   useEffect(() => {
@@ -162,6 +175,8 @@ export function ContactSection({
           email,
           phone,
           project_type: projectType,
+          product_id: selected?.id,
+          product_price: selected?.price ?? undefined,
           inquiry_kind: projectType.toLowerCase().includes('license')
             ? 'software_presale'
             : 'custom_service',
@@ -380,13 +395,9 @@ export function ContactSection({
                 <option value="Customize Ready-Made Software For My Business">
                   Customize a ready-made platform
                 </option>
-                <option value="Cheetah Enterprise License ($99)">
-                  Cheetah Enterprise License ($99)
-                </option>
-                <option value="Cheetah Lite License ($49)">Cheetah Lite License ($49)</option>
-                <option value="Cheezify Food & POS License ($59)">
-                  Cheezify Food &amp; POS License ($59)
-                </option>
+                {licenses.map(({ product, label }) => (
+                  <option key={product.id} value={label}>{label}</option>
+                ))}
               </optgroup>
               <optgroup label="Free Audit">
                 <option value="Free Website, UX & SEO Teardown Audit">

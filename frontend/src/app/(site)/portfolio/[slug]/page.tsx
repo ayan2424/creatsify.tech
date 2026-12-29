@@ -110,11 +110,11 @@ export default async function ProjectDetailPage({
                   </a>
                 )}
 
-                {project.is_software && (
+                {project.is_software && project.available !== false && (
                   <a
                     href={
                       project.gumroad_url ||
-                      `/contact?kind=software_presale&offering=${encodeURIComponent(project.title)}`
+                      `/contact?kind=software_presale&offering=${encodeURIComponent(project.slug)}`
                     }
                     target={project.gumroad_url ? '_blank' : undefined}
                     rel={project.gumroad_url ? 'noopener noreferrer' : undefined}
@@ -122,7 +122,7 @@ export default async function ProjectDetailPage({
                   >
                     <ShoppingBag className="h-4 w-4" />
                     <span>
-                      Buy White-Label License{project.price ? ` (${project.price})` : ''}
+                      {project.gumroad_url ? 'Buy license' : 'Request license'}{project.price ? ` (${project.price})` : ''}
                     </span>
                   </a>
                 )}
@@ -251,7 +251,7 @@ export default async function ProjectDetailPage({
 
               {project.is_software && (
                 <Link
-                  href={`/support?offering=${encodeURIComponent(project.title)}`}
+                  href={`/support?offering=${encodeURIComponent(project.slug)}`}
                   className="btn-ghost mt-3 w-full"
                 >
                   <span>Already own it? Open support</span>

@@ -27,6 +27,8 @@ export interface ProjectItem {
   status?: string | null;
   featured?: number | boolean;
   is_software: boolean;
+  available?: boolean;
+  checkout_mode?: 'direct' | 'inquiry' | 'unavailable';
   image_url?: string | null;
   image_resolved: string;
   outcome_metric: string;

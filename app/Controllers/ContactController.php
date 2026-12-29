@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Helpers\NotificationDispatcher;
 use App\Models\Inquiry;
+use App\Models\Project;
 use Core\Request;
 use Core\Response;
 
@@ -56,6 +57,18 @@ class ContactController
             $inquiryKind = 'general';
         }
         $message = $this->limit((string)$request->input('message', $request->input('m', '')), 5000);
+
+        $productId = $request->input('product_id');
+        if ($productId !== null && $productId !== '') {
+            $row = filter_var($productId, FILTER_VALIDATE_INT) ? Project::findById((int)$productId) : null;
+            $offer = $row ? Project::offer($row) : null;
+            if (empty($offer['available']) || ($offer['price'] ?? '') !== $request->input('product_price', '')) {
+                return Response::json(['success'=>false, 'error'=>'This offer changed. Refresh the page to check current availability and pricing.'], 409);
+            }
+            $inquiryKind = 'software_presale';
+            $suffix = ' License' . ($offer['price'] ? ' ('.$offer['price'].')' : '');
+            $projectType = mb_substr($offer['title'], 0, 100 - mb_strlen($suffix)) . $suffix;
+        }
 
         // Basic validation
         if (empty($name) || empty($email) || empty($message)) {

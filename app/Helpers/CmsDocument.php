@@ -13,7 +13,7 @@ final class CmsDocument
         'posts'=>Post::class,'team'=>TeamMember::class,'portfolio'=>MemberPortfolio::class,
     ];
     private const FIELDS = [
-        'projects'=>'title slug category subcategory client status summary description tech_stack image_url live_url is_software gumroad_url price featured sort_order',
+        'projects'=>'title slug category subcategory client status summary description tech_stack image_url live_url is_software gumroad_url price promo_price promo_until_utc featured sort_order',
         'services'=>'title slug icon short_description full_description deliverables sort_order is_active',
         'packages'=>'title slug track tier_badge subtitle price_label billing_cycle delivery_time features cta_text sort_order is_popular is_active',
         'posts'=>'title slug category cover_image excerpt content is_published',
@@ -27,14 +27,14 @@ final class CmsDocument
         'title'=>200,'slug'=>200,'category'=>100,'client'=>150,'status'=>50,'summary'=>350,
         'name'=>150,'role_title'=>150,'role_in_project'=>150,'email'=>150,'phone'=>50,
         'completion_date'=>50,'short_description'=>350,'excerpt'=>400,'subtitle'=>350,'icon'=>80,
-        'price'=>50,'price_label'=>40,'billing_cycle'=>40,'delivery_time'=>80,'tier_badge'=>80,'cta_text'=>80,
+        'price'=>50,'promo_price'=>50,'promo_until_utc'=>16,'price_label'=>40,'billing_cycle'=>40,'delivery_time'=>80,'tier_badge'=>80,'cta_text'=>80,
         'bio'=>16000,'description'=>200000,'full_description'=>200000,'content'=>200000,
         'features'=>16000,'deliverables'=>16000,
     ];
 
     public static function fields(string $kind): array
     {
-        $defaults = ['sort_order'=>0,'status'=>'Delivered','price'=>'$99','track'=>'dev','icon'=>'server',
+        $defaults = ['sort_order'=>0,'status'=>'Delivered','price'=>'','track'=>'dev','icon'=>'server',
             'price_label'=>'Custom','billing_cycle'=>'project','delivery_time'=>'2–4 weeks',
             'category'=>match($kind){'projects'=>'web-dev','posts'=>'Engineering',default=>'Design'},
             'cta_text'=>'Select package','completion_date'=>date('Y')];
@@ -87,6 +87,15 @@ final class CmsDocument
             }
             if ($text!=='' && $name==='email' && !filter_var($text,FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Check the email.');
             $data[$name] = $name==='sort_order' ? (int)$text : $text;
+        }
+        if ($kind === 'projects') {
+            $until = $data['promo_until_utc'];
+            if ($until !== '' || $data['promo_price'] !== '') {
+                $date = \DateTimeImmutable::createFromFormat('!Y-m-d H:i', $until, new \DateTimeZone('UTC'));
+                if (!$date || $date->format('Y-m-d H:i') !== $until || !$data['promo_price'] || !$data['price']) {
+                    throw new InvalidArgumentException('Enter regular and promotional prices with an end time in UTC (YYYY-MM-DD HH:MM).');
+                }
+            }
         }
         $data['slug'] = $data['slug'] ?: trim(strtolower(preg_replace('/[^a-zA-Z0-9]+/','-',$data['title'] ?? $data['name'])),'-');
         if (!preg_match('/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,199}$/D',$data['slug'])) {

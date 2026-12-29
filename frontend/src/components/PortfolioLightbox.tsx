@@ -64,9 +64,9 @@ export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) 
                     Live preview <ExternalLink size={16} />
                   </a>
                 )}
-                {project.is_software && (
+                {project.is_software && project.available !== false && (
                   <a
-                    href={project.gumroad_url || `/contact?kind=software_presale&offering=${encodeURIComponent(project.title)}`}
+                    href={project.gumroad_url || `/contact?kind=software_presale&offering=${encodeURIComponent(project.slug)}`}
                     target={project.gumroad_url ? '_blank' : undefined}
                     rel={project.gumroad_url ? 'noopener noreferrer' : undefined}
                   >

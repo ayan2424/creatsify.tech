@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/siteMetadata';
 import React from 'react';
 import type { Metadata } from 'next';
-import { getBootstrap, getPackagesData } from '@/lib/api';
+import { getBootstrap, getPackagesData, getProjectsData } from '@/lib/api';
 import { ContactSection } from '@/components/home/ContactSection';
 
 export const revalidate = 60;
@@ -18,16 +18,19 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ offering?: string; service?: string; project?: string }>;
 }) {
-  const [sp, boot, pkgData] = await Promise.all([
+  const [sp, boot, pkgData, catalogue] = await Promise.all([
     searchParams,
     getBootstrap(),
     getPackagesData(),
+    getProjectsData(undefined, true),
   ]);
-  const offering = sp.offering || sp.service || sp.project || '';
+  const value = sp.offering || sp.service || sp.project;
+  const offering = typeof value === 'string' ? value : '';
 
   return (
     <div id="inquiry-form" className="studio-page">
       <ContactSection
+        products={catalogue.software}
         standalone
         whatsappNumber={boot.site.whatsapp_number}
         packagesByTrack={pkgData.packages_by_track}

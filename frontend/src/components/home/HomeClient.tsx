@@ -114,6 +114,7 @@ export function HomeClient({ data }: { data: HomePayload }) {
     ),
     contact: (
       <ContactSection
+        products={data.ready_made_products}
         whatsappNumber={data.site.whatsapp_number}
         packagesByTrack={data.packages_by_track}
         preselectedOffering={selection.offering}

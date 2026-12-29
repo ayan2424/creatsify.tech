@@ -65,7 +65,7 @@ async function fetchBackend<T>(path: string, revalidate = 60): Promise<T | null>
 }
 
 export async function getBootstrap(): Promise<BootstrapPayload> {
-  const data = await fetchBackend<BootstrapPayload>('/api/v1/bootstrap', 60);
+  const data = await fetchBackend<BootstrapPayload>('/api/v1/bootstrap', 0);
   if (data?.success) return data;
   return {
     success: true,
@@ -78,7 +78,7 @@ export async function getBootstrap(): Promise<BootstrapPayload> {
 }
 
 export async function getHomeData(): Promise<HomePayload> {
-  const data = await fetchBackend<HomePayload>('/api/v1/home', 60);
+  const data = await fetchBackend<HomePayload>('/api/v1/home', 0);
   if (data?.success) return data;
   return {
     success: true,
@@ -113,7 +113,7 @@ export async function getProjectsData(category?: string, softwareOnly = false): 
     active_category: string;
     projects: ProjectItem[];
     software: ProjectItem[];
-  }>(`/api/v1/projects${qs}`, 60);
+  }>(`/api/v1/projects${qs}`, 0);
 
   if (data?.success) {
     return {
@@ -141,7 +141,7 @@ export async function getProjectBySlug(slug: string): Promise<{
     project: ProjectItem;
     client_review: ReviewItem | null;
     related: ProjectItem[];
-  }>(`/api/v1/projects/${encodeURIComponent(slug)}`, 60);
+  }>(`/api/v1/projects/${encodeURIComponent(slug)}`, 0);
 
   if (data?.success && data.project) {
     return {

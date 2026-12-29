@@ -1,5 +1,11 @@
 # Release history
 
+## P0.1 · creatsify-p0.1 · done
+
+CMS price labels, optional UTC promotions, availability and checkout mode now feed catalogue views, Fluffy and license inquiries. The service estimator stays separate. Tested expiry, changed prices, unavailable items, legacy price links and five routes at 360 and 1440 px. Existing orders and quotes were untouched.
+
+Baseline `d87e5d0`. Run `git revert creatsify-p0.1` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## v1.1 · M00 · creatsify-m00
 
 - Added synchronized English and Roman Urdu plans, per-milestone checklists, release tracking and structural tests. Updated the staff component guide. The previous migration record is [archived](STUDIO-MIGRATION.md).

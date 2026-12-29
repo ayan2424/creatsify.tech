@@ -44,7 +44,9 @@ Dono plans, roadmap, har phase ki checklist, faislay, progress, release notes au
 
 ## P0 — Live website ke zaroori kaam
 
-### P0.1 [planned] Har jagah aik hi qeemat
+### P0.1 [done] Har jagah aik hi qeemat
+
+**Tabdeeli** — CMS ki qeemat, optional UTC offers, availability aur checkout mode catalogue, Fluffy aur license form mein lag gaye. Service estimator alag hai. Offer expiry, badli qeemat, unavailable items, purane links aur paanch routes 360 aur 1440 px par check kiye. Purane orders aur quotes mehfooz hain.
 
 Audit mein Cheetah Lite $99 aur form mein $49 tha, Cheezify $99 aur form mein $59 tha. Enterprise dono jagah $99 tha. Home, footer, store, detail, preview, contact, estimate aur Fluffy ko CMS se published product ki ID, currency, qeemat, availability aur checkout mode milein. Purane orders aur manzoor quotes mehfooz rahein. Tabdeeli aur offer khatam hone par cache taza ho.
 

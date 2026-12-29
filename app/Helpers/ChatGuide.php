@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App\Helpers;
 
+use App\Models\Project;
 use App\Models\ServicePackage;
 
 final class ChatGuide
@@ -30,7 +31,16 @@ final class ChatGuide
     public static function answer(string $query): string
     {
         $topic = self::topic($query);
-        if ($topic==='pricing') return ServicePackage::chatPrices($query);
+        if ($topic==='pricing') {
+            foreach (Project::readyMadeProducts() as $row) {
+                $name = str_replace('-', ' ', $row['slug']);
+                if (stripos($query, $name) === false && stripos($query, $row['title']) === false) continue;
+                $offer = Project::offer($row);
+                $price = $offer['available'] ? ($offer['price'] ?? 'Request a quote') : 'Currently unavailable';
+                return $row['title'].' — '.$price."\n/portfolio/".$row['slug'];
+            }
+            return ServicePackage::chatPrices($query);
+        }
         if ($topic!=='brief') {
             $service = db()->fetchOne('SELECT title,short_description FROM services WHERE is_active=1 AND slug=?',[$topic]);
             if ($service) return $service['title']."\n".strip_tags($service['short_description'])."\nExplore /services or tell us about your project.";

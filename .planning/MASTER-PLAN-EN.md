@@ -44,7 +44,9 @@ Publish matching plans, roadmap, phase checklists, decisions, progress, release 
 
 ## P0 — Production priorities
 
-### P0.1 [planned] One software price
+### P0.1 [done] One software price
+
+**Release** — CMS price labels, optional UTC promotions, availability and checkout mode now feed catalogue views, Fluffy and license inquiries. The service estimator stays separate. Tested expiry, changed prices, unavailable items, legacy price links and five routes at 360 and 1440 px. Existing orders and quotes were untouched.
 
 The audit found Cheetah Lite at $99 vs $49 and Cheezify at $99 vs $59. Enterprise showed $99 in both places. Use published CMS product IDs, currency, price, availability and checkout mode across home, footer, store, detail, previews, contact, estimates and Fluffy. Preserve accepted quotes and order snapshots. Revalidate changes and time-bound promotions.
 

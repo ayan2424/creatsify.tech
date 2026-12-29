@@ -84,7 +84,7 @@ export function ReadyMadeSoftwareSection({
                   <Link href={`/portfolio/${pr.slug}`} aria-label={`View ${pr.title}`} className="om-prod-media-frame">
                     <div className="om-prod-bar">
                       <span className="om-prod-badge-price">
-                        {priceStr !== ''
+                        {pr.available === false ? 'Unavailable' : priceStr !== ''
                           ? priceStr
                           : 'Custom quote available'}
                       </span>

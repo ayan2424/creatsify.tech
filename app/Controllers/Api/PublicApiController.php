@@ -61,10 +61,11 @@ class PublicApiController
         $reviewStats = $this->safeReviewStats();
         $footerProducts = [];
         try {
-            $rows = db()->fetchAll(
-                "SELECT `slug`, `title`, `price`, `gumroad_url` FROM `projects` WHERE `status` = 'For sale' OR `is_software` = 1 ORDER BY `featured` DESC, `sort_order` ASC LIMIT 4"
-            );
-            $footerProducts = $rows;
+            Project::ensureColumnsExist();
+            $rows = db()->fetchAll("SELECT id, slug, title, price, promo_price, promo_until_utc, gumroad_url, status, is_software
+                FROM projects WHERE (status = 'For sale' OR is_software = 1) AND slug != 'sawi-store'
+                ORDER BY featured DESC, sort_order ASC, id DESC LIMIT 4");
+            $footerProducts = array_map([Project::class, 'offer'], $rows);
         } catch (\Throwable $e) {
             $footerProducts = [];
         }
@@ -393,7 +394,7 @@ class PublicApiController
 
         $project['category']       = $normCat;
         $project['category_label'] = Project::categoryLabel($normCat);
-        $project['is_software']    = !empty($project['is_software']) || (($project['status'] ?? '') === 'For sale');
+        $project = Project::offer($project);
         $project['tech_list']      = $techList;
         $project['image_resolved'] = $imageUrl;
         $project['outcome_metric'] = self::OUTCOME_MAP[$slug] ?? '';
