@@ -20,7 +20,13 @@ check(Reviews::stats()['average']==='5.0' && Reviews::stats()['total']===8,'Eigh
 check(!array_intersect(['client_email','ip_address','evidence_ref'],array_keys(Reviews::allApproved()[0])),'Exclude private review data');
 check(!Reviews::forProject('no-link'),'Never attribute unrelated reviews to a case study');
 $id = Reviews::create(['rating'=>1]+$input);
-Reviews::updateStatus($id,'approved',['evidence_ref'=>'order','consent'=>1,'photo_path'=>'/uploads/test.jpg']);
+Reviews::updateStatus($id,'approved',['evidence_ref'=>'order','consent'=>1,'photo_path'=>'/assets/uploads/test.jpg']);
 check(Reviews::stats()['average']==='4.6' && Reviews::stats()['one_star']===1,'Include negative reviews in ratings');
 Reviews::updateStatus($id,'pending');
 check(Reviews::stats()['total']===8 && !Reviews::findById($id)['photo_path'],'Remove withdrawn content and photo');
+foreach (['/storage/desk-exports/file.png','/assets/uploads/../private.jpg','https://example.invalid/avatar.png'] as $photo) {
+    try {
+        Reviews::updateStatus($id,'approved',['evidence_ref'=>'case','consent'=>1,'photo_path'=>$photo]);
+        throw new RuntimeException('Unexpected public photo path');
+    } catch (InvalidArgumentException) { check(true,'Keep review photos within the public upload paths'); }
+}

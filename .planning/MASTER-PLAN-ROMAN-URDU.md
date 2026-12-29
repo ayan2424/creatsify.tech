@@ -98,7 +98,9 @@ P0.6 ke baad bhi CDN JavaScript ko chaar ghantay cache kar raha tha. Wohi worker
 
 **Jaanch** — Worker headers, activation, offline privacy aur reconnect ke baad wapsi check karein.
 
-### P0.7 [planned] Access aur session ki jaanch
+### P0.7 [done] Access aur session ki jaanch
+
+**Tabdeeli** — Local HTTP par owner, admin, editor, assigned role, inactive aur guest test huay. CSRF, rotation, MFA dobara istemal, reset, upload aur export ki rok pass hui. Session expiry aur files ke tests aur CMS photo path theek kiye. Production login use nahi hua. Naye worker par live no-store bhi mil gaya.
 
 Owner, admin, editor, custom, assigned, disabled aur guest access check karein. Super Admin har module ke actions aur records ki had tay kare. Owner ka access bachayein. CSRF, Argon2id ya bcrypt fallback aur rehash, session rotation, idle expiry, revocation, optional TOTP aur aik baar ke recovery codes jaanchein. Uploads, files aur exports ka audit ho.
 

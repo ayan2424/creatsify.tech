@@ -294,7 +294,7 @@ function Editor({
                     {Object.entries({
                       evidence_ref: 'Private project or order reference',
                       case_slug: 'Related project slug (optional)',
-                      photo_path: 'Approved photo path under /uploads/ (optional)',
+                      photo_path: 'Approved photo path from the media library (optional)',
                       video_url: 'Approved HTTPS testimonial video (optional)',
                     }).map(([key, text]) => <label key={key}>{text}
                       <input className="field" value={fields[key] ?? ''} onChange={e => update(key, e.target.value)} />

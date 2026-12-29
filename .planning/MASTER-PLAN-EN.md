@@ -98,7 +98,9 @@ The live CDN still sent a four-hour JavaScript cache lifetime after P0.6. Serve 
 
 **Acceptance** — Verify worker headers, activation, offline privacy and recovery on reconnect.
 
-### P0.7 [planned] Access and session audit
+### P0.7 [done] Access and session audit
+
+**Release** — Local authenticated HTTP checks passed for owner, admin, editor, assigned role, inactive and guest, including CSRF, rotation, MFA replay, reset, upload and export denials. Added automated session expiry and attachment checks and fixed the CMS photo path. No production account used. The new service worker route also returned no-store live.
 
 Test owner, admin, editor, custom, assigned, disabled and guest access. Super Admin manages module actions and record scope. Protect owner recovery, CSRF, Argon2id or bcrypt fallback with rehash, session rotation, idle expiry, revocation, optional TOTP and single-use recovery. Audit uploads, attachments and exports.
 

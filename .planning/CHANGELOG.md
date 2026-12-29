@@ -1,5 +1,11 @@
 # Release history
 
+## P0.7 · creatsify-p0.7 · done
+
+Local authenticated HTTP checks passed for owner, admin, editor, assigned role, inactive and guest, including CSRF, rotation, MFA replay, reset, upload and export denials. Added automated session expiry and attachment checks and fixed the CMS photo path. No production account used. The new service worker route also returned no-store live.
+
+Baseline `fdae2d2`. Run `git revert creatsify-p0.7` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## v1.2 · P0.6A · creatsify-p0.6a
 
 The live manifest now returns application/manifest+json. The CDN still cached the JavaScript worker for four hours, so the new registration uses a no-store route. Checked build, headers, offline navigation and reconnect. Revert with `git revert creatsify-p0.6a` and retest against baseline `2ac857d`.

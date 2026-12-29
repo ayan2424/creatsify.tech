@@ -158,7 +158,7 @@ class ClientReview
             if ($video !== '' && (!filter_var($video,FILTER_VALIDATE_URL) || !str_starts_with($video,'https://') || strlen($video)>500)) {
                 throw new \InvalidArgumentException('Enter an HTTPS video link.');
             }
-            if ($photo !== '' && (strlen($photo)>255 || !preg_match('~^/uploads/[a-zA-Z0-9/_-]+\.(?:webp|png|jpe?g)$~D',$photo))) {
+            if ($photo !== '' && (strlen($photo)>255 || !preg_match('~^/(?:assets/)?uploads/[a-zA-Z0-9/_-]+\.(?:webp|png|jpe?g)$~D',$photo))) {
                 throw new \InvalidArgumentException('Enter an uploaded image path.');
             }
             $data += ['evidence_ref'=>$ref,'case_slug'=>$slug,'video_url'=>$video,'photo_path'=>$photo];
