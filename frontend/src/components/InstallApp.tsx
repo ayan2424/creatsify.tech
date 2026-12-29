@@ -41,7 +41,7 @@ export function InstallApp({staff=false}:{staff?:boolean}){
       .then(r=>r.ok?r.json():null)
       .then(data=>{if(alive) enable(staff?data?.adminInstall!==false:data?.siteInstall!==false)})
       .catch(()=>{});
-    navigator.serviceWorker.register('/studio-sw.js',{scope:'/',updateViaCache:'none'}).then(registration=>{
+    navigator.serviceWorker.register('/studio-worker',{scope:'/',updateViaCache:'none'}).then(registration=>{
       const watch=()=>{
         if(alive && registration.waiting && navigator.serviceWorker.controller) setUpgrade(registration);
       };

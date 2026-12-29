@@ -9,7 +9,9 @@ const plans = ['MASTER-PLAN-EN.md', 'MASTER-PLAN-ROMAN-URDU.md'];
 const baseline = ['M00', ...[8, 6, 7, 6, 6, 4, 9, 5].flatMap((count, group) =>
   Array.from({ length: count }, (_, i) => `P${group}.${i + 1}`))];
 
-function parse(source, language) {
+baseline.splice(baseline.indexOf("P0.7"), 0, "P0.6A");
+
+function parse(source, language, historical = false) {
   const version = source.match(/^Version (\d+\.\d+)$/m)?.[1];
   assert.ok(version, 'Missing plan version');
   const sections = new Map();
@@ -32,7 +34,7 @@ function parse(source, language) {
       phases.push({ group, id, status, title });
     }
   }
-  assert.deepEqual(phases.map(p => p.id).filter(id => baseline.includes(id)), baseline, 'Baseline phase missing or reordered');
+  if (!historical) assert.deepEqual(phases.map(p => p.id).filter(id => baseline.includes(id)), baseline, 'Baseline phase missing or reordered');
   return { version, sections, phases };
 }
 
@@ -44,7 +46,7 @@ export function checkPlans(read, previous) {
   if (previous) {
     const changes = [en, ur].map((plan, i) => {
       const before = previous(plans[i]);
-      const old = before ? parse(before, i).sections : new Map();
+      const old = before ? parse(before, i, true).sections : new Map();
       return [...new Set([...old.keys(), ...plan.sections.keys()])]
         .filter(key => old.get(key) !== plan.sections.get(key)).sort();
     });

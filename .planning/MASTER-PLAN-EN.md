@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.1
+Version 1.2
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -91,6 +91,12 @@ Trace two background mobile Contact 503s separately from form submission. Inspec
 Serve the public manifest as application/manifest+json. Replace the observed four-hour service worker cache with revalidation. Separate public and staff installs, offline recovery and private cache exclusions. Audit robots, www canonical sitemap, redirects, titles, social images, structured data, broken links and Search Console indexing.
 
 **Acceptance** — Test new and upgraded installs, logout offline, reconnect and crawl public URLs.
+
+### P0.6A [done] Service worker delivery
+
+The live CDN still sent a four-hour JavaScript cache lifetime after P0.6. Serve the same worker through an extensionless, no-store route on the original scope. Keep the legacy file for existing installs.
+
+**Acceptance** — Verify worker headers, activation, offline privacy and recovery on reconnect.
 
 ### P0.7 [planned] Access and session audit
 

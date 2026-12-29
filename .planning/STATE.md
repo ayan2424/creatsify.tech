@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.1 · P0 · Latest release P0.6**
+**Version 1.2 · P0 · Latest release P0.6A**
 
 Open items — P0.2, P0.5, P0.6, P0.7, P0.8. Check the release notes for external verification and remaining work.
 

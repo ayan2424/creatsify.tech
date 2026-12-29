@@ -1,5 +1,9 @@
 # Release history
 
+## v1.2 · P0.6A · creatsify-p0.6a
+
+The live manifest now returns application/manifest+json. The CDN still cached the JavaScript worker for four hours, so the new registration uses a no-store route. Checked build, headers, offline navigation and reconnect. Revert with `git revert creatsify-p0.6a` and retest against baseline `2ac857d`.
+
 ## P0.6 · creatsify-p0.6 · active
 
 Added a correctly typed public manifest, worker revalidation, reconnect update and www sitemap URLs. Nginx syntax, both app identities, offline recovery and headers passed locally. Crawled 23 live sitemap URLs, titles and social images. Edge cache, legacy aaPanel rule, installed device upgrade and Search Console still need verification.

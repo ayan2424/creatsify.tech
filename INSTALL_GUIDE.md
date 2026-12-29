@@ -147,4 +147,4 @@ location = /site.webmanifest {
 }
 ```
 
-Check response headers at the origin and edge after the deploy. Manifests should use application/manifest+json. Exclude /studio-sw.js, /offline.html and the manifests from forced edge TTLs. Purge stale copies once if needed. The worker should revalidate on each update. Test offline navigation to a staff page and reconnect without caching staff responses. Submit https://www.creatsify.tech/sitemap.xml in the verified Search Console property and check indexing there.
+Check response headers at the origin and edge after the deploy. Manifests should use application/manifest+json. The current registration uses /studio-worker at the same root scope, bypassing static JavaScript caching. Exclude /studio-worker, /studio-sw.js, /offline.html and the manifests from forced edge TTLs. Purge stale copies once if needed. The worker should revalidate on each update. Test offline navigation to a staff page and reconnect without caching staff responses. Submit https://www.creatsify.tech/sitemap.xml in the verified Search Console property and check indexing there.

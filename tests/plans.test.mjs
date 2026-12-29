@@ -7,7 +7,7 @@ const read = name => readFileSync(new URL('../.planning/' + name, import.meta.ur
 const modify = (file, change) => name => file === name ? change(read(name)) : read(name);
 const english = 'MASTER-PLAN-EN.md';
 
-test('current plans match', () => assert.ok(checkPlans(read) >= 52));
+test('current plans match', () => assert.ok(checkPlans(read) >= 53));
 test('reject a one-language edit even when headings match', () => {
   const edited = modify(english, text => text.replace('**Acceptance**', 'Additional scope.\n\n**Acceptance**'));
   assert.throws(() => checkPlans(edited, read), /corresponding sections/);

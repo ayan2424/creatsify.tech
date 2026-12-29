@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.1
+Version 1.2
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -91,6 +91,12 @@ Mobile Contact par background mein do 503 aaye. Form submit ko alag check karein
 Public manifest ka type application/manifest+json ho. Service worker ki chaar ghantay ki cache ko har update par dobara check karein. Public aur staff installs alag, offline recovery sahi aur private data cache se bahar ho. Robots, www sitemap, canonical, redirects, titles, social images, schema, links aur Search Console indexing dekhein.
 
 **Jaanch** — Naya aur purana install, offline logout, reconnect aur public URLs ka crawl check karein.
+
+### P0.6A [done] Service worker ki delivery
+
+P0.6 ke baad bhi CDN JavaScript ko chaar ghantay cache kar raha tha. Wohi worker baghair extension ke no-store route se purane scope par dein. Purane installs ki file bhi rakhein.
+
+**Jaanch** — Worker headers, activation, offline privacy aur reconnect ke baad wapsi check karein.
 
 ### P0.7 [planned] Access aur session ki jaanch
 
