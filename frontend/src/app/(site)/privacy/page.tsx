@@ -1,13 +1,14 @@
+import { pageMetadata } from '@/lib/siteMetadata';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React from 'react';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy & Commercial Terms',
-  description:
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/privacy',
+    'Privacy Policy & Commercial Terms',
     'How Creatsify handles client data, project confidentiality, source code IP ownership, and direct Gumroad software licensing.',
-  alternates: { canonical: '/privacy' },
-};
+  );
+}
 
 export default function PrivacyPage() {
   return (

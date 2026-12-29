@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\SearchSettings;
 use Core\Request;
 use Core\Response;
 
@@ -21,6 +22,14 @@ class SitemapController
             $baseUrl = $protocol . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $baseUrl;
         }
 
+        $configured = rtrim((string)env('APP_URL',''), '/');
+        if (str_starts_with($configured,'https://') && filter_var($configured,FILTER_VALIDATE_URL)) $baseUrl=$configured;
+        try {
+            SearchSettings::ensure();
+            $excluded = SearchSettings::excluded();
+        } catch (\Throwable) {
+            return Response::make('Sitemap temporarily unavailable.',503,['Retry-After'=>'120']);
+        }
         $staticPages = [
             ['path' => '/',          'priority' => '1.0', 'changefreq' => 'weekly'],
             ['path' => '/services',  'priority' => '0.9', 'changefreq' => 'weekly'],
@@ -82,6 +91,7 @@ class SitemapController
         $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
         $xml .= "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
         foreach ($urls as $u) {
+            if (in_array(urldecode(substr($u['loc'],strlen($baseUrl))),$excluded,true)) continue;
             $xml .= "  <url>\n";
             $xml .= "    <loc>" . htmlspecialchars($u['loc'], ENT_XML1, 'UTF-8') . "</loc>\n";
             $xml .= "    <lastmod>{$u['lastmod']}</lastmod>\n";

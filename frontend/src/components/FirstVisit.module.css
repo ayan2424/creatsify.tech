@@ -1,0 +1,11 @@
+.intro:not([hidden]){
+  position:fixed; inset:0; display:grid; place-content:center; justify-items:center; z-index:9999;
+  background:radial-gradient(ellipse at 50% 45%,#163568,#070e1c 65%);pointer-events:none;
+  animation:dismiss 1050ms ease both;
+}
+.intro img:first-child{object-fit:contain;animation:peek .52s cubic-bezier(.24,.8,.4,1.18) both}
+.intro img+img{object-fit:contain;animation:reveal .65s ease both}
+@keyframes peek{from{transform:translateY(9px) rotate(-9deg)}to{transform:translateY(-5px) rotate(4deg)}}
+@keyframes reveal{from{clip-path:inset(0 98% 0 0)}to{clip-path:inset(0)}}
+@keyframes dismiss{0%,66%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro:not([hidden]){display:none}}

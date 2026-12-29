@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/siteMetadata';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -7,12 +8,12 @@ import { PageFluffy } from '@/components/ui/PageFluffy';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'About Creatsify Digital Agency',
-  description:
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/about',
+    'About Creatsify Digital Agency',
     'Meet the unified engineering, design, and growth powerhouse behind Creatsify — building custom web platforms, Flutter apps, brands, and commercial software.',
-  alternates: { canonical: '/about' },
-};
+  );
+}
 
 export default async function AboutPage() {
   const boot = await getBootstrap();

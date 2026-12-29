@@ -18,6 +18,7 @@ $testRole='agent';
 db()->query('CREATE TEMPORARY TABLE roles (slug VARCHAR(40), permissions TEXT)');
 db()->query("INSERT INTO roles VALUES ('agent',?)",[json_encode(['permissions'=>['clients.view','clients.export'],'scopes'=>['clients'=>'assigned']])]);
 $ddl=db()->fetchOne('SHOW CREATE TABLE crm_clients')['Create Table'];
+$ddl=preg_replace('/ AUTO_INCREMENT=[0-9]+/', '', $ddl);
 db()->query(preg_replace('/^CREATE TABLE/', 'CREATE TEMPORARY TABLE',$ddl));
 db()->query('CREATE TEMPORARY TABLE desk_table_settings (user_id INT, section VARCHAR(48), prefs TEXT, PRIMARY KEY(user_id,section))');
 foreach(range(1,24) as $i) db()->query("INSERT INTO crm_clients(name,email,assigned_to) VALUES (?,?,?)",["Client $i","a$i@example.invalid",$i%2?77:78]);

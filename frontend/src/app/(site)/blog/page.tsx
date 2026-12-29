@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/siteMetadata';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import { journalCover } from '@/lib/journalCover';
 import React from 'react';
@@ -8,12 +9,12 @@ import { getPostsData } from '@/lib/api';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Engineering & Growth Insights Blog',
-  description:
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/blog',
+    'Engineering & Growth Insights Blog',
     'Practical guides on PHP 8.4 architecture, Next.js SEO, Flutter mobile performance, and digital conversion from the Creatsify team.',
-  alternates: { canonical: '/blog' },
-};
+  );
+}
 
 export default async function BlogIndexPage() {
   const posts = await getPostsData();

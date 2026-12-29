@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/siteMetadata';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -7,12 +8,12 @@ import { getServicesData } from '@/lib/api';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Services — Web, Mobile Apps, SaaS, Branding & SEO',
-  description:
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/services',
+    'Services — Web, Mobile Apps, SaaS, Branding & SEO',
     'Explore Creatsify’s 8 core engineering, design, and growth divisions — from custom PHP/Next.js apps and Flutter mobile apps to SEO and paid acquisition.',
-  alternates: { canonical: '/services' },
-};
+  );
+}
 
 export default async function ServicesPage() {
   const services = await getServicesData();

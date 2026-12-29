@@ -1,0 +1,30 @@
+.grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 650;
+}
+.grid label :is(textarea, select, input) {
+  width: 100%;
+  min-width: 0;
+}
+.grid textarea {
+  resize: vertical;
+}
+.full {
+  grid-column: 1/-1;
+}
+.job {
+  border-top: 1px solid var(--line);
+  padding-top: var(--gap);
+}
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

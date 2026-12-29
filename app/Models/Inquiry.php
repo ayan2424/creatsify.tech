@@ -40,7 +40,14 @@ final class Inquiry
 
     public static function owners(): array
     {
-        return db()->fetchAll("SELECT id,name FROM users WHERE status='active' AND role IN ('super_admin','admin') ORDER BY name");
+        $users=db()->fetchAll("SELECT u.id,u.name,u.role,r.permissions FROM users u LEFT JOIN roles r ON r.slug=u.role
+            WHERE u.status='active' ORDER BY u.name");
+        $owners=[];
+        foreach ($users as $user) {
+            $grants=\App\Helpers\DeskAccess::grants($user['role'],$user['permissions']);
+            if(in_array('inquiries.view',$grants['permissions'],true)) $owners[]=['id'=>$user['id'],'name'=>$user['name']];
+        }
+        return $owners;
     }
 
     private static function filter(array $filters): array

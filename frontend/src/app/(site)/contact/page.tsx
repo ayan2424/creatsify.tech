@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/siteMetadata';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getBootstrap, getPackagesData } from '@/lib/api';
@@ -5,12 +6,12 @@ import { ContactSection } from '@/components/home/ContactSection';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Contact Us — Start Your Project',
-  description:
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/contact',
+    'Contact Us — Start Your Project',
     'Start a custom web, Flutter mobile app, SaaS, branding, or SEO engagement — or request customization for a Creatsify platform. Replies within 24 hours.',
-  alternates: { canonical: '/contact' },
-};
+  );
+}
 
 export default async function ContactPage({
   searchParams,

@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/siteMetadata';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getProjectsData } from '@/lib/api';
@@ -5,12 +6,12 @@ import { WorkShowcaseSection } from '@/components/home/WorkShowcaseSection';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Our work',
-  description:
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/portfolio',
+    'Our work',
     'Recent websites, Flutter mobile apps, SaaS platforms, brand systems, and growth campaigns delivered by Creatsify Digital Agency.',
-  alternates: { canonical: '/portfolio' },
-};
+  );
+}
 
 export default async function PortfolioPage({
   searchParams,

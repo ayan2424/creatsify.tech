@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/siteMetadata';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -8,12 +9,12 @@ import { ReadyMadeSoftwareSection } from '@/components/home/ReadyMadeSoftwareSec
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Ready-Made Commercial Software Platforms',
-  description:
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/software',
+    'Ready-Made Commercial Software Platforms',
     'License battle-tested white-label courier, POS, and SaaS platforms directly from Creatsify on Gumroad with 100% unlocked source code and first-party support.',
-  alternates: { canonical: '/software' },
-};
+  );
+}
 
 export default async function SoftwarePage() {
   const data = await getProjectsData(undefined, true);

@@ -24,7 +24,13 @@ class Session
                 ini_set('session.cookie_secure', '1');
             }
 
-            $isAdminReq = str_starts_with((string)(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? ''), '/admin');
+            // A public request during first paint must never replace the staff CSRF session.
+            $path = (string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+            $isAdminReq = (bool)preg_match('~^/(?:public/)?(?:api/v1/)?admin(?:/|$)~D', $path);
+            if ($isAdminReq) {
+                session_name('CREATSIFY_STAFF');
+                if (str_starts_with($path,'/api/v1/admin/')) ini_set('session.cookie_path','/api/v1/admin');
+            }
             if (!$isAdminReq) {
                 session_cache_limiter('');
             }

@@ -7,6 +7,11 @@ use Core\{Request,Response,Router,CsvResponse};
 require __DIR__.'/desk-auth.php';
 require __DIR__.'/desk-lists.php';
 require __DIR__.'/desk-growth.php';
+require __DIR__.'/desk-operations.php';
+require __DIR__.'/desk-seo.php';
+require __DIR__.'/desk-cms.php';
+require __DIR__.'/desk-inbox.php';
+require __DIR__.'/desk-settings.php';
 
 $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']], function(Router $r) {
     $r->get('/traffic',static function(Request $request){

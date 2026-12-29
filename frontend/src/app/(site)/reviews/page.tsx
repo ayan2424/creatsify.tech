@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/siteMetadata';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getReviewsData } from '@/lib/api';
@@ -5,12 +6,12 @@ import { ReviewsClient } from '@/components/reviews/ReviewsClient';
 
 export const revalidate = 30;
 
-export const metadata: Metadata = {
-  title: 'Client Reviews',
-  description:
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('/reviews',
+    'Client Reviews',
     'Read client reviews and submit feedback for Creatsify across web apps, Flutter mobile apps, SaaS, branding, and SEO/ads.',
-  alternates: { canonical: '/reviews' },
-};
+  );
+}
 
 export default async function ReviewsPage() {
   const data = await getReviewsData('all');

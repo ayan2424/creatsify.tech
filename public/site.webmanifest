@@ -21,5 +21,23 @@
   ],
   "theme_color": "#0A1A33",
   "background_color": "#0A1A33",
-  "display": "standalone"
+  "display": "standalone",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "description": "Creatsify agency work, services and studio notes",
+  "shortcuts": [
+    {
+      "name": "Our work",
+      "url": "/portfolio"
+    },
+    {
+      "name": "Services",
+      "url": "/services"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact"
+    }
+  ]
 }

@@ -1,0 +1,700 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Check,
+  CheckCheck,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  MessagesSquare,
+  Plus,
+  Search,
+  Send,
+} from 'lucide-react';
+import { api, useDesk, DeskError } from './client';
+import { Skeleton } from './Controls';
+import styles from './Inbox.module.css';
+
+type Thread = {
+  thread: string;
+  title: string;
+  preview: string;
+  unread: number;
+  stamp: string;
+  label: string;
+  waiting_since: string | null;
+};
+type Message = {
+  id: number;
+  sender: string;
+  label: string;
+  message: string;
+  created_at: string;
+  status?: string;
+};
+type Meta = {
+  title: string;
+  owner?: string;
+  ownerId?: number;
+  state?: string;
+  rating?: number;
+  agents?: { id: number; name: string }[];
+  ai?: boolean;
+  blocked?: boolean;
+};
+type Feed = { messages: Message[]; meta: Meta; more: boolean };
+type Threads = { threads: Thread[]; more: boolean; ready: boolean };
+const channelName: Record<string, string> = { sms: 'SMS', whatsapp: 'WhatsApp', chat: 'Live chat' };
+const labels: Record<string, string> = {
+  assistant: 'Fluffy',
+  waiting: 'Waiting',
+  assigned: 'Assigned',
+  closed: 'Resolved',
+};
+const snippets: Record<string, string> = {
+  Welcome: 'Assalam-o-Alaikum! Thanks for reaching out to Creatsify. What would you like to build?',
+  'Discovery call':
+    'Could we schedule a 15-minute call to discuss your project? Which day works best for you?',
+  'Software demo':
+    'Here is our software catalog. Let me know which product you would like to see in action. https://creatsify.tech/software',
+  'Quote sent': 'Your estimate is in your inbox. Let us know if you have any questions.',
+  'Inquiry received':
+    'Thanks for reaching out to Creatsify. We received your brief and will follow up with the next steps.',
+  'Review request':
+    'Your project is ready for review. Please reply with a convenient time for a walkthrough.',
+};
+function smsEstimate(text: string) {
+  const basic =
+    '@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&\'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà';
+  const extension = '^{}\\[~]|€\f';
+  let units = 0;
+  for (const char of text) {
+    if (basic.includes(char)) units++;
+    else if (extension.includes(char)) units += 2;
+    else
+      return {
+        kind: 'Unicode',
+        units: text.length,
+        segments: Math.ceil(text.length / (text.length > 70 ? 67 : 70)),
+      };
+  }
+  return { kind: 'GSM-7', units, segments: Math.ceil(units / (units > 160 ? 153 : 160)) };
+}
+
+function newRequestId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (v) => v.toString(16).padStart(2, '0')).join(
+    '',
+  );
+}
+
+function dayLabel(stamp: string) {
+  const date = new Date(stamp.slice(0, 10) + 'T12:00:00');
+  return date.toDateString() === new Date().toDateString()
+    ? 'Today'
+    : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function merge(messages: Message[], incoming: Message[]) {
+  const index = new Map(messages.map((m) => [m.id, m]));
+  incoming.forEach((m) => index.set(m.id, m));
+  return [...index.values()].sort((a, b) => a.id - b.id);
+}
+
+export default function Inbox({ section }: { section: string }) {
+  return <InboxView key={section} section={section} />;
+}
+
+function InboxView({ section }: { section: string }) {
+  const { can } = useDesk();
+  const chat = section === 'chat';
+  const params = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
+  const key = chat ? 'session_id' : 'phone';
+  const [selected, choose] = useState<string | null>(
+    params.has(key) ? (params.get(key) || '').replace(/\D/g, '') : null,
+  );
+  const [closed, setClosed] = useState(chat && params.get('view') === 'closed');
+  const [page, setPage] = useState(1);
+  const [q, setQ] = useState('');
+  const [result, setResult] = useState<Threads>();
+  const [error, setError] = useState('');
+  const [list, showList] = useState(false);
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width:761px)');
+    const reset = () => {
+      if (desktop.matches) showList(false);
+    };
+    desktop.addEventListener('change', reset);
+    return () => desktop.removeEventListener('change', reset);
+  }, []);
+  const [version, refresh] = useState(0);
+  function open(id: string | null, history = closed) {
+    const url = new URL(location.href);
+    if (id === null) url.searchParams.delete(key);
+    else url.searchParams.set(key, id);
+    if (history) url.searchParams.set('view', 'closed');
+    else url.searchParams.delete('view');
+    url.searchParams.delete('msg');
+    window.history.replaceState(window.history.state, '', url);
+    choose(id);
+    showList(false);
+  }
+  function switchView(history: boolean) {
+    open(null, history);
+    setClosed(history);
+    setQ('');
+    setPage(1);
+    setResult(undefined);
+  }
+  useEffect(() => {
+    let active = true,
+      busy = false;
+    async function sync() {
+      if (busy || document.hidden) return;
+      busy = true;
+      try {
+        const data = await api<Threads>(
+          '/inbox/' +
+            section +
+            '?' +
+            new URLSearchParams({ page: String(page), view: closed ? 'closed' : 'open', q }),
+        );
+        if (!active) return;
+        setResult(data);
+        setError('');
+        if (!q) choose((old) => old ?? data.threads[0]?.thread ?? null);
+      } catch (e) {
+        if (active) setError((e as Error).message);
+      } finally {
+        busy = false;
+      }
+    }
+    const wait = setTimeout(sync, q ? 240 : 0);
+    const timer = setInterval(sync, chat ? 8000 : 18000);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      clearTimeout(wait);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [q, page, closed, version, section, chat]);
+  return (
+    <div className="stack">
+      <div className="row">
+        <button className={'btn ' + styles.threads} onClick={() => showList(!list)}>
+          {list ? 'Conversation' : 'Threads'}
+        </button>
+        {chat
+          ? [false, true].map((history) => (
+              <button
+                key={String(history)}
+                className={'btn ' + (closed === history ? 'primary' : '')}
+                aria-pressed={closed === history}
+                onClick={() => switchView(history)}
+              >
+                {history ? 'Resolved' : 'Open'}
+              </button>
+            ))
+          : can(section + '.send') && (
+              <button className="btn primary" onClick={() => open('')}>
+                <Plus size={16} />
+                New message
+              </button>
+            )}
+      </div>
+      {error && <p role="alert">{error}</p>}
+      <div className={styles.desk} data-list={list}>
+        <aside className={'panel ' + styles.list}>
+          <div className={styles.search}>
+            <Search size={17} />
+            <input
+              type="search"
+              className="field"
+              placeholder="Search conversations"
+              aria-label="Search conversations"
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+          <div className={styles.entries}>
+            {!result ? (
+              <Skeleton />
+            ) : !result.threads.length ? (
+              <p>{q ? 'No matching conversations.' : 'No messages here yet.'}</p>
+            ) : (
+              result.threads.map((t) => (
+                <button
+                  key={t.thread}
+                  className={styles.thread}
+                  aria-current={t.thread === selected ? 'page' : undefined}
+                  onClick={() => open(t.thread)}
+                >
+                  <strong>{t.title}</strong>
+                  <span>{t.preview}</span>
+                  <small>
+                    {labels[t.label] || t.label} · {dayLabel(t.stamp)} {t.stamp.slice(11, 16)}
+                    {Number(t.unread) > 0 ? ' · ' + t.unread + ' unread' : ''}
+                  </small>
+                </button>
+              ))
+            )}
+          </div>
+          {(page > 1 || result?.more) && (
+            <div className="row spread">
+              <button
+                className="icon-btn"
+                aria-label="Previous threads"
+                disabled={page === 1}
+                onClick={() => setPage(page - 1)}
+              >
+                <ChevronLeft />
+              </button>
+              <small>Page {page}</small>
+              <button
+                className="icon-btn"
+                aria-label="Next threads"
+                disabled={!result?.more}
+                onClick={() => setPage(page + 1)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
+          )}
+        </aside>
+        {!result ? (
+          <Skeleton />
+        ) : chat && !selected ? (
+          <div className={'panel ' + styles.empty}>
+            <MessagesSquare />
+            <h2>Inbox clear</h2>
+            <p>Select a thread to read its messages.</p>
+          </div>
+        ) : (
+          <Conversation
+            key={(selected || 'new') + String(closed)}
+            thread={selected || ''}
+            channel={section}
+            ready={result.ready}
+            hidden={list}
+            prefill={params.get('msg') || ''}
+            reload={() => refresh((v) => v + 1)}
+            open={open}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+type ConversationProps = {
+  thread: string;
+  channel: string;
+  ready: boolean;
+  hidden: boolean;
+  prefill: string;
+  reload: () => void;
+  open: (id: string | null) => void;
+};
+function Conversation({ thread, channel, ready, hidden, prefill, reload, open }: ConversationProps) {
+  const { user, can, confirm, toast } = useDesk();
+  const base = '/inbox/' + channel;
+  const chat = channel === 'chat',
+    wa = channel === 'whatsapp';
+  const [feed, render] = useState<Feed>();
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false),
+    [syncError, setSyncError] = useState('');
+  const [phone, setPhone] = useState('');
+  const [rev, update] = useState(0);
+  const [older, loading] = useState(false);
+  const draftKey = 'desk.chat.' + user.id + '.' + thread;
+  const requestId = useRef('');
+  const [text, setText] = useState(() => {
+    if (chat && thread)
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
+        if (saved?.message) {
+          requestId.current = saved.request_id;
+          return String(saved.message);
+        }
+      } catch {}
+    return prefill;
+  });
+  const log = useRef<HTMLDivElement>(null),
+    field = useRef<HTMLTextAreaElement>(null);
+  const stick = useRef(true),
+    read = useRef(0);
+  const length = chat ? 2000 : wa ? 4096 : 1600;
+  const meta = feed?.meta,
+    mine = meta?.ownerId === user.id;
+  const canReply = can(channel + '.send') && (!chat || (mine && meta?.state !== 'closed')) && !meta?.blocked;
+  const latest = feed?.messages.at(-1)?.id || 0;
+  const history = base + '/messages?thread=' + encodeURIComponent(thread);
+  const sms = smsEstimate(text.trim());
+  function write(value: string) {
+    setText(value);
+    if (chat) {
+      requestId.current = newRequestId();
+      try {
+        if (value)
+          sessionStorage.setItem(draftKey, JSON.stringify({ message: value, request_id: requestId.current }));
+        else sessionStorage.removeItem(draftKey);
+      } catch {}
+    }
+  }
+  useEffect(() => {
+    if (!thread || hidden) return;
+    let active = true,
+      loading = false;
+    async function poll() {
+      if (loading || document.hidden) return;
+      loading = true;
+      try {
+        const data = await api<Feed>(history);
+        if (!active) return;
+        render((prev) => {
+          if (!prev) return data;
+          // A larger gap after a suspended tab needs a fresh contiguous page.
+          if (
+            data.more &&
+            prev.messages.at(-1)?.id !== data.messages.at(-1)?.id &&
+            !prev.messages.some((m) => m.id === data.messages[0]?.id)
+          )
+            return data;
+          return { ...data, messages: merge(prev.messages, data.messages), more: prev.more };
+        });
+        setSyncError('');
+      } catch (e) {
+        if (!active) return;
+        if (e instanceof DeskError && [401, 403, 404].includes(e.status)) render(undefined);
+        setSyncError((e as Error).message);
+      } finally {
+        loading = false;
+      }
+    }
+    poll();
+    const timer = setInterval(poll, chat ? 4500 : 15000);
+    document.addEventListener('visibilitychange', poll);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', poll);
+    };
+  }, [thread, history, rev, hidden, chat]);
+  useEffect(() => {
+    if (!mine || hidden || !latest || latest <= read.current || document.hidden) return;
+    read.current = latest;
+    api(base + '/action', { session_id: thread, action: 'read', last_id: latest }).catch(() => {
+      read.current = 0;
+    });
+  }, [thread, base, mine, latest, hidden]);
+  useEffect(() => {
+    const el = log.current;
+    if (!el) return;
+    const pin = () => {
+      if (stick.current && el.clientHeight) el.scrollTop = el.scrollHeight;
+    };
+    pin();
+    let w = el.clientWidth,
+      h = el.clientHeight;
+    const scroll = () => {
+      if (h && w === el.clientWidth && h === el.clientHeight)
+        stick.current = el.scrollHeight - h - el.scrollTop < 48;
+    };
+    const observer = new ResizeObserver(() => {
+      w = el.clientWidth;
+      h = el.clientHeight;
+      pin();
+    });
+    observer.observe(el);
+    el.addEventListener('scroll', scroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', scroll);
+    };
+  }, [latest, hidden]);
+  useEffect(() => {
+    const el = field.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.min(118, el.scrollHeight + 2) + 'px';
+  }, [text, canReply, hidden]);
+  async function previous() {
+    const el = log.current;
+    if (!el || !feed?.more || older) return;
+    loading(true);
+    try {
+      const data = await api<Feed>(history + '&before=' + feed.messages[0].id);
+      const offset = el.scrollHeight - el.scrollTop;
+      render((prev) =>
+        prev ? { ...prev, messages: merge(data.messages, prev.messages), more: data.more } : data,
+      );
+      requestAnimationFrame(() => {
+        el.scrollTop = el.scrollHeight - offset;
+      });
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      loading(false);
+    }
+  }
+  async function perform(action: string, extra: Record<string, unknown> = {}) {
+    if (busy) return;
+    if (action === 'close' && !(await confirm('Resolve this conversation?'))) return;
+    if (action === 'draft' && text.trim() && !(await confirm('Replace your current draft?'))) return;
+    if (action === 'assign' && !(await confirm('Assign this chat to the selected teammate?'))) return;
+    setBusy(true);
+    setError('');
+    try {
+      const sending = action === 'send';
+      if (sending && chat && !requestId.current) requestId.current = newRequestId();
+      const body = sending
+        ? { message: text, phone: thread || phone, request_id: requestId.current }
+        : { action, last_id: latest, ...extra };
+      const response = await api(base + (sending ? '/send' : '/action'), { ...body, session_id: thread });
+      if (action === 'draft') {
+        write(response.text);
+        toast(response.label + ' · Review before sending');
+        return;
+      }
+      if (sending) {
+        write('');
+        stick.current = true;
+        if (!chat) toast('Submitted. Check the thread for delivery status.');
+        if (!thread) open(phone.replace(/\D/g, '').replace(/^00/, ''));
+      }
+      if (['close', 'release', 'assign'].includes(action)) open(null);
+      update((v) => v + 1);
+      reload();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (thread && !feed)
+    return <div className="panel">{syncError ? <p role="alert">{syncError}</p> : <Skeleton />}</div>;
+  return (
+    <section className={'panel ' + styles.pane} data-channel={channel}>
+      <header className="row spread">
+        <div>
+          <h2>{meta?.title || 'New message'}</h2>
+          <small>
+            {chat
+              ? [
+                  labels[meta?.state || ''],
+                  meta?.owner,
+                  meta?.rating ? 'Private rating ' + meta.rating + '/5' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+              : channelName[channel]}
+          </small>
+        </div>
+        {wa && thread && (
+          <a className="btn" href={'https://wa.me/' + thread} target="_blank" rel="noopener noreferrer">
+            Open WhatsApp <ExternalLink size={15} />
+          </a>
+        )}
+        {chat && meta?.state !== 'closed' && (
+          <div className="row">
+            {can('chat.assign') && !meta?.ownerId && (
+              <button disabled={busy} className="btn primary" onClick={() => perform('claim')}>
+                Take chat
+              </button>
+            )}
+            {meta?.agents?.some((a) => a.id !== user.id) && (
+              <select
+                value=""
+                aria-label="Assign to teammate"
+                className="field"
+                disabled={busy}
+                onChange={(e) => perform('assign', { owner: Number(e.target.value) })}
+              >
+                <option disabled value="">
+                  Assign
+                </option>
+                {meta.agents
+                  .filter((a) => a.id !== user.id)
+                  .map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.name}
+                    </option>
+                  ))}
+              </select>
+            )}
+            {can('chat.assign') && !!meta?.ownerId && (mine || user.role === 'super_admin') && (
+              <button disabled={busy} className="btn" onClick={() => perform('release')}>
+                Release
+              </button>
+            )}
+            {mine && can('chat.edit') && (
+              <button disabled={busy} className="btn" onClick={() => perform('close')}>
+                Resolve
+              </button>
+            )}
+          </div>
+        )}
+      </header>
+      {!ready && (
+        <p className={styles.banner}>
+          Sending unavailable. Check sender setup and PHP cURL.{' '}
+          {can('settings.view') && <Link href={'/admin/settings?tab=' + channel}>Settings</Link>}
+        </p>
+      )}
+      <div className={styles.log} role="log" aria-label="Messages" tabIndex={0} ref={log}>
+        {feed?.more && (
+          <button className="btn" disabled={older} onClick={previous}>
+            Earlier messages
+          </button>
+        )}
+        {!feed?.messages.length && (
+          <div className={styles.empty}>
+            <MessagesSquare />
+            <h3>Start a conversation</h3>
+          </div>
+        )}
+        {feed?.messages.map((m, i) => {
+          const day = m.created_at.slice(0, 10),
+            out = m.sender === 'admin',
+            status = m.status || '';
+          const warning = ['failed', 'undelivered', 'credentials_missing', 'unknown', 'canceled'].includes(
+            status,
+          );
+          return (
+            <div key={m.id}>
+              {day !== feed.messages[i - 1]?.created_at.slice(0, 10) && (
+                <time className={styles.day} dateTime={day}>
+                  {dayLabel(day)}
+                </time>
+              )}
+              <article data-out={out}>
+                <p dir="auto">
+                  {m.sender === 'bot'
+                    ? m.message.replaceAll('**', '')
+                    : wa && out
+                      ? m.message.replace(/\*([^*\n]{1,80})\*/g, '$1')
+                      : m.message}
+                </p>
+                <small className={warning ? styles.warning : undefined}>
+                  {m.label} · {m.created_at.slice(11, 16)}
+                  {out &&
+                    (status === 'read' || status === 'delivered' ? (
+                      <CheckCheck size={16} className={status === 'read' ? styles.read : undefined} />
+                    ) : status === 'sent' ? (
+                      <Check size={16} />
+                    ) : null)}
+                </small>
+              </article>
+            </div>
+          );
+        })}
+      </div>
+      {(syncError || error) && (
+        <p role="alert" className={styles.banner}>
+          {syncError || error}
+        </p>
+      )}
+      {meta?.blocked && (
+        <p className={styles.banner}>This recipient opted out. They can text START to resume.</p>
+      )}
+      {canReply && (
+        <form
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            perform('send');
+          }}
+        >
+          <div className="row">
+            {!chat && !thread && (
+              <input
+                className="field"
+                type="tel"
+                aria-label="Recipient"
+                placeholder="Phone with country code"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                disabled={busy}
+              />
+            )}
+            {chat ? (
+              <>
+                <button type="button" className="btn" disabled={busy} onClick={() => perform('draft')}>
+                  Suggest reply
+                </button>
+                {meta?.ai && (
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={busy}
+                    onClick={() => perform('draft', { rewrite: true })}
+                  >
+                    AI rewrite
+                  </button>
+                )}
+              </>
+            ) : (
+              <select
+                className="field"
+                aria-label="Insert template"
+                value=""
+                disabled={busy}
+                onChange={async (e) => {
+                  const value = e.target.value;
+                  if (value && (!text || (await confirm('Replace your current draft?')))) write(value);
+                }}
+              >
+                <option value="">Insert template</option>
+                {Object.entries(snippets).map(([name, message]) => (
+                  <option key={name} value={message}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            )}
+            <output>
+              {channel === 'sms'
+                ? sms.kind +
+                  ' · ' +
+                  sms.units +
+                  ' units · ~' +
+                  sms.segments +
+                  ' segment' +
+                  (sms.segments === 1 ? '' : 's')
+                : text.length + ' / ' + length}
+            </output>
+          </div>
+          <div className={styles.compose}>
+            <textarea
+              ref={field}
+              className="field"
+              aria-label={chat ? 'Reply' : channelName[channel] + ' message'}
+              placeholder="Write a message…"
+              rows={1}
+              dir="auto"
+              value={text}
+              maxLength={length}
+              readOnly={busy}
+              onChange={(e) => write(e.target.value)}
+            />
+            <button
+              type="submit"
+              className="btn primary"
+              aria-label={'Send ' + (chat ? 'reply' : channelName[channel])}
+              disabled={busy || !text.trim() || !ready || (!thread && !phone.trim())}
+            >
+              <Send size={17} />
+              <span>Send</span>
+            </button>
+          </div>
+        </form>
+      )}
+    </section>
+  );
+}

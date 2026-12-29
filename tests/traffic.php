@@ -23,3 +23,5 @@ check(Traffic::device('Android Tablet')==='tablet','Tablet detection');
 check(Traffic::report(7,'search','',true)===['recent'=>2],'Live count respects filters and omits trend queries');
 check(array_sum(array_column($report['devices'],'sessions'))===3,'Every session belongs to one device group');
 check(Traffic::report(7,'social','')['devices'][0]['device']==='desktop','Apply source selection to the device chart');
+$previous=Traffic::report(3,'','',false,new DateTimeImmutable('yesterday'));
+check(count($previous['daysList'])===3 && $previous['totals']['sessions']===0,'Custom comparison period excludes sessions after its end date');

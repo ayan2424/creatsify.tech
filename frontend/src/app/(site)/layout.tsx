@@ -1,3 +1,5 @@
+import { InstallApp } from '@/components/InstallApp';
+import { publicOrigin, searchSettings } from '@/lib/siteMetadata';
 import { PageMotion } from '@/components/ui/PageMotion';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
@@ -23,30 +25,32 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const boot = await getBootstrap();
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://creatsify.tech';
+  const baseUrl = publicOrigin;
+  const site = await searchSettings('site');
 
   return {
+    verification: site.verification ? { google:site.verification } : undefined,
     metadataBase: new URL(baseUrl),
     title: {
-      default: boot.site.title,
+      default: site.title || boot.site.title,
       template: `%s | ${boot.site.name}`,
     },
-    description: boot.site.meta_description,
+    description: site.description || boot.site.meta_description,
     applicationName: boot.site.name,
     authors: [{ name: 'Creatsify Digital Agency' }],
     robots: { index: true, follow: true },
     openGraph: {
       type: 'website',
       siteName: boot.site.name,
-      title: boot.site.title,
-      description: boot.site.meta_description,
+      title: site.title || boot.site.title,
+      description: site.description || boot.site.meta_description,
       url: baseUrl,
       images: [{ url: '/assets/brand/og-image.png', width: 1200, height: 630, alt: 'Creatsify Digital Agency' }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: boot.site.title,
-      description: boot.site.meta_description,
+      title: site.title || boot.site.title,
+      description: site.description || boot.site.meta_description,
       images: ['/assets/brand/og-image.png'],
     },
     icons: {
@@ -93,6 +97,7 @@ export default async function RootLayout({
             footerProducts={boot.footer_products}
           />
           <LiveChatWidget />
+          <InstallApp />
         </Providers>
 
     </>

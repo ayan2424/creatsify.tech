@@ -1,124 +1,507 @@
 'use client';
-import {useEffect,useState,useCallback,useRef,type ComponentType} from 'react';
+import { useEffect, useState, useCallback, useRef, type ComponentType } from 'react';
 import Link from 'next/link';
-import {useRouter} from 'next/navigation';
-import {type LucideIcon,LayoutGrid,ChartSpline,Inbox,Contact,Ticket,Notebook,Folder,Users,MessagesSquare,Smartphone,MessageCircle,PanelsTopLeft,BriefcaseBusiness,Boxes,PackageOpen,BookOpen,Star,Images,Search,ShieldCheck,UserRoundCog,History,Settings,Plug,Mail,Workflow,DatabaseBackup,Timer,Sun,Moon,PanelLeft,LogOut,Bell,ChevronDown,ArrowUpRight,X} from 'lucide-react';
-import {api,DeskContext,type Session} from './client';
-import {Modal,Skeleton,Failure} from './Controls';
+import { useRouter } from 'next/navigation';
+import {
+  type LucideIcon,
+  LayoutGrid,
+  ChartSpline,
+  Inbox as InboxIcon,
+  Contact,
+  Ticket,
+  Notebook,
+  Folder,
+  Users,
+  MessagesSquare,
+  Smartphone,
+  MessageCircle,
+  PanelsTopLeft,
+  BriefcaseBusiness,
+  Boxes,
+  PackageOpen,
+  BookOpen,
+  Star,
+  Images,
+  Search,
+  ShieldCheck,
+  UserRoundCog,
+  History,
+  Settings as SettingsIcon,
+  Plug,
+  Mail,
+  Workflow,
+  DatabaseBackup,
+  Timer,
+  Sun,
+  Moon,
+  PanelLeft,
+  LogOut,
+  Bell,
+  ChevronDown,
+  ArrowUpRight,
+  X,
+} from 'lucide-react';
+import { api, DeskContext, type Session } from './client';
+import { Modal, Skeleton, Failure } from './Controls';
 import Login from './Login';
 import dynamic from 'next/dynamic';
-const Security=dynamic(()=>import('./Security'),{loading:()=> <Skeleton/>});
-const Table=dynamic(()=>import('./DataTable'),{loading:()=> <Skeleton/>});
-const Growth=dynamic(()=>import('./Growth'),{loading:()=> <Skeleton/>});
+const Operations = dynamic(() => import('./Operations'), { loading: () => <Skeleton /> });
+const Cms = dynamic(() => import('./Cms'), { loading: () => <Skeleton /> });
+const Inbox = dynamic(() => import('./Inbox'), { loading: () => <Skeleton /> });
+const SEO = dynamic(() => import('./SEO'), { loading: () => <Skeleton /> });
+const Settings = dynamic(() => import('./Settings'), { loading: () => <Skeleton /> });
+const Security = dynamic(() => import('./Security'), { loading: () => <Skeleton /> });
+const Table = dynamic(() => import('./DataTable'), { loading: () => <Skeleton /> });
+const Growth = dynamic(() => import('./Growth'), { loading: () => <Skeleton /> });
 import Dashboard from './Dashboard';
 
-type Item=[string,string,LucideIcon];
-const groups:[string,Item[]][]=[
-  ['Workspace',[['overview','Overview',LayoutGrid],['analytics','Analytics',ChartSpline]]],
-  ['CRM',[['inquiries','Inquiries',Inbox],['clients','Clients',Contact],['tickets','Support tickets',Ticket],['notes','Notes',Notebook]]],
-  ['Delivery',[['agency-projects','Projects',Folder],['team','Team',Users]]],
-  ['Communication',[['chat','Live chat',MessagesSquare],['whatsapp','WhatsApp',MessageCircle],['sms','SMS',Smartphone]]],
-  ['CMS',[['sections','Homepage',PanelsTopLeft],['projects','Work & software',BriefcaseBusiness],['services','Services',Boxes],['packages','Packages',PackageOpen],['posts','Blog',BookOpen],['reviews','Reviews',Star],['media','Media',Images],['seo','SEO manager',Search]]],
-  ['Marketing',[['newsletter','Newsletter',Mail],['automations','Automations',Workflow]]],
-  ['Administration',[['users','Users',Users],['roles','Roles & access',UserRoundCog],['audit-logs','Activity log',History],['security','My security',ShieldCheck]]],
-  ['System',[['settings','Settings',Settings],['integrations','Integrations',Plug],['backups','Backup & restore',DatabaseBackup],['jobs','Scheduled jobs',Timer]]]
+type Item = [string, string, LucideIcon];
+const groups: [string, Item[]][] = [
+  [
+    'Workspace',
+    [
+      ['overview', 'Overview', LayoutGrid],
+      ['analytics', 'Analytics', ChartSpline],
+    ],
+  ],
+  [
+    'CRM',
+    [
+      ['inquiries', 'Inquiries', InboxIcon],
+      ['clients', 'Clients', Contact],
+      ['tickets', 'Support tickets', Ticket],
+      ['notes', 'Notes', Notebook],
+    ],
+  ],
+  ['Delivery', [['agency-projects', 'Projects', Folder]]],
+  [
+    'Communication',
+    [
+      ['chat', 'Live chat', MessagesSquare],
+      ['whatsapp', 'WhatsApp', MessageCircle],
+      ['sms', 'SMS', Smartphone],
+    ],
+  ],
+  [
+    'CMS',
+    [
+      ['sections', 'Homepage', PanelsTopLeft],
+      ['team', 'Team', Users],
+      ['projects', 'Work & software', BriefcaseBusiness],
+      ['services', 'Services', Boxes],
+      ['packages', 'Packages', PackageOpen],
+      ['posts', 'Blog', BookOpen],
+      ['reviews', 'Reviews', Star],
+      ['media', 'Media', Images],
+      ['seo', 'SEO & PWA', Search],
+    ],
+  ],
+  [
+    'Marketing',
+    [
+      ['newsletter', 'Newsletter', Mail],
+      ['automations', 'Automations', Workflow],
+    ],
+  ],
+  [
+    'Administration',
+    [
+      ['users', 'Users', Users],
+      ['roles', 'Roles & access', UserRoundCog],
+      ['audit-logs', 'Activity log', History],
+      ['security', 'My security', ShieldCheck],
+    ],
+  ],
+  [
+    'System',
+    [
+      ['settings', 'Settings', SettingsIcon],
+      ['integrations', 'Integrations', Plug],
+      ['backups', 'Backup & restore', DatabaseBackup],
+      ['jobs', 'Scheduled jobs', Timer],
+    ],
+  ],
 ];
-const href=(id:string)=>'/admin'+(id==='overview'?'':'/'+(['clients','tickets','notes'].includes(id)?'crm/':'')+id);
-const modules:Record<string,ComponentType<{section:string}>>={security:Security,roles:Security,users:Security,newsletter:Growth,automations:Growth,backups:Growth,jobs:Growth,overview:()=> <Dashboard detail={false}/>,analytics:()=> <Dashboard detail/>};
+const href = (id: string) =>
+  '/admin' +
+  (id === 'overview' ? '' : '/' + (['clients', 'tickets', 'notes'].includes(id) ? 'crm/' : '') + id);
+const modules: Record<string, ComponentType<{ section: string }>> = {
+  inquiries: Operations,
+  clients: Operations,
+  tickets: Operations,
+  notes: Operations,
+  'agency-projects': Operations,
+  team: Cms,
+  posts: Cms,
+  reviews: Cms,
+  media: Cms,
+  projects: Cms,
+  services: Cms,
+  packages: Cms,
+  sections: Cms,
+  chat: Inbox,
+  whatsapp: Inbox,
+  sms: Inbox,
+  seo: () => <SEO />,
+  settings: Settings,
+  integrations: Settings,
+  security: Security,
+  roles: Security,
+  users: Security,
+  newsletter: Growth,
+  automations: Growth,
+  backups: Growth,
+  jobs: Growth,
+  overview: () => <Dashboard detail={false} />,
+  analytics: () => <Dashboard detail />,
+};
 
-export default function Desk({route}:{route:string[]}){
-  const [session,setSession]=useState<Session>(),[expired,expire]=useState(false),[loadingError,fail]=useState('');
-  const [mobile,open]=useState(false),[mini,collapse]=useState(false),[theme,change]=useState('dark');
-  const [folded,fold]=useState<string[]>([]);
-  const [notice,toast]=useState(''),[dialog,ask]=useState<{message:string;resolve:(v:boolean)=>void}>();
-  const [popup,pop]=useState(''),[query,search]=useState(''),[results,list]=useState<any[]>([]),[alerts,notify]=useState<any[]>([]);
-  const router=useRouter();
-  const refresh=useCallback(async()=>{fail('');try{setSession(await api<Session>('/session'))}catch(e){fail((e as Error).message)}},[]);
-  const user=session?.user;
-  const can=(permission:string)=>session?.permissions.includes(permission)??false;
-  const allowed=(id:string)=>(!!modules[id]||['clients','inquiries','tickets','notes','projects','services','posts','media','packages','reviews','audit-logs','agency-projects','team'].includes(id))&&(id==='security'||can(id+'.view'));
-  const items=groups.flatMap(g=>g[1]).filter(([id])=>allowed(id));
-  const first=items[0]?.[0]||'security';
-  const section=(route[0]==='crm'?route[1]:route[0])||'overview';
-  const active=items.find(i=>i[0]===section);
-  const Page=modules[section];
-  const nav=useRef<HTMLElement>(null);
-  useEffect(()=>{
-    change(document.documentElement.dataset.theme||'dark');
-    try{collapse(localStorage.getItem('studio-mini')==='true');fold(JSON.parse(localStorage.getItem('studio-folded')||'[]'))}catch{}
-    refresh();
-    function stale(){expire(true);setSession(undefined);refresh();pop('');ask(d=>{d?.resolve(false);return undefined})}
-    function keys(e:KeyboardEvent){
-      if(e.key==='Escape')open(false);
-      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pop('search')}
+export default function Desk({ route }: { route: string[] }) {
+  const [session, setSession] = useState<Session>(),
+    [expired, expire] = useState(false),
+    [loadingError, fail] = useState('');
+  const [mobile, open] = useState(false),
+    [mini, collapse] = useState(false),
+    [theme, change] = useState('dark');
+  const [folded, fold] = useState<string[]>([]);
+  const [notice, toast] = useState(''),
+    [dialog, ask] = useState<{ message: string; resolve: (v: boolean) => void }>();
+  const [popup, pop] = useState(''),
+    [query, search] = useState(''),
+    [results, list] = useState<any[]>([]),
+    [alerts, notify] = useState<any[]>([]);
+  const router = useRouter();
+  const refresh = useCallback(async () => {
+    fail('');
+    try {
+      setSession(await api<Session>('/session'));
+    } catch (e) {
+      fail((e as Error).message);
     }
-    window.addEventListener('desk-expired',stale);window.addEventListener('keydown',keys);
-    return ()=>{window.removeEventListener('desk-expired',stale);window.removeEventListener('keydown',keys)};
-  },[refresh]);
-  useEffect(()=>{if(user&&(section==='login'||(section==='overview'&&!active)))router.replace(href(first))},[user,section,active,first,router]);
-  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>toast(''),4000);return()=>clearTimeout(t)},[notice]);
-  useEffect(()=>{
-    if(!user||!session?.permissions.includes('overview.view'))return;
-    let live=true;
-    const update=()=>{if(!document.hidden)api('/notifications').then(x=>{if(live)notify(x.items)}).catch(()=>{})};
-    update();const t=setInterval(update,60000);return()=>{live=false;clearInterval(t)}
-  },[session,user]);
-  useEffect(()=>{
+  }, []);
+  const user = session?.user;
+  const can = (permission: string) => session?.permissions.includes(permission) ?? false;
+  const allowed = (id: string) => id === 'security' || can(id + '.view');
+  const items = groups.flatMap((g) => g[1]).filter(([id]) => allowed(id));
+  const first = items[0]?.[0] || 'security';
+  const section = (route[0] === 'crm' ? route[1] : route[0]) || 'overview';
+  const active = items.find((i) => i[0] === section);
+  const Page = modules[section];
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    change(document.documentElement.dataset.theme || 'dark');
+    try {
+      collapse(localStorage.getItem('studio-mini') === 'true');
+      fold(JSON.parse(localStorage.getItem('studio-folded') || '[]'));
+    } catch {}
+    refresh();
+    function stale() {
+      expire(true);
+      setSession(undefined);
+      refresh();
+      pop('');
+      ask((d) => {
+        d?.resolve(false);
+        return undefined;
+      });
+    }
+    function keys(e: KeyboardEvent) {
+      if (e.key === 'Escape') open(false);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        pop('search');
+      }
+    }
+    window.addEventListener('desk-expired', stale);
+    window.addEventListener('keydown', keys);
+    return () => {
+      window.removeEventListener('desk-expired', stale);
+      window.removeEventListener('keydown', keys);
+    };
+  }, [refresh]);
+  useEffect(() => {
+    if (user && (section === 'login' || (section === 'overview' && !active))) router.replace(href(first));
+  }, [user, section, active, first, router]);
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => toast(''), 4000);
+    return () => clearTimeout(t);
+  }, [notice]);
+  useEffect(() => {
+    if (!user || !session?.permissions.includes('overview.view')) return;
+    let live = true;
+    const update = () => {
+      if (!document.hidden)
+        api('/notifications')
+          .then((x) => {
+            if (live) notify(x.items);
+          })
+          .catch(() => {});
+    };
+    update();
+    const t = setInterval(update, 60000);
+    return () => {
+      live = false;
+      clearInterval(t);
+    };
+  }, [session, user]);
+  useEffect(() => {
     list([]);
-    if(!session?.permissions.includes('overview.view')||query.trim().length<2)return;
-    let live=true;const t=setTimeout(()=>api('/search?q='+encodeURIComponent(query)).then(r=>{if(live)list(r.results)}).catch(()=>{}),250);
-    return()=>{live=false;clearTimeout(t)};
-  },[query,session]);
-  if(loadingError)return <main className="desk-login"><Failure message={loadingError} retry={refresh}/></main>;
-  if(!session)return <main className="desk-login"><Skeleton/></main>;
-  if(!user)return <Login expired={expired} signedIn={data=>{setSession(data);expire(false)}}/>;
-  const confirm=(message:string)=>new Promise<boolean>(resolve=>ask({message,resolve}));
-  const decide=(ok:boolean)=>{dialog?.resolve(ok);ask(undefined)};
-  function toggleTheme(){
-    const next=theme==='dark'?'light':'dark';
-    document.documentElement.dataset.theme=next;change(next);localStorage.setItem('creatsify-admin-theme',next);
+    if (!session?.permissions.includes('overview.view') || query.trim().length < 2) return;
+    let live = true;
+    const t = setTimeout(
+      () =>
+        api('/search?q=' + encodeURIComponent(query))
+          .then((r) => {
+            if (live) list(r.results);
+          })
+          .catch(() => {}),
+      250,
+    );
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [query, session]);
+  if (loadingError)
+    return (
+      <main className="desk-login">
+        <Failure message={loadingError} retry={refresh} />
+      </main>
+    );
+  if (!session)
+    return (
+      <main className="desk-login">
+        <Skeleton />
+      </main>
+    );
+  if (!user)
+    return (
+      <Login
+        expired={expired}
+        signedIn={(data) => {
+          setSession(data);
+          expire(false);
+        }}
+      />
+    );
+  const confirm = (message: string) => new Promise<boolean>((resolve) => ask({ message, resolve }));
+  const decide = (ok: boolean) => {
+    dialog?.resolve(ok);
+    ask(undefined);
+  };
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    change(next);
+    localStorage.setItem('creatsify-admin-theme', next);
   }
-  return <DeskContext.Provider value={{user,can,toast,confirm,refresh}}>
-    <div className={'studio-desk'+(mini?' mini':'')+(mobile?' drawer-open':'')}>
-      {mobile&&<button className="desk-shade" aria-label="Dismiss navigation" onClick={()=>open(false)}/>}
-      <aside className="desk-side" ref={nav}>
-        <div className="brand-row"><Link href={href(first)}><img alt="Creatsify" src={'/assets/brand/creatsify-'+(mini&&!mobile?'icon':'logo-'+theme)+'.svg'}/></Link>
-          <button className="icon-btn on-small" aria-label="Close menu" onClick={()=>open(false)}><X/></button></div>
-        <nav>{groups.map(([group,links])=>{
-          const entries=links.filter(([id])=>allowed(id));if(!entries.length)return null;
-          const closed=folded.includes(group)&&(!mini||mobile);
-          return <div className="desk-group" key={group}>
-            <button aria-expanded={!closed} onClick={()=>{const next=closed?folded.filter(g=>g!==group):[...folded,group];fold(next);localStorage.setItem('studio-folded',JSON.stringify(next))}}>{group}<ChevronDown size={13}/></button>
-            {!closed&&entries.map(([id,name,Icon])=><Link aria-label={name} title={name} key={id} href={href(id)} prefetch={false} aria-current={section===id?'page':undefined} onClick={()=>open(false)}><Icon/><span>{name}</span></Link>)}
+  return (
+    <DeskContext.Provider value={{ user, can, toast, confirm, refresh }}>
+      <div className={'studio-desk' + (mini ? ' mini' : '') + (mobile ? ' drawer-open' : '')}>
+        {mobile && (
+          <button className="desk-shade" aria-label="Dismiss navigation" onClick={() => open(false)} />
+        )}
+        <aside className="desk-side" ref={nav}>
+          <div className="brand-row">
+            <Link href={href(first)}>
+              <img
+                alt="Creatsify"
+                src={'/assets/brand/creatsify-' + (mini && !mobile ? 'icon' : 'logo-' + theme) + '.svg'}
+              />
+            </Link>
+            <button className="icon-btn on-small" aria-label="Close menu" onClick={() => open(false)}>
+              <X />
+            </button>
           </div>
-        })}</nav>
-        <div className="desk-profile"><Link href="/admin/security" title="My security"><b>{user.name.slice(0,1)}</b><span>{user.name}<small>{user.role.replaceAll('_',' ')}</small></span></Link>
-          <button className="icon-btn" title="Sign out" aria-label="Sign out" onClick={async()=>{if(await confirm('Sign out of Creatsify Studio?'))try{await api('/logout',{});location.replace('/admin/login')}catch(e){toast((e as Error).message)}}}><LogOut/></button>
+          <nav>
+            {groups.map(([group, links]) => {
+              const entries = links.filter(([id]) => allowed(id));
+              if (!entries.length) return null;
+              const closed = folded.includes(group) && (!mini || mobile);
+              return (
+                <div className="desk-group" key={group}>
+                  <button
+                    aria-expanded={!closed}
+                    onClick={() => {
+                      const next = closed ? folded.filter((g) => g !== group) : [...folded, group];
+                      fold(next);
+                      localStorage.setItem('studio-folded', JSON.stringify(next));
+                    }}
+                  >
+                    {group}
+                    <ChevronDown size={13} />
+                  </button>
+                  {!closed &&
+                    entries.map(([id, name, Icon]) => (
+                      <Link
+                        aria-label={name}
+                        title={name}
+                        key={id}
+                        href={href(id)}
+                        prefetch={false}
+                        aria-current={section === id ? 'page' : undefined}
+                        onClick={() => open(false)}
+                      >
+                        <Icon />
+                        <span>{name}</span>
+                      </Link>
+                    ))}
+                </div>
+              );
+            })}
+          </nav>
+          <div className="desk-profile">
+            <Link href="/admin/security" title="My security">
+              <b>{user.name.slice(0, 1)}</b>
+              <span>
+                {user.name}
+                <small>{user.role.replaceAll('_', ' ')}</small>
+              </span>
+            </Link>
+            <button
+              className="icon-btn"
+              title="Sign out"
+              aria-label="Sign out"
+              onClick={async () => {
+                if (await confirm('Sign out of Creatsify Studio?'))
+                  try {
+                    await api('/logout', {});
+                    location.replace('/admin/login');
+                  } catch (e) {
+                    toast((e as Error).message);
+                  }
+              }}
+            >
+              <LogOut />
+            </button>
+          </div>
+        </aside>
+        <div className="desk-stage">
+          <header className="desk-bar">
+            <button
+              className="icon-btn"
+              aria-label="Toggle navigation"
+              onClick={() => {
+                if (matchMedia('(max-width:960px)').matches) open(!mobile);
+                else {
+                  collapse(!mini);
+                  localStorage.setItem('studio-mini', String(!mini));
+                }
+              }}
+            >
+              <PanelLeft />
+            </button>
+            <b>Studio desk</b>
+            <button className="desk-search" aria-label="Search workspace" onClick={() => pop('search')}>
+              <Search />
+              <span>Search workspace</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button className="icon-btn" aria-label="Switch theme" onClick={toggleTheme}>
+              {theme === 'dark' ? <Sun /> : <Moon />}
+            </button>
+            {can('overview.view') && (
+              <button className="icon-btn" aria-label="Notifications" onClick={() => pop('notifications')}>
+                <Bell />
+                {alerts.length > 0 && <i />}
+              </button>
+            )}
+            <a className="view-site" href="/" target="_blank" rel="noopener">
+              View site <ArrowUpRight size={16} />
+            </a>
+          </header>
+          <main key={section} className="admin-main">
+            {section === 'login' ? (
+              <Skeleton />
+            ) : !active ? (
+              <section className="panel">
+                <h2>This page is unavailable</h2>
+                <Link href={href(first)}>Return to workspace</Link>
+              </section>
+            ) : Page ? (
+              <Page section={section} />
+            ) : (
+              <div className="stack">
+                <h1>{active[1]}</h1>
+                <Table section={section} />
+              </div>
+            )}
+          </main>
         </div>
-      </aside>
-      <div className="desk-stage">
-        <header className="desk-bar">
-          <button className="icon-btn" aria-label="Toggle navigation" onClick={()=>{if(matchMedia('(max-width:960px)').matches)open(!mobile);else{collapse(!mini);localStorage.setItem('studio-mini',String(!mini))}}}><PanelLeft/></button>
-          <b>Studio desk</b>
-          <button className="desk-search" aria-label="Search workspace" onClick={()=>pop('search')}><Search/><span>Search workspace</span><kbd>Ctrl K</kbd></button>
-          <button className="icon-btn" aria-label="Switch theme" onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button>
-          {can('overview.view')&&<button className="icon-btn" aria-label="Notifications" onClick={()=>pop('notifications')}><Bell/>{alerts.length>0&&<i/>}</button>}
-          <a className="view-site" href="/" target="_blank" rel="noopener">View site <ArrowUpRight size={16}/></a>
-        </header>
-        <main key={section} className="admin-main">
-          {section==='login'?<Skeleton/>:!active?<section className="panel"><h2>This page is unavailable</h2><Link href={href(first)}>Return to workspace</Link></section>:
-            Page?<Page section={section}/>:<div className="stack"><h1>{active[1]}</h1><Table section={section}/></div>}
-        </main>
+        {notice && (
+          <div className="desk-toast" role="status">
+            {notice}
+          </div>
+        )}
+        {dialog && (
+          <Modal title="Confirm action" close={() => decide(false)}>
+            <p>{dialog.message}</p>
+            <div className="row">
+              <button className="btn" onClick={() => decide(false)}>
+                Cancel
+              </button>
+              <button className="btn primary" onClick={() => decide(true)}>
+                Confirm
+              </button>
+            </div>
+          </Modal>
+        )}
+        {popup === 'search' && (
+          <Modal title="Search workspace" close={() => pop('')}>
+            <div className="stack">
+              <input
+                autoFocus
+                type="search"
+                aria-label="Search"
+                placeholder="Find a page or record"
+                className="field"
+                value={query}
+                onChange={(e) => search(e.target.value)}
+              />
+              {results.map((r) => (
+                <a key={r.href} href={r.href}>
+                  {r.label} · {r.group}
+                </a>
+              ))}
+              {items
+                .filter(([, name]) => name.toLowerCase().includes(query.toLowerCase()))
+                .map(([id, name, Icon]) => (
+                  <Link className="row" key={id} href={href(id)} onClick={() => pop('')}>
+                    <Icon size={17} />
+                    {name}
+                  </Link>
+                ))}
+            </div>
+          </Modal>
+        )}
+        {popup === 'notifications' && (
+          <Modal title="Team notifications" close={() => pop('')}>
+            <div className="stack">
+              {alerts.map((a) => (
+                <div key={a.id}>
+                  <b>{a.title}</b>
+                  <p>{a.message}</p>
+                </div>
+              ))}
+              {alerts.length ? (
+                <button
+                  className="btn"
+                  onClick={() =>
+                    api('/notifications/read', {})
+                      .then(() => notify([]))
+                      .catch((e) => toast(e.message))
+                  }
+                >
+                  Mark all as read
+                </button>
+              ) : (
+                <p>You’re up to date.</p>
+              )}
+            </div>
+          </Modal>
+        )}
       </div>
-      {notice&&<div className="desk-toast" role="status">{notice}</div>}
-      {dialog&&<Modal title="Confirm action" close={()=>decide(false)}><p>{dialog.message}</p><div className="row"><button className="btn" onClick={()=>decide(false)}>Cancel</button><button className="btn primary" onClick={()=>decide(true)}>Confirm</button></div></Modal>}
-      {popup==='search'&&<Modal title="Search workspace" close={()=>pop('')}><div className="stack">
-        <input autoFocus type="search" aria-label="Search" placeholder="Find a page or record" className="field" value={query} onChange={e=>search(e.target.value)}/>
-        {results.map(r=><a key={r.href} href={r.href}>{r.label} · {r.group}</a>)}
-        {items.filter(([,name])=>name.toLowerCase().includes(query.toLowerCase())).map(([id,name,Icon])=><Link className="row" key={id} href={href(id)} onClick={()=>pop('')}><Icon size={17}/>{name}</Link>)}
-      </div></Modal>}
-      {popup==='notifications'&&<Modal title="Team notifications" close={()=>pop('')}><div className="stack">{alerts.map(a=><div key={a.id}><b>{a.title}</b><p>{a.message}</p></div>)}
-        {alerts.length?<button className="btn" onClick={()=>api('/notifications/read',{}).then(()=>notify([])).catch(e=>toast(e.message))}>Mark all as read</button>:<p>You’re up to date.</p>}</div></Modal>}
-    </div>
-  </DeskContext.Provider>
+    </DeskContext.Provider>
+  );
 }

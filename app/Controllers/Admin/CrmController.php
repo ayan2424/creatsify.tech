@@ -388,6 +388,7 @@ class CrmController
             CrmTicket::update((int)$id, ['status' => $updateStatus]);
         }
 
+        $submitted=false;
         if (!$isInternal) {
             // Dispatch notification to ticket client
             try {
@@ -401,7 +402,7 @@ class CrmController
                           . "</blockquote>"
                           . "<p>You can reply directly to this email or visit our <a href='" . url('/support') . "'>Support Desk</a>.</p>"
                           . "<p>Best regards,<br>Creatsify Technical Support</p>";
-                    \App\Helpers\Mailer::send($clientEmail, $subject, $body);
+                    $submitted=(new \App\Helpers\Mailer())->send($clientEmail, $subject, $body);
                 }
             } catch (\Throwable $mailErr) {
                 audit_log('ticket_reply_email_failed', 'crm_ticket', (int)$id, 'Failed to email client: ' . $mailErr->getMessage());
@@ -409,7 +410,7 @@ class CrmController
         }
 
         audit_log('reply_ticket', 'crm_ticket', (int)$id, ($isInternal ? "Added internal note to ticket #{$id}" : "Replied to ticket #{$id}"));
-        flash('success', $isInternal ? 'Internal staff note recorded.' : 'Response posted to ticket.');
+        flash('success', $isInternal ? 'Internal staff note recorded.' : ($submitted?'Response saved and submitted for delivery.':'Response saved. Email was not confirmed.'));
 
         return Response::redirect('/admin/crm/tickets/' . $id);
     }

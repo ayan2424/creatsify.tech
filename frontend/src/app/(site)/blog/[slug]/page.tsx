@@ -1,3 +1,5 @@
+import { pageMetadata } from '@/lib/siteMetadata';
+import { ArticleSchema } from '@/components/ArticleSchema';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import { journalCover } from '@/lib/journalCover';
 import React from 'react';
@@ -17,11 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return { title: 'Article Not Found' };
-  return {
-    title: post.title,
-    description: post.excerpt || post.title,
-    alternates: { canonical: `/blog/${post.slug}` },
-  };
+  return pageMetadata(`/blog/${post.slug}`,post.title,post.excerpt || post.title,post.featured_image);
 }
 
 export default async function BlogDetailPage({
@@ -35,6 +33,7 @@ export default async function BlogDetailPage({
 
   return (
     <article className="mx-auto max-w-[780px] px-5 py-14 sm:px-6 lg:py-20">
+      <ArticleSchema type="BlogPosting" title={post.title} path={`/blog/${post.slug}`} description={post.excerpt} date={post.published_at} author={post.author_name} image={post.featured_image} />
       <Link
         href="/blog"
         className="text-link min-h-11"

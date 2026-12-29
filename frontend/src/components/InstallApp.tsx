@@ -33,7 +33,7 @@ export function InstallApp({staff=false}:{staff?:boolean}){
     navigator.serviceWorker.addEventListener('controllerchange',switched);
     network();
     try{dismiss(sessionStorage.getItem('studio-install-dismissed')==='yes')}catch{}
-    fetch('/api/v1/seo?path=site',{cache:'no-store'})
+    fetch('/api/v1/seo?path=site',{credentials:'omit',cache:'no-store'})
       .then(r=>r.ok?r.json():null)
       .then(data=>{if(alive) enable(staff?data?.adminInstall!==false:data?.siteInstall!==false)})
       .catch(()=>{});

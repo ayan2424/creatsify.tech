@@ -4,6 +4,7 @@ use App\Models\Inquiry;
 use App\Models\CrmClient;
 use Core\CsvResponse;
 require __DIR__.'/bootstrap.php';
+require 'app/Helpers/DeskAccess.php';
 foreach (['core/Response','core/CsvResponse','app/Models/DeskPage','app/Models/Inquiry','app/Models/CrmClient','app/Models/CrmNote'] as $f) require $f.'.php';
 function auth_id(): int {return 1;}
 function auth(): array {return ['id'=>1,'name'=>'Tester'];}

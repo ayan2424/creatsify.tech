@@ -1,3 +1,5 @@
+import { pageMetadata } from '@/lib/siteMetadata';
+import { ArticleSchema } from '@/components/ArticleSchema';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import { resolveAvatarUrl } from '@/lib/utils';
 import { ProjectImage, isProjectArt } from '@/components/ui/ProjectImage';
@@ -29,16 +31,7 @@ export async function generateMetadata({
   if (!project) {
     return { title: 'Project Not Found' };
   }
-  return {
-    title: `${project.title} — Case Study`,
-    description: project.summary,
-    alternates: { canonical: `/portfolio/${project.slug}` },
-    openGraph: {
-      title: `${project.title} | Creatsify Case Study`,
-      description: project.summary,
-      images: project.image_resolved ? [{ url: project.image_resolved }] : undefined,
-    },
-  };
+  return pageMetadata(`/portfolio/${project.slug}`,`${project.title} — Case Study`,project.summary || project.title,project.image_resolved);
 }
 
 export default async function ProjectDetailPage({
@@ -64,6 +57,7 @@ export default async function ProjectDetailPage({
 
   return (
     <article className="pb-16 pt-10 lg:pt-14">
+      <ArticleSchema type="CreativeWork" title={project.title} path={`/portfolio/${project.slug}`} description={project.summary} image={project.image_resolved} />
       <div className="studio-width">
         <Link
           href="/portfolio"
