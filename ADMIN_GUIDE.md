@@ -6,7 +6,7 @@ Welcome to the **Creatsify Studio** administration desk. This guide details how 
 
 ## 1. Accessing the Admin Desk
 
-Open `/admin/login` on the PHP site's domain. Use the email and password set during installation. Production has no shared administrator password. One-click demo login requires both a local or development environment and explicit demo mode. Never enable this on a public server.
+Open `/admin/login` on the website's Next.js origin. Use the email and password set during installation. Production has no shared administrator password. Use [My security](docs/desk-security.md) for password changes, sign-out on other devices and optional two-factor sign-in. If SMTP is configured, use Forgot password on the login screen for account recovery.
 
 ### Recover an existing administrator
 

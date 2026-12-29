@@ -26,10 +26,10 @@ class Session
 
             // A public request during first paint must never replace the staff CSRF session.
             $path = (string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
-            $isAdminReq = (bool)preg_match('~^/(?:public/)?(?:api/v1/)?admin(?:/|$)~D', $path);
+            $isAdminReq = (bool)preg_match('~^/(?:public/)?api/v1/admin(?:/|$)~D', $path);
             if ($isAdminReq) {
                 session_name('CREATSIFY_STAFF');
-                if (str_starts_with($path,'/api/v1/admin/')) ini_set('session.cookie_path','/api/v1/admin');
+                ini_set('session.cookie_path', str_starts_with($path, '/public/') ? '/public/api/v1/admin' : '/api/v1/admin');
             }
             if (!$isAdminReq) {
                 session_cache_limiter('');

@@ -9,7 +9,7 @@
 
 **Creatsify.tech** is an elite, high-velocity digital software studio and agency platform engineered for commercial performance, zero-bloat operation, and direct digital product licensing.
 
-The public site runs on **Next.js 15 and React 19**. PHP serves the API, dashboard and form handlers. See the [aaPanel migration guide](INSTALL_GUIDE.md) before updating an existing PHP-only site.
+The website and staff desk run on **Next.js 15 and React 19**. PHP serves the APIs, webhooks and form handlers. See the [aaPanel migration guide](INSTALL_GUIDE.md) before updating an existing PHP-only site.
 
 ---
 
@@ -42,9 +42,9 @@ The public site runs on **Next.js 15 and React 19**. PHP serves the API, dashboa
 
 ## ⚡ Architectural Philosophy
 
-1. **Backend** — PHP routes serve the dashboard, APIs and webhooks.
+1. **Backend** — The PHP MVC backend enforces permissions and handles API requests, jobs and webhooks.
 2. **Data** — PHP accesses the existing database through PDO.
-3. **Public site** — Next.js renders pages using the PHP API. Nginx routes requests on one domain.
+3. **Website and staff desk** — Next.js renders pages using the PHP API. Nginx routes requests on one domain.
 4. **Zero Third-Party Marketplace Leakage:** All external marketplace dependencies and links have been eliminated. Commercial software scripts are licensed directly through our official Gumroad checkout, keeping customer traffic and brand equity strictly within Creatsify.
 
 ---
@@ -58,14 +58,12 @@ The public site runs on **Next.js 15 and React 19**. PHP serves the API, dashboa
 - **100% Vector SVG Icons:** Complete elimination of emojis across the UI in favor of clean, authentic SVG stroke icons.
 
 ### 2. Lumix AI Command Center (`/admin`)
-- **Real-Time Studio Telemetry:** Live visitor metrics, SVG sparkline graphs, system load indicators, and automated 10-second background polling for unread inquiries and chat messages.
-- **Homepage Section Customizer:** Dynamic section builder to manage hero titles, rotating banners, statistics counters, and marquee badges directly from the administrative desk without touching code.
-- **Studio Theme Customizer & Asset Manager:** Primary brand accent color picker with real-time site synchronization, Dark/Light default settings, custom CSS and script injector (Google Analytics, Meta Pixel).
-- **Media Library & Asset Manager:** Drag-and-drop file uploader with automated byte-level MIME inspection via PHP `finfo`, SVG script/XSS sanitization, and 1-click clipboard URL copying.
-- **Role-Based Access Control & Immutable Audit Logs:** Role hierarchies (`super_admin`, `admin`, `staff`) paired with automated audit trails logging every user action, IP address, user-agent, and affected entity.
+- Analytics, period comparisons, interactive charts and links to operational queues.
+- [CMS and media](docs/desk-content.md), [SEO and install settings](docs/search-and-install.md).
+- [Staff accounts and permissions](docs/desk-security.md), optional authenticator, recovery codes and session management.
+- [Shared tables and reports](docs/desk-exports.md), [campaigns, internal automations and encrypted backups](docs/studio-jobs.md).
 
 ### 3. Full Agency CRM Suite
-- **Interactive Client Pipeline (`/admin/crm/pipeline`):** Stage-based deal tracker (`Lead` &rarr; `Discovery` &rarr; `Proposal Sent` &rarr; `Contract Signed` &rarr; `Active Client` &rarr; `Retained` &rarr; `Churned`) with cumulative pipeline valuations.
 - **Client Management (`/admin/crm/clients`):** Detailed client directories, multi-channel contact profiles, associated tickets, deal history, and activity summaries.
 - **Ticket Desk & Helpdesk System (`/admin/crm/tickets`):** Full support ticketing with priority tiers (`Low`, `Medium`, `High`, `Urgent`), categories (`Bug`, `Feature`, `Maintenance`, `Milestone`, `Billing`, `Onboarding`), client and staff reply threads, and internal private notes.
 - **CRM Notes & Interaction Logs (`/admin/crm/notes`):** Chronological log of calls, client meetings, deal term discussions, and pinned actionable items.
@@ -112,106 +110,19 @@ The public site runs on **Next.js 15 and React 19**. PHP serves the API, dashboa
 
 ## 📁 Directory Structure
 
-```
-Creatsify.tech/
-├── app/
-│   ├── Controllers/             # Dashboard and API controllers
-│   │   ├── Api/                 # Public Next.js data endpoints
-│   │   ├── ReviewsController.php
-│   │   ├── ChatController.php   # Intelligent live chat visitor engine
-│   │   ├── ContactController.php # Inquiry & honeypot spam handler
-│   │   ├── SitemapController.php # Dynamic XML sitemap generator
-│   │   ├── SupportController.php # Commercial script support portal
-│   │   ├── WebhookController.php # Meta WhatsApp webhook receiver
-│   │   └── Admin/               # Lumix Command Center Controllers
-│   │       ├── AuthController.php # Admin authentication & demo login
-│   │       ├── ChatController.php # Live chat operator desk
-│   │       ├── CrmController.php  # Clients, tickets, notes, and pipeline
-│   │       ├── DashboardController.php # Telemetry & polling engine
-│   │       ├── InquiriesController.php
-│   │       ├── MediaController.php # Sanitized asset uploader
-│   │       ├── PostsController.php
-│   │       ├── ProjectsController.php
-│   │       ├── SectionsController.php # Homepage section editor
-│   │       ├── ServicesController.php
-│   │       ├── SettingsController.php # Studio branding & custom code
-│   │       ├── SmsController.php
-│   │       ├── TeamController.php
-│   │       ├── UsersController.php # User management & audit logs
-│   │       └── WhatsAppController.php
-│   ├── Helpers/
-│   │   ├── Mailer.php           # Raw TLS socket SMTP email engine
-│   │   ├── NotificationDispatcher.php # Multi-channel alerting coordinator
-│   │   └── functions.php        # Global helpers (url, asset, setting, e, csrf)
-│   ├── Middleware/
-│   │   ├── AnalyticsMiddleware.php # Live visitor telemetry tracking
-│   │   ├── Authenticate.php     # Session authorization gate
-│   │   ├── CsrfMiddleware.php   # Anti-CSRF verification
-│   │   ├── DemoProtectMiddleware.php # Live buyer demo sandbox guard
-│   │   └── RoleMiddleware.php   # Super Admin / Admin role access control
-│   └── Models/                  # Strict PDO Data Models
-│       ├── AuditLog.php
-│       ├── ChatMessage.php
-│       ├── ChatSession.php
-│       ├── CrmClient.php
-│       ├── CrmNote.php
-│       ├── CrmTicket.php
-│       ├── Inquiry.php
-│       ├── Media.php
-│       ├── MemberPortfolio.php
-│       ├── Notification.php
-│       ├── Post.php
-│       ├── Project.php
-│       ├── Role.php
-│       ├── Section.php
-│       ├── Service.php
-│       ├── Setting.php
-│       ├── TeamMember.php
-│       └── User.php
-├── config/
-│   ├── app.php                  # Environment, debug, and locale configuration
-│   ├── database.php             # MySQL & SQLite connection parameters
-│   ├── mail.php                 # SMTP transmission settings
-│   └── routes.php               # High-velocity route registration table
-├── core/                        # Zero-Dependency MVC Engine Kernel
-│   ├── App.php                  # Application singleton & service container
-│   ├── Database.php             # PDO abstraction with transaction support
-│   ├── MiddlewarePipeline.php   # Onion-style request middleware pipeline
-│   ├── Request.php              # HTTP request representation & payload parser
-│   ├── Response.php             # HTTP response & JSON builder
-│   ├── Router.php               # Fast regex route dispatcher & group stack
-│   ├── Session.php              # Secure session & flash message manager
-│   └── View.php                 # Lightweight layout & template view engine
-├── database/
-│   ├── schema.sql               # Production database DDL schema
-│   └── seeds.sql                # Default studio seed data & sample catalog
-├── public/                      # Webroot / DocumentRoot
-│   ├── .htaccess                # Apache rewrite, GZIP, and security headers
-│   ├── index.php                # Universal front controller
-│   ├── install.php              # Gateway to web installation wizard
-│   ├── robots.txt               # Search engine crawl directives
-│   └── assets/
-│       ├── brand/               # Logos, wordmarks, and studio emblems
-│       ├── css/                 # Dashboard styles
-│       ├── js/                  # Dashboard scripts
-│       └── uploads/             # Managed media files (script-execution blocked)
-├── storage/                     # Runtime storage (0755 permissions required)
-│   ├── cache/
-│   ├── logs/
-│   └── installed.lock           # Created upon successful installation
-├── deploy/                      # Nginx routing, PM2 config and smoke tests
-├── frontend/                    # Next.js public pages, components and Fluffy
-├── views/                       # PHP dashboard and backend errors
-│   ├── admin/
-│   ├── errors/
-│   ├── layouts/
-│   └── partials/admin/
-├── .env.example                 # Environment configuration template
-├── .htaccess                    # Root redirection & dotfile blocker
-├── aapanel_url_rewrite.conf     # Verified Nginx rewrite rules for aaPanel
-├── install.php                  # 4-Step graphical setup wizard
-└── seed-demo.php                # CLI-only local database seeder
-```
+| Path | Purpose |
+|---|---|
+| `frontend/src/app/(site)` | Public routes and layout |
+| `frontend/src/app/admin` | Staff routes, login and private layout |
+| `frontend/src/desk` | Reusable dashboard, tables, dialogs and module components |
+| `app/Controllers/Api` | PHP API controllers |
+| `app/Controllers/Admin` | Business actions reused by the staff API |
+| `app/Models`, `app/Helpers` | Data access, authorization and services |
+| `config/routes.php`, `config/desk*.php` | PHP routing and middleware |
+| `public` | PHP entry point, installer, brand assets and uploads |
+| `views` | Backend error templates |
+| `tools` | Private workers, reports and maintenance commands |
+| `deploy`, `docs` | Process configuration, routing and operations guides |
 
 ---
 
@@ -294,7 +205,7 @@ Use the [deployment guide](INSTALL_GUIDE.md) and [Nginx rules](deploy/aapanel-ng
 
 ### Apache / XAMPP (Local Subfolder & VirtualHost)
 
-Apache can serve the PHP backend. Run Next.js separately and configure `PHP_BACKEND_URL` for that backend. Use the Next.js origin for the public site.
+Apache can serve the PHP backend. Run Next.js separately and configure `PHP_BACKEND_URL` for that backend. Open the website and staff desk on the Next.js origin.
 
 ---
 
@@ -341,7 +252,7 @@ WA_ADMIN_PHONE=""
 
 - **Admin URL:** `https://yourdomain.com/admin` (or `/admin/login`)
 - The installer creates the owner account. Database seeds do not create privileged users. See [administrator recovery](ADMIN_GUIDE.md) for the private CLI and phpMyAdmin options.
-- Demo login requires `DEMO_MODE=true` and `APP_ENV=local` or `development` on an isolated demo installation.
+- Staff sign-in requires an active account. Demo mode makes protected staff operations read-only.
 
 ---
 

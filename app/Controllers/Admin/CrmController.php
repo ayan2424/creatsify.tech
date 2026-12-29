@@ -7,8 +7,6 @@ use App\Models\CrmTicket;
 use App\Models\CrmNote;
 use App\Models\Inquiry;
 use App\Models\Project;
-use App\Models\TeamMember;
-use App\Models\User;
 use Core\Request;
 use Core\Response;
 
@@ -21,43 +19,6 @@ class CrmController
     // =========================================================================
     // 1. CLIENTS & DEALS DIRECTORY
     // =========================================================================
-
-    public function clients(Request $request): Response
-    {
-        $stage = $request->get('stage');
-        $search = $request->get('search');
-
-        $stage = !empty($stage) ? trim((string)$stage) : null;
-        $search = !empty($search) ? trim((string)$search) : null;
-
-        $pager = new \App\Models\DeskPage($request);
-        $clients = CrmClient::all($stage, $search, $pager);
-        $stageMeta = CrmClient::stageCounts();
-
-        return view('admin/crm/clients/index', [
-            'pager' => $pager,
-            'clients' => $clients,
-            'stageCounts' => $stageMeta['counts'],
-            'totalPipelineValue' => $stageMeta['total_value'],
-            'activeStage' => $stage,
-            'search' => $search,
-            'meta_title' => 'Clients & Deal Pipeline | Creatsify CRM'
-        ]);
-    }
-
-    public function createClient(Request $request): Response
-    {
-        $inquiryId = $request->get('inquiry_id');
-        $inquiry = !empty($inquiryId) ? Inquiry::findById((int)$inquiryId) : null;
-
-        $teamMembers = TeamMember::all(true);
-
-        return view('admin/crm/clients/create', [
-            'inquiry' => $inquiry,
-            'teamMembers' => $teamMembers,
-            'meta_title' => 'Add New Client | Creatsify CRM'
-        ]);
-    }
 
     public function storeClient(Request $request): Response
     {
@@ -98,44 +59,6 @@ class CrmController
         flash('success', "Client record created successfully.");
 
         return Response::redirect('/admin/crm/clients/' . $clientId);
-    }
-
-    public function showClient(Request $request, string $id): Response
-    {
-        $client = CrmClient::findById((int)$id);
-        if (!$client) {
-            flash('error', 'Client not found.');
-            return Response::redirect('/admin/crm/clients');
-        }
-
-        $tickets = CrmClient::getTickets((int)$id);
-        $notes = CrmClient::getNotes((int)$id);
-        $projects = Project::all();
-
-        return view('admin/crm/clients/show', [
-            'client' => $client,
-            'tickets' => $tickets,
-            'notes' => $notes,
-            'projects' => $projects,
-            'meta_title' => "{$client['name']} &bull; Client File | Creatsify CRM"
-        ]);
-    }
-
-    public function editClient(Request $request, string $id): Response
-    {
-        $client = CrmClient::findById((int)$id);
-        if (!$client) {
-            flash('error', 'Client not found.');
-            return Response::redirect('/admin/crm/clients');
-        }
-
-        $teamMembers = TeamMember::all(true);
-
-        return view('admin/crm/clients/edit', [
-            'client' => $client,
-            'teamMembers' => $teamMembers,
-            'meta_title' => "Edit {$client['name']} | Creatsify CRM"
-        ]);
     }
 
     public function updateClient(Request $request, string $id): Response
@@ -184,17 +107,6 @@ class CrmController
         return Response::redirect('/admin/crm/clients/' . $id);
     }
 
-    public function updateClientStage(Request $request, string $id): Response
-    {
-        $stage = trim((string)$request->input('stage', 'lead'));
-        CrmClient::update((int)$id, ['stage' => $stage]);
-
-        audit_log('update_client_stage', 'crm_client', (int)$id, "Moved client #{$id} to stage: {$stage}");
-        flash('success', "Client stage updated to {$stage}.");
-
-        return Response::redirect($this->safeRedirect($request, '/admin/crm/clients/' . $id));
-    }
-
     public function deleteClient(Request $request, string $id): Response
     {
         CrmClient::delete((int)$id);
@@ -218,50 +130,6 @@ class CrmController
     // =========================================================================
     // 2. SUPPORT & PROJECT TICKETS
     // =========================================================================
-
-    public function tickets(Request $request): Response
-    {
-        $status = $request->get('status');
-        $priority = $request->get('priority');
-        $search = $request->get('search');
-
-        $status = !empty($status) ? trim((string)$status) : null;
-        $priority = !empty($priority) ? trim((string)$priority) : null;
-        $search = !empty($search) ? trim((string)$search) : null;
-
-        $pager = new \App\Models\DeskPage($request);
-        $tickets = CrmTicket::all($status, $priority, $search, $pager);
-        $statusCounts = CrmTicket::statusCounts();
-
-        return view('admin/crm/tickets/index', [
-            'pager' => $pager,
-            'tickets' => $tickets,
-            'statusCounts' => $statusCounts,
-            'activeStatus' => $status,
-            'activePriority' => $priority,
-            'search' => $search,
-            'meta_title' => 'Client Support & Project Tickets | Creatsify CRM'
-        ]);
-    }
-
-    public function createTicket(Request $request): Response
-    {
-        $clientId = $request->get('client_id');
-        $client = !empty($clientId) ? CrmClient::findById((int)$clientId) : null;
-
-        $clients = CrmClient::all();
-        $projects = Project::all();
-        $users = User::all();
-
-        return view('admin/crm/tickets/create', [
-            'preselectedClient' => $client,
-            'clients' => $clients,
-            'projects' => $projects,
-            'users' => $users,
-            'ticketNumber' => CrmTicket::generateTicketNumber(),
-            'meta_title' => 'Open New Support Ticket | Creatsify CRM'
-        ]);
-    }
 
     public function storeTicket(Request $request): Response
     {
@@ -315,25 +183,6 @@ class CrmController
         flash('success', "Ticket {$ticket['ticket_number']} opened successfully.");
 
         return Response::redirect('/admin/crm/tickets/' . $ticketId);
-    }
-
-    public function showTicket(Request $request, string $id): Response
-    {
-        $ticket = CrmTicket::findById((int)$id);
-        if (!$ticket) {
-            flash('error', 'Ticket not found.');
-            return Response::redirect('/admin/crm/tickets');
-        }
-
-        $replies = CrmTicket::getReplies((int)$id);
-        $users = User::all();
-
-        return view('admin/crm/tickets/show', [
-            'ticket' => $ticket,
-            'replies' => $replies,
-            'users' => $users,
-            'meta_title' => "Ticket {$ticket['ticket_number']} &bull; {$ticket['subject']} | Creatsify CRM"
-        ]);
     }
 
     public function updateTicketStatus(Request $request, string $id): Response
@@ -426,35 +275,6 @@ class CrmController
     // =========================================================================
     // 3. CRM NOTES, MEETING LOGS & ACTIVITY
     // =========================================================================
-
-    public function notes(Request $request): Response
-    {
-        $type = $request->get('type');
-        $clientId = $request->get('client_id');
-        $search = $request->get('search');
-
-        $type = !empty($type) ? trim((string)$type) : null;
-        $clientId = !empty($clientId) ? (int)$clientId : null;
-        $search = !empty($search) ? trim((string)$search) : null;
-
-        $pager = new \App\Models\DeskPage($request);
-        $notes = CrmNote::all($type, $clientId, $search, $pager);
-        $typeCounts = CrmNote::typeCounts();
-        $pendingFollowUps = CrmNote::pendingFollowUps();
-        $clients = CrmClient::all();
-
-        return view('admin/crm/notes/index', [
-            'pager' => $pager,
-            'notes' => $notes,
-            'typeCounts' => $typeCounts,
-            'pendingFollowUps' => $pendingFollowUps,
-            'clients' => $clients,
-            'activeType' => $type,
-            'activeClientId' => $clientId,
-            'search' => $search,
-            'meta_title' => 'Internal Notes & Activity Logs | Creatsify CRM'
-        ]);
-    }
 
     public function storeNote(Request $request): Response
     {

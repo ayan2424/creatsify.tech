@@ -3,24 +3,12 @@ declare(strict_types=1);
 namespace App\Controllers\Admin;
 
 use App\Helpers\ReplyDraft;
-use App\Models\ChatMessage;
 use App\Models\ChatSession;
 use Core\Request;
 use Core\Response;
 
 final class ChatController
 {
-    public function index(Request $request): Response
-    {
-        $closed = $request->get('view')==='closed';
-        $sessions = ChatSession::allActiveWithUnread($closed);
-        $id = (int)$request->get('session_id',$sessions[0]['id'] ?? 0);
-        $active = $id ? ChatSession::findById($id) : null;
-        $messages = $active ? ChatMessage::forSession($id,100) : [];
-        $ai = ReplyDraft::enabled();
-        return view('admin/chat/index',compact('closed','sessions','active','messages','ai')+['meta_title'=>'Live chat']);
-    }
-
     public function action(Request $request): Response
     {
         $action = (string)$request->input('action');
@@ -33,7 +21,7 @@ final class ChatController
         return $this->change($request,'reply');
     }
 
-    private function change(Request $request, string $action, ?int $id=null): Response
+    private function change(Request $request, string $action): Response
     {
         $text = trim((string)$request->input('message',''));
         $key = (string)$request->input('request_id','');
@@ -41,31 +29,11 @@ final class ChatController
             return Response::json(['success'=>false,'error'=>'Enter a reply of up to 2,000 characters.'],422);
         }
         try {
-            ChatSession::operate($id ?? (int)$request->input('session_id'),auth(),$action,$text,$key);
+            ChatSession::operate((int)$request->input('session_id'),auth(),$action,$text,$key);
             return Response::json(['success'=>true]);
         } catch (\DomainException $e) {
             return Response::json(['success'=>false,'error'=>$e->getMessage()],409);
         }
-    }
-
-    public function close(Request $request,string $id): Response
-    {
-        return $this->change($request,'close',(int)$id);
-    }
-
-    public function fetchMessages(Request $request): Response
-    {
-        $id = (int)$request->get('session_id',0);
-        $row = ChatSession::findById($id);
-        if (!$row) return Response::json(['success'=>false],404);
-        $messages = db()->fetchAll("SELECT id,sender_type,sender_name,message,created_at FROM chat_messages
-            WHERE session_id=? AND id>? ORDER BY id LIMIT 100",[$id,(int)$request->get('last_id',0)]);
-        if ((int)$row['owner_id']===auth_id() && $messages) {
-            db()->query("UPDATE chat_messages SET is_read=1 WHERE session_id=? AND id<=? AND sender_type='visitor' AND is_read=0",
-                [$id,end($messages)['id']]);
-        }
-        return Response::json(['success'=>true,'messages'=>$messages,'owner'=>(int)$row['owner_id'],'status'=>$row['status']],
-            200,['Cache-Control'=>'private, no-store']);
     }
 
     public function draft(Request $request): Response

@@ -1,137 +1,529 @@
 'use client';
 import Link from 'next/link';
-import {useEffect,useState} from 'react';
-import {Activity,ArrowDownToLine,ArrowUpRight,ChartColumn,ChartSpline,CheckSquare,Folder,Inbox,Maximize2,MessagesSquare,Table2,Ticket,Users} from 'lucide-react';
-import {api,useDesk} from './client';
-import {Modal,Failure,Skeleton} from './Controls';
+import { useEffect, useState } from 'react';
+import {
+  Activity,
+  ArrowDownToLine,
+  ArrowUpRight,
+  ChartColumn,
+  ChartSpline,
+  CheckSquare,
+  Folder,
+  Inbox,
+  Maximize2,
+  MessagesSquare,
+  Table2,
+  Ticket,
+  Users,
+} from 'lucide-react';
+import { api, useDesk } from './client';
+import { Modal, Failure, Skeleton } from './Controls';
 
-const labels={sessions:'Sessions',views:'Page views',inquiries:'Inquiries',whatsapp:'WhatsApp clicks'};
-type Metric=keyof typeof labels;
-type Point=Record<Metric,number>&{day:string};
-type Traffic={daysList:Point[],totals:Point,previous:Point,recent:number,sources:{source:string,sessions:number}[],devices:{device:string,sessions:number}[]};
-const cards=[
-  ['inbox','New inquiries','inquiries',Inbox],['ticket','Open tickets','crm/tickets',Ticket],
-  ['tasks','Open tasks','agency-projects',CheckSquare],['clients','Clients','crm/clients',Users],
-  ['project','Active projects','agency-projects',Folder],['discuss','Waiting chats','chat',MessagesSquare]
+const labels = {
+  sessions: 'Sessions',
+  views: 'Page views',
+  inquiries: 'Inquiries',
+  whatsapp: 'WhatsApp clicks',
+};
+type Metric = keyof typeof labels;
+type Point = Record<Metric, number> & { day: string };
+type Traffic = {
+  daysList: Point[];
+  totals: Point;
+  previous: Point;
+  recent: number;
+  sources: { source: string; sessions: number }[];
+  devices: { device: string; sessions: number }[];
+};
+const cards = [
+  ['inbox', 'New inquiries', 'inquiries', Inbox],
+  ['ticket', 'Open tickets', 'crm/tickets', Ticket],
+  ['tasks', 'Open tasks', 'agency-projects', CheckSquare],
+  ['clients', 'Clients', 'crm/clients', Users],
+  ['project', 'Active projects', 'agency-projects', Folder],
+  ['discuss', 'Waiting chats', 'chat', MessagesSquare],
 ] as const;
-const when=(day:string)=>new Date(day+'T12:00:00').toLocaleDateString('en-GB',{month:'short',day:'numeric'});
-const num=(x:number)=>Number(x).toLocaleString('en-US');
-function Trend({data,metric,mode}:{data:Point[];metric:Metric;mode:string}){
-  const [at,pick]=useState<number|null>(null);
-  const max=Math.max(4,...data.map(r=>r[metric]));
-  const step=Math.ceil(max/4);
-  const x=(i:number)=>(i+.5)*700/data.length;
-  const y=(i:number)=>210-200*data[i][metric]/(4*step);
-  const line=data.map((_,i)=>i?'C'+[(x(i)+x(i-1))/2,y(i-1),(x(i)+x(i-1))/2,y(i),x(i),y(i)].join(' '):'M'+x(i)+' '+y(i)).join(' ');
-  const active=at!==null && data[at]?at:null;
-  if(mode==='table')return <div className="trend-table"><table><thead><tr><th>Day</th><th>{labels[metric]}</th></tr></thead>
-    <tbody>{data.map(p=><tr key={p.day}><td>{p.day}</td><td>{num(p[metric])}</td></tr>)}</tbody></table></div>;
-  return <div className="plot" tabIndex={0} aria-label={labels[metric]+'. Use arrow keys for daily totals.'}
-    onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();pick(Math.min(data.length-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*data.length))))}}
-    onPointerLeave={()=>pick(null)} onBlur={()=>pick(null)}
-    onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(Math.min(data.length-1,Math.max(0,(active??0)+(e.key==='ArrowRight'?1:-1))))}}}>
-    {[4,3,2,1,0].map(v=><span className="gridline" style={{top:(210-v*50)/2.2+'%'}} key={v}><small>{num(v*step)}</small></span>)}
-    <svg viewBox="0 0 700 220" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="fill-traffic" x1="0" y1="0" x2="0" y2="1"><stop stopColor="currentColor" stopOpacity=".42"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></linearGradient></defs>
-      {mode==='bars'?data.map((p,i)=><rect key={p.day} x={x(i)-210/data.length} y={y(i)} width={420/data.length} height={210-y(i)} rx={4} fill="currentColor"/>):
-      <><path d={line+' L'+x(data.length-1)+' 210 L'+x(0)+' 210 Z'} fill="url(#fill-traffic)"/>
-      <path d={line} stroke="currentColor" strokeWidth="3" fill="none" vectorEffect="non-scaling-stroke"/>
-      {data.length<16&&data.map((p,i)=><circle key={p.day} cx={x(i)} cy={y(i)} r="4.5" fill="var(--surface)" stroke="currentColor" strokeWidth="2.5"/>)}</>}
-    </svg>
-    {data.map((p,i)=>i%Math.ceil(data.length/5)===0&&<small className="x-label" key={p.day} style={{left:x(i)/7+'%'}}>{when(p.day)}</small>)}
-    {active!==null&&<b className="plot-tip" aria-live="polite" style={{left:Math.max(18,Math.min(82,x(active)/7))+'%'}}>{when(data[active].day)} · {num(data[active][metric])}</b>}
-  </div>
+const when = (day: string) =>
+  new Date(day + 'T12:00:00').toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
+const num = (x: number) => Number(x).toLocaleString('en-US');
+function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: string }) {
+  const [at, pick] = useState<number | null>(null);
+  const max = Math.max(4, ...data.map((r) => r[metric]));
+  const step = Math.ceil(max / 4);
+  const x = (i: number) => ((i + 0.5) * 700) / data.length;
+  const y = (i: number) => 210 - (200 * data[i][metric]) / (4 * step);
+  const line = data
+    .map((_, i) =>
+      i
+        ? 'C' + [(x(i) + x(i - 1)) / 2, y(i - 1), (x(i) + x(i - 1)) / 2, y(i), x(i), y(i)].join(' ')
+        : 'M' + x(i) + ' ' + y(i),
+    )
+    .join(' ');
+  const active = at !== null && data[at] ? at : null;
+  if (mode === 'table')
+    return (
+      <div className="trend-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>{labels[metric]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((p) => (
+              <tr key={p.day}>
+                <td>{p.day}</td>
+                <td>{num(p[metric])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  return (
+    <div
+      className="plot"
+      tabIndex={0}
+      aria-label={labels[metric] + '. Use arrow keys for daily totals.'}
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        pick(
+          Math.min(data.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * data.length))),
+        );
+      }}
+      onPointerLeave={() => pick(null)}
+      onBlur={() => pick(null)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          pick(Math.min(data.length - 1, Math.max(0, (active ?? 0) + (e.key === 'ArrowRight' ? 1 : -1))));
+        }
+      }}
+    >
+      {[4, 3, 2, 1, 0].map((v) => (
+        <span className="gridline" style={{ top: (210 - v * 50) / 2.2 + '%' }} key={v}>
+          <small>{num(v * step)}</small>
+        </span>
+      ))}
+      <svg viewBox="0 0 700 220" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fill-traffic" x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="currentColor" stopOpacity=".42" />
+            <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {mode === 'bars' ? (
+          data.map((p, i) => (
+            <rect
+              key={p.day}
+              x={x(i) - 210 / data.length}
+              y={y(i)}
+              width={420 / data.length}
+              height={210 - y(i)}
+              rx={4}
+              fill="currentColor"
+            />
+          ))
+        ) : (
+          <>
+            <path
+              d={line + ' L' + x(data.length - 1) + ' 210 L' + x(0) + ' 210 Z'}
+              fill="url(#fill-traffic)"
+            />
+            <path
+              d={line}
+              stroke="currentColor"
+              strokeWidth="3"
+              fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+            {data.length < 16 &&
+              data.map((p, i) => (
+                <circle
+                  key={p.day}
+                  cx={x(i)}
+                  cy={y(i)}
+                  r="4.5"
+                  fill="var(--surface)"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                />
+              ))}
+          </>
+        )}
+      </svg>
+      {data.map(
+        (p, i) =>
+          i % Math.ceil(data.length / 5) === 0 && (
+            <small className="x-label" key={p.day} style={{ left: x(i) / 7 + '%' }}>
+              {when(p.day)}
+            </small>
+          ),
+      )}
+      {active !== null && (
+        <b
+          className="plot-tip"
+          aria-live="polite"
+          style={{ left: Math.max(18, Math.min(82, x(active) / 7)) + '%' }}
+        >
+          {when(data[active].day)} · {num(data[active][metric])}
+        </b>
+      )}
+    </div>
+  );
 }
 
-function Analytics({detail}:{detail:boolean}){
-  const {can}=useDesk();
-  const [days,setDays]=useState('7'),[source,setSource]=useState(''),[device,setDevice]=useState('');
-  const [dates,setDates]=useState({from:'',to:''});
-  const [metric,setMetric]=useState<Metric>('sessions'),[mode,setMode]=useState('area'),[full,expand]=useState(false);
-  const [traffic,load]=useState<Traffic>(),[error,fail]=useState(''),[version,refresh]=useState(0);
-  const query=new URLSearchParams({days,source,device,...(days==='custom'?dates:{})}).toString();
-  useEffect(()=>{
-    if(days==='custom'&&(!dates.from||!dates.to))return;
-    let live=true;
-    const path='/traffic?'+query;
+function Analytics({ detail }: { detail: boolean }) {
+  const { can } = useDesk();
+  const [days, setDays] = useState('7'),
+    [source, setSource] = useState(''),
+    [device, setDevice] = useState('');
+  const [dates, setDates] = useState({ from: '', to: '' });
+  const [metric, setMetric] = useState<Metric>('sessions'),
+    [mode, setMode] = useState('area'),
+    [full, expand] = useState(false);
+  const [traffic, load] = useState<Traffic>(),
+    [error, fail] = useState(''),
+    [version, refresh] = useState(0);
+  const query = new URLSearchParams({ days, source, device, ...(days === 'custom' ? dates : {}) }).toString();
+  useEffect(() => {
+    if (days === 'custom' && (!dates.from || !dates.to)) return;
+    let live = true;
+    const path = '/traffic?' + query;
     fail('');
-    api<Traffic>(path).then(t=>{if(live)load(t)}).catch(e=>{if(live)fail(e.message)});
-    const timer=setInterval(()=>{if(!document.hidden)api<{recent:number}>(path+'&pulse=1').then(({recent})=>{if(live)load(t=>t?{...t,recent}:t)}).catch(()=>{})},30000);
-    return ()=>{live=false;clearInterval(timer)};
-  },[query,days,dates,version]);
-  const total=Number(traffic?.totals[metric]),prev=Number(traffic?.previous[metric]);
-  const change=prev>0?Math.round(100*(total-prev)/prev):null;
-  const chart=traffic&&<>
-    <div className="row spread">
-      <select className="field" aria-label="Chart metric" value={metric} onChange={e=>setMetric(e.target.value as Metric)}>{Object.entries(labels).map(([k,l])=><option value={k} key={k}>{l}</option>)}</select>
-      <div className="row chart-switch">{([['area',ChartSpline],['bars',ChartColumn],['table',Table2]] as const).map(([key,Icon])=>
-        <button key={key} className="icon-btn" title={key} aria-label={key} aria-pressed={mode===key} onClick={()=>setMode(key)}><Icon/></button>)}
-        {!full&&<button className="icon-btn" aria-label="Expand chart" onClick={()=>expand(true)}><Maximize2/></button>}
+    api<Traffic>(path)
+      .then((t) => {
+        if (live) load(t);
+      })
+      .catch((e) => {
+        if (live) fail(e.message);
+      });
+    const timer = setInterval(() => {
+      if (!document.hidden)
+        api<{ recent: number }>(path + '&pulse=1')
+          .then(({ recent }) => {
+            if (live) load((t) => (t ? { ...t, recent } : t));
+          })
+          .catch(() => {});
+    }, 30000);
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
+  }, [query, days, dates, version]);
+  const total = Number(traffic?.totals[metric]),
+    prev = Number(traffic?.previous[metric]);
+  const change = prev > 0 ? Math.round((100 * (total - prev)) / prev) : null;
+  const chart = traffic && (
+    <>
+      <div className="row spread">
+        <select
+          className="field"
+          aria-label="Chart metric"
+          value={metric}
+          onChange={(e) => setMetric(e.target.value as Metric)}
+        >
+          {Object.entries(labels).map(([k, l]) => (
+            <option value={k} key={k}>
+              {l}
+            </option>
+          ))}
+        </select>
+        <div className="row chart-switch">
+          {(
+            [
+              ['area', ChartSpline],
+              ['bars', ChartColumn],
+              ['table', Table2],
+            ] as const
+          ).map(([key, Icon]) => (
+            <button
+              key={key}
+              className="icon-btn"
+              title={key}
+              aria-label={key}
+              aria-pressed={mode === key}
+              onClick={() => setMode(key)}
+            >
+              <Icon />
+            </button>
+          ))}
+          {!full && (
+            <button className="icon-btn" aria-label="Expand chart" onClick={() => expand(true)}>
+              <Maximize2 />
+            </button>
+          )}
+        </div>
       </div>
-    </div>
-    <div className="row"><strong className="metric-total">{num(total)}</strong>
-      <small className={change!==null&&change<0?'negative':'positive'}>{change!==null?(change>0?'+':'')+change+'%':'Previous '+num(prev)}</small>
-      <small>vs previous period</small></div>
-    <Trend data={traffic.daysList} metric={metric} mode={mode}/>
-  </>;
-  return <>
-    <div className="row spread">
-      <div><h1>{detail?'Visitor analytics':'Studio overview'}</h1><p>{traffic?when(traffic.daysList[0].day)+' – '+when(traffic.daysList.at(-1)!.day)+' · Website activity':'Website activity'}</p></div>
       <div className="row">
-        {detail&&<>
-          <select aria-label="Source" className="field" value={source} onChange={e=>setSource(e.target.value)}><option value="">All sources</option>{['direct','search','social','referral','campaign'].map(s=><option key={s}>{s}</option>)}</select>
-          <select aria-label="Device" className="field" value={device} onChange={e=>setDevice(e.target.value)}><option value="">All devices</option>{['desktop','tablet','mobile'].map(s=><option key={s}>{s}</option>)}</select>
-        </>}
-        <select aria-label="Date range" className="field" value={days} onChange={e=>setDays(e.target.value)}>{['7','14','30'].map(n=><option key={n} value={n}>Last {n} days</option>)}<option value="custom">Custom dates</option></select>
-        {can('analytics.export')&&<a className="btn" href={'/api/v1/admin/traffic?'+query+'&format=csv'}><ArrowDownToLine size={16}/>Export CSV</a>}
+        <strong className="metric-total">{num(total)}</strong>
+        <small className={change !== null && change < 0 ? 'negative' : 'positive'}>
+          {change !== null ? (change > 0 ? '+' : '') + change + '%' : 'Previous ' + num(prev)}
+        </small>
+        <small>vs previous period</small>
       </div>
-    </div>
-    {days==='custom'&&<div className="row">{(['from','to'] as const).map(k=><label key={k}>{k} <input className="field" type="date" value={dates[k]} onChange={e=>setDates({...dates,[k]:e.target.value})}/></label>)}</div>}
-    {error?<Failure message={error} retry={()=>refresh(v=>v+1)}/>:!traffic?<Skeleton/>:<>
-      <div className="traffic-grid">
-        <section className="panel stack">{!full&&chart}</section>
-        <section className="panel stack live-panel">
-          <div className="row spread"><h2>Live traffic</h2><Activity size={20} className="positive"/></div>
-          <div className="row"><b className="metric-total">{traffic.recent}</b><small>Active in the last 5 minutes</small></div>
-          <h3>Traffic sources</h3>
-          <Ranking values={traffic.sources.map(s=>[s.source,+s.sessions])}/>
-          {!detail&&<Link className="row accent" href="/admin/analytics">View analytics <ArrowUpRight size={16}/></Link>}
-        </section>
+      <Trend data={traffic.daysList} metric={metric} mode={mode} />
+    </>
+  );
+  return (
+    <>
+      <div className="row spread">
+        <div>
+          <h1>{detail ? 'Visitor analytics' : 'Studio overview'}</h1>
+          <p>
+            {traffic
+              ? when(traffic.daysList[0].day) +
+                ' – ' +
+                when(traffic.daysList.at(-1)!.day) +
+                ' · Website activity'
+              : 'Website activity'}
+          </p>
+        </div>
+        <div className="row">
+          {detail && (
+            <>
+              <select
+                aria-label="Source"
+                className="field"
+                value={source}
+                onChange={(e) => setSource(e.target.value)}
+              >
+                <option value="">All sources</option>
+                {['direct', 'search', 'social', 'referral', 'campaign'].map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+              <select
+                aria-label="Device"
+                className="field"
+                value={device}
+                onChange={(e) => setDevice(e.target.value)}
+              >
+                <option value="">All devices</option>
+                {['desktop', 'tablet', 'mobile'].map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+            </>
+          )}
+          <select
+            aria-label="Date range"
+            className="field"
+            value={days}
+            onChange={(e) => setDays(e.target.value)}
+          >
+            {['7', '14', '30'].map((n) => (
+              <option key={n} value={n}>
+                Last {n} days
+              </option>
+            ))}
+            <option value="custom">Custom dates</option>
+          </select>
+          {can('analytics.export') && (
+            <a className="btn" href={'/api/v1/admin/traffic?' + query + '&format=csv'}>
+              <ArrowDownToLine size={16} />
+              Export CSV
+            </a>
+          )}
+        </div>
       </div>
-      {detail&&<div className="dashboard-pair">
-        <div className="panel stack"><h2>Devices</h2><Ranking values={traffic.devices.map(d=>[d.device,+d.sessions])}/></div>
-        <div className="panel stack"><h2>Journey to inquiry</h2><Ranking values={['service','work','brief','completed'].map(s=>[s,+(traffic.totals as any)[s]])}/></div>
-      </div>}
-      {full&&<Modal title="Traffic report" wide close={()=>expand(false)}><div className="stack">{chart}</div></Modal>}
-    </>}
-  </>
+      {days === 'custom' && (
+        <div className="row">
+          {(['from', 'to'] as const).map((k) => (
+            <label key={k}>
+              {k}{' '}
+              <input
+                className="field"
+                type="date"
+                value={dates[k]}
+                onChange={(e) => setDates({ ...dates, [k]: e.target.value })}
+              />
+            </label>
+          ))}
+        </div>
+      )}
+      {error ? (
+        <Failure message={error} retry={() => refresh((v) => v + 1)} />
+      ) : !traffic ? (
+        <Skeleton />
+      ) : (
+        <>
+          <div className="traffic-grid">
+            <section className="panel stack">{!full && chart}</section>
+            <section className="panel stack live-panel">
+              <div className="row spread">
+                <h2>Live traffic</h2>
+                <Activity size={20} className="positive" />
+              </div>
+              <div className="row">
+                <b className="metric-total">{traffic.recent}</b>
+                <small>Active in the last 5 minutes</small>
+              </div>
+              <h3>Traffic sources</h3>
+              <Ranking values={traffic.sources.map((s) => [s.source, +s.sessions])} />
+              {!detail && (
+                <Link className="row accent" href="/admin/analytics">
+                  View analytics <ArrowUpRight size={16} />
+                </Link>
+              )}
+            </section>
+          </div>
+          {detail && (
+            <div className="dashboard-pair">
+              <div className="panel stack">
+                <h2>Devices</h2>
+                <Ranking values={traffic.devices.map((d) => [d.device, +d.sessions])} />
+              </div>
+              <div className="panel stack">
+                <h2>Journey to inquiry</h2>
+                <Ranking
+                  values={['service', 'work', 'brief', 'completed'].map((s) => [
+                    s,
+                    +(traffic.totals as any)[s],
+                  ])}
+                />
+              </div>
+            </div>
+          )}
+          {full && (
+            <Modal title="Traffic report" wide close={() => expand(false)}>
+              <div className="stack">{chart}</div>
+            </Modal>
+          )}
+        </>
+      )}
+    </>
+  );
 }
-function Ranking({values}:{values:[string,number][]}){
-  const max=Math.max(1,...values.map(v=>v[1]));
-  return <div className="rankings">{!values.length&&<p>No sessions in this period.</p>}{values.map(([label,v])=><div key={label}><div className="row spread"><span>{label.replaceAll('_',' ')}</span><b>{num(v)}</b></div><i style={{width:100*v/max+'%'}}/></div>)}</div>
+function Ranking({ values }: { values: [string, number][] }) {
+  const max = Math.max(1, ...values.map((v) => v[1]));
+  return (
+    <div className="rankings">
+      {!values.length && <p>No sessions in this period.</p>}
+      {values.map(([label, v]) => (
+        <div key={label}>
+          <div className="row spread">
+            <span>{label.replaceAll('_', ' ')}</span>
+            <b>{num(v)}</b>
+          </div>
+          <i style={{ width: (100 * v) / max + '%' }} />
+        </div>
+      ))}
+    </div>
+  );
 }
 
-export default function Dashboard({detail}:{detail:boolean}){
-  const [data,set]=useState<any>(),[error,fail]=useState(''),[due,filter]=useState('all'),[page,move]=useState(1);
-  useEffect(()=>{if(detail)return;let live=true;api('/overview?size=10&due='+due+'&page='+page).then(d=>{if(live)set(d)}).catch(e=>{if(live)fail(e.message)});return()=>{live=false}},[detail,due,page]);
-  return <div className="stack">
-    <Analytics detail={detail}/>
-    {!detail&&(error?<Failure message={error} retry={()=>location.reload()}/>:!data?<Skeleton/>:<>
-      <section className="stat-grid">{cards.map(([key,title,href,Icon])=>{
-        const points:number[]=data.trends[key]||[];
-        return <Link href={'/admin/'+href} key={key} className={'stat '+key}>
-          <div className="row spread"><Icon/><ArrowUpRight size={17}/></div>
-          <strong>{num(data.cards[key])}</strong><span>{title}</span>
-          <svg viewBox="0 0 120 34" aria-label="New records in the last seven days"><polyline fill="none" strokeWidth="2.5" stroke="white" strokeLinejoin="round" points={points.map((v,i)=>i*20+','+(31-27*v/Math.max(...points,1))).join(' ')}/></svg>
-        </Link>
-      })}</section>
-      <section className="panel stack"><div className="row spread"><h2>Today’s priorities</h2>
-        <select aria-label="Filter priorities" className="field" value={due} onChange={e=>{filter(e.target.value);move(1)}}><option value="all">All due</option><option value="late">Overdue</option><option value="today">Today</option></select></div>
-        {data.priorities.items.map((i:any)=><Link className="row spread" key={i.kind+i.id} href={i.path}><strong>{i.title}</strong>{i.context}<small>{i.due}</small></Link>)}
-        {!data.priorities.items.length&&<p>No open tasks or follow-ups due.</p>}
-        {data.priorities.page.pages>1&&<div className="row"><button className="btn" disabled={page<=1} onClick={()=>move(page-1)}>Previous</button>{page}<button className="btn" disabled={page>=data.priorities.page.pages} onClick={()=>move(page+1)}>Next</button></div>}
-      </section>
-      <div className="dashboard-pair">{['projects','clients'].map(k=><section key={k} className="panel stack"><h2>{k==='projects'?'Project status':'Client pipeline'}</h2><Ranking values={Object.entries(data[k] as Record<string,number>).filter(([key])=>key!=='all')}/></section>)}</div>
-    </>)}
-  </div>
+export default function Dashboard({ detail }: { detail: boolean }) {
+  const [data, set] = useState<any>(),
+    [error, fail] = useState(''),
+    [due, filter] = useState('all'),
+    [page, move] = useState(1);
+  useEffect(() => {
+    if (detail) return;
+    let live = true;
+    api('/overview?size=10&due=' + due + '&page=' + page)
+      .then((d) => {
+        if (live) set(d);
+      })
+      .catch((e) => {
+        if (live) fail(e.message);
+      });
+    return () => {
+      live = false;
+    };
+  }, [detail, due, page]);
+  return (
+    <div className="stack">
+      <Analytics detail={detail} />
+      {!detail &&
+        (error ? (
+          <Failure message={error} retry={() => location.reload()} />
+        ) : !data ? (
+          <Skeleton />
+        ) : (
+          <>
+            <section className="stat-grid">
+              {cards.map(([key, title, href, Icon]) => {
+                const points: number[] = data.trends[key] || [];
+                return (
+                  <Link href={'/admin/' + href} key={key} className={'stat ' + key}>
+                    <div className="row spread">
+                      <Icon />
+                      <ArrowUpRight size={17} />
+                    </div>
+                    <strong>{num(data.cards[key])}</strong>
+                    <span>{title}</span>
+                    <svg viewBox="0 0 120 34" aria-label="New records in the last seven days">
+                      <polyline
+                        fill="none"
+                        strokeWidth="2.5"
+                        stroke="white"
+                        strokeLinejoin="round"
+                        points={points
+                          .map((v, i) => i * 20 + ',' + (31 - (27 * v) / Math.max(...points, 1)))
+                          .join(' ')}
+                      />
+                    </svg>
+                  </Link>
+                );
+              })}
+            </section>
+            <section className="panel stack">
+              <div className="row spread">
+                <h2>Today’s priorities</h2>
+                <select
+                  aria-label="Filter priorities"
+                  className="field"
+                  value={due}
+                  onChange={(e) => {
+                    filter(e.target.value);
+                    move(1);
+                  }}
+                >
+                  <option value="all">All due</option>
+                  <option value="late">Overdue</option>
+                  <option value="today">Today</option>
+                </select>
+              </div>
+              {data.priorities.items.map((i: any) => (
+                <Link className="row spread" key={i.kind + i.id} href={i.path}>
+                  <strong>{i.title}</strong>
+                  {i.context}
+                  <small>{i.due}</small>
+                </Link>
+              ))}
+              {!data.priorities.items.length && <p>No open tasks or follow-ups due.</p>}
+              {data.priorities.page.pages > 1 && (
+                <div className="row">
+                  <button className="btn" disabled={page <= 1} onClick={() => move(page - 1)}>
+                    Previous
+                  </button>
+                  {page}
+                  <button
+                    className="btn"
+                    disabled={page >= data.priorities.page.pages}
+                    onClick={() => move(page + 1)}
+                  >
+                    Next
+                  </button>
+                </div>
+              )}
+            </section>
+            <div className="dashboard-pair">
+              {['projects', 'clients'].map((k) => (
+                <section key={k} className="panel stack">
+                  <h2>{k === 'projects' ? 'Project status' : 'Client pipeline'}</h2>
+                  <Ranking
+                    values={Object.entries(data[k] as Record<string, number>).filter(
+                      ([key]) => key !== 'all',
+                    )}
+                  />
+                </section>
+              ))}
+            </div>
+          </>
+        ))}
+    </div>
+  );
 }

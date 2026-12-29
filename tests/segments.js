@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const estimate = require('../public/assets/js/sms.js');
+const estimate = require('../frontend/src/desk/sms.js');
 assert.equal(estimate('').segments,0);
 assert.equal(estimate('a'.repeat(160)).segments,1);
 assert.equal(estimate('^'.repeat(81)).segments,2);

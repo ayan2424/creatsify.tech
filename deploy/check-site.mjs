@@ -26,7 +26,17 @@ try {
     assert(chunk, 'Next.js scripts missing from homepage');
     await check(chunk, /javascript/i);
   });
-  await check('/admin/login', /text\/html/i);
+  await check('/admin/login', /text\/html/i, async r => {
+    assert((await r.text()).includes('/_next/static/'), 'Staff login must be served by Next.js');
+  });
+  await check('/api/v1/admin/session', /application\/json/i, async r => {
+    const guest = await r.json();
+    assert(guest.user === null && guest.csrf && !guest.permissions.length, 'Expected a guest staff session');
+    assert.match(r.headers.get('cache-control') || '', /no-store/i);
+  });
+  await check('/studio-sw.js', /javascript/i);
+  await check('/studio.webmanifest', /json|manifest/i);
+  await check('/offline.html', /text\/html/i);
   await check('/sitemap.xml', /xml/i);
   await check('/assets/brand/creatsify-logo-dark.svg', /image\/svg\+xml/i);
   await check('/studio-base.css', /text\/css/i);

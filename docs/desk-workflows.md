@@ -2,7 +2,7 @@
 
 ## Inquiries
 
-Search by name, email, company or project. Stage and owner filters also apply to the CSV, including records beyond the current page. The browser remembers one saved stage, owner and archive view per staff account. It does not store the search text. Treat downloaded CSVs as client data.
+Use search, status and archive filters in the inquiries table. Choose Columns to adjust the displayed fields, Views to save a layout, and Export for all filtered records or a subset. See [reports and permissions](desk-exports.md). Treat downloaded reports as client data.
 
 Select individual rows or the current page, then choose an active admin or Unassign. Closed or converted inquiries are skipped. Refresh records that changed while you were editing. Each successful change adds an entry to the inquiry history.
 

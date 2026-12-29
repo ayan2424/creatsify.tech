@@ -12,10 +12,10 @@
 
 Creatsify.tech is an elite full-stack digital software studio and agency platform engineered for direct commercial performance.
 
-* **Backend Core:** PHP 8.2+ / 8.4 (strictly typed, zero third-party framework overhead like Laravel or Symfony). Handcrafted, high-velocity MVC engine (`public/index.php` -> `Core\App` -> `Core\Router` -> `Core\Database` -> Controllers -> Models -> Views) powering the Admin Desk (`/admin/*`), Agency CRM, WhatsApp Cloud API, Live Chat (`/api/chat/*`), Support Portal (`/api/support`), Contact Engine (`/api/contact`), and the Headless Public JSON API v1 (`App\Controllers\Api\PublicApiController` at `/api/v1/*`).
+* **Backend Core:** PHP 8.2+ / 8.4 (strictly typed, zero third-party framework overhead like Laravel or Symfony). Handcrafted, high-velocity MVC engine (`public/index.php` -> `Core\App` -> `Core\Router` -> `Core\Database` -> Controllers -> Models -> JSON) powering the staff API (`/api/v1/admin/*`), Agency CRM, WhatsApp Cloud API, Live Chat (`/api/chat/*`), Support Portal (`/api/support`), Contact Engine (`/api/contact`), and the Headless Public JSON API v1 (`App\Controllers\Api\PublicApiController` at `/api/v1/*`).
 * **Database Layer:** MySQL 8.0+ / MariaDB via PDO with prepared statements exclusively. Direct execution speed, zero ORM query bloat.
-* **Public frontend** — The migration to Next.js is complete. Build every public page, form, layout and interaction in `frontend/` using the Next.js 15 App Router, React 19 and TypeScript. Reuse components in `frontend/src/components/`. Fluffy's player and assets live in `frontend/public/fluffy/`.
-* **PHP boundary** — Keep PHP for backend operations, APIs, form submissions, webhooks, the existing admin desk, installer, sitemap and backend errors. Do not create public PHP page templates, parallel public page controllers or a PHP fallback for Next.js. Public forms submit to the PHP API.
+* **Public frontend** — Use Next.js for the public site and staff desk. Build every page, form, layout and interaction in `frontend/` using the Next.js 15 App Router, React 19 and TypeScript. Reuse components in `frontend/src/components/`. Fluffy's player and assets live in `frontend/public/fluffy/`.
+* **PHP boundary** — Keep PHP for backend operations, APIs, form submissions, webhooks, staff access checks, installer, sitemap and backend errors. Do not create public PHP page templates, parallel public page controllers or a PHP fallback for Next.js. Public forms submit to the PHP API.
 * **Dual Remote Repositories:**
   - `origin`: `https://github.com/ayan2424/creatsify.tech.git` (Primary)
   - `old-creatsify`: `https://github.com/ayan2424/creatsify.git` (Secondary mirror)
@@ -41,7 +41,7 @@ Creatsify.tech is an elite full-stack digital software studio and agency platfor
 
 Creatsify provides direct, first-party technical support for buyers of our Gumroad white-label scripts:
 
-* Next.js renders `GET /support` through `frontend/src/app/support/page.tsx` and `frontend/src/components/support/SupportClient.tsx`.
+* Next.js renders `GET /support` through `frontend/src/app/(site)/support/page.tsx` and `frontend/src/components/support/SupportClient.tsx`.
 * PHP handles `POST /api/support` in `App\Controllers\SupportController`. The older `POST /support` remains available for existing forms.
 * **Automated Agency CRM Integration:**
   1. Locates or creates client in `crm_clients` (source set to `"Gumroad Direct Store"`).
@@ -82,7 +82,7 @@ Creatsify operates as both a software studio and a multi-creator agency. Maintai
 
 ### Production routing
 
-Follow [INSTALL_GUIDE.md](INSTALL_GUIDE.md) and use [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf) for the existing site. Keep the document root at `public/`. Nginx forwards public pages, Next.js chunks, fonts and Fluffy to the Node process on `127.0.0.1:3000`. Preserve the PHP routes and static asset locations in that configuration.
+Follow [INSTALL_GUIDE.md](INSTALL_GUIDE.md) and use [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf) for the existing site. Keep the document root at `public/`. Nginx forwards public pages, /admin, Next.js chunks, fonts and Fluffy to the Node process on `127.0.0.1:3000`. Preserve the PHP routes and static asset locations in that configuration.
 
 Do not route the entire site or public 404s to `index.php`. Verify routing with `node deploy/check-site.mjs <origin>`.
 
@@ -160,7 +160,7 @@ Before marking any task complete:
 ## 11. Frontend Design Quality & Anti-Clutter Rules
 
 > [!CAUTION]
-> Apply these rules to public Next.js pages, shared components, CSS and Three.js scenes. Follow section 6 for the existing PHP admin desk.
+> Apply these rules to public Next.js pages, shared components, CSS and Three.js scenes. Follow section 6 for the Next.js admin desk.
 
 ### A. Typography Discipline
 

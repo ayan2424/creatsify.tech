@@ -32,7 +32,7 @@ final class DeskAuthController
 
     public function session(): Response
     {
-        DeskSession::validate();
+        DeskSession::validate(request()->get('activity') === '1');
         return $this->identity();
     }
 

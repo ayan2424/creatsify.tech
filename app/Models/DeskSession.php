@@ -83,7 +83,7 @@ final class DeskSession
         ]);
     }
 
-    public static function validate(): bool
+    public static function validate(bool $activity = false): bool
     {
         if (!auth_id()) return false;
         self::ensure();
@@ -96,7 +96,8 @@ final class DeskSession
             self::clear();
             return false;
         }
-        db()->query('UPDATE desk_sessions SET last_seen=? WHERE id=? AND last_seen<?',[$now,self::id(),$now-30]);
+        // Polling for analytics, inbox messages or notifications must not extend idle sessions.
+        if ($activity) db()->query('UPDATE desk_sessions SET last_seen=? WHERE id=? AND last_seen<?',[$now,self::id(),$now-30]);
         return true;
     }
 }

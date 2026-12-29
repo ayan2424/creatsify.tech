@@ -11,37 +11,6 @@ use Core\Response;
 /** Private delivery workspace for the agency's client work. */
 class AgencyProjectsController
 {
-    public function index(Request $request): Response
-    {
-        $status = trim((string)$request->get('status', ''));
-        $search = trim((string)$request->get('search', ''));
-        $pager = new \App\Models\DeskPage($request);
-        $projects = AgencyProject::all($status ?: null, $search ?: null, $pager);
-
-        return view('admin/agency-projects/index', [
-            'pager' => $pager,
-            'projects' => $projects,
-            'metrics' => AgencyProject::metrics(),
-            'activeStatus' => $status,
-            'search' => $search,
-            'meta_title' => 'Delivery Workspace | Creatsify Admin',
-        ]);
-    }
-
-    public function create(Request $request): Response
-    {
-        $selectedClientId = (int)$request->get('client_id', 0);
-        if ($selectedClientId > 0 && !CrmClient::findById($selectedClientId)) {
-            $selectedClientId = 0;
-        }
-
-        return view('admin/agency-projects/create', [
-            'clients' => CrmClient::all(),
-            'selectedClientId' => $selectedClientId,
-            'meta_title' => 'Create Delivery Project | Creatsify Admin',
-        ]);
-    }
-
     public function store(Request $request): Response
     {
         $title = trim((string)$request->input('title', ''));
@@ -78,24 +47,6 @@ class AgencyProjectsController
         audit_log('create_agency_project', 'agency_project', $projectId, "Created delivery project: {$title}");
         flash('success', 'Delivery workspace created. Add the assigned team and first milestones next.');
         return Response::redirect('/admin/agency-projects/' . $projectId);
-    }
-
-    public function show(Request $request, string $id): Response
-    {
-        $project = $this->projectOrRedirect((int)$id);
-        if (!$project) {
-            return Response::redirect('/admin/agency-projects');
-        }
-
-        return view('admin/agency-projects/show', [
-            'project' => $project,
-            'members' => AgencyProject::members((int)$id),
-            'teamMembers' => TeamMember::allActive(),
-            'milestones' => AgencyProject::milestones((int)$id),
-            'tasks' => AgencyProject::tasks((int)$id),
-            'notes' => AgencyProject::notes((int)$id),
-            'meta_title' => $project['title'] . ' | Delivery Workspace',
-        ]);
     }
 
     public function updateStatus(Request $request, string $id): Response

@@ -2,9 +2,9 @@
 
 ## Existing PHP site
 
-Keep the existing PHP site, SSL certificate, database and admin credentials. Next.js renders the public pages and Fluffy. PHP serves the dashboard, API, forms, webhooks and sitemap. Nginx serves both on the same domain. Only Nginx needs a public port.
+Keep the existing PHP site, SSL certificate, database and admin credentials. Next.js renders the public site, Fluffy, login and all staff pages under `/admin`. PHP serves `/api/v1/admin/*`, public APIs, forms, webhooks and the sitemap. Nginx serves both on the same domain. Only Nginx needs a public port.
 
-**First migration order matters.** The current release removes the old PHP page templates. Build the frontend in a separate directory and switch Nginx before updating the live PHP checkout. Pulling the new code into a PHP-only live site first can leave the homepage returning 404.
+**If Next.js already runs on this host**, reuse your existing Node project and PHP checkout. Keep a rollback copy of both releases and the rewrite. Build a matching web release first. Schedule a short maintenance window to switch PHP, Node and Nginx together. Old PHP dashboard routes and templates have been removed. Leaving the old rewrite in place sends staff to a 404. Existing users sign in again after migration.
 
 ### 1. Check the existing site
 
@@ -35,12 +35,16 @@ npm run build
 cd ..
 pm2 start deploy/ecosystem.config.cjs
 pm2 status
-node deploy/check-site.mjs http://127.0.0.1:3000
+curl -fsS http://127.0.0.1:3000/admin/login > /dev/null
 ```
 
 Stop if the build or checks fail. Inspect `pm2 logs creatsify-frontend --lines 60`. Keep port 3000 bound to loopback. For reboot recovery run `pm2 startup`, follow the command it prints for the same account, then run `pm2 save`.
 
 ### 3. Switch the existing domain
+
+During maintenance, switch the PHP project to the same Git revision as the web project. Preserve `.env`, `storage/`, uploads and the existing database. Skip the installer and demo seeder on an existing site. Use `git pull --ff-only origin main` only for clean checkouts tracking the same revision. Check `git rev-parse HEAD` in each. Start or restart the matching Node release. If the URL rewrite is an include, verify its path points at the new PHP release. If the rules were pasted, replace the old text.
+
+For 20 MB uploads, set PHP upload_max_filesize to at least 20M and post_max_size to at least 22M. Check upstream upload limits. Allow the backend to create its new tables and columns. Make sure the production database and filesystem have backups first.
 
 In **aaPanel → Website → existing PHP site → URL rewrite**, save a copy of the old rules. Replace the PHP-only rules with the **contents** of [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf) from the new checkout. Keep aaPanel's SSL, PHP handler and certificate validation settings. Avoid adding a second `location /`, a second site for the same domain or a separate full-site reverse proxy. If aaPanel already has a proxy for `/`, resolve that conflict first.
 
@@ -53,9 +57,12 @@ node deploy/check-site.mjs https://www.creatsify.tech
 
 The check requests the API, homepage, a Next.js chunk, admin login, sitemap, logo, CSS, font, player and a byte range of Fluffy's GLB. A model response of 206 is normal. Also open the site on mobile, sign into the existing dashboard and check a project detail page.
 
-### 4. Update the existing PHP release
+### 4. Configure server features
 
-When the new homepage works, update the PHP site to the matching revision using its usual deployment procedure. Keep `.env`, `storage/`, user uploads and the existing database. Skip the installer and demo seeder. For a clean Git-managed PHP checkout already tracking the same main branch, use `git pull --ff-only origin main` in its root. Check for local edits first and resolve any divergence before updating. Re-run the public check. Keep the Node process in the dedicated web checkout.
+- Set `APP_URL` to the canonical HTTPS origin. Use production mode, disable debugging and demo mode, and require HTTPS. Check [session storage, optional DESK_MFA_KEY and SMTP recovery](docs/desk-security.md).
+- Install [Excel and PDF dependencies](docs/desk-exports.md) under `tools/exports` on the PHP host. Add separate aaPanel cron jobs every minute as the site user for `tools/desk-exports.php` and `tools/studio-worker.php`. Keep any existing staff alert worker.
+- Follow [jobs and recovery](docs/studio-jobs.md) to create distinct private keys for backups and newsletters. Keep backup files outside the web root. Verify an isolated restore before relying on a schedule. Leave mass sending disabled until consent, SMTP and unsubscribe flows are tested.
+- Verify [SEO, PWA and offline behaviour](docs/search-and-install.md). Test your existing owner login, another account with limited access, a table export and logout. Ensure direct navigation to `/admin/crm/clients` works.
 
 ### Later releases and rollback
 
@@ -87,7 +94,7 @@ For a new server, configure the PHP site with its running directory set to `/pub
    - Password: `<your database password>`
 3. Set your Super Admin email and password.
 4. Click **Run Migration & Finish Setup**.
-5. Done! The installer automatically migrates all 17 tables, generates default sections and admin credentials, writes `.env`, and locks the setup.
+5. Done! The installer initializes the database, generates default sections and admin credentials, writes `.env`, and locks the setup.
 
 ---
 

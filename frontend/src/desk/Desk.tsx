@@ -223,6 +223,33 @@ export default function Desk({ route }: { route: string[] }) {
     if (user && (section === 'login' || (section === 'overview' && !active))) router.replace(href(first));
   }, [user, section, active, first, router]);
   useEffect(() => {
+    if (!user) return;
+    let touched = true;
+    let lastCheck = Date.now();
+    const interact = (event: Event) => {
+      if (event.isTrusted) touched = true;
+    };
+    const events = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+    for (const name of events) window.addEventListener(name, interact, { passive: true });
+    const timer = setInterval(() => {
+      if (!touched && Date.now() - lastCheck < 1800000) return;
+      const path = touched ? '/session?activity=1' : '/session';
+      if (touched) lastCheck = Date.now();
+      touched = false;
+      api<Session>(path)
+        .then((next) => {
+          if (next.user?.id !== user.id) window.dispatchEvent(new Event('desk-expired'));
+        })
+        .catch(() => {
+          if (path.includes('?')) touched = true;
+        });
+    }, 60000);
+    return () => {
+      clearInterval(timer);
+      for (const name of events) window.removeEventListener(name, interact);
+    };
+  }, [user]);
+  useEffect(() => {
     if (!notice) return;
     const t = setTimeout(() => toast(''), 4000);
     return () => clearTimeout(t);
