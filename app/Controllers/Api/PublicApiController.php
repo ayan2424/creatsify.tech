@@ -342,16 +342,10 @@ class PublicApiController
 
     private function siteConfig(): array
     {
-        $waPhone = function_exists('clean_phone_number')
-            ? clean_phone_number((string)setting('whatsapp_number', setting('site_phone', '923002521199')), false)
-            : '923002521199';
-
-        return [
+        return \App\Helpers\PublicContact::channels() + [
             'name'             => (string)setting('site_name', 'Creatsify'),
             'title'            => (string)setting('site_title', 'Creatsify — Web, Mobile & SaaS Development Agency'),
             'meta_description' => (string)setting('meta_description', 'Custom web apps, Flutter mobile apps, SaaS, website redesigns, branding and SEO — built by a senior team with fixed milestones and full source-code ownership.'),
-            'email'            => (string)setting('site_email', 'hello@creatsify.tech'),
-            'whatsapp_number'  => $waPhone,
             'logo_dark'        => '/assets/brand/creatsify-logo-dark.svg',
             'logo_light'       => '/assets/brand/creatsify-logo-light.svg',
             'icon'             => '/assets/brand/creatsify-icon.svg',

@@ -11,16 +11,16 @@ import { Magnetic } from '@/components/ui/Magnetic';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 interface FooterProps {
-  whatsappNumber: string;
+  contact: import('@/types/creatsify').SiteConfig;
   footerProducts: Array<{ slug: string; title: string; price?: string | null }>;
 }
 
-export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
+export function Footer({ contact, footerProducts }: FooterProps) {
   const [footerGreeting, setFooterGreeting] = useState(0);
   const path = usePathname();
   const year = new Date().getFullYear();
   const waHref = whatsappLink(
-    whatsappNumber,
+    contact.whatsapp_number,
     'Hello! I would like to discuss a project or package with Creatsify Digital Agency.'
   );
 
@@ -58,7 +58,7 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
                   <span>Start a project</span>
                 </Link>
               </Magnetic>
-              <a
+              {waHref && <a
                 className="om-ft-wa-btn"
                 href={waHref}
                 target="_blank"
@@ -68,7 +68,7 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
                   <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.28 3.03 14.79 2 12.04 2z" />
                 </svg>
                 <span>Chat on WhatsApp</span>
-              </a>
+              </a>}
             </div>
           </div>
         </ScrollReveal>}
@@ -130,8 +130,12 @@ export function Footer({ whatsappNumber, footerProducts }: FooterProps) {
           <div className="om-ft-col footer-connect">
             <h3 className="om-ft-col-title">Get in touch</h3>
             <Link href="/contact" className="footer-inquiry">Let’s talk <ArrowUpRight /></Link>
-            <a href={waHref} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={16}/></a>
-            <span><Globe2 size={16}/> Working worldwide</span>
+            {waHref && <a href={waHref} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={16}/></a>}
+            {contact.email && <a href={'mailto:' + contact.email}>{contact.email}</a>}
+            {contact.linkedin && <a href={contact.linkedin}>LinkedIn <ArrowUpRight size={16}/></a>}
+            {contact.instagram && <a href={contact.instagram}>Instagram <ArrowUpRight size={16}/></a>}
+            <span><Globe2 size={16}/> {contact.location || 'Working worldwide'}</span>
+            {contact.hours && <span>{contact.hours}</span>}
           </div>
         </nav>
 

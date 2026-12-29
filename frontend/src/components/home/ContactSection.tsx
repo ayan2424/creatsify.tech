@@ -222,7 +222,7 @@ export function ContactSection({
             {standalone && <PageFluffy scene="contact" />}
           </div>
 
-          <div className="om-whatsapp-card">
+          {waHref ? <div className="om-whatsapp-card">
             <a
               href={waHref}
               target="_blank"
@@ -237,7 +237,7 @@ export function ContactSection({
                 <span>Message us on WhatsApp</span>
               </span>
             </a>
-          </div>
+          </div> : <a className="btn-ghost" href="#form">Send a project brief</a>}
 
           {/* Silky Smooth Animated FAQ Accordion */}
           <div className="ag-faq-mini">

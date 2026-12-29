@@ -65,11 +65,15 @@ const titles: Fields = {
   founder_linkedin: 'LinkedIn URL',
   custom_css: 'Custom CSS',
   whatsapp_number: 'Public WhatsApp number',
+  whatsapp_visibility: 'Show owner-confirmed WhatsApp',
+  business_hours: 'Business hours and time zone',
+  studio_linkedin: 'Studio LinkedIn URL',
+  studio_instagram: 'Studio Instagram URL',
   dark_mode_default: 'Default theme',
   site_logo_light: 'Light theme logo',
 };
 const notes: Fields = {
-  general: 'Use international format for WhatsApp numbers, including the country code.',
+  general: 'Confirm ownership before publishing WhatsApp. Use the country code. Leave unavailable channels blank.',
   founder: 'Manage founder details and public profile links.',
   appearance:
     'Use a six-digit hex color and local asset or upload paths. The public site uses its own theme components.',

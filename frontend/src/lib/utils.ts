@@ -6,7 +6,8 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function whatsappLink(phone: string, text: string): string {
-  const clean = (phone || '923002521199').replace(/[^0-9]/g, '');
+  const clean = (phone || '').trim().replace(/^\+/, '');
+  if (!/^[1-9]\d{6,14}$/.test(clean) || clean === '923000000000') return '';
   return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
 }
 

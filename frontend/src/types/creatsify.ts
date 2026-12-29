@@ -4,6 +4,10 @@ export interface SiteConfig {
   meta_description: string;
   email: string;
   whatsapp_number: string;
+  hours?: string;
+  location?: string;
+  instagram?: string;
+  linkedin?: string;
   logo_dark: string;
   logo_light: string;
   icon: string;

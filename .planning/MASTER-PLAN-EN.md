@@ -60,7 +60,9 @@ Configure official checkout URL and provider ID per product. Show Buy, Request o
 
 **Acceptance** — Exercise missing links, duplicate events, failed verification and refund in a sandbox.
 
-### P0.3 [planned] Verified contact channels
+### P0.3 [done] Verified contact channels
+
+**Release** — Public WhatsApp now requires owner confirmation, suppresses the sample and never inherits internal numbers. Validated email, social links, hours and location. Tested invalid and confirmed settings plus mobile fallbacks on home, contact and detail. The owner still needs to confirm a real number to show WhatsApp.
 
 Suppress the sample 923000000000. Separate public E.164 WhatsApp from internal alerts. Validate business email, social links, hours, location and channel health. Provide alternate contact actions.
 

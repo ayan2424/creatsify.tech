@@ -14,7 +14,7 @@ use Core\Response;
 final class DeskSettingsController
 {
     private const FIELDS = [
-        'general'=>'site_name site_title site_tagline site_email site_phone whatsapp_number site_location meta_description',
+        'general'=>'site_name site_title site_tagline site_email site_phone whatsapp_number whatsapp_visibility site_location business_hours studio_linkedin studio_instagram meta_description',
         'appearance'=>'primary_accent dark_mode_default site_icon site_logo site_logo_light',
         'founder'=>'founder_name founder_title founder_bio founder_github founder_linkedin',
         'mail'=>'smtp_host smtp_port smtp_user smtp_pass smtp_encryption smtp_from_email smtp_from_name',
@@ -24,6 +24,7 @@ final class DeskSettingsController
     ];
     private const PRIVATE_FIELDS = ['smtp_pass','wa_access_token','wa_verify_token','sms_twilio_sid','sms_twilio_token','sms_pak_api_key'];
     private const ENUMS = [
+        'whatsapp_visibility'=>['hidden','confirmed'],
         'smtp_encryption'=>['tls','ssl'],'sms_gateway'=>['twilio','pakistan'],
         'dark_mode_default'=>['1','0'],'wa_auto_reply_enabled'=>['1','0'],
     ];
@@ -82,11 +83,18 @@ final class DeskSettingsController
                 'primary_accent'=>preg_match('/^#[a-f0-9]{6}$/iD',$value),
                 'sms_twilio_sid'=>preg_match('/^AC[a-f0-9]{32}$/iD',$value),
                 'wa_phone_number_id'=>ctype_digit($value),
-                'sms_twilio_from','whatsapp_number','sms_admin_phone','wa_admin_notification_phone'=>preg_match('/^\+?[1-9][0-9]{6,14}$/D',$value),
+                'whatsapp_number'=>\App\Helpers\PublicContact::phone($value)!=='',
+                'studio_instagram','studio_linkedin'=>\App\Helpers\PublicContact::social($value)!=='',
+                'site_location','business_hours'=>mb_strlen($value)<=100,
+                'sms_twilio_from','sms_admin_phone','wa_admin_notification_phone'=>preg_match('/^\+?[1-9][0-9]{6,14}$/D',$value),
                 'site_logo','site_logo_light','site_icon'=>preg_match('~^/(assets|uploads)/[\w./-]+$~D',$value) && !str_contains($value,'..'),
                 default=>true,
             }) throw new \DomainException('Check the value for '.str_replace('_',' ',$key).'.');
             $clean[$key] = in_array($key,self::PRIVATE_FIELDS,true)?$raw:$value;
+        }
+        if ($group === 'general' && ($clean['whatsapp_visibility'] ?? '') === 'confirmed'
+            && !\App\Helpers\PublicContact::phone($clean['whatsapp_number'] ?? '')) {
+            throw new \DomainException('Confirm a valid public number or hide WhatsApp.');
         }
         return $clean;
     }

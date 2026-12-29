@@ -1,5 +1,11 @@
 # Release history
 
+## P0.3 · creatsify-p0.3 · done
+
+Public WhatsApp now requires owner confirmation, suppresses the sample and never inherits internal numbers. Validated email, social links, hours and location. Tested invalid and confirmed settings plus mobile fallbacks on home, contact and detail. The owner still needs to confirm a real number to show WhatsApp.
+
+Baseline `7bb2744`. Run `git revert creatsify-p0.3` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P0.2 · creatsify-p0.2 · active
 
 Added Gumroad product mapping, license terms, checkout modes and a server-confirmed sales ledger with refund revocation. Local fixtures cover invalid links, wrong seller, duplicate and refunded sales. Mobile checked five inquiry fallbacks. All five public URLs were missing. Provider account verification and real event delivery remain pending. No entitlements issued.

@@ -93,7 +93,7 @@ export default async function RootLayout({
             {children}
           </main>
           <Footer
-            whatsappNumber={boot.site.whatsapp_number}
+            contact={boot.site}
             footerProducts={boot.footer_products}
           />
           <LiveChatWidget />

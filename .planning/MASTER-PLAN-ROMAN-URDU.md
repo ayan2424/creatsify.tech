@@ -60,7 +60,9 @@ Har product ka official checkout link aur provider ID set karein. Settings ke mu
 
 **Jaanch** — Test setup mein ghayab link, do baar event, ghalat tasdeeq aur refund check karein.
 
-### P0.3 [planned] Tasdeeq shuda rabtay
+### P0.3 [done] Tasdeeq shuda rabtay
+
+**Tabdeeli** — WhatsApp ke liye maalik ki tasdeeq zaroori hai. Sample aur internal numbers public nahi honge. Email, social links, waqt aur pata check kiye. Teen mobile pages par alternate rabta test hua. WhatsApp dikhane ke liye asli number ki tasdeeq baqi hai.
 
 Sample 923000000000 hataein. Public WhatsApp E.164 format mein ho aur internal alerts ka number alag ho. Email, social links, waqt, pata aur service ki haalat check karein. Rabtay ka doosra rasta dein.
 

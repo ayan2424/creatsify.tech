@@ -126,7 +126,7 @@ export default async function ProjectDetailPage({
                   </a>
                 )}
 
-                <a
+                {waHref && <a
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -134,7 +134,7 @@ export default async function ProjectDetailPage({
                 >
                   <MessageCircle className="h-4 w-4 text-emerald-500" />
                   <span>Chat on WhatsApp</span>
-                </a>
+                </a>}
               </div>
             </header>
           </div>

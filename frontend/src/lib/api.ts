@@ -26,8 +26,8 @@ const DEFAULT_SITE = {
   title: 'Creatsify — Web, Mobile & SaaS Development Agency',
   meta_description:
     'Custom web apps, Flutter mobile apps, SaaS, website redesigns, branding and SEO — built by a senior team with fixed milestones and full source-code ownership.',
-  email: 'hello@creatsify.tech',
-  whatsapp_number: '923002521199',
+  email: '',
+  whatsapp_number: '',
   logo_dark: '/assets/brand/creatsify-logo-dark.svg',
   logo_light: '/assets/brand/creatsify-logo-light.svg',
   icon: '/assets/brand/creatsify-icon.svg',
