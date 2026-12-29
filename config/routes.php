@@ -40,6 +40,7 @@ $router->post('/api/v1/analytics/hit', [\App\Controllers\Api\PublicApiController
 
 $router->post('/api/contact', [\App\Controllers\ContactController::class, 'submit'], ['csrf']);
 $router->post('/api/support', [\App\Controllers\SupportController::class, 'submit'], ['csrf']);
+$router->post('/api/webhooks/gumroad', [\App\Controllers\GumroadWebhookController::class, 'handle']);
 $router->post('/api/webhooks/twilio/sms', [\App\Controllers\SmsWebhookController::class, 'handle']);
 $router->post('/api/chat/send', [\App\Controllers\ChatController::class, 'send']);
 $router->get('/api/chat/messages', [\App\Controllers\ChatController::class, 'messages']);

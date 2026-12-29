@@ -1,5 +1,11 @@
 # Release history
 
+## P0.2 · creatsify-p0.2 · active
+
+Added Gumroad product mapping, license terms, checkout modes and a server-confirmed sales ledger with refund revocation. Local fixtures cover invalid links, wrong seller, duplicate and refunded sales. Mobile checked five inquiry fallbacks. All five public URLs were missing. Provider account verification and real event delivery remain pending. No entitlements issued.
+
+Baseline `1c5bffc`. Run `git revert creatsify-p0.2` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P0.1 · creatsify-p0.1 · done
 
 CMS price labels, optional UTC promotions, availability and checkout mode now feed catalogue views, Fluffy and license inquiries. The service estimator stays separate. Tested expiry, changed prices, unavailable items, legacy price links and five routes at 360 and 1440 px. Existing orders and quotes were untouched.

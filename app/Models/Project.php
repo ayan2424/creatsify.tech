@@ -93,7 +93,8 @@ class Project
         }
 
         // Catalogue reads must never reseed deleted products or overwrite CMS changes.
-        foreach (['promo_price'=>50, 'promo_until_utc'=>16] as $column=>$length) {
+        foreach (['promo_price'=>50, 'promo_until_utc'=>16, 'gumroad_product_id'=>128,
+            'license_options'=>255, 'license_terms'=>2000, 'sale_mode'=>16] as $column=>$length) {
             try {
                 db()->query("SELECT `$column` FROM projects LIMIT 0");
             } catch (\Throwable) {
@@ -102,11 +103,18 @@ class Project
         }
     }
 
+    public static function checkoutUrl(string $url): bool
+    {
+        return filter_var($url, FILTER_VALIDATE_URL) &&
+            preg_match('~^https://(?:[a-z0-9-]+\\.)?gumroad\\.com/l/[a-z0-9_-]+/?(?:\\?[^#\\s]*)?$~iD', $url) === 1;
+    }
+
     /** Resolve a public offer without mutating the CMS row or historical agreements. */
     public static function offer(array $row, ?int $now = null): array
     {
         $row['is_software'] = !empty($row['is_software']) || ($row['status'] ?? '') === 'For sale';
-        $available = $row['is_software'] && !in_array(strtolower(trim($row['status'] ?? '')),
+        $mode = $row['sale_mode'] ?? 'direct';
+        $available = $mode !== 'unavailable' && $row['is_software'] && !in_array(strtolower(trim($row['status'] ?? '')),
             ['unavailable','archived','discontinued','draft','hidden','sold out'], true);
         $promo = trim($row['promo_price'] ?? '');
         $end = strtotime(($row['promo_until_utc'] ?? '1970-01-01') . ' UTC');
@@ -114,7 +122,10 @@ class Project
         unset($row['promo_price'], $row['promo_until_utc']);
         $row['price'] = $available && $price !== '' ? $price : null;
         $row['available'] = $available;
-        $row['gumroad_url'] = $available ? ($row['gumroad_url'] ?? null) : null;
+        $direct = $mode === 'direct' && $available && !empty($row['gumroad_product_id'])
+            && self::checkoutUrl($row['gumroad_url'] ?? '');
+        $row['gumroad_url'] = $direct ? $row['gumroad_url'] : null;
+        unset($row['gumroad_product_id']);
         $row['checkout_mode'] = !$available ? 'unavailable' : ($row['gumroad_url'] ? 'direct' : 'inquiry');
         return $row;
     }

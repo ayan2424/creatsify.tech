@@ -52,7 +52,9 @@ Audit mein Cheetah Lite $99 aur form mein $49 tha, Cheezify $99 aur form mein $5
 
 **Jaanch** — Aik qeemat badal kar sab jagah, purane links, unavailable software aur purani quotes dekhein.
 
-### P0.2 [planned] Official Gumroad se khareedari
+### P0.2 [active] Official Gumroad se khareedari
+
+**Tabdeeli** — Gumroad product mapping, license terms, checkout modes aur server se tasdeeq wala ledger lag gaya. Ghalat link, seller, duplicate aur refund local test huay. Mobile par paanchon links khali thay aur inquiry mili. Provider account aur asli event ki jaanch abhi baqi hai. Koi access jari nahi hua.
 
 Har product ka official checkout link aur provider ID set karein. Settings ke mutabiq Buy, Request ya Unavailable dikhayein. License aur sharaait wazeh hon. Server Gumroad se tasdeeq ke baad hi access de. Refund par access wapas lene ka record ho.
 

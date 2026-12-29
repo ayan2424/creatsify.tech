@@ -13,7 +13,7 @@ final class CmsDocument
         'posts'=>Post::class,'team'=>TeamMember::class,'portfolio'=>MemberPortfolio::class,
     ];
     private const FIELDS = [
-        'projects'=>'title slug category subcategory client status summary description tech_stack image_url live_url is_software gumroad_url price promo_price promo_until_utc featured sort_order',
+        'projects'=>'title slug category subcategory client status summary description tech_stack image_url live_url is_software sale_mode gumroad_product_id gumroad_url license_options license_terms price promo_price promo_until_utc featured sort_order',
         'services'=>'title slug icon short_description full_description deliverables sort_order is_active',
         'packages'=>'title slug track tier_badge subtitle price_label billing_cycle delivery_time features cta_text sort_order is_popular is_active',
         'posts'=>'title slug category cover_image excerpt content is_published',
@@ -21,26 +21,27 @@ final class CmsDocument
         'portfolio'=>'title slug category client role_in_project completion_date summary description tech_stack image_url project_url sort_order is_featured',
     ];
     private const FLAGS = ['is_active','is_published','is_popular','featured','is_featured','is_software'];
-    private const LONG = ['summary','description','short_description','full_description','deliverables','subtitle','features','excerpt','content','bio'];
+    private const LONG = ['license_terms','summary','description','short_description','full_description','deliverables','subtitle','features','excerpt','content','bio'];
     private const IMAGES = ['image_url','cover_image','avatar'];
     private const LENGTH = [
         'title'=>200,'slug'=>200,'category'=>100,'client'=>150,'status'=>50,'summary'=>350,
         'name'=>150,'role_title'=>150,'role_in_project'=>150,'email'=>150,'phone'=>50,
         'completion_date'=>50,'short_description'=>350,'excerpt'=>400,'subtitle'=>350,'icon'=>80,
-        'price'=>50,'promo_price'=>50,'promo_until_utc'=>16,'price_label'=>40,'billing_cycle'=>40,'delivery_time'=>80,'tier_badge'=>80,'cta_text'=>80,
+        'gumroad_product_id'=>128,'license_terms'=>2000,'price'=>50,'promo_price'=>50,'promo_until_utc'=>16,'price_label'=>40,'billing_cycle'=>40,'delivery_time'=>80,'tier_badge'=>80,'cta_text'=>80,
         'bio'=>16000,'description'=>200000,'full_description'=>200000,'content'=>200000,
         'features'=>16000,'deliverables'=>16000,
     ];
 
     public static function fields(string $kind): array
     {
-        $defaults = ['sort_order'=>0,'status'=>'Delivered','price'=>'','track'=>'dev','icon'=>'server',
+        $defaults = ['sale_mode'=>'direct','sort_order'=>0,'status'=>'Delivered','price'=>'','track'=>'dev','icon'=>'server',
             'price_label'=>'Custom','billing_cycle'=>'project','delivery_time'=>'2–4 weeks',
             'category'=>match($kind){'projects'=>'web-dev','posts'=>'Engineering',default=>'Design'},
             'cta_text'=>'Select package','completion_date'=>date('Y')];
         $fields = [];
         foreach (explode(' ',self::FIELDS[$kind]) as $name) {
             $options = match(true) {
+                $name==='sale_mode'=>['direct'=>'Gumroad when configured','inquiry'=>'Request only','unavailable'=>'Unavailable'],
                 $name==='category' && $kind==='projects'=>Project::categories(),
                 $name==='track'=>array_map(fn($t)=>$t['short'],ServicePackage::tracks()),
                 default=>null,
@@ -89,6 +90,9 @@ final class CmsDocument
             $data[$name] = $name==='sort_order' ? (int)$text : $text;
         }
         if ($kind === 'projects') {
+            if ($data['gumroad_url'] !== '' && !Project::checkoutUrl($data['gumroad_url'])) {
+                throw new InvalidArgumentException('Use the official HTTPS Gumroad product link ending in /l/product.');
+            }
             $until = $data['promo_until_utc'];
             if ($until !== '' || $data['promo_price'] !== '') {
                 $date = \DateTimeImmutable::createFromFormat('!Y-m-d H:i', $until, new \DateTimeZone('UTC'));

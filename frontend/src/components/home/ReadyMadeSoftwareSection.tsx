@@ -125,7 +125,11 @@ export function ReadyMadeSoftwareSection({
                     )}
 
                     <div className="om-prod-actions">
-                      {pr.gumroad_url && (
+                      {pr.available === false ? null : !pr.gumroad_url ? (
+                        <Link className="om-btn-gold" href={'/contact?kind=software_presale&offering=' + encodeURIComponent(pr.slug)}>
+                          Request license
+                        </Link>
+                      ) : (
                         <a
                           className="om-btn-gold"
                           href={pr.gumroad_url}

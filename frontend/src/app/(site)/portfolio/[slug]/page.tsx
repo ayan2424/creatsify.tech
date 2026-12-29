@@ -10,7 +10,6 @@ import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
   ExternalLink,
   MessageCircle,
   ShoppingBag,
@@ -167,23 +166,16 @@ export default async function ProjectDetailPage({
               {project.is_software && (
                 <div className="mt-7 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-5">
                   <h3 className="font-display text-base font-bold text-[var(--text)]">
-                    Commercial License Inclusions
+                    License options and terms
                   </h3>
-                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2 text-sm text-[var(--text)]">
-                    {[
-                      '100% Unlocked Source Code',
-                      'White-Label Rebranding Rights',
-                      'First-Party Support Portal Access',
-                      'aaPanel / VPS Deployment Guide',
-                      'Zero Recurring Monthly SaaS Fees',
-                      'Optional Custom Feature Tailoring',
-                    ].map((inc) => (
-                      <div key={inc} className="flex items-center gap-2">
-                        <Check className="h-4 w-4 shrink-0 text-[var(--emerald)]" />
-                        <span>{inc}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="mt-3 whitespace-pre-line text-sm">
+                    {project.available === false ? 'Licensing is currently unavailable.' :
+                      project.license_options || 'Contact us for available license options.'}
+                  </p>
+                  <p className="mt-2 whitespace-pre-line text-sm text-[var(--muted)]">
+                    {project.license_terms || 'Confirm usage rights, support and updates before purchasing.'}
+                  </p>
+                  {project.gumroad_url && <p className="mt-2 text-sm">Choose your license and confirm the final total on Gumroad.</p>}
                 </div>
               )}
             </section>

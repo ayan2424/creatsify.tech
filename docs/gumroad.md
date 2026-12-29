@@ -1,0 +1,5 @@
+# Official software checkout
+
+Set the Gumroad product ID and HTTPS product URL in Projects. Use the product ID from the seller account, distinct from the public slug. Enter the offered license options and terms and configure the matching variants at Gumroad. The CMS price is a display label. Keep the provider price and promotion window aligned. A missing URL or ID falls back to an inquiry. Set Sale mode to request only or unavailable to suspend direct checkout.
+
+For server reconciliation set GUMROAD_ACCESS_TOKEN with read-sales permission and GUMROAD_SELLER_ID in the private PHP environment. Subscribe sale and refund events to /api/webhooks/gumroad using form-encoded payloads. Rate-limit this route at the edge. Check an isolated account with both event types before enabling live automation. The handler fetches the authoritative sale and stores its reference, currency and amount once. Disputes and refunds revoke the record. A revoked record requires manual review before reinstatement. The ledger grants no portal access. Client entitlement and email verification belong to P3.

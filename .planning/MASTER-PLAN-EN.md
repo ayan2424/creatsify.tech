@@ -52,7 +52,9 @@ The audit found Cheetah Lite at $99 vs $49 and Cheezify at $99 vs $59. Enterpris
 
 **Acceptance** — Change one price once, check all entry points, stale links, unavailable items and quote history.
 
-### P0.2 [planned] Official Gumroad checkout
+### P0.2 [active] Official Gumroad checkout
+
+**Release** — Added Gumroad product mapping, license terms, checkout modes and a server-confirmed sales ledger with refund revocation. Local fixtures cover invalid links, wrong seller, duplicate and refunded sales. Mobile checked five inquiry fallbacks. All five public URLs were missing. Provider account verification and real event delivery remain pending. No entitlements issued.
 
 Configure official checkout URL and provider ID per product. Show Buy, Request or Unavailable according to mode and readiness. Include license choices and terms. Verify provider events server-side before granting access. Track refunds and revocation.
 
