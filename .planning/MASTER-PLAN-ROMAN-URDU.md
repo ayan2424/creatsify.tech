@@ -76,7 +76,9 @@ Aath reviews sample se milte thay. Live par sample khud se add na hon. Mashkook 
 
 **Jaanch** — Zero, aath perfect aur mixed approved ratings, review hatana aur photo ki ijazat wapas lena check karein.
 
-### P0.5 [planned] Inquiry mehfooz karna
+### P0.5 [active] Inquiry mehfooz karna
+
+**Tabdeeli** — Contact aur support dispatch se pehle aik martaba save hote hain. Retry par wohi receipt milti hai. Turnstile optional hai. Rollback, provider failure aur mobile draft retry test huay. Do live mobile loads 200 thay aur background error nahi mila. Purane 503 ki wajah ke liye server aur CDN logs chahiye. Live Turnstile test baqi hai.
 
 Mobile Contact par background mein do 503 aaye. Form submit ko alag check karein. Next prefetch, service worker, CDN aur origin logs dekhein. Draft, estimator aur Plan with Fluffy ki maloomat bachayein. Notification se pehle record aik baar save ho. Contact aur support par retry, rate limit, honeypot aur optional Turnstile dein.
 

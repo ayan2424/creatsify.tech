@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Helpers\Intake;
 use App\Helpers\NotificationDispatcher;
 use App\Models\CrmTicket;
 use Core\Request;
@@ -82,7 +83,21 @@ class SupportController
             $priority = 'medium';
         }
 
+        if (!Intake::verify($request)) {
+            return $this->failureResponse($isApi, 'Please complete the verification again.', $offeringName);
+        }
+        $key = Intake::key('support', $request->input('request_id'), [
+            $name, $email, $company, $whatsapp, $supportType, $offeringType, $offeringName, $purchaseReference,
+            $serverEnvironment, $domainUrl, $priority, $subject, $issueCategory, $message,
+        ]);
         try {
+            CrmTicket::ensureSchema();
+            $previous = Intake::begin($key);
+            if ($previous !== null) {
+                return $isApi ? Response::json(['success'=>true, 'ticket_number'=>$previous,
+                    'message'=>"Your support ticket #$previous was already received."])
+                    : Response::redirect('/support?success=1&ticket='.urlencode($previous));
+            }
             $client = db()->fetchOne("SELECT * FROM `crm_clients` WHERE `email` = :email LIMIT 1", ['email' => $email]);
             if (!$client) {
                 $clientId = (int)db()->insert('crm_clients', [
@@ -148,6 +163,8 @@ class SupportController
                 'description' => $description,
             ]);
 
+            Intake::finish($key, $ticketNumber);
+
             try {
                 (new NotificationDispatcher())->dispatchSupportTicket([
                     'id' => $ticketId,
@@ -173,8 +190,9 @@ class SupportController
             flash('success', $success);
             return Response::redirect('/support?success=1&ticket=' . urlencode($ticketNumber));
         } catch (\Throwable $e) {
-            @error_log('SupportController submit error: ' . $e->getMessage());
-            return $this->failureResponse($isApi, 'We could not create your ticket right now. Please try again or contact us on WhatsApp.', $offeringName, 500);
+            db()->rollback();
+            error_log('Support intake failed before acknowledgment');
+            return $this->failureResponse($isApi, 'We could not create your ticket right now. Please retry with the same details.', $offeringName, 500);
         }
     }
 

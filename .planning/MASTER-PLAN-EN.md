@@ -76,7 +76,9 @@ Eight reviews matched sample data. Disable automatic production seeds, quarantin
 
 **Acceptance** — Verify zero, eight perfect and mixed approved ratings, removal and consent withdrawal.
 
-### P0.5 [planned] Reliable inquiry intake
+### P0.5 [active] Reliable inquiry intake
+
+**Release** — Contact and support now save once before dispatch, reuse receipts on retry and offer optional Turnstile. Tested rollback, provider outage and mobile draft retention after a failed request. Two live mobile loads returned 200 with no observed background failure. Original 503 cause needs edge and origin logs. Turnstile keys are optional and untested live.
 
 Trace two background mobile Contact 503s separately from form submission. Inspect Next prefetch, service worker, CDN and origin logs. Preserve drafts, estimator and Plan with Fluffy context. Save once before dispatch. Add retry states, rate limits, honeypot and optional Turnstile to contact and support.
 

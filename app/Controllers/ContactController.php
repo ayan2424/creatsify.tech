@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Helpers\Intake;
 use App\Helpers\NotificationDispatcher;
 use App\Models\Inquiry;
 use App\Models\Project;
@@ -87,22 +88,39 @@ class ContactController
             return Response::redirect('/contact');
         }
 
-        // Store inquiry in database
-        $inquiryId = Inquiry::create([
-            'name' => $name,
-            'email' => $email,
-            'phone' => $phone,
-            'company' => $company ?: null,
-            'project_type' => $projectType,
-            'budget' => $budget ?: null,
-            'timeline' => $timeline ?: null,
-            'inquiry_kind' => $inquiryKind,
-            'message' => $message,
-            'status' => 'new',
-            'ip_address' => $request->getIp()
+        if (!Intake::verify($request)) {
+            return Response::json(['success'=>false,'error'=>'Please complete the verification again.'],422);
+        }
+        $key = Intake::key('contact', $request->input('request_id'), [
+            $name, $email, $phone, $company, $projectType, $budget, $timeline, $inquiryKind, $message, $productId,
         ]);
+        try {
+            Inquiry::ensureColumnsExist();
+            if (Intake::begin($key) !== null) {
+                return $isApi ? Response::json(['success'=>true,'message'=>'Your brief was already received.'])
+                    : Response::redirect('/contact');
+            }
+            $inquiryId = Inquiry::create([
+                'name' => $name,
+                'email' => $email,
+                'phone' => $phone,
+                'company' => $company ?: null,
+                'project_type' => $projectType,
+                'budget' => $budget ?: null,
+                'timeline' => $timeline ?: null,
+                'inquiry_kind' => $inquiryKind,
+                'message' => $message,
+                'status' => 'new',
+                'ip_address' => $request->getIp()
+            ]);
+            Intake::finish($key, (string)$inquiryId);
+        } catch (\Throwable $error) {
+            db()->rollback();
+            return Response::json(['success'=>false,'error'=>'Your brief could not be saved. Please try again.'],503);
+        }
 
-        \App\Models\Traffic::record('accepted');
+        try { \App\Models\Traffic::record('accepted'); }
+        catch (\Throwable) { error_log('Inquiry saved but analytics unavailable'); }
         $inquiryData = [
             'id' => $inquiryId,
             'name' => $name,

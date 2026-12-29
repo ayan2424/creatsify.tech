@@ -10,6 +10,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Plus, Send } from 'lucide-react';
 import type { PackageItem, ProjectItem } from '@/types/creatsify';
+import { useIntakeGuard } from '@/components/ui/IntakeGuard';
 import { fetchClientCsrfToken } from '@/lib/api';
 import { whatsappLink } from '@/lib/utils';
 import { Magnetic } from '@/components/ui/Magnetic';
@@ -72,6 +73,7 @@ export function ContactSection({
   const [customOptions, setCustomOptions] = useState<string[]>([]);
   const [message, setMessage] = useState(preselectedMessage || '');
   const [honeypot, setHoneypot] = useState('');
+  const guard = useIntakeGuard();
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [openFaq, setOpenFaq] = useState<number>(0);
@@ -154,12 +156,13 @@ export function ContactSection({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || guard.blocked) return;
     setSubmitting(true);
     setStatus(null);
 
     try {
       const csrf = await fetchClientCsrfToken();
+      if (!csrf) throw new Error('Session unavailable');
       const res = await fetch('/api/contact', {
         method: 'POST',
         credentials: 'include',
@@ -169,6 +172,7 @@ export function ContactSection({
           'X-CSRF-Token': csrf,
         },
         body: JSON.stringify({
+          ...guard.fields(),
           _csrf_token: csrf,
           _hp_check: honeypot,
           name,
@@ -185,6 +189,7 @@ export function ContactSection({
       });
       const json = await res.json();
       if (res.ok && json?.success) {
+        guard.accepted();
         setStatus({
           type: 'success',
           text: json.message || 'Proposal brief received! Our team will reply within 24 hours.',
@@ -202,9 +207,10 @@ export function ContactSection({
     } catch {
       setStatus({
         type: 'error',
-        text: 'Network error submitting brief. You can also reach us immediately via WhatsApp.',
+        text: 'Your brief is still here. Check your connection and send it again.',
       });
     } finally {
+      guard.reset();
       setSubmitting(false);
     }
   };
@@ -418,11 +424,12 @@ export function ContactSection({
               placeholder="Tell us about your project, goals, target timeline, or any specific requirements..."
             />
           </label>
+          {guard.widget}
           <Magnetic strength={0.15} className="w-full">
             <button
               className="om-btn-gold"
               type="submit"
-              disabled={submitting}
+              disabled={submitting || guard.blocked}
               style={{ width: '100%', justifyContent: 'center', border: 'none', cursor: 'pointer' }}
             >
               <Send size={16} />

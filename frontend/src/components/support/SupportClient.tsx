@@ -4,6 +4,7 @@ import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useState } from 'react';
 import { CheckCircle2, LifeBuoy, Loader2, Send, Terminal } from 'lucide-react';
 import type { ProjectItem, ServiceItem } from '@/types/creatsify';
+import { useIntakeGuard } from '@/components/ui/IntakeGuard';
 import { fetchClientCsrfToken } from '@/lib/api';
 
 const SUPPORT_TYPES = [
@@ -39,6 +40,7 @@ export function SupportClient({
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const guard = useIntakeGuard();
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{
     type: 'success' | 'error';
@@ -50,12 +52,13 @@ export function SupportClient({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || guard.blocked) return;
     setSubmitting(true);
     setResult(null);
 
     try {
       const csrf = await fetchClientCsrfToken();
+      if (!csrf) throw new Error('Session unavailable');
       const res = await fetch('/api/support', {
         method: 'POST',
         credentials: 'include',
@@ -65,6 +68,7 @@ export function SupportClient({
           'X-CSRF-Token': csrf,
         },
         body: JSON.stringify({
+          ...guard.fields(),
           _csrf_token: csrf,
           _hp_check: honeypot,
           name,
@@ -84,6 +88,7 @@ export function SupportClient({
       });
       const json = await res.json();
       if (res.ok && json?.success) {
+        guard.accepted();
         setResult({
           type: 'success',
           text: json.message,
@@ -100,9 +105,10 @@ export function SupportClient({
     } catch {
       setResult({
         type: 'error',
-        text: 'Network error submitting ticket. Please retry or message us on WhatsApp.',
+        text: 'Your ticket details are still here. Check your connection and try again.',
       });
     } finally {
+      guard.reset();
       setSubmitting(false);
     }
   };
@@ -324,7 +330,8 @@ export function SupportClient({
             />
           </label>
 
-          <button type="submit" disabled={submitting} className="btn-brand w-full sm:w-auto">
+          {guard.widget}
+          <button type="submit" disabled={submitting || guard.blocked} className="btn-brand w-full sm:w-auto">
             {submitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />

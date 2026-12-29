@@ -1,5 +1,11 @@
 # Release history
 
+## P0.5 · creatsify-p0.5 · active
+
+Contact and support now save once before dispatch, reuse receipts on retry and offer optional Turnstile. Tested rollback, provider outage and mobile draft retention after a failed request. Two live mobile loads returned 200 with no observed background failure. Original 503 cause needs edge and origin logs. Turnstile keys are optional and untested live.
+
+Baseline `aea9f67`. Run `git revert creatsify-p0.5` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P0.4 · creatsify-p0.4 · done
 
 Evidence and consent now gate all reviews, media and case links. Legacy reviews remain private until checked. Removed invented claims, exposed private fields, automatic seeds and the rating cap. Added manual invitations. Tested zero, eight perfect, mixed ratings, withdrawal and four mobile views. Owner review of existing evidence is outstanding.
