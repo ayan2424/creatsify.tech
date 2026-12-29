@@ -32,6 +32,19 @@ npm run build
 
 If the local Node URL `http://127.0.0.1:3010/admin/login` returns 404 on the server, check the Node project directory, build log and running version first. Verify `frontend/public/studio-sw.js` is present. If both routes work on loopback and fail on the public site, check the URL rewrite and CDN cache.
 
+#### Existing aaPanel webhook
+
+Use [deploy/aapanel-webhook.sh](deploy/aapanel-webhook.sh) with the existing single checkout. Before using it, review the checkout path, Node binary path, HTTPS domain and PM2 account. Use an authenticated GitHub webhook limited to pushes on main. Protect the deployment branch and restrict webhook editing. The script uses Bash, Git, flock, curl, npm and PM2. Keep the webhook secret private.
+
+Save a reviewed copy outside the web root, for example `$HOME/creatsify-deploy.sh` under the current PM2 owner. Replace the old webhook body with the command below. Run it from the same account that owns the running PM2 process. Avoid running as root where possible.
+
+```bash
+#!/usr/bin/env bash
+exec bash "$HOME/creatsify-deploy.sh"
+```
+
+The first run installs dependencies and builds. Subsequent runs compare against the last working local frontend revision. A failed build is retried on the next run. When local checks pass but public checks fail, verify the URL rewrite, reload Nginx and rerun the hook. Use `FORCE_BUILD=1 bash "$HOME/creatsify-deploy.sh"` for a one-time rebuild after an environment change. This is an in-place build. Keep a rollback copy and allow for a maintenance window. Update the private script copy after reviewing any future script changes.
+
 ### 3. Switch the existing domain
 
 In **aaPanel → Website → existing PHP site → URL rewrite**, replace the old rules with the contents of [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf). Alternatively, if the absolute file path is correct and Nginx has read access, replace the old rules with just this single line.
