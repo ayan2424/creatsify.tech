@@ -116,7 +116,9 @@ PHP, Node, Composer, PM2, cron, deploy lock, retry, SHA aur failures dekhein. St
 
 ## P1 — Staff dashboard aur reports
 
-### P1.1 [planned] Mushtarka design
+### P1.1 [done] Mushtarka design
+
+**Tabdeeli** — Glass aur controls ki shared styling, menu focus, notifications drawer, search focus, band hone wale messages aur retry shamil hain. Local Chromium par 320 aur 1440 px, dono themes, kam motion, keyboard aur session fail hone ke baad retry check kiya. Build aur types pass huay.
 
 Dono themes mein glass panels, sidebar aur topbar ke gol kinare, faaslay, buttons aur controls aik jaisay hon. Tooltip, apna dialog, drawer, toast, skeleton, khali screen aur error retry dobara istemal karein. Browser alerts aur zyada pills se bachein.
 

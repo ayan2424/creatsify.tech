@@ -42,7 +42,7 @@ import {
   X,
 } from 'lucide-react';
 import { api, DeskContext, type Session } from './client';
-import { Modal, Skeleton, Failure } from './Controls';
+import { Modal, Skeleton, Failure, Empty, Toast, WorkspaceBoundary } from './Controls';
 import Login from './Login';
 import dynamic from 'next/dynamic';
 const Operations = dynamic(() => import('./Operations'), { loading: () => <Skeleton /> });
@@ -188,6 +188,29 @@ export default function Desk({ route }: { route: string[] }) {
   const active = items.find((i) => i[0] === section);
   const Page = modules[section];
   const nav = useRef<HTMLElement>(null);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const viewport = matchMedia('(max-width:960px)');
+    const resize = () => setCompact(viewport.matches);
+    resize();
+    viewport.addEventListener('change', resize);
+    return () => viewport.removeEventListener('change', resize);
+  }, []);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!mobile || !user) return;
+    const desktop = matchMedia('(min-width:961px)');
+    const close = () => open(false);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    nav.current?.querySelector<HTMLElement>('.on-small')?.focus();
+    desktop.addEventListener('change', close);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.body.style.overflow = overflow;
+      toggle.current?.focus({ preventScroll: true });
+    };
+  }, [mobile, user]);
   useEffect(() => {
     change(document.documentElement.dataset.theme || 'dark');
     try {
@@ -196,6 +219,7 @@ export default function Desk({ route }: { route: string[] }) {
     } catch {}
     refresh();
     function stale() {
+      open(false);
       expire(true);
       setSession(undefined);
       refresh();
@@ -209,7 +233,7 @@ export default function Desk({ route }: { route: string[] }) {
       if (e.key === 'Escape') open(false);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        pop('search');
+        if (!document.querySelector('dialog[open]')) { open(false); pop('search'); }
       }
     }
     window.addEventListener('desk-expired', stale);
@@ -327,9 +351,9 @@ export default function Desk({ route }: { route: string[] }) {
     <DeskContext.Provider value={{ user, can, toast, confirm, refresh }}>
       <div className={'studio-desk' + (mini ? ' mini' : '') + (mobile ? ' drawer-open' : '')}>
         {mobile && (
-          <button className="desk-shade" aria-label="Dismiss navigation" onClick={() => open(false)} />
+          <button className="desk-shade" tabIndex={-1} aria-label="Dismiss navigation" onClick={() => open(false)} />
         )}
-        <aside className="desk-side" ref={nav}>
+        <aside id="desk-navigation" aria-label="Workspace" role={mobile ? "dialog" : undefined} aria-modal={mobile || undefined} className="desk-side" ref={nav}>
           <div className="brand-row">
             <Link href={href(first)}>
               <img
@@ -404,11 +428,15 @@ export default function Desk({ route }: { route: string[] }) {
             </button>
           </div>
         </aside>
-        <div className="desk-stage">
+        <div className="desk-stage" inert={mobile}>
           <header className="desk-bar">
             <button
               className="icon-btn"
+              ref={toggle}
+              aria-controls="desk-navigation"
+              aria-expanded={compact ? mobile : !mini}
               aria-label="Toggle navigation"
+              data-tip
               onClick={() => {
                 if (matchMedia('(max-width:960px)').matches) open(!mobile);
                 else {
@@ -425,11 +453,11 @@ export default function Desk({ route }: { route: string[] }) {
               <span>Search workspace</span>
               <kbd>Ctrl K</kbd>
             </button>
-            <button className="icon-btn" aria-label="Switch theme" onClick={toggleTheme}>
+            <button className="icon-btn" data-tip aria-label="Switch theme" onClick={toggleTheme}>
               {theme === 'dark' ? <Sun /> : <Moon />}
             </button>
             {can('overview.view') && (
-              <button className="icon-btn" aria-label="Notifications" onClick={() => pop('notifications')}>
+              <button className="icon-btn" data-tip aria-label="Notifications" onClick={() => pop('notifications')}>
                 <Bell />
                 {alerts.length > 0 && <i />}
               </button>
@@ -439,6 +467,7 @@ export default function Desk({ route }: { route: string[] }) {
             </a>
           </header>
           <main key={section} className="admin-main">
+            <WorkspaceBoundary>
             {section === 'login' ? (
               <Skeleton />
             ) : !active ? (
@@ -454,13 +483,10 @@ export default function Desk({ route }: { route: string[] }) {
                 <Table section={section} />
               </div>
             )}
+            </WorkspaceBoundary>
           </main>
         </div>
-        {notice && (
-          <div className="desk-toast" role="status">
-            {notice}
-          </div>
-        )}
+        {notice && <Toast message={notice} dismiss={() => toast('')} />}
         {dialog && (
           <Modal title="Confirm action" close={() => decide(false)}>
             <p>{dialog.message}</p>
@@ -478,7 +504,7 @@ export default function Desk({ route }: { route: string[] }) {
           <Modal title="Search workspace" close={() => pop('')}>
             <div className="stack">
               <input
-                autoFocus
+                data-initial-focus
                 type="search"
                 aria-label="Search"
                 placeholder="Find a page or record"
@@ -503,7 +529,7 @@ export default function Desk({ route }: { route: string[] }) {
           </Modal>
         )}
         {popup === 'notifications' && (
-          <Modal title="Team notifications" close={() => pop('')}>
+          <Modal drawer title="Team notifications" close={() => pop('')}>
             <div className="stack">
               {alerts.map((a) => (
                 <div key={a.id}>
@@ -523,7 +549,7 @@ export default function Desk({ route }: { route: string[] }) {
                   Mark all as read
                 </button>
               ) : (
-                <p>You’re up to date.</p>
+                <Empty>You’re up to date.</Empty>
               )}
             </div>
           </Modal>

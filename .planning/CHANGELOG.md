@@ -1,5 +1,11 @@
 # Release history
 
+## P1.1 · creatsify-p1.1 · done
+
+Shared glass and control tokens, navigation focus, notification drawer, search focus, dismissible messages and section retry. Local Chromium covered both themes at 320 and 1440 px, reduced motion, keyboard and a simulated session failure. Production build and types passed.
+
+Baseline `10397aa`. Run `git revert creatsify-p1.1` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P0.8 · creatsify-p0.8 · active
 
 Added read-only readiness checks, build revision reporting, webhook verification and both upload folders in encrypted backups. Tested seven mock deployments, cron heartbeat, Composer requirements, 1,100 rows each in CSV, XLSX and PDF and a 52-table staging restore. Production PM2 ownership, cron, keys, provider delivery and restore still need host verification.

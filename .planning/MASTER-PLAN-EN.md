@@ -116,7 +116,9 @@ Inspect PHP, Node, Composer, PM2, cron, deployment locks, retry, SHA and failure
 
 ## P1 — Staff dashboard and reporting
 
-### P1.1 [planned] Shared design system
+### P1.1 [done] Shared design system
+
+**Release** — Shared glass and control tokens, navigation focus, notification drawer, search focus, dismissible messages and section retry. Local Chromium covered both themes at 320 and 1440 px, reduced motion, keyboard and a simulated session failure. Production build and types passed.
 
 Unify glass surfaces, curved sidebar and topbar, spacing, buttons and controls across both themes. Share tooltips, dialogs, drawers, toasts, skeletons, empty states and recoverable errors. Avoid browser alerts and excessive pills.
 
