@@ -2,6 +2,12 @@
 
 > **Primary Instruction:** This is the tool-agnostic operating standard for all AI coding agents (Antigravity, Claude Code, Cursor, Codex, Windsurf, Aider) working on the **Creatsify.tech** platform. Read this file in full before proposing or executing any code modifications.
 
+## Current delivery plan
+
+Read [.planning/STATE.md](.planning/STATE.md), [decisions](.planning/DECISIONS.md), the [English engineering plan](.planning/MASTER-PLAN-EN.md), the [Roman Urdu owner plan](.planning/MASTER-PLAN-ROMAN-URDU.md) and the active [checklist](.planning/ROADMAP.md) before work. These owner decisions supersede older scope notes.
+
+Update both plans in the same commit for every change of scope, phase or status. Preserve IDs and review translation meaning. Update progress, release history and checklist counts. Run `node --test tests/plans.test.mjs` and `node tools/check-plans.mjs --staged` after staging. Test each independent phase and push it separately to both main branches. Verify remote SHAs, live health and release tags, then report results and pause at major milestones.
+
 **Relationship to Master Build Specifications:**
 * **`prompts.md`**: The master build prompt, product vision, business rules, and technical specification.
 * **`AGENTS.md` (this file)**: Working conventions, aaPanel/Nginx configuration standards, self-healing database requirements, UI ergonomics, and mandatory verification procedures.

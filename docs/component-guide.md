@@ -8,20 +8,20 @@ Use `ui/Fluffy.tsx` for the mascot and `ui/PageFluffy.tsx` for page-specific ges
 
 ## Admin desk
 
+Build staff screens in Next.js. The shared components below live in `frontend/src/desk/`.
+
 | Feature | Starting point |
 | --- | --- |
-| Shell | `views/layouts/admin.php` |
-| Sidebar, topbar and flash messages | `views/partials/admin/` |
-| Create and edit accounts | `views/partials/admin/account-form.php` |
-| Login and account password field | `views/partials/admin/password.php` |
-| Dashboard indicators and activity | `views/partials/admin/metric.php` and `activity-list.php` |
-| Theme, layout and mobile rules | `public/assets/css/desk.css` |
-| Navigation and notifications | `public/assets/js/desk.js` |
-| Password visibility, mobile lists and filters | `public/assets/js/desk-controls.js` |
+| Shell, navigation, session | `Desk.tsx` and `client.ts` |
+| Access, accounts and recovery | `Login.tsx`, `Security.tsx`, `Recovery.tsx` |
+| Dashboard and reports | `Dashboard.tsx` |
+| Dialog, skeleton and retry | `Controls.tsx` |
+| Tables, column preferences, paging and exports | `DataTable.tsx` |
+| CRM, delivery and conversations | `Operations.tsx` and `Inbox.tsx` |
+| Publishing and settings | `Cms.tsx`, `SectionEditor.tsx` and `Settings.tsx` |
+| Campaigns, queues and backups | `Growth.tsx` |
 
-Use the existing PHP view partial method and pass the component data explicitly. Escape dynamic text with `e()`. Keep form destinations, CSRF fields and authorization checks intact.
-
-Use `.desk-actions` for wrapping button rows and `.desk-fields` for responsive field groups. Use semantic table headers inside `table.data-table` and wrap the table in `.table-responsive`. The mobile view reads its labels from those headers. Use `.crm-filter-pills` with active links for lists that need a mobile select.
+Start shared styling in `frontend/src/app/admin/desk.css`. Keep module-specific styles near the component. Use the shared API client, preserve CSRF validation and enforce action and record permissions in PHP even when controls are hidden.
 
 ## Verification
 

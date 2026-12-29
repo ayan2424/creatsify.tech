@@ -1,0 +1,365 @@
+# Creatsify ka master plan
+
+Version 1.1
+
+[Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
+
+**Maqsad** — Duniya bhar ke clients services samjhein, agency ko hire karein, software khareedein aur apna project sambhalein. Staff aik agency chalata hai. Team profiles aur clients ke private records default mein share nahi hote.
+
+**Plan kaise parhein** — Ye maalik ke liye Roman Urdu copy hai. English implementation plan mein bhi yahi kaam hain. Pehle se hui Next.js staff migration ka record alag hai. Planned mein mojooda cheez ko behtar karna ya jaanchna bhi shamil hai. Audit ke numbers misaal hain, code mein fix nahi karne.
+
+## Kaam ka tareeqa
+
+1. STATE, dono plans aur milestone ki checklist se shuru karein. Local changes bachayein, main ko fast-forward karein aur pehle mojooda rawayya dekhein. Jahan dastiyab ho GSD aur mutaliqa design, accessibility, Next.js ya 3D guidance use karein.
+
+2. Maalik ki nayi hidayat dono copies mein aik hi commit mein aaye. Version, IDs, tarteeb, ahmiyat, dependencies, matlab, test aur status aik hon. Purane number badlay baghair P2.3A jaisi ID dein. Dono zabanain khud parhein aur staging ke baad node tools/check-plans.mjs --staged chalayein. Faislay, roadmap, checklist, history aur progress update karein.
+
+3. Har alag test hone wali tabdeeli ka alag commit ho. Bara kaam code se pehle taqseem karein. Alag test data par jaanchein. git add . ke baad staged diff mein secrets aur ghair mutaliqa files dekhein. main ko origin aur old-creatsify par push karein, dono SHA milayein, aaPanel webhook aur live routes dekhein, phir creatsify-p0.1 jaisa release tag dono par verify karein. Jo verify na ho saaf batayein.
+
+4. Nateeja, design ki screenshots, khatra, wapsi ka tareeqa aur agla qadam batayein. Har bare milestone par maalik ke review ke liye rukein. Wapsi ke liye git revert, tests aur dono push karein. Database mein pehle izafa karein. Data hatane se pehle verified backup aur saaf ijazat lein. Bheje messages aur payments ka hisaab alag milayein.
+
+## Technical hudood
+
+- Public, staff aur client ki tamam screens Next.js App Router, React aur TypeScript mein hon. PHP 8.4 custom MVC sirf JSON, validation, permissions, setup, jobs aur webhooks sambhale. MySQL ya MariaDB par PDO prepared queries hon. Purani API chalti rahe. Typed clients, module permissions, record ki had aur audit rakhein.
+
+- Zaroorat par /api/v1/ aur /api/v1/admin/ mein commerce, finance, analytics, inbox aur ai barhayein. /api/v1/client/ verified clients aur /api/webhooks/ providers ke liye rakhein. Secrets server par hon. Business modules aur integrations admin ki marzi se on hon aur setup ke baghair bhi site chale.
+
+- aaPanel par /www/wwwroot/creatsify.tech mein aik checkout rakhein. Nginx ka root /public aur Config aur URL rewrite alag rahen. PM2 creatsify-frontend frontend/ ko 127.0.0.1 port 3010 par Nginx aur Cloudflare ke peechay chalaye. PHP routing, SSL aur GitHub webhook bachayein.
+
+- Website ki English professional ho, dono themes, reusable components, gol buttons aur apne dialogs hon. Official logo aur durust V7 bachayein. Blender, Three.js, WebGL, GSAP, Motion aur Lenis jahan zaroori hon use karein. Courier d57c242 ki reporting aur actions aur TeddyStore ebc2ee8 ke filters, attribution aur commerce se agency ke liye seekhein.
+
+- Zaroorat ke mutabiq badlay pages 320, 360, 390, 430, 768, 1024, 1440 aur 1920 px par Chromium, WebKit aur Firefox mein dekhein. Jo asal mein test hua woh likhein. Keyboard, touch, slow device, kam motion, dono themes, loading, khali haalat, kamyabi, error aur recovery check karein.
+
+**Events ka usool** — Purane naam aik dafa milayein. WhatsApp click bahar jane ka irada hai. Conversion sirf server ke tasdeeq shuda nateeje par ginein.
+
+`page_view` `service_selected` `work_opened` `package_selected` `brief_started` `inquiry_accepted` `whatsapp_clicked` `chat_started` `handoff_requested` `first_staff_reply` `checkout_started` `purchase_verified` `project_won`
+
+## M00 — Plan aur release ki history
+
+### M00 [done] Dono zabanon mein handover
+
+Dono plans, roadmap, har phase ki checklist, faislay, progress, release notes aur sync check repo mein rakhein. Migration ke purane checks bachayein aur component guide theek karein.
+
+**Jaanch** — Jaan boojh kar farq daal kar check karein. Links, tests, build, live routes aur Git refs verify karein.
+
+## P0 — Live website ke zaroori kaam
+
+### P0.1 [planned] Har jagah aik hi qeemat
+
+Audit mein Cheetah Lite $99 aur form mein $49 tha, Cheezify $99 aur form mein $59 tha. Enterprise dono jagah $99 tha. Home, footer, store, detail, preview, contact, estimate aur Fluffy ko CMS se published product ki ID, currency, qeemat, availability aur checkout mode milein. Purane orders aur manzoor quotes mehfooz rahein. Tabdeeli aur offer khatam hone par cache taza ho.
+
+**Jaanch** — Aik qeemat badal kar sab jagah, purane links, unavailable software aur purani quotes dekhein.
+
+### P0.2 [planned] Official Gumroad se khareedari
+
+Har product ka official checkout link aur provider ID set karein. Settings ke mutabiq Buy, Request ya Unavailable dikhayein. License aur sharaait wazeh hon. Server Gumroad se tasdeeq ke baad hi access de. Refund par access wapas lene ka record ho.
+
+**Jaanch** — Test setup mein ghayab link, do baar event, ghalat tasdeeq aur refund check karein.
+
+### P0.3 [planned] Tasdeeq shuda rabtay
+
+Sample 923000000000 hataein. Public WhatsApp E.164 format mein ho aur internal alerts ka number alag ho. Email, social links, waqt, pata aur service ki haalat check karein. Rabtay ka doosra rasta dein.
+
+**Jaanch** — Khali, ghalat aur verified settings ke sath footer, links, chat aur metadata dekhein.
+
+### P0.4 [planned] Asli reviews aur daawon ki tasdeeq
+
+Aath reviews sample se milte thay. Live par sample khud se add na hon. Mashkook entries delete kiye baghair review ke liye alag rakhein. Saboot, approval aur tasveer ki ijazat lein. Illustration ko wazeh likhein. 4.95 ki limit hataein jis se aath 5-star reviews ka score 4.9 tha. Ginti, distribution, schema, project ke nataij aur purchase links milayein. Invitations, spam control, video aur case studies rakhein.
+
+**Jaanch** — Zero, aath perfect aur mixed approved ratings, review hatana aur photo ki ijazat wapas lena check karein.
+
+### P0.5 [planned] Inquiry mehfooz karna
+
+Mobile Contact par background mein do 503 aaye. Form submit ko alag check karein. Next prefetch, service worker, CDN aur origin logs dekhein. Draft, estimator aur Plan with Fluffy ki maloomat bachayein. Notification se pehle record aik baar save ho. Contact aur support par retry, rate limit, honeypot aur optional Turnstile dein.
+
+**Jaanch** — Do clicks, internet band aur provider fail hone par sirf aik record save hona chahiye.
+
+### P0.6 [planned] PWA aur search
+
+Public manifest ka type application/manifest+json ho. Service worker ki chaar ghantay ki cache ko har update par dobara check karein. Public aur staff installs alag, offline recovery sahi aur private data cache se bahar ho. Robots, www sitemap, canonical, redirects, titles, social images, schema, links aur Search Console indexing dekhein.
+
+**Jaanch** — Naya aur purana install, offline logout, reconnect aur public URLs ka crawl check karein.
+
+### P0.7 [planned] Access aur session ki jaanch
+
+Owner, admin, editor, custom, assigned, disabled aur guest access check karein. Super Admin har module ke actions aur records ki had tay kare. Owner ka access bachayein. CSRF, Argon2id ya bcrypt fallback aur rehash, session rotation, idle expiry, revocation, optional TOTP aur aik baar ke recovery codes jaanchein. Uploads, files aur exports ka audit ho.
+
+**Jaanch** — API aur screen se mana kiye actions, doosron ke records, expired session aur code dobara chalana test karein.
+
+### P0.8 [planned] Server aur worker ki tayyari
+
+PHP, Node, Composer, PM2, cron, deploy lock, retry, SHA aur failures dekhein. Staging mein kam permissions ke sath deploy karein. CSV, XLSX, PDF, bare exports, worker heartbeat, encrypted restore aur SMTP, SMS, WhatsApp, backup aur newsletter ki tayyari check karein.
+
+**Jaanch** — Build fail karke recovery azmayein. Jis server ya provider ka access na ho uska check pending likhein.
+
+## P1 — Staff dashboard aur reports
+
+### P1.1 [planned] Mushtarka design
+
+Dono themes mein glass panels, sidebar aur topbar ke gol kinare, faaslay, buttons aur controls aik jaisay hon. Tooltip, apna dialog, drawer, toast, skeleton, khali screen aur error retry dobara istemal karein. Browser alerts aur zyada pills se bachein.
+
+**Jaanch** — 320px, keyboard focus, kam motion, loading, failure aur retry dekhein.
+
+### P1.2 [planned] Pehle analytics
+
+Pehle title, dates aur filters, phir traffic aur source charts, uske baad rangin KPI cards par asli trends, chhotay graphs aur tafseel kholne ki sahulat ho. Zaroori kaam, pipeline, revenue, workload, guftagu, activity, alerts, health aur saved preferences dikhayein.
+
+**Jaanch** — Mobile ki tarteeb aur role ke totals asli, khali aur dair se aane wale data par dekhein.
+
+### P1.3 [planned] Privacy ke sath analytics
+
+Sessions, views, wapas aane wale browser ka andaza, taqreebi ilaqa ya unknown, device, OS, browser, landing, exit, depth, UTM aur pehla source record karein. Bots aur previews alag hon. Consent, DNT, GPC aur data rakhne ki muddat ka khayal ho. Neeche diye events use karein.
+
+**Jaanch** — Opt-out, pehchan chupana, duplicate events aur verified conversions jaanchein.
+
+### P1.4 [planned] Interactive reports
+
+Area, line, bar, donut, pie aur radial charts par mushtarka filters, muqabla aur live views hon. Shehr, mulk, sources aur pages ki ranking, funnel ki tarteeb, service conversion, full screen, table aur export dein.
+
+**Jaanch** — Export, graph aur table milayein. Ghayab din aur zero ko alag dikhayein.
+
+### P1.5 [planned] Karobari nataij
+
+Client, service aur campaign ke hisaab se revenue, jeet, haar, ausat order, baqaya, recurring income, kharch, margin, ROI aur haftay ya maheenay ki reports dein. P2 ledger tayyar hone tak maali reports band rakhein.
+
+**Jaanch** — Ledger, date range, currency aur role ki had se milayein. Ghair mojood numbers chupayein.
+
+### P1.6 [planned] Tables aur tez search
+
+Aik reusable table mein server pagination, rows per page, sorting, filters, columns dikhana, tarteeb, pin, width, saved views aur mobile actions hon. Bulk mein har row ki permission check ho. Print, CSV, XLSX, PDF, bare exports ki queue, history aur expiry dein. Ctrl/Cmd K se sirf allowed aur recent records keyboard se khulein.
+
+**Jaanch** — Aakhri page, chupay columns, restricted data, expired download aur mobile par lambi rows azmayein.
+
+## P2 — CRM, khareedari aur projects
+
+### P2.1 [planned] Lead se client tak
+
+Kanban aur table mein nayi inquiry se qualification, discovery, proposal, baat cheet, won ya lost, active aur retained tak stages badal sakein. Drag, owner, source, score, value, imkaan, follow-up, haar ki wajah, reminder aur tasdeeq ke baad duplicate merge dein.
+
+**Jaanch** — Takrao, merged history aur baghair ijazat stage tabdeeli check karein.
+
+### P2.2 [planned] Client ki poori history
+
+Contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, invoices, payments, support, khareedari, files, tasks aur ab tak ki total value aik jagah jorein. Androoni notes private rahein.
+
+**Jaanch** — Assigned access aur jure records ke totals dekhein.
+
+### P2.3 [planned] Proposals aur quotes
+
+Templates, items, discount, tax, currency, kaam, exclusions, revisions, milestones aur waqt ki versions rakhein. PDF aur limited muddat ka mehfooz link dein. Client manzoor, inkar ya tabdeeli maang sake. Manzoor version se project aur invoice banayein.
+
+**Jaanch** — Purane links aur dobara conversion rokein.
+
+### P2.4 [planned] Muahiday
+
+Scope, NDA aur maintenance ki versions, manzoori ka saboot, renewal reminders aur optional approved e-signature rakhein.
+
+**Jaanch** — Tabdeeli ke baad sign karne wala, version aur access dekhein.
+
+### P2.5 [planned] Bill aur hisaab
+
+Number ke sath branded PDF invoices dein. Milestone, qiston, pending, paid, overdue, refund, cancellation, credit, receipt, kharch, tax, reminder aur statement sambhalein. Asli currency aur durust raqam rakhein.
+
+**Jaanch** — Partial refunds aur alag currencies ka hisaab milayein.
+
+### P2.6 [planned] Marzi se payment ke tareeqay
+
+Custom kaam ka default manual invoice ya transfer aur software ka Gumroad ho. Sirf inquiry, invoice links, eligible international checkout, JazzCash, Easypaisa, subscriptions aur maintenance retainers optional hon. Har provider alag release ho. Settings, sandbox, chupay secrets, signature, raqam, currency, duplicate rokna, refund aur hisaab ki history dein.
+
+**Jaanch** — Band provider, sandbox, ghalat raqam, duplicate aur be-tarteeb callbacks azmayein.
+
+### P2.7 [planned] Project ki delivery
+
+Tasks, dependencies, workload, waqt, billable kharch, files ki versions, deadlines, baat cheet, approvals, handover checklist, haalat, margin aur retainers track karein.
+
+**Jaanch** — Rukay tasks, revisions aur role ke mutabiq kharch dekhein.
+
+## P3 — Client ka private portal
+
+### P3.1 [planned] Client ki pehchan
+
+/client ke login, activation, security, recovery, MFA aur devices staff se alag rakhein. Verified email par dawat ya khareedari aur email dono ka saboot lein. Public signup default band ho aur approval optional ho. Aik client ke kai contacts hon.
+
+**Jaanch** — Expired dawat, doosray record ki ID, hataye gaye contact aur staff ki judai jaanchein.
+
+### P3.2 [planned] Client ka dashboard
+
+Progress, aglay milestones, payments, approvals, meetings, messages, files aur support client ke hisaab se dikhayein. Pehli dafa Fluffy rehnumai kare.
+
+**Jaanch** — Pehli visit, khali aur kai projects wala account dekhein.
+
+### P3.3 [planned] Mil kar kaam
+
+Timeline, design previews, version ke sath downloads, comments, revisions, approval, delivery ki tasdeeq aur client updates share karein.
+
+**Jaanch** — Private files mehfooz aur approval usi version ka ho.
+
+### P3.4 [planned] Client ka hisaab
+
+Manzoor quotes, contracts, invoices, on kiye payment tareeqay, baqaya, receipts, subscriptions aur renewals dikhayein.
+
+**Jaanch** — Client ka balance P2 se milayein.
+
+### P3.5 [planned] Khareeda hua software
+
+Tasdeeq shuda orders par license, mehfooz download, versions, tabdeeliyan, docs, installation, upgrade aur support dein. Refund par access wapas lein.
+
+**Jaanch** — Expired links, wapas liye orders aur allowed upgrades azmayein.
+
+### P3.6 [planned] Madad aur bookings
+
+Portal inbox, ticket priority, status, files, local waqt ka calendar, booking, waqt badalna, cancellation, notifications aur feedback dein.
+
+**Jaanch** — Aik waqt ki do bookings, cancellation aur private files dekhein.
+
+## P4 — Rabtay aur marketing
+
+### P4.1 [planned] Mushtarka inbox
+
+Live chat, WhatsApp, SMS, email, portal aur tickets ke mojooda routes bachayein. Desktop par list, guftagu aur tafseel hon. Phone par aik waqt mein aik screen, back aur drawer dein.
+
+**Jaanch** — Seedha link, back, scroll aur draft ka bachna dekhein.
+
+### P4.2 [planned] Saaf guftagu
+
+Bubble ka contrast, tareekh, waqt, delivery, reply ka hawala, formatting, lamba matn, attachments, saved replies aur chhota composer behtar karein. Connection band ho to sahi batayein.
+
+**Jaanch** — Lambay URLs, keyboard, failed send aur chhoti screen dekhein.
+
+### P4.3 [planned] Staff ko zimmedari
+
+Guftagu lena, chhorna, transfer aur assign karna dein. Availability, internal notes, priority, tags, unread, archive, search, history aur pehle jawab aur hal ka waqt track karein.
+
+**Jaanch** — Aik waqt ke do claims aur private notes check karein.
+
+### P4.4 [planned] Channels ka rabta
+
+Meta templates aur waqt ki had, Twilio aur local SMS, GSM-7 aur Unicode segments, SMTP, optional inbound, receipts, opt-out, rok, istemal aur kharch sambhalein. Mashkook send dobara bhejne se pehle check karein.
+
+**Jaanch** — Duplicates, dair se receipt aur blocked numbers azmayein.
+
+### P4.5 [planned] Integration ki settings
+
+Har integration ka switch, guide, chupay credentials, connection test, sandbox, aakhri kamyabi, errors, retries, quota, worker aur webhook health, pause, resume aur audit dein.
+
+**Jaanch** — Permission aur secrets chhupna check karein.
+
+### P4.6 [planned] Newsletter
+
+Do martaba razamandi, tags, segments, templates, preview, test, schedule aur approval dein. Unsubscribe, rok, bounce, complaint, consent record, results, conversion, A/B aur failed jobs sambhalein.
+
+**Jaanch** — Schedule ke baad send se pehle unsubscribe azmayein.
+
+## P5 — AI aur automation
+
+### P5.1 [planned] AI ka control
+
+Models aur providers optional hon. Budget, istemal, private data chupana, manzoor maloomat aur timeout par local jawab dein.
+
+**Jaanch** — Band service, budget khatam aur timeout dekhein.
+
+### P5.2 [planned] Fluffy ki rehnumai
+
+Services aur packages batayein, zarooriyat lein, editable brief, approved estimate, FAQ, support aur insani madad dein. English ke sath doosri zaban optional ho. Qeemat, guarantee, nateeja ya waqt khud se na banayein.
+
+**Jaanch** — Ghayab maloomat, badli qeemat aur handoff ki tafseel dekhein.
+
+### P5.3 [planned] Staff ki madad
+
+Jawab, khulasa, lead ki priority, proposal, zarooriyat, tasks, meeting notes, analytics, SEO, blog aur agla qadam draft karein. Send, publish ya maali kaam se pehle authorized approval ho.
+
+**Jaanch** — Record ki had aur khud se send na hona dekhein.
+
+### P5.4 [planned] Automation banana
+
+Trigger, shart, dair, action aur nateeja set karein. Assignment, follow-up, bejawab chat, proposal expiry, invoices, deadlines, milestones, onboarding, reviews, renewal, escalation, payment failure aur welcome ke rules hon. Dry run, retry, history, duplicate rokna, consent aur band karna dein.
+
+**Jaanch** — Event dobara chala kar aur delayed job waqt se pehle band karke dekhein.
+
+## P6 — Website, CMS aur Fluffy
+
+### P6.1 [planned] Design ki jaanch
+
+Har page par tarteeb, matn, faasla, contrast, asli images, responsive layout, interactions, band rastay aur conversion dekhein.
+
+**Jaanch** — Dono themes mein pehle aur baad ki tasveer rakhein.
+
+### P6.2 [planned] Hero aur homepage ki tarteeb
+
+Pehli nazar mein services, faida aur agla qadam samajh aaye. Light theme ki apni roshni aur gehraai, Fluffy ke haathon par service chips, halki scroll aur pehli visit ka chhota loader ho. Earth hataein. Hero, technology aur bharosa, services, phir work, software, process, packages, verified reviews, Plan with Fluffy, contact, FAQ aur footer rakhein.
+
+**Jaanch** — CTA, chips ke links, doosri visit aur slow loading par page ka na rukna dekhein.
+
+### P6.3 [planned] Kaam ki numaish
+
+Achi mockups, demos, scroll parallax, touch aur hover, pehle aur baad ka farq, verified case studies aur accessible previews dein.
+
+**Jaanch** — Modal mein focus, Escape, focus ki wapsi aur kam motion check karein.
+
+### P6.4 [planned] Andar ke pages
+
+About, service, portfolio, store, pricing, review, journal, guided contact, support, privacy, login, 404, 500 aur offline screens har maqsad ke mutabiq hon. Transition ke dauran bhi action ho sake.
+
+**Jaanch** — Seedha link, back, darmiyan mein page badalna aur recovery azmayein.
+
+### P6.5 [planned] CMS se publish karna
+
+CMS menu alag ho. Typed sections, tarteeb, visibility, draft, preview, version wapsi, schedule, optimized media, alt text, team, CV, portfolio, menu, brand, footer, SEO aur cache refresh dein. Chhupa hua aur unavailable alag hon.
+
+**Jaanch** — Draft, waqt par publish aur purana version wapas lana dekhein.
+
+### P6.6 [planned] Footer
+
+Links aur newsletter ke neeche bara safed halka faded official logo beech mein rakhein. Credit aur Back to top us se neeche hon.
+
+**Jaanch** — Contrast, line tootna aur keyboard se wapsi dekhein.
+
+### P6.7 [planned] Fluffy V7 ki shakal
+
+Durust Blender aur GLB ki history bachayein. Naram baal aur shoes, munh ka khulna band hona, seedhay headphones, chin, aik hem, saaf hood, uthi hatheli, official logo aur gestures qaim rakhein.
+
+**Jaanch** — Front, side, peechay, idle aur uthi hatheli approved V7 se milayein.
+
+### P6.8 [planned] Mauqay ke mutabiq gestures
+
+Nazar, idle, tap, drag, high five, welcome, handoff, khushi, service selection, project, form feedback, onboarding, admin aur waqt ke mutabiq Eid ya Ramadan ke gestures dein.
+
+**Jaanch** — Touch, error, dobara trigger aur event ki muddat dekhein.
+
+### P6.9 [planned] Device ke mutabiq 3D
+
+Taqreeban 10 MB lite aur 13 MB full ko madde nazar rakh kar shared progressive loading aur texture compression naapain. Nazar se bahar ya hidden tab mein rokein. WebGL recovery, mobile poster aur kam motion dein.
+
+**Jaanch** — Frame time, memory, tab ki wapsi aur shakal ka muqabla karein.
+
+## P7 — Release ka mayaar aur hifazat
+
+### P7.1 [planned] Raftaar aur stability
+
+Asli traffic mein p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, desktop 60 fps aur kamzor device par 3D 30 fps maqsad ho. Lighthouse, bundle, fonts, images, lazy load, queries aur CDN naapain.
+
+**Jaanch** — Asli iOS aur Android, JavaScript errors aur tootay links dekhein. Lab aur live numbers alag rakhein.
+
+### P7.2 [planned] Sab ke liye istemal
+
+Contrast, touch, screen reader, 200% zoom, keyboard, motion, tables, charts aur dialogs ko WCAG 2.2 AA ke mutabiq karein.
+
+**Jaanch** — Aham rastay khud aur automatic checks se azmayein.
+
+### P7.3 [planned] Security aur privacy
+
+Pehle CSP report-only, phir enforcement karein. Dependencies, log se private data hatana, retention, alerts, band demo routes, login aur webhook tasdeeq jaanchein.
+
+**Jaanch** — Release se pehle permissions dobara aur policy reports check karein.
+
+### P7.4 [planned] Backup se wapsi
+
+Snapshots encrypt karein, keys alag rakhein, retention aur optional off-site S3 set karein. Staging mein restore karke data aur waqt check karein.
+
+**Jaanch** — Sahi restore aur kharab backup reject hone ka record rakhein.
+
+### P7.5 [planned] Nigrani
+
+Uptime, Node, PHP, queue, errors, disk, database, backups, providers, SSL aur links dekhein. Zimmedar shakhs, dobara checks, deployment recovery aur rollback likhein.
+
+**Jaanch** — Alerts, route failure aur aakhri theek release wapas lana azmayein.

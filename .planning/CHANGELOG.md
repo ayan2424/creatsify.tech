@@ -1,0 +1,11 @@
+# Release history
+
+## v1.1 · M00 · creatsify-m00
+
+- Added synchronized English and Roman Urdu plans, per-milestone checklists, release tracking and structural tests. Updated the staff component guide. The previous migration record is [archived](STUDIO-MIGRATION.md).
+- Baseline `4150e63`. Resolve the release commit with `git rev-parse creatsify-m00^{commit}`. Revert with `git revert creatsify-m00` on a clean branch and repeat the release checks. This release changes documentation and development checks only.
+- Verification includes the plan tests, staged parity check, PHP suites, SMS segments, PWA checks, Next production build, TypeScript, 16 public route checks and guest login rendering in Chromium at 360 and 1440 px. Authenticated production actions, server logs and provider dispatch remain unverified.
+
+## v1.0 · Planning baseline
+
+Initial Roman Urdu proposal after live review. Earlier delivery checkpoints include staff foundation `5c237b6`, scoped APIs `f92d027`, Next desk migration `5858688`, aaPanel routing `2ad88c1`, webhook retries `7062b17` and separate Config and URL rewrite guidance `4150e63`.

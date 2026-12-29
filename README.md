@@ -1,5 +1,7 @@
 # Creatsify Studio (Creatsify.tech)
 
+[Roman Urdu plan](.planning/MASTER-PLAN-ROMAN-URDU.md) · [English plan](.planning/MASTER-PLAN-EN.md) · [Milestones](.planning/ROADMAP.md) · [Current progress](.planning/STATE.md)
+
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![MySQL Version](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
 [![Architecture](https://img.shields.io/badge/Architecture-Custom%20MVC%20Engine-8b7bff?style=for-the-badge)](https://creatsify.tech)

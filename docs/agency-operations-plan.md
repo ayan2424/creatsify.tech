@@ -1,5 +1,7 @@
 # Creatsify Agency Operations Plan
 
+> This document records the first release. The [current roadmap](../.planning/ROADMAP.md) extends it with optional payments in P2 and a verified client portal in P3.
+
 ## Product decision
 
 Creatsify is a single digital agency and software studio, not a multi-tenant SaaS product. The website sells the agency's services and showcases its software products, team, and work. The private admin desk runs the agency's own lead, client, and delivery workflow.

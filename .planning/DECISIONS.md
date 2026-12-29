@@ -1,0 +1,9 @@
+# Owner decisions
+
+- **Versioning** — v1.0 was the Roman Urdu proposal. v1.1 pairs it with the English engineering copy. Future corrections and additions update both in the same commit. Bump the version together for scope changes. Keep stable phase IDs for status updates. Retain a line in the change log explaining the reason.
+- **Delivery** — Independently testable changes go directly to main on both remotes. Tag each verified release. Review at M00 and each P0–P7 boundary. If a push fails, report the actual remote state and reconcile without force. A healthy HTTP response alone cannot identify the deployed commit.
+- **Product** — One international agency with public pages, a staff desk and a future invite-based client space. The latter extends the original service model. Verified software purchases can qualify for activation after email proof. Public registration stays off initially.
+- **Access** — Super Admin manages custom roles, module actions and assignment scope. Enforce on the server including exports and files. Authenticator enrollment remains optional. Keep login, staff sessions and client access separate.
+- **Payments** — Official Gumroad remains the default direct software channel. Manual custom project payments remain available. Online options must be independently configurable in admin. No live purchases, messages, credential rotation or destructive migrations during tests.
+- **Visual direction** — Analytics above KPI cards, consistent rounded glass panels and accessible custom controls, a service-led hero, services before work, corrected Fluffy V7 and the official wordmark. Keep real evidence distinct from illustrative content.
+- **Rollout** — Additive migrations, capability checks and off switches protect existing traffic. Restore from a verified backup only under an approved recovery procedure. Code reverts cannot undo financial or messaging side effects.

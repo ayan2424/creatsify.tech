@@ -1,20 +1,17 @@
-# Studio migration
+# Creatsify roadmap
 
-GSD groups dependent tasks by deployable checkpoint. Each checkpoint requires a PHP test pass, a production Next build, browser checks and matching main branches.
+[Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) · [English](MASTER-PLAN-EN.md) · [State](STATE.md) · [Decisions](DECISIONS.md) · [Change log](CHANGELOG.md) · [Migration archive](STUDIO-MIGRATION.md)
 
-- [x] Staff foundation. Separate public and private layouts, session API, dashboard and analytics, reusable controls, tables and exports, account protection and roles. Queue infrastructure, consent and private backups are opt-in.
-- [x] Staff workflows. Migrate CRM, projects, inbox, CMS, configuration and operations. Enforce permissions at both action and record level.
-- [x] Site integration. Loading states, SEO, installs, public metadata and final routing. Verify old URLs, role-specific navigation and signed-out behaviour.
-- [ ] Production rollout. Verify host prerequisites, encrypted restore drill, PHP worker schedules and external provider credentials in the target environment.
+Each milestone ends with an owner review. Each line in its checklist is a separate release or splits into smaller independently testable releases.
 
-## Checkpoint 1
-
-Next production compilation passed. Chromium checked overview, analytics, roles, staff, security, inquiries, campaigns, automation, backups and jobs at 320, 390 and 1430 pixels. Use isolated test records. PHP suite covers recovery, permissions, reporting, queue and consent rules. Keep the existing aaPanel routing during staged migration.
-
-## Checkpoint 2
-
-CRM, delivery, inbox, CMS, integrations and settings now run inside the staff shell. The site uses shared metadata, a first-visit transition and separate public and staff sessions. Production build passed. Verified CRM API writes with local fixtures and checked denial of cross-staff reads and edits. No external messages sent.
-
-## Checkpoint 3
-
-Removed the PHP staff templates, UI assets and page routes. The remaining MVC actions sit behind the permission-checked staff API. Local Nginx ran with the production Next build and a PHP development server. Verified homepage, login, guest session, PWA, sitemap, brand assets, Fluffy, and 29 staff routes at 320, 390 and 1430 px. Checked private deep links, saved pagination, mobile dialogs, logout, idle timeout, account recovery, and optional two-factor sign-in. Use INSTALL_GUIDE.md for the coordinated production switch. Hosting changes and provider verification remain separate from the Git release.
+| Milestone | English | Roman Urdu | Complete |
+| --- | --- | --- | --- |
+| [M00](phases/M00.md) | Plan and release history | Plan aur release ki history | 1/1 |
+| [P0](phases/P0.md) | Production priorities | Live website ke zaroori kaam | 0/8 |
+| [P1](phases/P1.md) | Staff dashboard and reporting | Staff dashboard aur reports | 0/6 |
+| [P2](phases/P2.md) | CRM, commerce and delivery | CRM, khareedari aur projects | 0/7 |
+| [P3](phases/P3.md) | Private client portal | Client ka private portal | 0/6 |
+| [P4](phases/P4.md) | Communications and growth | Rabtay aur marketing | 0/6 |
+| [P5](phases/P5.md) | AI and automation | AI aur automation | 0/4 |
+| [P6](phases/P6.md) | Portfolio, CMS and Fluffy | Website, CMS aur Fluffy | 0/9 |
+| [P7](phases/P7.md) | Release quality and resilience | Release ka mayaar aur hifazat | 0/5 |

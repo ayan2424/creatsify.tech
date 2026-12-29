@@ -1,0 +1,365 @@
+# Creatsify master plan
+
+Version 1.1
+
+[Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
+
+**Purpose** — Help international clients understand our services, hire the agency, buy software and manage delivery. Staff operate one agency. Team profiles and client accounts share no private records by default.
+
+**Reading the plan** — This is the English implementation reference. The Roman Urdu copy has equal scope. The existing Next.js staff migration is recorded separately. Planned includes improving or verifying existing features. Audit figures are observations, never hardcoded requirements.
+
+## Working agreement
+
+1. Start from STATE, both plans and the milestone checklist. Check a clean working tree, fast-forward main and inspect existing behavior. Use GSD and relevant design, accessibility, Next.js or 3D guidance when available.
+
+2. The owner's latest changes apply to both copies in one commit. Match version, IDs, order, priorities, dependencies, meaning, acceptance and status. Add IDs such as P2.3A without renumbering. Check both languages manually and run node tools/check-plans.mjs --staged after staging. Record decisions and update the roadmap, checklist, history and progress.
+
+3. Make each independently testable change a separate commit. Split large steps before coding. Test locally with isolated data. Review git add . and the staged diff for credentials and unrelated files. Push main to origin and old-creatsify, verify both SHAs, check the aaPanel webhook and live routes, then verify a release tag such as creatsify-p0.1 on both. Report unverified checks explicitly.
+
+4. Report results, screenshots for visual changes, risks, rollback and next step. Pause for owner review at each major milestone. Revert a released commit through git revert, retest and push both. Keep database changes additive. Require verified backup and explicit authorization before destructive changes. Reconcile payments and dispatched messages separately.
+
+## Technical boundaries
+
+- Use Next.js App Router, React and TypeScript for every public, staff and client screen. PHP 8.4 custom MVC handles JSON, validation, authorization, setup, jobs and webhooks. Use PDO prepared queries on MySQL or MariaDB. Keep the original APIs compatible and add typed clients, module permissions, row scope and audit trails.
+
+- Extend /api/v1/ and /api/v1/admin/ with commerce, finance, analytics, inbox and ai as needed. Reserve /api/v1/client/ for verified client access and /api/webhooks/ for provider adapters. Keep credentials server-side. Business modules and integrations are admin controlled, optional and safe when unconfigured.
+
+- Keep one aaPanel checkout at /www/wwwroot/creatsify.tech. Nginx serves /public with separate Config and URL rewrite. PM2 creatsify-frontend runs frontend/ on 127.0.0.1 port 3010 behind Nginx and Cloudflare. Preserve PHP routing, SSL and the GitHub webhook.
+
+- Use professional English copy, both themes, reusable components, fully rounded actions and custom dialogs. Preserve the official logo and corrected V7. Use Blender, Three.js, WebGL, GSAP, Motion and Lenis selectively. Adapt Courier d57c242 reporting and actions and TeddyStore ebc2ee8 filters, attribution and commerce patterns to agency needs.
+
+- Check affected routes at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px as relevant across Chromium, WebKit and Firefox. Record actual coverage. Check keyboard, touch, slow devices, reduced motion, light and dark themes, loading, empty, success, failure and recovery.
+
+**Event contract** — Map old names once. A WhatsApp click is outbound intent. Count conversions only after a confirmed server result.
+
+`page_view` `service_selected` `work_opened` `package_selected` `brief_started` `inquiry_accepted` `whatsapp_clicked` `chat_started` `handoff_requested` `first_staff_reply` `checkout_started` `purchase_verified` `project_won`
+
+## M00 — Plan and release history
+
+### M00 [done] Bilingual handover
+
+Publish matching plans, roadmap, phase checklists, decisions, progress, release notes and a structural check. Preserve migration evidence and update component guidance.
+
+**Acceptance** — Check drift detection, links, tests, build, public routes and release refs.
+
+## P0 — Production priorities
+
+### P0.1 [planned] One software price
+
+The audit found Cheetah Lite at $99 vs $49 and Cheezify at $99 vs $59. Enterprise showed $99 in both places. Use published CMS product IDs, currency, price, availability and checkout mode across home, footer, store, detail, previews, contact, estimates and Fluffy. Preserve accepted quotes and order snapshots. Revalidate changes and time-bound promotions.
+
+**Acceptance** — Change one price once, check all entry points, stale links, unavailable items and quote history.
+
+### P0.2 [planned] Official Gumroad checkout
+
+Configure official checkout URL and provider ID per product. Show Buy, Request or Unavailable according to mode and readiness. Include license choices and terms. Verify provider events server-side before granting access. Track refunds and revocation.
+
+**Acceptance** — Exercise missing links, duplicate events, failed verification and refund in a sandbox.
+
+### P0.3 [planned] Verified contact channels
+
+Suppress the sample 923000000000. Separate public E.164 WhatsApp from internal alerts. Validate business email, social links, hours, location and channel health. Provide alternate contact actions.
+
+**Acceptance** — Check footer, links, chat and metadata with absent, invalid and verified settings.
+
+### P0.4 [planned] Evidence and reviews
+
+Eight reviews matched sample data. Disable automatic production seeds, quarantine suspect entries without deleting them, and require evidence, moderation and photo consent. Label illustrations. Remove the 4.95 cap that displayed eight five-star reviews as 4.9. Align counts, distribution, schema, project results and purchase links. Support invitations, spam handling, video and case studies.
+
+**Acceptance** — Verify zero, eight perfect and mixed approved ratings, removal and consent withdrawal.
+
+### P0.5 [planned] Reliable inquiry intake
+
+Trace two background mobile Contact 503s separately from form submission. Inspect Next prefetch, service worker, CDN and origin logs. Preserve drafts, estimator and Plan with Fluffy context. Save once before dispatch. Add retry states, rate limits, honeypot and optional Turnstile to contact and support.
+
+**Acceptance** — Simulate double submit, offline retry and provider failure. Confirm one persisted record.
+
+### P0.6 [planned] PWA and discovery
+
+Serve the public manifest as application/manifest+json. Replace the observed four-hour service worker cache with revalidation. Separate public and staff installs, offline recovery and private cache exclusions. Audit robots, www canonical sitemap, redirects, titles, social images, structured data, broken links and Search Console indexing.
+
+**Acceptance** — Test new and upgraded installs, logout offline, reconnect and crawl public URLs.
+
+### P0.7 [planned] Access and session audit
+
+Test owner, admin, editor, custom, assigned, disabled and guest access. Super Admin manages module actions and record scope. Protect owner recovery, CSRF, Argon2id or bcrypt fallback with rehash, session rotation, idle expiry, revocation, optional TOTP and single-use recovery. Audit uploads, attachments and exports.
+
+**Acceptance** — Check denied actions and cross-record requests through API and UI, expired sessions and replayed codes.
+
+### P0.8 [planned] Hosting and worker readiness
+
+Inspect PHP, Node, Composer, PM2, cron, deployment locks, retry, SHA and failure reporting. Stage a least-privilege deploy. Check CSV, XLSX and PDF dependencies, large exports, heartbeat, encrypted restore and provider readiness for SMTP, SMS, WhatsApp, backups and newsletter.
+
+**Acceptance** — Rehearse failed build and recovery. Record inaccessible host or provider checks as pending.
+
+## P1 — Staff dashboard and reporting
+
+### P1.1 [planned] Shared design system
+
+Unify glass surfaces, curved sidebar and topbar, spacing, buttons and controls across both themes. Share tooltips, dialogs, drawers, toasts, skeletons, empty states and recoverable errors. Avoid browser alerts and excessive pills.
+
+**Acceptance** — Check 320px, keyboard focus, reduced motion, loading, failures and retry.
+
+### P1.2 [planned] Analytics first
+
+Start with title, date and filters, then traffic and source charts before colorful KPI cards with real trends, sparklines and drill-downs. Add urgent actions, pipeline, revenue, capacity, conversations, activity, alerts, health and saved preferences.
+
+**Acceptance** — Check mobile order and role-specific totals with real, empty and delayed data.
+
+### P1.3 [planned] Privacy-aware analytics
+
+Track sessions, views, estimated returning browsers, approximate geography with unknown fallback, device, OS, browser, landing, exit, depth, UTM and first touch. Filter bots and previews. Respect consent, DNT, GPC, minimization and retention. Use the event definitions below.
+
+**Acceptance** — Prove opt-out, anonymization, alias deduplication and verified conversions.
+
+### P1.4 [planned] Interactive reports
+
+Share filters, comparisons and live views across area, line, bar, donut, pie and radial charts. Rank cities, countries, sources and pages. Add ordered funnels, service conversion, full screen, data tables and export.
+
+**Acceptance** — Reconcile exports, charts and tables. Distinguish missing dates from zero.
+
+### P1.5 [planned] Business performance
+
+Report revenue by client, service and campaign, wins, losses, order averages, outstanding balances, recurring revenue, costs, margins, ROI and weekly or monthly summaries. Gate financial data on P2 ledgers.
+
+**Acceptance** — Match ledger periods, currencies and role scope. Hide unavailable metrics.
+
+### P1.6 [planned] Tables and command search
+
+Use one server-paged table with rows per page, sorting, filters, column visibility, reorder, pin, resize, saved views and mobile actions. Authorize each bulk row. Support printable CSV, XLSX and PDF outputs, queued exports, history and expiry. Add scoped Ctrl/Cmd K search, recent records and keyboard navigation.
+
+**Acceptance** — Test page boundaries, hidden columns, restricted data, expired downloads and wide mobile rows.
+
+## P2 — CRM, commerce and delivery
+
+### P2.1 [planned] Lead pipeline
+
+Provide configurable Kanban and table stages from new inquiry through qualification, discovery, proposal, negotiation, won or lost, active and retained. Add drag, owner, source, scoring, value, probability, follow-ups, loss reasons, stale reminders and reviewed merges.
+
+**Acceptance** — Check conflicts, merged timelines and unauthorized stage changes.
+
+### P2.2 [planned] Client 360
+
+Connect contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, invoices, payments, support, purchases, files, tasks and lifetime value. Keep internal notes private.
+
+**Acceptance** — Check assigned visibility and totals across linked records.
+
+### P2.3 [planned] Proposals and quotes
+
+Version templates, catalogue lines, discounts, tax, currency, scope, exclusions, revisions, milestones and timelines. Export PDF. Allow expiring, secure accept, decline and change requests. Convert approved versions to projects and invoices.
+
+**Acceptance** — Reject superseded links and duplicate conversions.
+
+### P2.4 [planned] Contracts
+
+Record scope, NDA and maintenance agreements with versions, acceptance evidence, renewal reminders and optional approved e-signature.
+
+**Acceptance** — Verify signer, version and access after edits.
+
+### P2.5 [planned] Billing ledger
+
+Number branded PDF invoices. Handle milestone and partial payments, pending, paid, overdue, refunds, cancellations, credits, receipts, expenses, tax, reminders and statements. Use exact amounts and preserve original currency.
+
+**Acceptance** — Balance partial refunds and mixed currencies separately.
+
+### P2.6 [planned] Optional payment methods
+
+Default custom work to manual invoicing or transfer and software to Gumroad. Offer inquiry-only, invoice links, eligible international hosted providers, JazzCash, Easypaisa, subscriptions and maintenance retainers. Ship each adapter separately with settings, sandbox, masked secrets, verified signatures, amount and currency checks, deduplication, refunds and reconciliation history.
+
+**Acceptance** — Test disabled, sandbox, wrong amount, duplicate and out-of-order callbacks.
+
+### P2.7 [planned] Project delivery
+
+Track tasks, dependencies, workload, time, billable costs, file versions, deadlines, discussions, approvals, handover checklists, health, margins and retainers.
+
+**Acceptance** — Check blocked tasks, revisions and role-specific costs.
+
+## P3 — Private client portal
+
+### P3.1 [planned] Client identity
+
+Separate /client login, activation, security, recovery, MFA and device sessions from staff. Invite verified email contacts or confirm purchase ownership plus email. Keep open signup off by default with optional approval. Support several contacts per client.
+
+**Acceptance** — Test expired invites, guessed record IDs, removed contacts and staff separation.
+
+### P3.2 [planned] Client overview
+
+Personalize progress, upcoming milestones, payments, approvals, meetings, messages, files and support. Guide first visits with Fluffy.
+
+**Acceptance** — Check first visit, empty and multi-project states.
+
+### P3.3 [planned] Project collaboration
+
+Share timelines, design previews, versioned downloads, comments, revisions, approvals, delivery acknowledgment and client-visible updates.
+
+**Acceptance** — Verify private files stay private and approvals bind to versions.
+
+### P3.4 [planned] Client billing
+
+Expose approved quotes, contracts, invoices, enabled payment methods, balances, receipts, subscriptions and renewals.
+
+**Acceptance** — Reconcile client balances with P2.
+
+### P3.5 [planned] Software library
+
+Grant verified orders licenses, protected downloads, versions, changelogs, documentation, installation help, upgrades and support. Apply refund revocation.
+
+**Acceptance** — Test expired links, revoked orders and permitted upgrades.
+
+### P3.6 [planned] Support and bookings
+
+Offer portal inbox, ticket priority, status, attachments, timezone-aware calendar, booking, reschedule, cancellation, notifications and feedback.
+
+**Acceptance** — Test time collisions, cancellation and private attachments.
+
+## P4 — Communications and growth
+
+### P4.1 [planned] Unified inbox
+
+Keep existing routes for live chat, WhatsApp, SMS, email, portal and tickets. Use list, conversation and details on desktop and one pane with back navigation and drawer on phones.
+
+**Acceptance** — Verify deep links, back, scroll and draft preservation.
+
+### P4.2 [planned] Readable threads
+
+Improve bubble contrast, dates, times, delivery receipts, reply context, formatting, long wrapping, attachments, saved replies and compact composer. Show real disconnected states.
+
+**Acceptance** — Check long URLs, keyboard, failed send and narrow screens.
+
+### P4.3 [planned] Staff handoff
+
+Claim, release, transfer and assign conversations. Track availability, internal notes, priority, tags, unread, archive, search, saved history, first response and resolution targets.
+
+**Acceptance** — Resolve concurrent claims and protect notes.
+
+### P4.4 [planned] Channel adapters
+
+Support Meta templates and windows, Twilio and regional SMS, GSM-7 and Unicode segments, SMTP, optional inbound events, receipts, opt-out, suppression, usage and cost. Reconcile uncertain sends before retry.
+
+**Acceptance** — Simulate duplicates, delayed receipts and blocked recipients.
+
+### P4.5 [planned] Integration settings
+
+Give each integration an enable switch, setup guide, masked credentials, connection test, sandbox, last success, failures, retries, quotas, worker and webhook health, pause, resume and audit.
+
+**Acceptance** — Verify permission checks and secret redaction.
+
+### P4.6 [planned] Newsletter
+
+Use double opt-in, tags, segments, templates, preview, test, scheduling and approvals. Handle unsubscribe, suppression, bounce, complaint, consent records, campaign metrics, conversion, A/B tests and failed jobs.
+
+**Acceptance** — Test opt-out between scheduling and delivery.
+
+## P5 — AI and automation
+
+### P5.1 [planned] AI controls
+
+Make models and providers optional. Set budgets, track usage, redact sensitive inputs, restrict knowledge and use a local fallback on timeout.
+
+**Acceptance** — Test disabled, exhausted budget and timeout.
+
+### P5.2 [planned] Fluffy assistant
+
+Recommend services and packages, collect requirements and prepare editable briefs, approved estimates, FAQs, support and human handoff. Use English with optional languages. Never invent prices, guarantees, outcomes or timelines.
+
+**Acceptance** — Check missing knowledge, revised prices and handoff context.
+
+### P5.3 [planned] Staff assistance
+
+Draft replies, summaries, lead triage, proposals, requirements, task breakdowns, meeting notes, analytics, SEO, blog and next actions. Require authorized approval before sending, publishing or financial action.
+
+**Acceptance** — Verify record scope and no automatic dispatch.
+
+### P5.4 [planned] Automation builder
+
+Configure trigger, conditions, delay, action and result. Cover assignment, follow-up, unanswered chats, proposal expiry, invoices, deadlines, milestones, onboarding, reviews, renewals, escalation, payment failures and welcome messages. Include dry run, retries, history, deduplication, consent and disable.
+
+**Acceptance** — Replay events and disable a delayed job before execution.
+
+## P6 — Portfolio, CMS and Fluffy
+
+### P6.1 [planned] Visual audit
+
+Review hierarchy, copy, spacing, contrast, authentic imagery, responsive layouts, interaction states, dead ends and conversion on each route.
+
+**Acceptance** — Record before and after shots across both themes.
+
+### P6.2 [planned] Hero and home journey
+
+Introduce services and value immediately with clear actions. Use light-specific depth, cinematic lighting, Fluffy paw service chips, gentle scroll and a brief first-visit loader. Omit Earth. Order hero, technology and credibility, services before work, software, process, packages, verified reviews, Plan with Fluffy, contact, FAQ and footer.
+
+**Acceptance** — Verify CTA, chip links, repeat visits and slow loads without freezes.
+
+### P6.3 [planned] Work showcase
+
+Use high-quality mockups, demos, scroll parallax, touch and hover equivalents, before and after views, verified case stories and accessible previews.
+
+**Acceptance** — Check modal focus trapping, Escape, focus return and reduced motion.
+
+### P6.4 [planned] Inner journeys
+
+Tailor About, service, portfolio, store, pricing, review, journal, guided contact, support, privacy, login, 404, 500 and offline screens. Keep transitions interruptible and actions clear.
+
+**Acceptance** — Check direct entry, back, interrupted navigation and recovery.
+
+### P6.5 [planned] CMS publishing
+
+Group CMS navigation. Use typed sections, order, visibility, drafts, previews, version rollback, scheduling, optimized media and alt text, team profiles, CVs, portfolios, menus, branding, footer, SEO and cache refresh. Separate hidden from unavailable.
+
+**Acceptance** — Test unpublished changes, scheduled publication and rollback.
+
+### P6.6 [planned] Footer
+
+Organize links and newsletter above the large centered, softly faded white official wordmark. Place credit and Back to top below it.
+
+**Acceptance** — Check contrast, wrapping and keyboard return.
+
+### P6.7 [planned] Fluffy V7 fidelity
+
+Preserve the corrected Blender and GLB lineage, smooth hair and shoes, mouth closing and opening, aligned headphones, chin, single hem, clean hood, raised palm, official artwork and gestures.
+
+**Acceptance** — Compare front, profile, back, idle and raised paw against the approved V7.
+
+### P6.8 [planned] Contextual gestures
+
+Coordinate gaze, idle, tap, drag, high five, welcome, handoff, celebration, service selection, projects, form feedback, onboarding, admin and scheduled Eid or Ramadan gestures.
+
+**Acceptance** — Check touch, errors, repeated triggers and calendar expiry.
+
+### P6.9 [planned] Adaptive rendering
+
+Profile shared progressive loading and texture compression against roughly 10 MB lite and 13 MB full. Pause offscreen and hidden tabs. Recover WebGL and offer a mobile poster and reduced motion.
+
+**Acceptance** — Compare frame times, memory, tab resume and visual quality.
+
+## P7 — Release quality and resilience
+
+### P7.1 [planned] Speed and stability
+
+Target field p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, 60 fps desktop and 30 fps low-end 3D. Profile Lighthouse, bundles, fonts, images, lazy loading, queries and CDN.
+
+**Acceptance** — Check physical iOS and Android, JavaScript errors and broken links. Separate lab and field data.
+
+### P7.2 [planned] Accessibility
+
+Meet WCAG 2.2 AA for contrast, touch, screen reader, 200% zoom, keyboard, motion, tables, charts and dialogs.
+
+**Acceptance** — Test core journeys manually and with automated checks.
+
+### P7.3 [planned] Security and privacy
+
+Stage CSP report-only before enforcement. Review dependencies, log redaction, retention, alerts, disabled demo routes, authentication and webhook verification.
+
+**Acceptance** — Run permission regressions and check policy reports before rollout.
+
+### P7.4 [planned] Recovery drills
+
+Encrypt snapshots, separate keys, configure retention and optional off-site S3. Restore to staging and verify integrity and recovery times.
+
+**Acceptance** — Document a clean restore and corrupt backup rejection.
+
+### P7.5 [planned] Monitoring
+
+Monitor uptime, Node, PHP, queue, errors, disk, database, backups, providers, SSL and links. Document ownership, regression checks, deployment recovery and rollback.
+
+**Acceptance** — Rehearse alerts, route failures and restoring the last healthy release.
