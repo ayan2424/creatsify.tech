@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
       })),
-      ...['/studio-sw.js', '/studio.webmanifest', '/creatsify.webmanifest', '/offline.html'].map(source => ({
+      ...['/release', '/studio-sw.js', '/studio.webmanifest', '/creatsify.webmanifest', '/offline.html'].map(source => ({
         source,
         headers: [{ key: 'Cache-Control', value: 'no-cache, max-age=0, must-revalidate' }],
       })),

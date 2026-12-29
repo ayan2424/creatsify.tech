@@ -1,5 +1,11 @@
 # Release history
 
+## P0.8 · creatsify-p0.8 · active
+
+Added read-only readiness checks, build revision reporting, webhook verification and both upload folders in encrypted backups. Tested seven mock deployments, cron heartbeat, Composer requirements, 1,100 rows each in CSV, XLSX and PDF and a 52-table staging restore. Production PM2 ownership, cron, keys, provider delivery and restore still need host verification.
+
+Baseline `a01b908`. Run `git revert creatsify-p0.8` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P0.7 · creatsify-p0.7 · done
 
 Local authenticated HTTP checks passed for owner, admin, editor, assigned role, inactive and guest, including CSRF, rotation, MFA replay, reset, upload and export denials. Added automated session expiry and attachment checks and fixed the CMS photo path. No production account used. The new service worker route also returned no-store live.

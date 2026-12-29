@@ -34,3 +34,8 @@ check(StudioJobs::notify($rule,true)===1 && !db()->fetchValue('SELECT COUNT(*) F
 StudioJobs::notify($rule,false);
 StudioJobs::notify($rule,false);
 check(db()->fetchValue('SELECT COUNT(*) FROM notifications')===1,'Worker overlap cannot duplicate an internal reminder');
+require 'app/Models/BackupVault.php';
+db()->query('DELETE FROM studio_jobs');
+db()->query('DELETE FROM studio_rules');
+StudioJobs::tick();
+check((int)db()->fetchValue('SELECT COUNT(*) FROM studio_worker WHERE id=1 AND heartbeat>=UTC_TIMESTAMP()-INTERVAL 5 SECOND')===1,'Idle worker publishes a fresh UTC heartbeat');

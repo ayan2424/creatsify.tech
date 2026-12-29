@@ -106,7 +106,9 @@ Owner, admin, editor, custom, assigned, disabled aur guest access check karein. 
 
 **Jaanch** — API aur screen se mana kiye actions, doosron ke records, expired session aur code dobara chalana test karein.
 
-### P0.8 [planned] Server aur worker ki tayyari
+### P0.8 [active] Server aur worker ki tayyari
+
+**Tabdeeli** — Read-only readiness, build revision, webhook jaanch aur encrypted backup mein dono upload folders shamil kiye. Saat local deploy tests, worker heartbeat, Composer, CSV, XLSX aur PDF mein 1,100 rows aur 52 tables restore check huay. Production PM2, cron, keys, provider delivery aur restore ki host par tasdeeq baqi hai.
 
 PHP, Node, Composer, PM2, cron, deploy lock, retry, SHA aur failures dekhein. Staging mein kam permissions ke sath deploy karein. CSV, XLSX, PDF, bare exports, worker heartbeat, encrypted restore aur SMTP, SMS, WhatsApp, backup aur newsletter ki tayyari check karein.
 

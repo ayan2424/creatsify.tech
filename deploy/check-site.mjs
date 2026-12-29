@@ -16,6 +16,16 @@ async function check(path, type, inspect, options = {}) {
 }
 
 try {
+  if (process.env.EXPECTED_FRONTEND_TREE) {
+    await check('/release', /application\/json/i, async response => {
+      const release = await response.json();
+      assert.equal(release.frontend, process.env.EXPECTED_FRONTEND_TREE, 'Running Next build does not match frontend source');
+    });
+    await check('/creatsify.webmanifest', /application\/manifest\+json/i);
+    await check('/studio-worker', /javascript/i, async response => {
+      assert.match(response.headers.get('cache-control') || '', /no-store/i);
+    });
+  }
   await check('/api/v1/home', /application\/json/i, async r => {
     const data = await r.json();
     assert(data.success && data.site?.name && Array.isArray(data.projects), 'PHP home data missing');

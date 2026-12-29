@@ -23,6 +23,8 @@ fi
 echo "=== $(date -Is) Deploying Creatsify ==="
 repo pull --ff-only origin main
 revision=$(repo rev-parse HEAD)
+export EXPECTED_FRONTEND_TREE="$(repo rev-parse HEAD:frontend)"
+trap 'echo "Deployment failed for $revision at line $LINENO. Check the last successful revision and retry." >&2' ERR
 echo "Checked out $revision"
 marker="$STATE/frontend-revision"
 last=$(cat "$marker" 2>/dev/null || true)
@@ -36,13 +38,13 @@ if [[ ${FORCE_BUILD:-0} == 1 || ! -s frontend/.next/BUILD_ID || ! -x frontend/no
 elif ! repo diff --quiet "$last" "$revision" -- frontend/package.json frontend/package-lock.json; then
     needs_install=1
     needs_build=1
-elif ! repo diff --quiet "$last" "$revision" -- frontend/; then
+elif ! repo diff --quiet "$last" "$revision" -- frontend/ public/site.webmanifest; then
     needs_build=1
 fi
 
 ready() {
     local path status
-    for path in /admin/login /studio-sw.js; do
+    for path in /admin/login /studio-sw.js /studio-worker /creatsify.webmanifest; do
         status=$(curl -s --max-time 5 -o /dev/null -w '%{http_code}' "http://127.0.0.1:3010$path") || return 1
         [[ $status == 200 ]] || return 1
     done

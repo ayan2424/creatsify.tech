@@ -20,7 +20,7 @@ Automation rules start paused. Internal reminders only apply to records created 
 
 Create an empty directory outside the project and all public roots with mode 0700 owned by the web and cron user. Set BACKUP_DIR to its absolute path. Configure BACKUP_KEY using independent output from `php -r 'echo base64_encode(random_bytes(32));'`. Store a separate, secure copy of this key. PHP needs sodium and PDO MySQL. Configure retention before the first scheduled run. Daily, ISO-weekly or monthly jobs run on the first available tick of each UTC period. Retention counts snapshots, including manual snapshots. Download an encrypted archive to a separate private location after backup and test restoration regularly.
 
-Backups include base-table structure and rows, plus regular files under public/uploads. They exclude symlinks, application code, SQL views, triggers, routines, server configuration, and .env secrets. Keep these separately. InnoDB data uses a repeatable-read snapshot. For synchronized media and database changes, take the snapshot with writes paused. Monitor available disk space.
+Backups include base-table structure and rows, plus regular files under public/uploads and public/assets/uploads. Restore newer archives with a reader that supports both prefixes. Earlier archives may omit CMS uploads and require a separate copy of that directory. They exclude symlinks, application code, SQL views, triggers, routines, server configuration, and .env secrets. Keep these separately. InnoDB data uses a repeatable-read snapshot. For synchronized media and database changes, take the snapshot with writes paused. Monitor available disk space.
 
 On the server with the original keys, replace the example filename with a verified archive from Backup & restore.
 

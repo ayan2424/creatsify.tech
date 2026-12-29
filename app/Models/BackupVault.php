@@ -108,12 +108,13 @@ final class BackupVault
             if (fwrite($out,$header)!==strlen($header)) throw new \RuntimeException('Incomplete header.');
             $push('F','database.sql');
             foreach (self::snapshot() as $sql) $push('D',$sql);
-            $base = dirname(__DIR__,2).'/public/uploads';
-            if (is_dir($base) && !is_link($base)) {
+            foreach (['uploads','assets/uploads'] as $folder) {
+                $base = dirname(__DIR__,2).'/public/'.$folder;
+                if (!is_dir($base) || is_link($base) || is_link(dirname($base))) continue;
                 $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($base,\FilesystemIterator::SKIP_DOTS));
                 foreach ($files as $file) {
                     if ($file->isLink() || !$file->isFile()) continue;
-                    $push('F','uploads/'.substr($file->getPathname(),strlen($base)+1));
+                    $push('F',$folder.'/'.str_replace(DIRECTORY_SEPARATOR,'/',substr($file->getPathname(),strlen($base)+1)));
                     $stream = fopen($file->getPathname(),'rb');
                     if (!$stream) throw new \RuntimeException('Unreadable media.');
                     while (!feof($stream)) {
@@ -161,7 +162,7 @@ final class BackupVault
                 $data = substr($record,1);
                 if ($record[0]==='F') {
                     if (is_resource($out)) fclose($out);
-                    if ($data!=='database.sql' && (!str_starts_with($data,'uploads/') || str_contains($data,'\\') || in_array('..',explode('/',$data),true))) break;
+                    if ($data!=='database.sql' && (!preg_match('~^(?:assets/)?uploads/~D',$data) || str_contains($data,'\\') || in_array('..',explode('/',$data),true))) break;
                     $target = $directory.'/'.$data;
                     if (!is_dir(dirname($target))) mkdir(dirname($target),0700,true);
                     $out = fopen($target,'xb');

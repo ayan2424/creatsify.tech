@@ -106,7 +106,9 @@ Test owner, admin, editor, custom, assigned, disabled and guest access. Super Ad
 
 **Acceptance** — Check denied actions and cross-record requests through API and UI, expired sessions and replayed codes.
 
-### P0.8 [planned] Hosting and worker readiness
+### P0.8 [active] Hosting and worker readiness
+
+**Release** — Added read-only readiness checks, build revision reporting, webhook verification and both upload folders in encrypted backups. Tested seven mock deployments, cron heartbeat, Composer requirements, 1,100 rows each in CSV, XLSX and PDF and a 52-table staging restore. Production PM2 ownership, cron, keys, provider delivery and restore still need host verification.
 
 Inspect PHP, Node, Composer, PM2, cron, deployment locks, retry, SHA and failure reporting. Stage a least-privilege deploy. Check CSV, XLSX and PDF dependencies, large exports, heartbeat, encrypted restore and provider readiness for SMTP, SMS, WhatsApp, backups and newsletter.
 

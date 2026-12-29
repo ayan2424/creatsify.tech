@@ -148,3 +148,26 @@ location = /site.webmanifest {
 ```
 
 Check response headers at the origin and edge after the deploy. Manifests should use application/manifest+json. The current registration uses /studio-worker at the same root scope, bypassing static JavaScript caching. Exclude /studio-worker, /studio-sw.js, /offline.html and the manifests from forced edge TTLs. Purge stale copies once if needed. The worker should revalidate on each update. Test offline navigation to a staff page and reconnect without caching staff responses. Submit https://www.creatsify.tech/sitemap.xml in the verified Search Console property and check indexing there.
+
+### Release and worker checks
+
+Open the aaPanel website directory and run the following read-only checks under the existing PM2 account or an equivalent private aaPanel shell task. Remove a one-time check after reviewing the log.
+
+```sh
+set -eu
+cd /www/wwwroot/creatsify.tech
+export PATH="/www/server/nodejs/v26.13.0/bin:$PATH"
+git rev-parse HEAD
+node --version
+pm2 describe creatsify-frontend
+/www/server/php/84/bin/php tools/readiness.php
+EXPECTED_FRONTEND_TREE="$(git rev-parse HEAD:frontend)" node deploy/check-site.mjs https://www.creatsify.tech
+```
+
+The public /release endpoint reports the Git commit and frontend directory revision captured at build time. Backend-only pushes can have a newer HEAD. Check the directory revision against the checkout. A missing Git executable or unreadable Git metadata during build produces a null revision. Confirm the checkout owner and build environment before rebuilding.
+
+Readiness reports required checks as PASS or FAIL. Optional CHECK entries may be deliberately disabled. READY means configured locally. It does not confirm delivery. Check worker history, [queue schedules](docs/studio-jobs.md), [report dependencies](docs/desk-exports.md), provider sandboxes and a restore drill separately. Do not publish full PM2 or private environment logs.
+
+The [versioned webhook](deploy/aapanel-webhook.sh) serializes deployments and checks the deployed frontend revision. A script pasted previously into aaPanel remains independent of Git. Review its contents before replacing it. For least-privilege migration, first stage an isolated checkout as a dedicated unprivileged PM2 owner with a read-only deploy key, matching Node version, isolated PM2 home, separate application credentials and no outbound providers. Confirm file ownership, private storage, process restart and rollback on a separate loopback port. Schedule any production user change separately to avoid running two processes on port 3010.
+
+**Local tests** — Run `bash tests/webhook.sh` for isolated build failure and recovery scenarios. With the report dependencies installed, PHP 8.4 and a disposable localhost database configured, run `CREATSIFY_LOCAL_TEST=1 php tests/operations/report-queue.php` for CSV, Excel and PDF queue processing. Keep production data out of test environments.

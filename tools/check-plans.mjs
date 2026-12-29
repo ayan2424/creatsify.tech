@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { posix } from 'node:path';
+const { dirname, join } = posix;
 import { pathToFileURL } from 'node:url';
 
 const plans = ['MASTER-PLAN-EN.md', 'MASTER-PLAN-ROMAN-URDU.md'];
@@ -75,7 +76,7 @@ export function checkPlans(read, previous) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
   const staged = process.argv.includes('--staged');
-  const read = file => staged ? git('show', ':.planning/' + file) : readFileSync('.planning/' + file, 'utf8');
+  const read = file => staged ? git('show', ':' + join('.planning', file)) : readFileSync('.planning/' + file, 'utf8');
   const tracked = git('ls-tree', '--name-only', 'HEAD:.planning').split('\n');
   const previous = file => tracked.includes(file) ? git('show', 'HEAD:.planning/' + file) : '';
   const count = checkPlans(read, previous);
