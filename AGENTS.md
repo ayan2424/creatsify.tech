@@ -82,7 +82,7 @@ Creatsify operates as both a software studio and a multi-creator agency. Maintai
 
 ### Production routing
 
-Follow [INSTALL_GUIDE.md](INSTALL_GUIDE.md) and use [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf) for the existing site. Keep the document root at `public/`. Nginx forwards public pages, /admin, Next.js chunks, fonts and Fluffy to the Node process on `127.0.0.1:3000`. Preserve the PHP routes and static asset locations in that configuration.
+Follow [INSTALL_GUIDE.md](INSTALL_GUIDE.md) and use [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf) for the existing site. Keep the document root at `public/`. Nginx forwards public pages, /admin, Next.js chunks, fonts and Fluffy to the Node process on `127.0.0.1:3010`. Preserve the PHP routes and static asset locations in that configuration.
 
 Do not route the entire site or public 404s to `index.php`. Verify routing with `node deploy/check-site.mjs <origin>`.
 

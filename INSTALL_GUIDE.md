@@ -4,58 +4,52 @@
 
 Keep the existing PHP site, SSL certificate, database and admin credentials. Next.js renders the public site, Fluffy, login and all staff pages under `/admin`. PHP serves `/api/v1/admin/*`, public APIs, forms, webhooks and the sitemap. Nginx serves both on the same domain. Only Nginx needs a public port.
 
-**If Next.js already runs on this host**, reuse your existing Node project and PHP checkout. Keep a rollback copy of both releases and the rewrite. Build a matching web release first. Schedule a short maintenance window to switch PHP, Node and Nginx together. Old PHP dashboard routes and templates have been removed. Leaving the old rewrite in place sends staff to a 404. Existing users sign in again after migration.
+### 1. Confirm the project layout
 
-### 1. Check the existing site
+Use one Git checkout for both runtimes. The examples assume the project directory is `/www/wwwroot/creatsify.tech`. Substitute the actual folder from aaPanel Files if different.
 
-- Back up the current site, PHP environment file, uploads, database and aaPanel URL rewrite text. Record the current Git revision or release directory.
-- Keep the existing PHP site's running directory at `/public` relative to its project root, for example `/www/wwwroot/creatsify.tech/public`. Keep PHP-FPM enabled. The example uses PHP 8.4 and Nginx.
-- Run the checks from the VPS. The API should return JSON with `success: true`. If the server cannot reach its own HTTPS domain, fix DNS, TLS or firewall access before building.
-- In aaPanel's App Store install Node.js 22 LTS with npm and enable its command-line environment. Install PM2 once if needed. Use the same unprivileged deployment account for the project, npm and PM2. These examples assume that account can create the new checkout.
+| Setting | Value |
+|---|---|
+| Website running directory | `/public` relative to the repository |
+| Node project working directory | `frontend/` in the same repository |
+| Production Node address | `127.0.0.1:3010` |
+| PHP handler | Existing aaPanel PHP 8.4 |
+| HTTPS origin | `https://www.creatsify.tech` |
 
-```bash
-node -v
-npm -v
-pm2 -v
-curl -fsS https://www.creatsify.tech/api/v1/home | node -e 'let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{if(!JSON.parse(s).success)process.exit(1); console.log("PHP API OK")})'
-```
+Keep the SSL settings, PHP handler, database, uploads, `.env` and `storage/`. Save the old rewrite and a rollback copy of the working release. Skip the installer and seeder on an existing site.
 
-If PM2 is missing, install it with `npm install -g pm2` using the Node environment for that account. Check that port 3000 is free. Do not start a second aaPanel Node project for this same process.
+### 2. Verify the existing Git deployment
 
-### 2. Build Next.js alongside the live site
+Check the deployment log for the new main commit, the frontend build and a restart of the existing Node project. Use one process manager. With aaPanel Node Project, select the existing project and run its start script. With PM2, the included `deploy/ecosystem.config.cjs` points to the same frontend and port. Do not start a second instance.
 
-Use a new folder outside the current PHP document root. The example uses the canonical HTTPS host `www.creatsify.tech`. If the domain changes, edit both values in `frontend/.env.production.local` **before** building. The backend value is the PHP site's origin without a trailing slash or `/api`. Never point it to the Next.js port. Keep database passwords in PHP's existing environment.
+Use Node 22 LTS and set `PHP_BACKEND_URL` and `NEXT_PUBLIC_SITE_URL` in `frontend/.env.production.local` to the public HTTPS origin before building. See `frontend/.env.production.example`. PHP credentials belong in the private backend environment. If automation only updates the Git checkout, include these build steps in the existing deploy job during maintenance, then restart the Node project after a successful build.
 
 ```bash
-git clone --depth 1 --branch main https://github.com/ayan2424/creatsify.tech.git /www/wwwroot/creatsify-web
-cd /www/wwwroot/creatsify-web/frontend
-cp -n .env.production.example .env.production.local
+cd /www/wwwroot/creatsify.tech/frontend
 npm ci --include=dev
 npm run build
-cd ..
-pm2 start deploy/ecosystem.config.cjs
-pm2 status
-curl -fsS http://127.0.0.1:3000/admin/login > /dev/null
 ```
 
-Stop if the build or checks fail. Inspect `pm2 logs creatsify-frontend --lines 60`. Keep port 3000 bound to loopback. For reboot recovery run `pm2 startup`, follow the command it prints for the same account, then run `pm2 save`.
+If the local Node URL `http://127.0.0.1:3010/admin/login` returns 404 on the server, check the Node project directory, build log and running version first. Verify `frontend/public/studio-sw.js` is present. If both routes work on loopback and fail on the public site, check the URL rewrite and CDN cache.
 
 ### 3. Switch the existing domain
 
-During maintenance, switch the PHP project to the same Git revision as the web project. Preserve `.env`, `storage/`, uploads and the existing database. Skip the installer and demo seeder on an existing site. Use `git pull --ff-only origin main` only for clean checkouts tracking the same revision. Check `git rev-parse HEAD` in each. Start or restart the matching Node release. If the URL rewrite is an include, verify its path points at the new PHP release. If the rules were pasted, replace the old text.
+In **aaPanel → Website → existing PHP site → URL rewrite**, replace the old rules with the contents of [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf). Alternatively, if the absolute file path is correct and Nginx has read access, replace the old rules with just this single line.
 
-For 20 MB uploads, set PHP upload_max_filesize to at least 20M and post_max_size to at least 22M. Check upstream upload limits. Allow the backend to create its new tables and columns. Make sure the production database and filesystem have backups first.
+```nginx
+include /www/wwwroot/creatsify.tech/deploy/aapanel-nginx-hybrid.conf;
+```
 
-In **aaPanel → Website → existing PHP site → URL rewrite**, save a copy of the old rules. Replace the PHP-only rules with the **contents** of [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf) from the new checkout. Keep aaPanel's SSL, PHP handler and certificate validation settings. Avoid adding a second `location /`, a second site for the same domain or a separate full-site reverse proxy. If aaPanel already has a proxy for `/`, resolve that conflict first.
+Choose one method. Keep only one `location /` and remove the old PHP rewrites for `/admin` and `/admin/`. Validate and reload Nginx after any change to the included file. Purge stale 404 responses and bypass CDN caching for staff pages, API calls, forms and the service worker.
 
-Validate with `nginx -t` or aaPanel's configuration test and reload Nginx if the panel has not already applied it. Purge any cached 404 responses at the CDN. Leave caching disabled for admin pages, API calls and forms.
+For 20 MB uploads, set PHP upload_max_filesize to at least 20M and post_max_size to at least 22M. Check upstream upload limits. Allow the backend to create its new tables and columns.
 
 ```bash
-cd /www/wwwroot/creatsify-web
+cd /www/wwwroot/creatsify.tech
 node deploy/check-site.mjs https://www.creatsify.tech
 ```
 
-The check requests the API, homepage, a Next.js chunk, admin login, sitemap, logo, CSS, font, player and a byte range of Fluffy's GLB. A model response of 206 is normal. Also open the site on mobile, sign into the existing dashboard and check a project detail page.
+The check covers the public site, staff login and deep links, guest API, PWA, sitemap, brand assets and a byte range of Fluffy's GLB. A model response of 206 is normal.
 
 ### 4. Configure server features
 
@@ -66,9 +60,7 @@ The check requests the API, homepage, a Next.js chunk, admin login, sitemap, log
 
 ### Later releases and rollback
 
-Update the web checkout with `git pull --ff-only origin main`, run `npm ci --include=dev` and `npm run build` in `frontend/`, then `pm2 restart creatsify-frontend --update-env`. Schedule a maintenance window for in-place builds or use a separate release directory to avoid mixing old and new Next.js chunks. Update the PHP checkout for matching backend changes.
-
-If the first switch fails while the previous PHP code is still installed, restore the saved rewrite and reload Nginx. After the PHP cleanup has been deployed, restore both the previous PHP release and the old rules to roll back to PHP pages. Restoring the rewrite alone cannot bring back the removed templates.
+Keep the single checkout in sync with main through the existing deployment job. Verify the build and restart logs on each release. To roll back, restore the working Git revision, rebuild its frontend, restart Node and restore the matching Nginx rules. Test the configuration before reloading Nginx. Reverting only the rewrite cannot bring back the removed PHP templates.
 
 ## Fresh PHP installation only
 
