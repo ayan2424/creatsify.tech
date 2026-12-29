@@ -47,6 +47,14 @@ The first run installs dependencies and builds. Subsequent runs compare against 
 
 ### 3. Switch the existing domain
 
+#### aaPanel Config and URL rewrite
+
+The **Config** tab contains the existing Nginx server block. For this host it already loads the panel-managed URL rewrite once through `include /www/server/panel/vhost/rewrite/creatsify.tech.conf;`. Keep that line, the PHP 8.4 handler, the certificate verification include and the panel markers. No edit to Config is needed for the routing change when this include is present.
+
+The [optional site configuration example](deploy/aapanel-site.conf.example) belongs exclusively in Config for the matching creatsify.tech virtual host. It keeps HTTP/2 and HTTP/3, uses TLS 1.2 and 1.3, disables early data and session tickets, and advertises h3. Back up the active configuration and compare extension, redirect, certificate and log paths before adopting it. Check the current Nginx build supports the existing QUIC settings. Validate the entire server configuration through aaPanel before reloading.
+
+The **URL rewrite** tab contains the routing rules inside the server block. The exact service worker location takes precedence over the generic JS cache rule. Do not duplicate these rules in Config, the reverse proxy tab or an extension include. If Nginx reports a duplicate location, inspect its file and line number before changing anything else.
+
 In **aaPanel → Website → existing PHP site → URL rewrite**, replace the old rules with the contents of [deploy/aapanel-nginx-hybrid.conf](deploy/aapanel-nginx-hybrid.conf). Alternatively, if the absolute file path is correct and Nginx has read access, replace the old rules with just this single line.
 
 ```nginx

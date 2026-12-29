@@ -1,0 +1,86 @@
+server
+{
+    listen 80;
+    listen 443 ssl;
+    listen 443 quic;
+    listen [::]:443 ssl;
+    listen [::]:443 quic;
+    http2 on;
+    http3 on;
+    listen [::]:80;
+    server_name creatsify.tech www.creatsify.tech;
+    index index.php index.html index.htm default.php default.htm default.html;
+    root /www/wwwroot/creatsify.tech/public;
+    include /www/server/panel/vhost/nginx/extension/creatsify.tech/*.conf;
+
+    #CERT-APPLY-CHECK--START
+    # Configuration related to file verification for SSL certificate application - Do not delete
+    include /www/server/panel/vhost/nginx/well-known/creatsify.tech.conf;
+    #CERT-APPLY-CHECK--END
+    #SSL-START SSL related configuration, do NOT delete or modify the next line of commented-out 404 rules
+    #error_page 404/404.html;
+    #HTTP_TO_HTTPS_START
+    if ($server_port !~ 443){
+        rewrite ^(/.*)$ https://$host$1 permanent;
+    }
+    #HTTP_TO_HTTPS_END
+    ssl_certificate /www/server/panel/vhost/cert/creatsify.tech/fullchain.pem;
+    ssl_certificate_key /www/server/panel/vhost/cert/creatsify.tech/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE+AESGCM:ECDHE+CHACHA20;
+    ssl_prefer_server_ciphers on;
+    ssl_session_tickets off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header Alt-Svc 'h3=":443"; ma=86400' always;
+    quic_retry on;
+    quic_gso on;
+    ssl_early_data off;
+    error_page 497 https://$host$request_uri;
+    #SSL-END
+
+    #referenced redirect rule, if commented, the configured redirect rule will be invalid
+    include /www/server/panel/vhost/nginx/redirect/creatsify.tech/*.conf;
+
+    #ERROR-PAGE-START  Error page configuration, allowed to be commented, deleted or modified
+    error_page 404 /404.html;
+    error_page 502 /502.html;
+    #ERROR-PAGE-END
+
+    #PHP-INFO-START  PHP reference configuration, allowed to be commented, deleted or modified
+    include enable-php-84.conf;
+    #PHP-INFO-END
+
+    #REWRITE-START URL rewrite rule reference, any modification will invalidate the rewrite rules set by the panel
+    include /www/server/panel/vhost/rewrite/creatsify.tech.conf;
+    #REWRITE-END
+
+    location ~ ^/(\.user.ini|\.htaccess|\.git|\.env|\.svn|\.project|LICENSE|README.md)
+    {
+        return 404;
+    }
+
+    location ~ \.well-known {
+        allow all;
+    }
+
+    if ($uri ~ "^/\.well-known/.*\.(php|jsp|py|js|css|lua|ts|go|zip|tar\.gz|rar|7z|sql|bak)$") {
+        return 403;
+    }
+
+    location ~ .*\.(gif|jpg|jpeg|png|bmp|swf)$ {
+        expires 30d;
+        error_log /dev/null;
+        access_log /dev/null;
+    }
+
+    location ~ .*\.(js|css)$ {
+        expires 12h;
+        error_log /dev/null;
+        access_log /dev/null;
+    }
+
+    access_log /www/wwwlogs/creatsify.tech.log;
+    error_log /www/wwwlogs/creatsify.tech.error.log;
+}
