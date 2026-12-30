@@ -230,7 +230,7 @@ Number ke sath branded PDF invoices dein. Milestone, qiston, pending, paid, over
 
 **Jaanch** — Partial refunds aur alag currencies ka hisaab milayein.
 
-### P2.6 [active] Marzi se payment ke tareeqay
+### P2.6 [done] Marzi se payment ke tareeqay
 
 **Tabdeeli** — Super Admin inquiry, manual transfer ya manzoor online providers chun sakta hai. Link ki muddat, payments ka milan, subscription aur maintenance ke liye staff ki manzoori se dobara invoice banana shamil hai. Khud se paisa nahi kata jata. 43 local checks, build aur 8 browser sizes pass hue. Merchant ki tasdeeq aur asal provider tests alag hain.
 
@@ -249,6 +249,12 @@ Custom kaam ka default manual invoice ya transfer aur software ka Gumroad ho. Si
 **Tabdeeli** — PKR JazzCash ke liye password ke baghair hosted MPAY ka option band halat mein shamil hai. Form aur signature ke 16 local tests pass hue. Chalane se pehle merchant profile, signed refund aur sandbox ki tasdeeq karein.
 
 **Jaanch** — Ghalat merchant, currency, signature aur dohray events rokein.
+
+### P2.6C [done] Easypaisa par payment
+
+**Tabdeeli** — PKR ke liye optional hosted form aur server se tasdeeq ke baad payment aur poori wapsi darj hoti hai. 22 local tests pass hue. Stripe aur dono wallets band hain. Merchant profile, live callbacks aur sandbox accounts ki jaanch baqi hai. Easypaisa ki juzvi wapsi ka milan khud karna hoga.
+
+**Jaanch** — Merchant ke order aur poori raqam ki tasdeeq karein. Sirf browser ki wapsi se payment na maanein.
 
 ### P2.7 [planned] Project ki delivery
 

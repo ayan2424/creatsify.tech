@@ -5,4 +5,5 @@ declare(strict_types=1);
 return [
     'stripe'=>\App\Payments\Stripe::class,
     'jazzcash'=>\App\Payments\JazzCash::class,
+    'easypaisa'=>\App\Payments\Easypaisa::class,
 ];

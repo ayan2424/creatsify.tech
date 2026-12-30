@@ -29,3 +29,5 @@ Use only with an eligible Stripe merchant account. This adapter accepts one-time
 Only an authenticated paid session can settle a balance. A refund requires its own successful Stripe refund object matched to the payment intent. Early refunds receive a retry response until the payment is available. Keep the host clock synchronized. Stripe retries require fresh delivery signatures. If the customer cancels checkout, allow the reserved window to expire before issuing a replacement.
 
 [JazzCash setup and supported merchant profiles](docs/jazzcash.md)
+
+[Easypaisa setup and supported merchant profiles](docs/easypaisa.md)

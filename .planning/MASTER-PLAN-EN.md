@@ -230,7 +230,7 @@ Number branded PDF invoices. Handle milestone and partial payments, pending, pai
 
 **Acceptance** — Balance partial refunds and mixed currencies separately.
 
-### P2.6 [active] Optional payment methods
+### P2.6 [done] Optional payment methods
 
 **Release** — Super Admin can select inquiry-only, manual transfer or approved online providers. Added expiring links, payment reconciliation and staff-approved recurring invoices for subscriptions and maintenance. No automatic charges. Passed 43 local checks, a production build and Chromium tests at eight widths. Merchant onboarding and provider tests are separate.
 
@@ -249,6 +249,12 @@ Default custom work to manual invoicing or transfer and software to Gumroad. Off
 **Release** — Added an off-by-default PKR JazzCash adapter for password-free hosted MPAY profiles. Passed 16 local form and signature checks. Verify the merchant profile, signed refunds and sandbox delivery before activation.
 
 **Acceptance** — Reject mismatched merchant, currency, signatures and repeated events.
+
+### P2.6C [done] Easypaisa hosted checkout
+
+**Release** — The optional PKR adapter uses a hosted form and server order inquiry for confirmed payments and full reversals. Passed 22 local checks. Stripe and both wallets are disabled. Merchant profiles, live callback delivery and sandbox accounts remain unverified. Partial Easypaisa reversals require manual reconciliation.
+
+**Acceptance** — Require a verified merchant order and exact amount. Ignore unconfirmed returns.
 
 ### P2.7 [planned] Project delivery
 

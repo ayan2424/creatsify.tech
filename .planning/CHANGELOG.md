@@ -1,5 +1,11 @@
 # Release history
 
+## P2.6C · creatsify-p2.6c · done
+
+The optional PKR adapter uses a hosted form and server order inquiry for confirmed payments and full reversals. Passed 22 local checks. Stripe and both wallets are disabled. Merchant profiles, live callback delivery and sandbox accounts remain unverified. Partial Easypaisa reversals require manual reconciliation.
+
+Baseline `4a597d2`. Use `git revert creatsify-p2.6c` for code rollback, rebuild and recheck both branches and live routes. Retain history and reconcile external activity separately.
+
 ## P2.6B · creatsify-p2.6b · done
 
 Added an off-by-default PKR JazzCash adapter for password-free hosted MPAY profiles. Passed 16 local form and signature checks. Verify the merchant profile, signed refunds and sandbox delivery before activation.
