@@ -1,5 +1,11 @@
 # Release history
 
+## P2.2A · creatsify-p2.2a · done
+
+Linked agreements, proposals, billing, payment history and private file revisions to the client timeline. Lifetime value separates net receipts and verified Gumroad sales by currency. Check seller, buyer, product and sale ID before linking. Passed 25 isolated checks and eight Chromium widths. Real Gumroad verification still requires the seller setup.
+
+Baseline `e9168a6`. Use `git revert creatsify-p2.2a` for code rollback, rebuild and recheck both branches and live routes. Retain history and reconcile external activity separately.
+
 ## P2.7 · creatsify-p2.7 · done
 
 Added dependencies, workload, time and pricing, deadlines, private file revisions and staff approval, discussions, handover checks, health and retainers. Files are capped at 2 MB. Estimated margin uses project value less logged labor costs before other expenses. Passed 47 local checks, private download verification, build and eight Chromium widths.

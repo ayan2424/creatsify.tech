@@ -108,6 +108,7 @@ final class ClientWorkspace
             $sources['inquiries']=["SELECT id,id AS target,COALESCE(NULLIF(project_type,''),name) AS title,status AS state,created_at AS stamp
                 FROM inquiries WHERE id=? AND ".DeskRows::where('inquiries'),(int)$client['inquiry_id']];
         }
+        $lifetime=ClientHistory::extend($sources,$client);
         $counts=$parts=$params=[];
         foreach ($sources as $kind=>[$sql,$param]) {
             $counts[$kind]=(int)db()->fetchValue("SELECT COUNT(*) FROM ($sql) records",[$param]);
@@ -122,6 +123,6 @@ final class ClientWorkspace
         $offset=($page-1)*10;
         $events=$total ? db()->fetchAll(implode(' UNION ALL ',$parts)." ORDER BY stamp DESC,kind,id DESC LIMIT 10 OFFSET $offset",$params) : [];
         $canLog=$notes && self::notesAllowed($client,'create');
-        return compact('contacts','counts','events','total','page','pages','canLog');
+        return compact('lifetime','contacts','counts','events','total','page','pages','canLog');
     }
 }

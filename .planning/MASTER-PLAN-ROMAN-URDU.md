@@ -174,13 +174,19 @@ Kanban aur table mein nayi inquiry se qualification, discovery, proposal, baat c
 
 **Jaanch** — Takrao, merged history aur baghair ijazat stage tabdeeli check karein.
 
-### P2.2 [active] Client ki poori history
+### P2.2 [done] Client ki poori history
 
-**Tabdeeli** — Har client ke saath 30 tak izafi contacts, meeting aur call ka record aur har safhay par 10 entries ki timeline hai. Record ID se link hota hai. Module aur assignment ke mutabiq ginti, notes ka khulasa aur editing ki ijazat check hoti hai. Purani contact revision se save nahi hota. Database ke 14 tests, local roles, CSRF, production build aur Chromium desktop aur mobile flows check kiye. P2.3 se private proposal drafts client ke saath hain. Manzoor shuda proposals, muahiday, billing, tasdeeq shuda khareedari, files aur lifetime value baqi hain. Meeting ka sirf andarooni record banta hai, invitation nahi jata.
+**Tabdeeli** — Har client ke saath 30 tak izafi contacts, meeting aur call ka record aur har safhay par 10 entries ki timeline hai. Record ID se link hota hai. Module aur assignment ke mutabiq ginti, notes ka khulasa aur editing ki ijazat check hoti hai. Purani contact revision se save nahi hota. Database ke 14 tests, local roles, CSRF, production build aur Chromium desktop aur mobile flows check kiye. P2.3 se private proposal drafts client ke saath hain. P2.2A mein timeline aur har currency ki kul raqam shamil hai. Meeting ka sirf andarooni record banta hai, invitation nahi jata.
 
 Contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, invoices, payments, support, khareedari, files, tasks aur ab tak ki total value aik jagah jorein. Androoni notes private rahein.
 
 **Jaanch** — Assigned access aur jure records ke totals dekhein.
+
+### P2.2A [done] Client ki history aur kul raqam
+
+**Tabdeeli** — Client ki timeline mein muahiday, proposals, invoices, payments aur private file versions jore hain. Har currency ke liye refunds nikaal kar payments aur tasdeeq shuda Gumroad sales ki kul raqam dikhayi hai. Seller, buyer, product aur sale ID check hote hain. 25 local tests aur 8 Chromium sizes pass hue. Asal Gumroad tasdeeq ke liye seller setup baqi hai.
+
+**Jaanch** — Assignment, download, refund aur aik hi sale ko dobara jorne ki jaanch karein.
 
 ### P2.3 [done] Proposals aur quotes
 

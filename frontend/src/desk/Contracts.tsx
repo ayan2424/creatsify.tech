@@ -29,7 +29,7 @@ type History = {
   due: Pick<Summary, 'id' | 'title' | 'renewal'>[];
 };
 
-function AgreementDialog({
+export function AgreementDialog({
   client,
   version,
   close,
@@ -180,7 +180,7 @@ function AgreementDialog({
     </Modal>
   );
 }
-export function Contracts({ client }: { client: number }) {
+export function Contracts({ client, onChange }: { client: number; onChange: () => void }) {
   const { can } = useDesk();
   const [page, go] = useState(1),
     [change, bump] = useState(0),
@@ -255,6 +255,7 @@ export function Contracts({ client }: { client: number }) {
           refresh={() => {
             go(1);
             refresh();
+            onChange();
           }}
         />
       )}

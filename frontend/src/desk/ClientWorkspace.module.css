@@ -110,3 +110,25 @@
     padding-inline: 8px;
   }
 }
+
+button.item {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.value {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.value strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.value small {
+  color: var(--muted);
+  line-height: 1.55;
+}

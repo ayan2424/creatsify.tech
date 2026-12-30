@@ -185,6 +185,7 @@ function Draft({
   version,
   source,
   reviewChanged,
+  converted,
   useTemplate,
   currencies,
   close,
@@ -192,6 +193,7 @@ function Draft({
 }: {
   client?: number;
   reviewChanged?: (review: Review) => void;
+  converted?: () => void;
   source?: { version: Version; draft: Snapshot };
   useTemplate?: (source: Version, draft: Snapshot) => void;
   version?: Version;
@@ -271,6 +273,7 @@ function Draft({
         version: version.id,
       });
       set({ ...draft, project_id, can_convert: false });
+      converted?.();
     } catch (e) {
       fail((e as Error).message);
     } finally {
@@ -417,7 +420,15 @@ function Draft({
   );
 }
 
-export function Proposals({ client, latest }: { client: number; latest: (id: number) => void }) {
+export function Proposals({
+  client,
+  latest,
+  onChange,
+}: {
+  onChange: () => void;
+  client: number;
+  latest: (id: number) => void;
+}) {
   const { can, toast } = useDesk();
   const [library, showLibrary] = useState(false);
   const [source, choose] = useState<{ version: Version; draft: Snapshot }>();
@@ -511,7 +522,9 @@ export function Proposals({ client, latest }: { client: number; latest: (id: num
       {active && (
         <Draft
           client={client}
+          converted={onChange}
           reviewChanged={(review) => {
+            onChange();
             if (active !== 'create')
               set({
                 ...history,
@@ -528,6 +541,7 @@ export function Proposals({ client, latest }: { client: number; latest: (id: num
             open(undefined);
             go(1);
             refresh((v) => v + 1);
+            onChange();
             toast('Draft saved.');
           }}
         />

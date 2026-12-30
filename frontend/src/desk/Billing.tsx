@@ -342,7 +342,7 @@ function SourceForm({ client }: { client: number }) {
   return data ? <IssueFields sources={data} /> : loading;
 }
 
-function InvoiceView({
+export function InvoiceView({
   client,
   id,
   close,
@@ -463,7 +463,7 @@ function InvoiceView({
   );
 }
 
-export function Billing({ client, paymentActions }: Props) {
+export function Billing({ client, paymentActions, onChange }: Props & { onChange: () => void }) {
   const { can, toast } = useDesk();
   const [page, go] = useState(1);
   const [revision, refresh] = useState(0);
@@ -472,6 +472,7 @@ export function Billing({ client, paymentActions }: Props) {
   if (error?.status === 403 || error?.status === 404) return null;
   function changed() {
     refresh((n) => n + 1);
+    onChange();
     toast('Billing updated.');
   }
   return (

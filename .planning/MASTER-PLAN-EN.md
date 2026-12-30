@@ -174,13 +174,19 @@ Provide configurable Kanban and table stages from new inquiry through qualificat
 
 **Acceptance** — Check conflicts, merged timelines and unauthorized stage changes.
 
-### P2.2 [active] Client 360
+### P2.2 [done] Client 360
 
-**Release** — Client profiles now include up to 30 additional contacts, internal meeting and call logs, and a ten-item timeline filtered by module and assignment. Links use record IDs. Counts, notes summaries, edits and contact revisions are permission checked. Tested 14 database cases, local roles, CSRF, production build and Chromium desktop and mobile flows. Internal proposal drafts are linked as of P2.3. Approved proposals, contracts, billing, verified purchase attribution, files and lifetime value remain open. Meetings are logged internally without sending invitations.
+**Release** — Client profiles now include up to 30 additional contacts, internal meeting and call logs, and a ten-item timeline filtered by module and assignment. Links use record IDs. Counts, notes summaries, edits and contact revisions are permission checked. Tested 14 database cases, local roles, CSRF, production build and Chromium desktop and mobile flows. Internal proposal drafts are linked as of P2.3. P2.2A completes the timeline and per-currency lifetime totals. Meetings are logged internally without sending invitations.
 
 Connect contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, invoices, payments, support, purchases, files, tasks and lifetime value. Keep internal notes private.
 
 **Acceptance** — Check assigned visibility and totals across linked records.
+
+### P2.2A [done] Client history and lifetime value
+
+**Release** — Linked agreements, proposals, billing, payment history and private file revisions to the client timeline. Lifetime value separates net receipts and verified Gumroad sales by currency. Check seller, buyer, product and sale ID before linking. Passed 25 isolated checks and eight Chromium widths. Real Gumroad verification still requires the seller setup.
+
+**Acceptance** — Check assigned visibility, downloads, refunds and duplicate sale attribution.
 
 ### P2.3 [done] Proposals and quotes
 

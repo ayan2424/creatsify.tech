@@ -117,6 +117,7 @@ class CrmClient
     {
         Proposal::ensure();
         Billing::ensure();
+        ClientHistory::ensure();
         Contract::ensure();
         try {
             db()->beginTransaction();
@@ -131,6 +132,9 @@ class CrmClient
             }
             if (db()->fetchValue('SELECT id FROM billing_invoices WHERE client_id=? LIMIT 1',[$id])) {
                 throw new \DomainException('Retain clients with billing history.',409);
+            }
+            if (db()->fetchValue('SELECT id FROM client_purchases WHERE client_id=? LIMIT 1',[$id])) {
+                throw new \DomainException('Retain clients with verified purchases.',409);
             }
             Proposal::removeClientDrafts($id,$confirmedDraft);
             db()->delete('crm_notes', '`client_id` = :id', ['id' => $id]);

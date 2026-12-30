@@ -19,16 +19,48 @@ final class GumroadWebhookController
             || $request->post('seller_id') !== $seller) {
             return Response::json(['success'=>false], 400);
         }
+        try {
+            self::confirmedSale($id);
+            return Response::json(['success'=>true]);
+        } catch (\DomainException $e) {
+            return Response::json(['success'=>false],$e->getCode());
+        }
+    }
+
+    public static function ensure(): void
+    {
+        try {
+            db()->query('SELECT 1 FROM gumroad_sales LIMIT 0');
+            return;
+        } catch (\PDOException $e) {
+            if ($e->getCode()!=='42S02') throw $e;
+        }
+        db()->query("CREATE TABLE IF NOT EXISTS gumroad_sales (
+            sale_id VARBINARY(128) PRIMARY KEY, product_id VARBINARY(128) NOT NULL,
+            project_id BIGINT UNSIGNED NOT NULL, amount_minor BIGINT UNSIGNED NOT NULL,
+            currency CHAR(3) NOT NULL, revoked TINYINT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        )");
+    }
+
+    /** Called only after staff scope checks or an authenticated seller lookup hint. */
+    public static function confirmedSale(string $id): array
+    {
+        $token=trim((string)env('GUMROAD_ACCESS_TOKEN',''));
+        $seller=trim((string)env('GUMROAD_SELLER_ID',''));
+        if ($token==='' || $seller==='') throw new \DomainException('Configure Gumroad seller verification first.',503);
         $context = stream_context_create(['http'=>[
             'header'=>"Authorization: Bearer $token\r\nAccept: application/json",
             'timeout'=>6, 'follow_location'=>0,
         ]]);
         $result = @file_get_contents('https://api.gumroad.com/v2/sales/'.rawurlencode($id), false, $context, 0, 1000000);
-        $data = json_decode($result ?: '', true);
-        if (empty($data['success']) || !is_array($data['sale'] ?? null)) {
-            return Response::json(['success'=>false], 503);
+        $data=json_decode($result?:'',true);
+        if (empty($data['success']) || !is_array($data['sale']??null)) {
+            throw new \DomainException('Seller verification unavailable.',503);
         }
-        return Response::json(['success'=>self::record($data['sale'], $id, $seller)]);
+        if (!self::record($data['sale'],$id,$seller)) throw new \DomainException('Sale not verified against this catalogue.',409);
+        return $data['sale'];
     }
 
     public static function record(array $sale, string $id, string $seller): bool
@@ -40,13 +72,7 @@ final class GumroadWebhookController
             || !preg_match('/^[a-z]{3}$/iD', $sale['currency'] ?? '')) return false;
 
         Project::ensureColumnsExist();
-        db()->query("CREATE TABLE IF NOT EXISTS gumroad_sales (
-            sale_id VARBINARY(128) PRIMARY KEY, product_id VARBINARY(128) NOT NULL,
-            project_id BIGINT UNSIGNED NOT NULL, amount_minor BIGINT UNSIGNED NOT NULL,
-            currency CHAR(3) NOT NULL, revoked TINYINT NOT NULL,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-        )");
+        self::ensure();
         $revoked = !empty($sale['refunded']) || !empty($sale['chargebacked'])
             || (!empty($sale['disputed']) && empty($sale['dispute_won']));
         // Refunds must continue working even if the catalogue entry was retired.

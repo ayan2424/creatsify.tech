@@ -112,6 +112,11 @@ final class OperationsController
                 $activity=ClientWorkspace::activity($id,(string)$req->get('kind',''),(int)$req->get('page',1));
                 return Response::json($activity,200,['Cache-Control'=>'private, no-store']);
             }
+            if ($action==='purchase') {
+                $link=\App\Models\ClientHistory::link($id,trim((string)$req->input('sale')),\App\Controllers\GumroadWebhookController::confirmedSale(...));
+                audit_log('client_purchase','crm_client',$id,'Verified Gumroad purchase #'.$link);
+                return Response::json(['id'=>$link],201,['Cache-Control'=>'private, no-store']);
+            }
             if (!in_array($action,['contact','remove'],true)) return $this->denied();
             ClientWorkspace::contact($id,$req->all(),$action==='remove');
             audit_log('client_'.$action,'crm_client',$id,$action==='remove'?'Contact removed':'Contact saved');

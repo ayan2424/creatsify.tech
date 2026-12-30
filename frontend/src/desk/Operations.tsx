@@ -306,6 +306,8 @@ export default function Operations({ section }: { section: string }) {
   const [data, set] = useState<Row>(),
     [error, fail] = useState(''),
     [pending, wait] = useState(false),
+    [timelineRevision, syncTimeline] = useState(0),
+    [recordRevision, syncRecords] = useState(0),
     [lastDraft, setLastDraft] = useState(0),
     [version, bump] = useState(0),
     [form, edit] = useState(''),
@@ -621,18 +623,37 @@ export default function Operations({ section }: { section: string }) {
             ))}
         </dl>
       </section>
-      {section === 'clients' && data.proposals && (
-        <Proposals key={'proposal' + id} client={id} latest={setLastDraft} />
+      {section === 'clients' && (
+        <ClientWorkspace
+          revision={timelineRevision}
+          key={id}
+          id={id}
+          changed={() => syncRecords((v) => v + 1)}
+        />
       )}
-      {section === 'clients' && can('contracts.view') && <Contracts key={'contracts' + id} client={id} />}
+      {section === 'clients' && data.proposals && (
+        <Proposals
+          onChange={() => syncTimeline((v) => v + 1)}
+          key={'proposal' + id}
+          client={id}
+          latest={setLastDraft}
+        />
+      )}
+      {section === 'clients' && can('contracts.view') && (
+        <Contracts
+          onChange={() => syncTimeline((v) => v + 1)}
+          key={'contracts' + id + ':' + recordRevision}
+          client={id}
+        />
+      )}
       {section === 'clients' && can('billing.view') && (
         <Billing
-          key={'billing' + id}
+          onChange={() => syncTimeline((v) => v + 1)}
+          key={'billing' + id + ':' + recordRevision}
           client={id}
           paymentActions={(invoice) => <PaymentActions invoice={invoice} />}
         />
       )}
-      {section === 'clients' && <ClientWorkspace key={id} id={id} />}
       {section === 'tickets' && (
         <section className="panel stack">
           <h2>Conversation</h2>

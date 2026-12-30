@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.7**
+**Version 1.2 · P2 · Latest release P2.2A**
 
-Open P2 items — P2.2. Keep the P0 external checks below open.
+P2 implementation complete. Owner review is next. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P2 checklist](phases/P2.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -29,7 +29,15 @@ Open P2 items — P2.2. Keep the P0 external checks below open.
 
 - P2.7 — Added dependencies, workload, time and pricing, deadlines, private file revisions and staff approval, discussions, handover checks, health and retainers. Files are capped at 2 MB. Estimated margin uses project value less logged labor costs before other expenses. Passed 47 local checks, private download verification, build and eight Chromium widths. Previous verified release `6a0fa98`.
 
-Next P2 step — P2.2 client history and lifetime value integration.
+- P2.2A — Linked agreements, proposals, billing, payment history and private file revisions to the client timeline. Lifetime value separates net receipts and verified Gumroad sales by currency. Check seller, buyer, product and sale ID before linking. Passed 25 isolated checks and eight Chromium widths. Real Gumroad verification still requires the seller setup. Previous verified release `e9168a6`.
+
+## P2 owner review
+
+Next after review — P3.1 private client identity. No automatic charges or emails were enabled. Review the [payment guide](../PAYMENT_GUIDE.md) before configuring any merchant account. All financial tests used isolated fixtures. Staff and client interactions used local Chromium. Production checks use guest routes and the Next build revision. PHP-only adapters were checked locally and on both remotes. The Next revision alone cannot attest to their deployment.
+
+- Live provider callbacks, actual SMTP, Gumroad seller ownership, legal approval of electronic signatures and an authenticated production walkthrough need independent confirmation.
+- JazzCash needs the password-free MPAY profile. Easypaisa requires hosted POST returns and REST v4 inquiry. Only full Easypaisa reversals reconcile automatically. Merchant secrets remain server-side.
+- An intermittent 502 occurred at the P2.6 Next restart. The retry passed. Check deployment availability before enabling checkout.
 
 ## P1 review
 
