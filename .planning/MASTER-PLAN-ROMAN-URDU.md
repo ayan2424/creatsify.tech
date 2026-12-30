@@ -174,7 +174,9 @@ Kanban aur table mein nayi inquiry se qualification, discovery, proposal, baat c
 
 **Jaanch** — Takrao, merged history aur baghair ijazat stage tabdeeli check karein.
 
-### P2.2 [planned] Client ki poori history
+### P2.2 [active] Client ki poori history
+
+**Tabdeeli** — Har client ke saath 30 tak izafi contacts, meeting aur call ka record aur har safhay par 10 entries ki timeline hai. Record ID se link hota hai. Module aur assignment ke mutabiq ginti, notes ka khulasa aur editing ki ijazat check hoti hai. Purani contact revision se save nahi hota. Database ke 14 tests, local roles, CSRF, production build aur Chromium desktop aur mobile flows check kiye. Proposals, muahiday, billing, tasdeeq shuda khareedari, files aur lifetime value baqi hain. Meeting ka sirf andarooni record banta hai, invitation nahi jata.
 
 Contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, invoices, payments, support, khareedari, files, tasks aur ab tak ki total value aik jagah jorein. Androoni notes private rahein.
 

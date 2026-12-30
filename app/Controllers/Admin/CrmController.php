@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Models\CrmClient;
+use App\Models\ClientWorkspace;
 use App\Models\CrmTicket;
 use App\Models\CrmNote;
 use App\Models\Inquiry;
@@ -51,7 +52,8 @@ class CrmController
             'country' => trim((string)$request->input('country', '')) ?: null,
             'website' => trim((string)$request->input('website', '')) ?: null,
             'tags' => trim((string)$request->input('tags', '')) ?: null,
-            'notes_summary' => trim((string)$request->input('notes_summary', '')) ?: null,
+            'notes_summary' => ClientWorkspace::notesAllowed(['assigned_to'=>$request->input('assigned_to')],'create')
+                ? (trim((string)$request->input('notes_summary', '')) ?: null) : null,
             'inquiry_id' => !empty($request->input('inquiry_id')) ? (int)$request->input('inquiry_id') : null
         ]);
 
@@ -98,7 +100,8 @@ class CrmController
             'country' => trim((string)$request->input('country', '')) ?: null,
             'website' => trim((string)$request->input('website', '')) ?: null,
             'tags' => trim((string)$request->input('tags', '')) ?: null,
-            'notes_summary' => trim((string)$request->input('notes_summary', '')) ?: null
+            ...(ClientWorkspace::notesAllowed($client,'edit') && array_key_exists('notes_summary',$request->all())
+                ? ['notes_summary'=>trim((string)$request->input('notes_summary')) ?: null] : [])
         ]);
 
         audit_log('update_client', 'crm_client', (int)$id, "Updated client #{$id}: {$name}");

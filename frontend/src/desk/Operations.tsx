@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, Plus, CalendarDays, ArrowUpRight } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Failure, Modal, Skeleton } from './Controls';
+import { ClientWorkspace } from './ClientWorkspace';
 import { Pipeline } from './Pipeline';
 import DataTable from './DataTable';
 import './operations.css';
@@ -138,6 +139,7 @@ function Form({
     <form className="stack" noValidate onSubmit={submit}>
       <div className="record-fields">
         {fields[kind === 'new' || kind === 'save' ? section : kind].split(' ').map((key) => {
+          if (key === 'notes_summary' && !data.editSummary) return null;
           if (key === 'assigned_to' && !can(section + '.assign'))
             return (
               <input
@@ -317,7 +319,7 @@ export default function Operations({ section }: { section: string }) {
           ? 'save'
           : '',
     );
-    api(resource + '?id=' + id)
+    api(resource + '?id=' + id + (section === 'clients' ? '&workspace=1' : ''))
       .then((value) => {
         if (live) set(value);
       })
@@ -587,7 +589,10 @@ export default function Operations({ section }: { section: string }) {
           {Object.entries(r)
             .filter(
               ([k, v]) =>
-                v !== null && v !== '' && !['id', 'revision', 'name', 'subject', 'title'].includes(k),
+                v !== null &&
+                v !== '' &&
+                !['id', 'revision', 'name', 'subject', 'title'].includes(k) &&
+                !(section === 'clients' && k === 'inquiry_id'),
             )
             .map(([k, v]) => (
               <div key={k} className={String(v).length > 90 ? 'full' : ''}>
@@ -597,21 +602,7 @@ export default function Operations({ section }: { section: string }) {
             ))}
         </dl>
       </section>
-      {section === 'clients' &&
-        ['tickets', 'notes', 'agency-projects'].map(
-          (key) =>
-            data[key] && (
-              <div className="panel stack" key={key}>
-                <h2>{titles[key]}</h2>
-                {data[key].map((item: Row) => (
-                  <Link className="accent" key={item.id} href={path(key) + '/' + item.id}>
-                    {item.title}
-                  </Link>
-                ))}
-                {!data[key].length && <p>No linked records.</p>}
-              </div>
-            ),
-        )}
+      {section === 'clients' && <ClientWorkspace key={id} id={id} />}
       {section === 'tickets' && (
         <section className="panel stack">
           <h2>Conversation</h2>

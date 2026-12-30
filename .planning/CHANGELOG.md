@@ -1,5 +1,11 @@
 # Release history
 
+## P2.2 · creatsify-p2.2 · active
+
+Client profiles now include up to 30 additional contacts, internal meeting and call logs, and a ten-item timeline filtered by module and assignment. Links use record IDs. Counts, notes summaries, edits and contact revisions are permission checked. Tested 14 database cases, local roles, CSRF, production build and Chromium desktop and mobile flows. Proposals, contracts, billing, verified purchase attribution, files and lifetime value remain open. Meetings are logged internally without sending invitations.
+
+Baseline `50f107c`. Run `git revert creatsify-p2.2` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P2.1 · creatsify-p2.1 · done
 
 Inquiries now share a scoped board and table with stage settings, owner, source, score, amount, probability, follow-ups and inactivity reminders. Lost leads need a reason. Reviewed same-email merges archive the duplicate and join visible history until restored. The board uses SQL window functions (MySQL 8 or compatible MariaDB). Tested 15 pipeline cases, role and CSRF checks, production build, desktop drag and table edits, and mobile merge review.

@@ -1,12 +1,17 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.1**
+**Version 1.2 · P2 · Latest release P2.2**
 
 Open P2 items — P2.2, P2.3, P2.4, P2.5, P2.6, P2.7. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P2 checklist](phases/P2.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
 3. Record release evidence here and in history. Keep the next ID, plan statuses, checklist and roadmap counts aligned. Run `node --test tests/plans.test.mjs` and `node tools/check-plans.mjs --staged` from the repository root.
+
+## P2 progress
+
+- P2.1 reached both main branches and the live release endpoint at `50f107c`. The 19 live route checks and both release tags passed. Signed-in browser tests used local fixtures.
+- P2.2 connects contacts, logged meetings, private notes, linked inquiries, support, projects and tasks. Keep it active while implementing P2.3 proposal versions next. Connect later source records by verified IDs as they become available. Never count a deal estimate as paid lifetime value.
 
 ## P1 review
 

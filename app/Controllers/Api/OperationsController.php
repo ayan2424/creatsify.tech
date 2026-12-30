@@ -4,7 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Controllers\Admin\{CrmController,AgencyProjectsController};
 use App\Helpers\{DeskAccess,DeskRows,DeskResult};
-use App\Models\{AgencyProject,Inquiry,CrmTicket};
+use App\Models\{AgencyProject,Inquiry,CrmTicket,ClientWorkspace};
 use Core\{Request,Response};
 
 final class OperationsController
@@ -63,6 +63,9 @@ final class OperationsController
             $data['clients']=db()->fetchAll("SELECT id,name,company FROM crm_clients WHERE ".DeskRows::where('clients')
                 ." AND (name LIKE ? OR company LIKE ?) ORDER BY name LIMIT 40",["%$term%","%$term%"]);
         }
+        if (!$id && $section==='clients') {
+            $data['editSummary']=DeskAccess::can('notes.create') && DeskAccess::scope('notes')==='all';
+        }
         if($id){
             if($section==='inquiries'){
                 $data['next']=Inquiry::NEXT[$record['status']]??[];
@@ -72,7 +75,12 @@ final class OperationsController
                 $data['replies']=CrmTicket::getReplies($id);
             }
             if($section==='clients'){
-                foreach(['notes','tickets','agency-projects'] as $key){
+                if (!ClientWorkspace::notesAllowed($record)) unset($data['record']['notes_summary'],$data['record']['notes']);
+                $data['editSummary']=ClientWorkspace::notesAllowed($record,'edit');
+                if (!empty($record['inquiry_id']) && !$this->record('inquiries',(int)$record['inquiry_id'])) {
+                    unset($data['record']['inquiry_id']);
+                }
+                if ($req->get('workspace')!=='1') foreach(['notes','tickets','agency-projects'] as $key){
                     if(!DeskAccess::can("$key.view")) continue;
                     $table=self::TABLES[$key];
                     $label=$key==='tickets'?'subject':'title';
@@ -85,7 +93,26 @@ final class OperationsController
             }
         }
         if ($id) \App\Models\DeskSearch::remember($section,$id);
-        return Response::json($data);
+        return Response::json($data,200,['Cache-Control'=>'private, no-store']);
+    }
+
+    public function workspace(Request $req,string $action=''): Response
+    {
+        if (!DeskAccess::can('clients.view')) return $this->denied();
+        $id=(int)$req->input('id',$req->get('id'));
+        try {
+            ClientWorkspace::ensure();
+            if ($req->getMethod()==='GET') {
+                $activity=ClientWorkspace::activity($id,(string)$req->get('kind',''),(int)$req->get('page',1));
+                return Response::json($activity,200,['Cache-Control'=>'private, no-store']);
+            }
+            if (!in_array($action,['contact','remove'],true)) return $this->denied();
+            ClientWorkspace::contact($id,$req->all(),$action==='remove');
+            audit_log('client_'.$action,'crm_client',$id,$action==='remove'?'Contact removed':'Contact saved');
+            return Response::json(['success'=>true]);
+        } catch (\DomainException $e) {
+            return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422);
+        }
     }
 
     public function workload(Request $req): Response
@@ -152,7 +179,10 @@ final class OperationsController
             }
             if($create && DeskAccess::scope($section)==='assigned' && $owner!==auth_id())return $this->denied();
         }
+        if($section==='clients' && $action==='delete' && !ClientWorkspace::notesAllowed($record,'delete')
+            && (!empty($record['notes_summary']) || db()->fetchValue('SELECT id FROM crm_notes WHERE client_id=? LIMIT 1',[$id]))) return $this->denied();
         if($section==='clients'&&$action!=='delete'){
+            if ($create && $req->input('inquiry_id')) return $this->denied();
             if(!filter_var($req->input('email'),FILTER_VALIDATE_EMAIL))return $invalid('Enter a valid email.');
             if(!in_array($req->input('stage'),['lead','discovery','proposal_sent','contract_signed','active_client','retained','churned'],true))return $invalid('Choose a valid stage.');
         }
