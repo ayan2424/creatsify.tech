@@ -58,7 +58,7 @@ final class ProposalController
             if (!$id) return Response::json(Proposal::history($client,(int)$req->get('page',1)),200,$headers);
             $pdf=$req->get('format')==='pdf';
             $draft=Proposal::read($client,$id,$pdf);
-            if (!$pdf) return Response::json($draft,200,$headers);
+            if (!$pdf) return Response::json($draft+['review'=>\App\Models\ProposalReview::status($id)],200,$headers);
             $file=ProposalPdf::render($id,$draft);
             audit_log('proposal_pdf','proposal_version',$id,'Downloaded internal revision');
             return new Response($file,200,$headers+['Content-Type'=>'application/pdf',

@@ -93,7 +93,21 @@ class CrmClient
     public static function update(int $id, array $data): int
     {
         $data['updated_at'] = date('Y-m-d H:i:s');
-        return db()->update('crm_clients', $data, '`id` = :id', ['id' => $id]);
+        Proposal::ensure();
+        db()->beginTransaction();
+        try {
+            $old=db()->fetchValue('SELECT email FROM crm_clients WHERE id=? FOR UPDATE',[$id]);
+            if (isset($data['email']) && $old!==$data['email']) {
+                db()->query("UPDATE proposal_reviews SET state='revoked',closed=?,code_digest=NULL,proof_digest=NULL
+                    WHERE state='pending' AND version_id IN (SELECT id FROM proposal_versions WHERE client_id=?)",[time(),$id]);
+            }
+            $changed=db()->update('crm_clients', $data, '`id` = :id', ['id' => $id]);
+            db()->commit();
+            return $changed;
+        } catch (\Throwable $e) {
+            db()->rollback();
+            throw $e;
+        }
     }
 
     public static function delete(int $id,int $confirmedDraft=0): int

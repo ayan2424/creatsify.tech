@@ -127,3 +127,6 @@ button.row:hover {
   height: 18px;
   accent-color: var(--accent);
 }
+.review{border-block:1px solid var(--line);padding-block:20px}
+.review input{flex:1 1 240px}
+.review small{color:var(--muted)}

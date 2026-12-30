@@ -184,7 +184,7 @@ Connect contacts, timeline, meetings, notes, inquiries, projects, contracts, pro
 
 ### P2.3 [active] Proposals and quotes
 
-**Release** — Staff can save private proposal revisions on the client profile with manual lines, fixed discount, tax rounded once after discount, scope, exclusions, revisions, milestones and timeline. Ten two-decimal currencies are supported. Versions preserve client and price snapshots and export as draft PDFs. Added proposal grants and assignment checks. Tested 20 cases, CSRF, build, desktop PDF and mobile revisions. Template versions shipped in P2.3A. Catalogue selection shipped in P2.3B. Expiring decisions and approved conversions remain open.
+**Release** — Staff can save private proposal revisions on the client profile with manual lines, fixed discount, tax rounded once after discount, scope, exclusions, revisions, milestones and timeline. Ten two-decimal currencies are supported. Versions preserve client and price snapshots and export as draft PDFs. Added proposal grants and assignment checks. Tested 20 cases, CSRF, build, desktop PDF and mobile revisions. Template versions shipped in P2.3A. Catalogue selection shipped in P2.3B. P2.3C adds verified decisions. Project and invoice conversion remain open.
 
 Version templates, catalogue lines, discounts, tax, currency, scope, exclusions, revisions, milestones and timelines. Export PDF. Allow expiring, secure accept, decline and change requests. Convert approved versions to projects and invoices.
 
@@ -201,6 +201,12 @@ Shared templates use separate view, create and edit grants. A blank template edi
 Drafts and team templates share a searchable picker for active, fixed-price service packages and available software. USD is used for dollar labels. Match the quote currency and retain billing units. Recheck price, description, promotion and availability on save. A manual line is an explicit override. Existing snapshots remain unchanged.
 
 **Acceptance** — Passed 16 local cases covering CMS prices, mixed currencies, promotion expiry, paging, permissions and preserved revisions. Checked production build, Chromium desktop, 320 px mobile, picker dismissal and draft totals.
+
+### P2.3C [done] Verified proposal decisions
+
+Staff with sending permission can create, replace or revoke an expiring link for the latest revision and share it manually. Verify access to the recorded mailbox with a limited-use code before revealing terms. Record one acceptance, decline or change request with name and feedback. Lock accepted proposals. This records mailbox verification, not a legal signature.
+
+**Acceptance** — 37 local checks covered expiry, code limits, superseded links, permissions and duplicate decisions. Production build and separate staff and guest Chromium sessions passed, including 320 px. Used a local mail stub. Real SMTP still needs verification.
 
 ### P2.4 [planned] Contracts
 

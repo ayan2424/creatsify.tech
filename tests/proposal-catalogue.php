@@ -3,7 +3,7 @@ declare(strict_types=1);
 use App\Models\{Proposal,ProposalTemplate,ProposalCatalogue as Catalogue};
 
 require __DIR__.'/bootstrap.php';
-foreach (['app/Helpers/DeskAccess','app/Helpers/DeskRows','app/Models/Role','app/Models/Proposal','app/Models/ProposalTemplate','app/Models/Project','app/Models/ProposalCatalogue'] as $file) require "$file.php";
+foreach (['app/Helpers/DeskAccess','app/Helpers/DeskRows','app/Models/Role','app/Models/Proposal','app/Models/ProposalReview','app/Models/ProposalTemplate','app/Models/Project','app/Models/ProposalCatalogue'] as $file) require "$file.php";
 function auth_id(): int {return 11;}
 function auth(): array {return ['id'=>11,'role'=>$GLOBALS['role']];}
 function denied(callable $call, int $code,string $title): void {
@@ -13,7 +13,7 @@ function denied(callable $call, int $code,string $title): void {
 $role='super_admin';
 Proposal::ensure();
 ProposalTemplate::ensure();
-foreach (['crm_clients','proposal_versions','proposal_templates'] as $t) {
+foreach (['crm_clients','proposal_versions','proposal_reviews','proposal_templates'] as $t) {
     db()->query("CREATE TEMPORARY TABLE cat_$t LIKE $t");
     db()->query("ALTER TABLE cat_$t RENAME TO $t");
 }

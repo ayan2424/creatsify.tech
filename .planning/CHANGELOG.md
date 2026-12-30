@@ -1,5 +1,13 @@
 # Release history
 
+## P2.3C · creatsify-p2.3c · done
+
+Staff with sending permission can create, replace or revoke an expiring link for the latest revision and share it manually. Verify access to the recorded mailbox with a limited-use code before revealing terms. Record one acceptance, decline or change request with name and feedback. Lock accepted proposals. This records mailbox verification, not a legal signature.
+
+**Acceptance** — 37 local checks covered expiry, code limits, superseded links, permissions and duplicate decisions. Production build and separate staff and guest Chromium sessions passed, including 320 px. Used a local mail stub. Real SMTP still needs verification.
+
+Baseline `704e3bf`. Roll back code with `git revert creatsify-p2.3c`, then repeat build, tests and live checks. Preserve the records and decision history.
+
 ## P2.3B · creatsify-p2.3b · done
 
 Drafts and team templates share a searchable picker for active, fixed-price service packages and available software. USD is used for dollar labels. Match the quote currency and retain billing units. Recheck price, description, promotion and availability on save. A manual line is an explicit override. Existing snapshots remain unchanged.

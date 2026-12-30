@@ -1,6 +1,9 @@
 <?php
 use App\Controllers\Api\OperationsController;
 use Core\Router;
+use App\Controllers\Api\ProposalReviewController;
+
+$router->post('/api/v1/proposal-review/{action}',[ProposalReviewController::class,'review'],['csrf','demo']);
 
 $router->group(['prefix'=>'/api/v1/admin/records','middleware'=>['auth','csrf','demo']],static function(Router $r){
     $r->get('/clients/activity',[OperationsController::class,'workspace']);
@@ -11,6 +14,7 @@ $router->group(['prefix'=>'/api/v1/admin/records','middleware'=>['auth','csrf','
 });
 
 $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],static function(Router $r){
+    $r->post('/proposals/review',[ProposalReviewController::class,'manage']);
     $r->get('/proposals/catalogue',[\App\Controllers\Api\ProposalController::class,'catalogue']);
     $r->get('/proposals/templates',[\App\Controllers\Api\ProposalController::class,'templates']);
     $r->post('/proposals/templates',[\App\Controllers\Api\ProposalController::class,'templates']);

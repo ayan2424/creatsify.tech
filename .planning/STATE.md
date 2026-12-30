@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.3B**
+**Version 1.2 · P2 · Latest release P2.3C**
 
 Open P2 items — P2.2, P2.3, P2.4, P2.5, P2.6, P2.7. Keep the P0 external checks below open.
 
@@ -12,7 +12,8 @@ Open P2 items — P2.2, P2.3, P2.4, P2.5, P2.6, P2.7. Keep the P0 external check
 
 - P2.1 reached both main branches and the live release endpoint at `50f107c`. The 19 live route checks and both release tags passed. Signed-in browser tests used local fixtures.
 - P2.2 connects contacts, logged meetings, private notes, linked inquiries, support, projects and tasks. The P2.2 release reached both main branches and the live release endpoint at `2abe5e9` with 19 route checks and both tags verified. Connect later source records by verified IDs as they become available. Never count a deal estimate as paid lifetime value.
-- P2.3 internal drafts are available under Clients with separate proposal grants. P2.3A adds shared templates. Both main branches, release tags, 19 live routes and the deployed revision matched `c04600a`. P2.3B adds catalogue selection. Next, add expiring proposal decisions. Require a verified signer and an explicit version before enabling public decisions. Protect any issued or accepted versions from draft removal before enabling that workflow.
+- P2.3 internal drafts are available under Clients with separate proposal grants. P2.3A adds shared templates. Both main branches, release tags, 19 live routes and the deployed revision matched `c04600a`. P2.3B adds catalogue selection. Both main branches, tags, live release and 19 routes verified for P2.3B at `704e3bf`.
+- P2.3C — Staff with sending permission can create, replace or revoke an expiring link for the latest revision and share it manually. Verify access to the recorded mailbox with a limited-use code before revealing terms. Record one acceptance, decline or change request with name and feedback. Lock accepted proposals. This records mailbox verification, not a legal signature. 37 local checks covered expiry, code limits, superseded links, permissions and duplicate decisions. Production build and separate staff and guest Chromium sessions passed, including 320 px. Used a local mail stub. Real SMTP still needs verification. Next, convert approved versions into projects. Invoice conversion depends on P2.5.
 
 ## P1 review
 

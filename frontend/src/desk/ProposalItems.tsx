@@ -3,12 +3,13 @@ import { useEffect, useState } from 'react';
 import { BookOpen, Plus, Trash2 } from 'lucide-react';
 import { api } from './client';
 import { Empty, Failure, Modal, Skeleton } from './Controls';
+import { money } from '../components/ProposalSummary';
+export { money };
 import styles from './Proposals.module.css';
 
 export type Line = { description: string; price: number; qty: number; amount: number; catalogue?: string };
 type Offer = { description: string; currency: string; price: number; catalogue: string };
 type Entry = { key: number; description: string; price: string; qty: string; catalogue?: string };
-export const money = (n: number) => Math.floor(n / 100) + '.' + String(n % 100).padStart(2, '0');
 export function readItems(form: FormData) {
   return form.getAll('lineId').map((key) => ({
     description: form.get('description' + key),

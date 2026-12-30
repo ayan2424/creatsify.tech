@@ -20,7 +20,7 @@ final class DeskAccess
             'inquiries'=>'view edit delete assign export',
             'clients'=>'view create edit delete assign export',
             'proposal-templates'=>'view create edit',
-            'proposals'=>'view create edit delete export',
+            'proposals'=>'view create edit delete export send',
             'tickets'=>'view create edit delete assign send export',
             'notes'=>'view create edit delete export',
             'agency-projects'=>'view create edit assign export',

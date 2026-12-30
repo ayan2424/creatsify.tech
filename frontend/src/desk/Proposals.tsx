@@ -4,6 +4,8 @@ import { FileDown, Plus, Library } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Empty, Modal, Skeleton, Failure } from './Controls';
 import { ProposalItems, readItems, money, type Line } from './ProposalItems';
+import { ReviewLink, stateLabel, type Review } from './ReviewLink';
+import { ProposalSummary } from '../components/ProposalSummary';
 import styles from './Proposals.module.css';
 
 const terms = ['scope', 'exclusions', 'revisions', 'milestones', 'timeline'] as const;
@@ -14,6 +16,7 @@ type Version = {
   total_minor: number;
   currency: string;
   latest: number;
+  review_state?: Review['state'];
   created_at: string;
 };
 type History = { rows: Version[]; page: number; pages: number; currencies: string[] };
@@ -26,6 +29,7 @@ type Snapshot = Record<(typeof terms)[number], string> & {
   total: number;
   discount: number;
   lines: Line[];
+  review?: Review | null;
   template?: { id: number; revision: number };
   latest?: number;
   client?: { name: string; company: string | null; email: string };
@@ -162,7 +166,8 @@ function VersionRow({ version: v, open }: { version: Version; open: () => void }
       <span>
         {v.title}
         <small>
-          #{v.id} · Revision {v.revision} · {v.latest ? 'Latest' : 'Superseded'} · {v.created_at.slice(0, 10)}
+          {v.review_state && stateLabel(v.review_state) + ' · '}#{v.id} · Revision {v.revision} ·{' '}
+          {v.latest ? 'Latest' : 'Superseded'} · {v.created_at.slice(0, 10)}
         </small>
       </span>
       <b>
@@ -176,12 +181,14 @@ function Draft({
   client,
   version,
   source,
+  reviewChanged,
   useTemplate,
   currencies,
   close,
   saved,
 }: {
   client?: number;
+  reviewChanged?: (review: Review) => void;
   source?: { version: Version; draft: Snapshot };
   useTemplate?: (source: Version, draft: Snapshot) => void;
   version?: Version;
@@ -189,7 +196,7 @@ function Draft({
   close: () => void;
   saved: () => void;
 }) {
-  const { can } = useDesk();
+  const { can, confirm } = useDesk();
   const template = !!useTemplate;
   const [draft, set] = useState<Snapshot | undefined>(source?.draft);
   const [editing, edit] = useState(!version);
@@ -217,7 +224,13 @@ function Draft({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
-    const form = new FormData(event.currentTarget);
+    const element = event.currentTarget;
+    if (
+      draft?.review?.state === 'pending' &&
+      !(await confirm('Saving this revision will invalidate the current review link. Continue?'))
+    )
+      return;
+    const form = new FormData(element);
     const lines = readItems(form);
     const fields = Object.fromEntries(
       [...terms, 'title', 'discount', 'tax', 'currency'].map((k) => [k, form.get(k)]),
@@ -325,49 +338,18 @@ function Draft({
               From template #{draft.template.id} · Revision {draft.template.revision}
             </small>
           )}
-          <div>
-            {draft.lines.map((line, i) => (
-              <div key={i} className={styles.row}>
-                <span>
-                  {line.description}
-                  <small>
-                    {line.qty} × {money(line.price)}
-                    {line.catalogue ? ' · Catalogue' : ''}
-                  </small>
-                </span>
-                <b>{money(line.amount)}</b>
-              </div>
-            ))}
-          </div>
-          <div className={styles.summary}>
-            <div>
-              Subtotal <b>{money(draft.subtotal)}</b>
-            </div>
-            <div>
-              Discount{' '}
-              <b>
-                {draft.discount ? '−' : ''}
-                {money(draft.discount)}
-              </b>
-            </div>
-            <div>
-              Tax ({money(draft.rate)}%) <b>{money(draft.tax)}</b>
-            </div>
-            <div>
-              Total{' '}
-              <b className="accent">
-                {draft.currency} {money(draft.total)}
-              </b>
-            </div>
-          </div>
-          {terms.map(
-            (k) =>
-              draft[k] && (
-                <div key={k}>
-                  <h3>{k}</h3>
-                  <p>{draft[k]}</p>
-                </div>
-              ),
+          <ProposalSummary draft={draft} />
+          {!template && client && version && (
+            <ReviewLink
+              client={client}
+              version={version.id}
+              latest={!!version.latest}
+              review={draft.review}
+              update={(review) => {
+                set({ ...draft, review });
+                reviewChanged?.(review);
+              }}
+            />
           )}
           <div className="row">
             {version && !!draft.latest && useTemplate && can('proposals.create') && (
@@ -375,7 +357,8 @@ function Draft({
                 Use template
               </button>
             )}
-            {!!(template ? draft.latest : version?.latest) &&
+            {draft.review?.state !== 'accepted' &&
+              !!(template ? draft.latest : version?.latest) &&
               can(template ? 'proposal-templates.edit' : 'proposals.edit') && (
                 <button className={template ? 'btn' : 'btn primary'} onClick={() => edit(true)}>
                   New revision
@@ -492,6 +475,15 @@ export function Proposals({ client, latest }: { client: number; latest: (id: num
       {active && (
         <Draft
           client={client}
+          reviewChanged={(review) => {
+            if (active !== 'create')
+              set({
+                ...history,
+                rows: history.rows.map((v) =>
+                  v.id === active.id ? { ...v, review_state: review.state } : v,
+                ),
+              });
+          }}
           source={active === 'create' ? source : undefined}
           version={active === 'create' ? undefined : active}
           currencies={history.currencies}

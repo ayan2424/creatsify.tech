@@ -25,9 +25,10 @@ final class Proposal
                 FOREIGN KEY (client_id) REFERENCES crm_clients(id) ON DELETE RESTRICT
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         }
+        ProposalReview::ensure();
     }
 
-    private static function client(int $id,string $action,bool $lock=false): array
+    public static function client(int $id,string $action,bool $lock=false): array
     {
         if (!DeskAccess::can("proposals.$action") || !DeskAccess::can('clients.view')) {
             throw new \DomainException('Proposal access required.',403);
@@ -107,6 +108,7 @@ final class Proposal
             if ($base) {
                 $old=db()->fetchOne('SELECT series,revision,snapshot FROM proposal_versions WHERE client_id=? AND id=?',[$clientId,$base]);
                 if (!$old) throw new \DomainException('Draft unavailable.',404);
+                ProposalReview::invalidate($base);
                 $series=$old['series'];
                 $revision=(int)$old['revision']+1;
                 if (db()->fetchValue('SELECT id FROM proposal_versions WHERE series=? AND revision>=?',[$series,$revision])) {
@@ -135,6 +137,9 @@ final class Proposal
         if (!$latest) return;
         self::client($clientId,'delete',true);
         if ($latest!==$confirmed) throw new \DomainException('Linked drafts changed. Reload before deleting.',409);
+        if (db()->fetchValue('SELECT r.id FROM proposal_reviews r JOIN proposal_versions v ON v.id=r.version_id WHERE v.client_id=? LIMIT 1',[$clientId])) {
+            throw new \DomainException('This client has issued proposals. Their review history must be retained.',409);
+        }
         db()->query('DELETE FROM proposal_versions WHERE client_id=?',[$clientId]);
     }
 
@@ -145,6 +150,8 @@ final class Proposal
         $page=min($pages,max(1,$page));
         $offset=($page-1)*6;
         $rows=db()->fetchAll("SELECT v.id,v.title,v.revision,v.currency,v.total_minor,v.created_at,
+            (SELECT IF(r.state='pending' AND r.expires<=UNIX_TIMESTAMP(),'expired',r.state)
+              FROM proposal_reviews r WHERE r.version_id=v.id ORDER BY r.id DESC LIMIT 1) AS review_state,
             NOT EXISTS(SELECT 1 FROM proposal_versions n WHERE n.series=v.series AND n.revision>v.revision) AS latest
             FROM proposal_versions v WHERE v.client_id=? ORDER BY v.id DESC LIMIT 6 OFFSET $offset",[$clientId]);
         return compact('rows','page','pages')+['currencies'=>self::CURRENCIES];

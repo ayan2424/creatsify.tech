@@ -3,7 +3,7 @@ declare(strict_types=1);
 use App\Models\Proposal;
 
 require __DIR__.'/bootstrap.php';
-foreach (['app/Helpers/DeskAccess','app/Helpers/DeskRows','app/Models/Role','app/Models/Proposal','app/Helpers/ProposalPdf','app/Models/CrmClient','app/Models/ClientWorkspace'] as $file) require "$file.php";
+foreach (['app/Helpers/DeskAccess','app/Helpers/DeskRows','app/Models/Role','app/Models/Proposal','app/Models/ProposalReview','app/Helpers/ProposalPdf','app/Models/CrmClient','app/Models/ClientWorkspace'] as $file) require "$file.php";
 function auth_id(): int {return 11;}
 function auth(): array {return ['id'=>11,'role'=>$GLOBALS['role']];}
 function denied(callable $call, int $code,string $title): void {
@@ -12,7 +12,7 @@ function denied(callable $call, int $code,string $title): void {
 }
 $role='super_admin';
 Proposal::ensure();
-foreach (['crm_clients','proposal_versions','crm_notes','crm_tickets','agency_projects'] as $t) {
+foreach (['crm_clients','proposal_versions','proposal_reviews','crm_notes','crm_tickets','agency_projects'] as $t) {
     db()->query("CREATE TEMPORARY TABLE draft_$t LIKE $t");
     db()->query("ALTER TABLE draft_$t RENAME TO $t");
 }
