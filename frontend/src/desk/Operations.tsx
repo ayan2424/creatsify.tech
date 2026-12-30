@@ -10,6 +10,7 @@ import { Contracts } from './Contracts';
 import { Billing } from './Billing';
 import { PaymentActions } from './Payments';
 import { Proposals } from './Proposals';
+import { Delivery } from './Delivery';
 import { Pipeline } from './Pipeline';
 import DataTable from './DataTable';
 import './operations.css';
@@ -656,6 +657,12 @@ export default function Operations({ section }: { section: string }) {
       )}
       {isProject && (
         <>
+          <Delivery
+            project={id}
+            key={
+              id + ':' + JSON.stringify(data.tasks) + ':' + JSON.stringify(data.milestones) + ':' + r.status
+            }
+          />
           <section className="panel stack">
             <div className="row spread">
               <h2>Team</h2>

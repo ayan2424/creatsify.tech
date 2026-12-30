@@ -1,5 +1,11 @@
 # Release history
 
+## P2.7 · creatsify-p2.7 · done
+
+Added dependencies, workload, time and pricing, deadlines, private file revisions and staff approval, discussions, handover checks, health and retainers. Files are capped at 2 MB. Estimated margin uses project value less logged labor costs before other expenses. Passed 47 local checks, private download verification, build and eight Chromium widths.
+
+Baseline `6a0fa98`. Use `git revert creatsify-p2.7` for code rollback, rebuild and recheck both branches and live routes. Retain history and reconcile external activity separately.
+
 ## P2.6C · creatsify-p2.6c · done
 
 The optional PKR adapter uses a hosted form and server order inquiry for confirmed payments and full reversals. Passed 22 local checks. Stripe and both wallets are disabled. Merchant profiles, live callback delivery and sandbox accounts remain unverified. Partial Easypaisa reversals require manual reconciliation.

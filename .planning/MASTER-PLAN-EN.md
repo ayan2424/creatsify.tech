@@ -256,7 +256,9 @@ Default custom work to manual invoicing or transfer and software to Gumroad. Off
 
 **Acceptance** — Require a verified merchant order and exact amount. Ignore unconfirmed returns.
 
-### P2.7 [planned] Project delivery
+### P2.7 [done] Project delivery
+
+**Release** — Added dependencies, workload, time and pricing, deadlines, private file revisions and staff approval, discussions, handover checks, health and retainers. Files are capped at 2 MB. Estimated margin uses project value less logged labor costs before other expenses. Passed 47 local checks, private download verification, build and eight Chromium widths.
 
 Track tasks, dependencies, workload, time, billable costs, file versions, deadlines, discussions, approvals, handover checklists, health, margins and retainers.
 

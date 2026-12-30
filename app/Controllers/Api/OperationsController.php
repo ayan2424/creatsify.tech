@@ -213,6 +213,10 @@ final class OperationsController
             $args[]=(string)$child;
         }
         $method=$entry[1];
-        return DeskResult::action(fn()=>$controller->$method(...$args));
+        try {
+            return DeskResult::action(fn()=>$controller->$method(...$args));
+        } catch (\DomainException $e) {
+            return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422);
+        }
     }
 }

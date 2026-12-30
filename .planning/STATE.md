@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.6C**
+**Version 1.2 · P2 · Latest release P2.7**
 
-Open P2 items — P2.2, P2.7. Keep the P0 external checks below open.
+Open P2 items — P2.2. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P2 checklist](phases/P2.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -27,7 +27,9 @@ Open P2 items — P2.2, P2.7. Keep the P0 external checks below open.
 
 - P2.6C — The optional PKR adapter uses a hosted form and server order inquiry for confirmed payments and full reversals. Passed 22 local checks. Stripe and both wallets are disabled. Merchant profiles, live callback delivery and sandbox accounts remain unverified. Partial Easypaisa reversals require manual reconciliation. Previous verified release `4a597d2`.
 
-Next P2 step — P2.7 delivery and the remaining P2.2 client records.
+- P2.7 — Added dependencies, workload, time and pricing, deadlines, private file revisions and staff approval, discussions, handover checks, health and retainers. Files are capped at 2 MB. Estimated margin uses project value less logged labor costs before other expenses. Passed 47 local checks, private download verification, build and eight Chromium widths. Previous verified release `6a0fa98`.
+
+Next P2 step — P2.2 client history and lifetime value integration.
 
 ## P1 review
 

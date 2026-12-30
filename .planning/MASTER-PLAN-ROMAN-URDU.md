@@ -256,7 +256,9 @@ Custom kaam ka default manual invoice ya transfer aur software ka Gumroad ho. Si
 
 **Jaanch** — Merchant ke order aur poori raqam ki tasdeeq karein. Sirf browser ki wapsi se payment na maanein.
 
-### P2.7 [planned] Project ki delivery
+### P2.7 [done] Project ki delivery
+
+**Tabdeeli** — Task ki dependencies, workload, waqt, lagat, deadlines, private file versions, staff approval, discussion, handover checklist, project ki haalat aur retainers shamil hain. File ki had 2 MB hai. Margin ka andaza project ki qeemat se darj shuda mehnat ki lagat nikaal kar hai, baqi kharch alag hain. 47 local checks, private download, build aur 8 screen sizes pass hue.
 
 Tasks, dependencies, workload, waqt, billable kharch, files ki versions, deadlines, baat cheet, approvals, handover checklist, haalat, margin aur retainers track karein.
 

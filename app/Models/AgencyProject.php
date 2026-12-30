@@ -179,9 +179,7 @@ class AgencyProject
     public static function updateStatus(int $id, string $status): int
     {
         self::ensureSchema();
-        $data = ['status' => $status, 'updated_at' => date('Y-m-d H:i:s')];
-        $data['delivered_at'] = $status === 'delivered' ? date('Y-m-d H:i:s') : null;
-        return db()->update('agency_projects', $data, '`id` = :id', ['id' => $id]);
+        return Delivery::write($id,'project-status',['status'=>$status]);
     }
 
     public static function members(int $projectId): array
@@ -238,20 +236,22 @@ class AgencyProject
         self::ensureSchema();
         $data['created_at'] = date('Y-m-d H:i:s');
         $data['updated_at'] = date('Y-m-d H:i:s');
-        return (int)db()->insert('agency_project_milestones', $data);
+        return Delivery::locked((int)$data['agency_project_id'],static fn()=>(int)db()->insert('agency_project_milestones', $data));
     }
 
     public static function updateMilestoneStatus(int $projectId, int $milestoneId, string $status): int
     {
         self::ensureSchema();
-        $data = ['status' => $status, 'updated_at' => date('Y-m-d H:i:s')];
-        if ($status === 'complete') {
-            $data['completed_at'] = date('Y-m-d H:i:s');
-        }
-        return db()->update('agency_project_milestones', $data, '`id` = :id AND `agency_project_id` = :project_id', [
-            'id' => $milestoneId,
-            'project_id' => $projectId,
-        ]);
+        if (!in_array($status,self::MILESTONE_STATUSES,true)) throw new \DomainException('Unknown milestone status.');
+        return Delivery::locked($projectId,static function() use($projectId,$milestoneId,$status) {
+            if ($status==='complete' && db()->fetchValue(
+                "SELECT id FROM agency_project_tasks WHERE agency_project_id=? AND milestone_id=? AND status<>'done' LIMIT 1",
+                [$projectId,$milestoneId])) {
+                throw new \DomainException('Finish the milestone tasks first.',409);
+            }
+            return db()->query('UPDATE agency_project_milestones SET status=?,completed_at=? WHERE agency_project_id=? AND id=?',
+                [$status,$status==='complete'?date('Y-m-d H:i:s'):null,$projectId,$milestoneId])->rowCount();
+        });
     }
 
     public static function tasks(int $projectId): array
@@ -270,20 +270,16 @@ class AgencyProject
         self::ensureSchema();
         $data['created_at'] = date('Y-m-d H:i:s');
         $data['updated_at'] = date('Y-m-d H:i:s');
-        return (int)db()->insert('agency_project_tasks', $data);
+        return Delivery::locked((int)$data['agency_project_id'],static function() use($data) {
+            Delivery::requireOpenMilestone((int)$data['agency_project_id'],(int)($data['milestone_id']??0));
+            return (int)db()->insert('agency_project_tasks', $data);
+        });
     }
 
     public static function updateTaskStatus(int $projectId, int $taskId, string $status): int
     {
         self::ensureSchema();
-        $data = ['status' => $status, 'updated_at' => date('Y-m-d H:i:s')];
-        if ($status === 'done') {
-            $data['completed_at'] = date('Y-m-d H:i:s');
-        }
-        return db()->update('agency_project_tasks', $data, '`id` = :id AND `agency_project_id` = :project_id', [
-            'id' => $taskId,
-            'project_id' => $projectId,
-        ]);
+        return Delivery::write($projectId,'task-status',['task'=>$taskId,'status'=>$status]);
     }
 
     public static function notes(int $projectId): array
