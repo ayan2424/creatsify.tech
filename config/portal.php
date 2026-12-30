@@ -4,6 +4,8 @@ use Core\Router;
 if (!isset($router)) return;
 
 $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],static function(Router $r){
+    $r->get('/portal-project',[PortalController::class,'project']);
+    $r->post('/portal-project',[PortalController::class,'project']);
     $r->get('/portal',[PortalController::class,'staff']);
     $r->post('/portal',[PortalController::class,'staff']);
 });

@@ -288,7 +288,9 @@ Progress, aglay milestones, payments, approvals, meetings, messages, files aur s
 
 **Jaanch** — Pehli visit, khali aur kai projects wala account dekhein.
 
-### P3.3 [planned] Mil kar kaam
+### P3.3 [done] Mil kar kaam
+
+**Tabdeeli** — Staff Delivery ke Files se manzoor files aur updates share kar sakta hai. Das local checks aur aath sizes pass. Download, access wapsi, comments aur version ke faislay jaanchay.
 
 Timeline, design previews, version ke sath downloads, comments, revisions, approval, delivery ki tasdeeq aur client updates share karein.
 

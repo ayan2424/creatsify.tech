@@ -1,4 +1,5 @@
 'use client';
+import { ProjectSharing } from './ProjectSharing';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, Clock3, Download, Link2, MessageCircle, Plus, RefreshCw, Unlink, Upload } from 'lucide-react';
 import { api, useDesk } from './client';
@@ -521,6 +522,9 @@ export function Delivery({ project }: { project: number }) {
         <p>
           {data.checks.done} of {data.checks.total} checks complete
         </p>
+      )}
+      {section === 'files' && history && (
+        <ProjectSharing key={project} project={project} files={history.rows} edit={editProject} />
       )}
       {history && !history.rows.length && (
         <Empty>

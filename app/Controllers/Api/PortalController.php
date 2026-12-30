@@ -4,7 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Helpers\{DeskMfa,Mailer};
 use App\Models\{ClientHistory,DeskSession};
-use App\Portal\{Identity,Overview};
+use App\Portal\{Identity,Overview,Projects};
 use Core\{Request,Response};
 use DomainException;
 
@@ -25,6 +25,28 @@ final class PortalController
         $sent=(new Mailer())->send($email,'Creatsify client access',
             '<p><a href="'.e($link).'">'.$action.'</a></p><p>If this was unexpected, ignore this email.</p>',"$action at $link");
         if (!$sent) throw new DomainException('Email could not be sent. Check SMTP and retry.',503);
+    }
+
+    private function download(array $file,bool $preview=false): Response
+    {
+        $mime=(new \finfo(FILEINFO_MIME_TYPE))->buffer($file['content']);
+        $inline=$preview && in_array($mime,['image/png','image/jpeg','image/webp'],true);
+        return new Response($file['content'],200,self::HEADERS+[
+            'Content-Type'=>$inline?$mime:'application/octet-stream',
+            'Content-Security-Policy'=>"default-src 'none'; sandbox",
+            'Content-Disposition'=>($inline?'inline':'attachment')."; filename*=UTF-8''".rawurlencode($file['name']),
+        ]);
+    }
+
+    public function project(Request $r): Response
+    {
+        try {
+            $id=(int)$r->input('project');
+            $post=$r->getMethod()==='POST';
+            $data=Projects::staff($id,$post?$r->all():null);
+            if ($post) audit_log('portal_project','agency_project',$id,'Updated client-facing workspace');
+            return Response::json($data,200,self::HEADERS);
+        } catch (DomainException $e) { return $this->error($e); }
     }
 
     public function staff(Request $r): Response
@@ -100,7 +122,14 @@ final class PortalController
                     } catch (\Throwable) { error_log('Client access request unavailable.'); }
                 });
             } elseif (!$user) throw new DomainException('Sign in to your client account.',401);
-            elseif (!$post && $action==='overview') {
+            elseif (in_array($action,['project','file'],true)) {
+                Projects::ensure();
+                $client=(int)$user['client_id'];
+                $project=(int)$r->input('project');
+                if ($action==='file' && !$post) return $this->download(Projects::file($client,(int)$r->get('file')),(bool)$r->get('preview'));
+                if ($post) Projects::respond($user,$project,$data['kind']??'',(int)($data['file']??0),$data['body']??'');
+                return Response::json(Projects::read($client,$project),200,self::HEADERS);
+            } elseif (!$post && $action==='overview') {
                 return Response::json(Overview::read((int)$user['client_id']),200,self::HEADERS);
             } elseif ($post && $action==='welcome') {
                 db()->query('UPDATE portal_users SET welcome=0 WHERE id=?',[$user['id']]);

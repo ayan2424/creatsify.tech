@@ -30,7 +30,7 @@ final class Overview
                 JOIN {$type}_reviews r ON r.version_id=v.id WHERE v.client_id=? AND r.state='pending' AND r.expires>? ORDER BY r.expires LIMIT 5",[$client,time()]);
             array_push($reviews,...$rows);
         }
-        $files=[];
+        $files=Projects::recent($client);
         $meetings=[];
         return compact('projects','milestones','balances','tickets','messages','reviews','files','meetings');
     }

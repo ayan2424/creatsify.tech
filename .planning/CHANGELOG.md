@@ -1,5 +1,11 @@
 # Release history
 
+## P3.3 · creatsify-p3.3 · done
+
+Staff can publish updates and approved files under Delivery → Files. Ten local checks and eight widths passed, including private downloads, revocation, comments and version decisions.
+
+Baseline `a8df5c4`. Run `git revert creatsify-p3.3` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P3.2 · creatsify-p3.2 · done
 
 Local empty and multi-project checks passed. Fluffy guidance remembers dismissal across visits at eight tested widths. File and meeting feeds populate with P3.3 and P3.6.

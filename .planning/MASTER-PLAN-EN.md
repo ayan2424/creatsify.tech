@@ -288,7 +288,9 @@ Personalize progress, upcoming milestones, payments, approvals, meetings, messag
 
 **Acceptance** — Check first visit, empty and multi-project states.
 
-### P3.3 [planned] Project collaboration
+### P3.3 [done] Project collaboration
+
+**Release** — Staff can publish updates and approved files under Delivery → Files. Ten local checks and eight widths passed, including private downloads, revocation, comments and version decisions.
 
 Share timelines, design previews, versioned downloads, comments, revisions, approvals, delivery acknowledgment and client-visible updates.
 

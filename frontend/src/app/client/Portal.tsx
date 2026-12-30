@@ -1,4 +1,5 @@
 'use client';
+import { Projects } from './Projects';
 import { Overview } from './Overview';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ShieldCheck, LogOut, ArrowRight, Monitor } from 'lucide-react';
@@ -274,13 +275,14 @@ export default function Portal() {
             <small>{user.company || 'Client workspace'}</small>
             <h1>{user.name}</h1>
             <nav aria-label="Workspace">
-              {['Overview', 'Security'].map((item) => (
+              {['Overview', 'Projects', 'Security'].map((item) => (
                 <button key={item} aria-current={tab === item ? 'page' : undefined} onClick={() => go(item)}>
                   {item}
                 </button>
               ))}
             </nav>
             {tab === 'Overview' && <Overview user={user} refresh={refresh} />}
+            {tab === 'Projects' && <Projects />}
             {tab === 'Security' && <Security user={user} refresh={refresh} />}
           </>
         )}
