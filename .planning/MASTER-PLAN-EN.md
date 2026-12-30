@@ -304,7 +304,9 @@ Expose approved quotes, contracts, invoices, enabled payment methods, balances, 
 
 **Acceptance** — Reconcile client balances with P2.
 
-### P3.5 [planned] Software library
+### P3.5 [done] Software library
+
+**Release** — Nine library checks and eight browser widths passed. Single-use ZIP tickets expire after five minutes. Revocations block prepared downloads. Real orders need Gumroad events and a private operator-managed release manifest.
 
 Grant verified orders licenses, protected downloads, versions, changelogs, documentation, installation help, upgrades and support. Apply refund revocation.
 

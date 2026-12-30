@@ -1,5 +1,11 @@
 # Release history
 
+## P3.5 · creatsify-p3.5 · done
+
+Nine library checks and eight browser widths passed. Single-use ZIP tickets expire after five minutes. Revocations block prepared downloads. Real orders need Gumroad events and a private operator-managed release manifest.
+
+Baseline `8cfe0c3`. Run `git revert creatsify-p3.5` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P3.4 · creatsify-p3.4 · done
 
 P2 balances matched after tax, credit, payment and refund. Invoice and two receipt PDFs tested locally at eight viewport widths. Enabled payment methods use existing staff-issued links. Real payments remain off.

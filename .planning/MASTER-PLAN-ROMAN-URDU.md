@@ -304,7 +304,9 @@ Manzoor quotes, contracts, invoices, on kiye payment tareeqay, baqaya, receipts,
 
 **Jaanch** — Client ka balance P2 se milayein.
 
-### P3.5 [planned] Khareeda hua software
+### P3.5 [done] Khareeda hua software
+
+**Tabdeeli** — Library ke nau checks aur aath screen sizes pass. ZIP ki link aik dafa aur paanch minute tak chalti hai. Refund par tayyar link bhi band. Asal orders ke liye Gumroad events aur private release file ki setting chahiye.
 
 Tasdeeq shuda orders par license, mehfooz download, versions, tabdeeliyan, docs, installation, upgrade aur support dein. Refund par access wapas lein.
 

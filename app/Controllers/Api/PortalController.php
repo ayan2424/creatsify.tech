@@ -4,7 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Helpers\{DeskMfa,Mailer};
 use App\Models\{ClientHistory,DeskSession};
-use App\Portal\{Identity,Overview,Projects,Accounts};
+use App\Portal\{Identity,Overview,Projects,Accounts,Library,PackageDownload};
 use Core\{Request,Response};
 use DomainException;
 
@@ -122,7 +122,22 @@ final class PortalController
                     } catch (\Throwable) { error_log('Client access request unavailable.'); }
                 });
             } elseif (!$user) throw new DomainException('Sign in to your client account.',401);
-            elseif (!$post && $action==='billing') {
+            elseif (in_array($action,['software','download'],true)) {
+                Library::ensure();
+                $client=(int)$user['client_id'];
+                if ($action==='software' && !$post) return Response::json(['orders'=>Library::read($client)],200,self::HEADERS);
+                $key='portal_download_'.hash('sha256',$token);
+                if ($action==='software' && $post) {
+                    $grant=Library::authorize($client,(int)($data['purchase']??0),$data['version']??'');
+                    $ticket=bin2hex(random_bytes(24));
+                    session()->set($key,[$ticket,$grant]);
+                    return Response::json(['ticket'=>$ticket],200,self::HEADERS);
+                }
+                $entry=session()->get($key);
+                if (!$entry || $post || !hash_equals($entry[0],(string)$r->get('ticket'))) throw new DomainException('Request another download.',410);
+                session()->remove($key);
+                return new PackageDownload(...Library::open($client,$entry[1]));
+            } elseif (!$post && $action==='billing') {
                 Accounts::ensure();
                 $client=(int)$user['client_id'];
                 if ($id=(int)$r->get('pdf')) {

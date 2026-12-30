@@ -1,4 +1,5 @@
 'use client';
+import { Software } from './Software';
 import { Billing } from './Billing';
 import { Projects } from './Projects';
 import { Overview } from './Overview';
@@ -276,7 +277,7 @@ export default function Portal() {
             <small>{user.company || 'Client workspace'}</small>
             <h1>{user.name}</h1>
             <nav aria-label="Workspace">
-              {['Overview', 'Projects', 'Billing', 'Security'].map((item) => (
+              {['Overview', 'Projects', 'Billing', 'Software', 'Security'].map((item) => (
                 <button key={item} aria-current={tab === item ? 'page' : undefined} onClick={() => go(item)}>
                   {item}
                 </button>
@@ -285,6 +286,7 @@ export default function Portal() {
             {tab === 'Overview' && <Overview user={user} refresh={refresh} />}
             {tab === 'Projects' && <Projects />}
             {tab === 'Billing' && <Billing />}
+            {tab === 'Software' && <Software />}
             {tab === 'Security' && <Security user={user} refresh={refresh} />}
           </>
         )}
