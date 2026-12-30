@@ -148,7 +148,9 @@ Area, line, bar, donut, pie aur radial charts par mushtarka filters, muqabla aur
 
 **Jaanch** — Export, graph aur table milayein. Ghayab din aur zero ko alag dikhayein.
 
-### P1.5 [planned] Karobari nataij
+### P1.5 [blocked] Karobari nataij
+
+**Tabdeeli** — Chhe hafton ya mahinon ki inquiries, CRM transfers, naye projects, deliveries aur pehle staff replies ki report live release mein shamil hai. Saal badalne, roles, desktop aur mobile ke local tests pass huay. Maali nataij aur jeet ya haar ke liye P2 ke asal records chahiye. Deal value ko payment nahi gina.
 
 Client, service aur campaign ke hisaab se revenue, jeet, haar, ausat order, baqaya, recurring income, kharch, margin, ROI aur haftay ya maheenay ki reports dein. P2 ledger tayyar hone tak maali reports band rakhein.
 

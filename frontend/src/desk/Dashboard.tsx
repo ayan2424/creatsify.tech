@@ -17,6 +17,7 @@ import {
   Ticket,
   Users,
 } from 'lucide-react';
+import { BusinessSummary } from './BusinessSummary';
 import { TrafficBreakdown, type Groups } from './TrafficBreakdown';
 import { api, useDesk } from './client';
 import { Modal, Failure, Skeleton, Empty } from './Controls';
@@ -591,6 +592,7 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                 </div>
               )}
             </section>
+            <BusinessSummary />
             <div className="dashboard-pair">
               {['projects', 'clients'].map((k) => (
                 <section key={k} className="panel stack">

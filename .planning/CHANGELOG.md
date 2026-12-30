@@ -1,5 +1,11 @@
 # Release history
 
+## P1.5 · creatsify-p1.5 · blocked
+
+Released six weekly or monthly activity periods for inquiries, CRM transfers, new projects, deliveries and first staff replies. Local SQL, role checks and desktop/mobile Chromium passed, including the year boundary. Financial and win/loss reporting still requires P2 transaction and outcome records. No deal values are presented as payments.
+
+Baseline `8c92fbd`. Run `git revert creatsify-p1.5` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P1.4 · creatsify-p1.4 · done
 
 Added line, pie, donut and radial views alongside area, bars and tables. Twelve cohort breakdowns include landing and exit pages, geography, first service and inquiry rates. Missing days have an observed flag and gaps. SQL fixtures and Chromium checked shared filters, expanded views, empty results and totals against both CSV exports. Build and types passed.

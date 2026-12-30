@@ -148,7 +148,9 @@ Share filters, comparisons and live views across area, line, bar, donut, pie and
 
 **Acceptance** — Reconcile exports, charts and tables. Distinguish missing dates from zero.
 
-### P1.5 [planned] Business performance
+### P1.5 [blocked] Business performance
+
+**Release** — Released six weekly or monthly activity periods for inquiries, CRM transfers, new projects, deliveries and first staff replies. Local SQL, role checks and desktop/mobile Chromium passed, including the year boundary. Financial and win/loss reporting still requires P2 transaction and outcome records. No deal values are presented as payments.
 
 Report revenue by client, service and campaign, wins, losses, order averages, outstanding balances, recurring revenue, costs, margins, ROI and weekly or monthly summaries. Gate financial data on P2 ledgers.
 

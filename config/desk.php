@@ -51,6 +51,13 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
     $overview=static function($req,$next){
         return DeskAccess::can('overview.view')?$next($req):Response::json(['error'=>'Overview access required.'],403);
     };
+    $r->get('/business',static function(Request $request){
+        $period=(string)$request->get('period','week');
+        if (!in_array($period,['week','month'],true)) return Response::json(['error'=>'Invalid period.'],422);
+        Inquiry::ensureColumnsExist();
+        AgencyProject::ensureSchema();
+        return ['periods'=>\App\Models\BusinessReport::periods($period)];
+    },[$overview]);
     $r->get('/overview',static function(Request $request){
         Inquiry::ensureColumnsExist();
         $projects=AgencyProject::metrics();
