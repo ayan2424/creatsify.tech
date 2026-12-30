@@ -4,13 +4,14 @@ namespace App\Controllers\Api;
 
 use App\Controllers\Admin\ChatController;
 use App\Helpers\{DeskAccess, MessageChannel, ReplyDraft, SmsHelper, WhatsAppHelper};
-use App\Models\{ChatSession,SmsMessage};
+use App\Models\{ChatSession,SmsMessage,RecordInbox};
 use Core\{Request,Response};
 
 final class DeskInboxController
 {
     private function visible(string $channel): bool
     {
+        if (isset(RecordInbox::MODULES[$channel])) return DeskAccess::can(RecordInbox::MODULES[$channel].'.view');
         return in_array($channel,['chat','sms','whatsapp'],true) && DeskAccess::can($channel.'.view');
     }
 
@@ -53,7 +54,10 @@ final class DeskInboxController
             $search = ' WHERE (title LIKE ? OR preview LIKE ?)';
             $params = [$pattern,$pattern];
         }
-        if ($channel==='chat') {
+        if (isset(RecordInbox::MODULES[$channel])) {
+            $query=RecordInbox::query($channel);
+            $order='stamp DESC,thread';
+        } elseif ($channel==='chat') {
             ChatSession::ensure();
             $status = $request->get('view')==='closed'?"s.status='closed'":"s.status<>'closed'";
             $scope = $this->chatScope();
@@ -79,7 +83,7 @@ final class DeskInboxController
             $item['label'] = $channel==='chat' ? ChatSession::state($item)['status'] : MessageChannel::label($item['status']);
             unset($item['status'],$item['is_human_handoff'],$item['owner_id']);
         }
-        $ready = $channel==='chat' || MessageChannel::ready($channel);
+        $ready = isset(RecordInbox::MODULES[$channel]) ? RecordInbox::ready($channel) : $channel==='chat' || MessageChannel::ready($channel);
         return Response::json(compact('threads','more','ready'));
     }
 
@@ -88,6 +92,10 @@ final class DeskInboxController
         if (!$this->visible($channel)) return $this->denied();
         $thread=(string)$request->get('thread','');
         $before=(int)$request->get('before',0);
+        if (isset(RecordInbox::MODULES[$channel])) {
+            try { return Response::json(RecordInbox::feed($channel,(int)$thread,$before)); }
+            catch (\DomainException) { return $this->denied(); }
+        }
         $meta = [];
         if ($channel==='chat') {
             ChatSession::ensure();
@@ -164,6 +172,16 @@ final class DeskInboxController
 
     public function send(Request $request,string $channel): Response
     {
+        if (isset(RecordInbox::MODULES[$channel])) {
+            $permission=RecordInbox::MODULES[$channel].($channel==='portal'?'.edit':'.send');
+            if (!$this->visible($channel) || !DeskAccess::can($permission)) return $this->denied();
+            try {
+                RecordInbox::send($channel,(int)$request->input('session_id'),trim((string)$request->input('message')));
+                return Response::json(['success'=>true]);
+            } catch (\DomainException $e) {
+                return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422);
+            }
+        }
         if (!$this->visible($channel) || !DeskAccess::can($channel.'.send')) return $this->denied();
         if ($channel==='chat') return (new ChatController())->reply($request);
         $to=clean_phone_number((string)$request->input('phone'));

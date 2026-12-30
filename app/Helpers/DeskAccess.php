@@ -17,7 +17,7 @@ final class DeskAccess
     {
         $rows = [
             'analytics'=>'view export',
-            'inquiries'=>'view edit delete assign export',
+            'inquiries'=>'view edit delete assign send export',
             'clients'=>'view create edit delete assign export',
             'proposal-templates'=>'view create edit',
             'billing'=>'view create edit send export',

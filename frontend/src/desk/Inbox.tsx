@@ -15,7 +15,7 @@ import {
   Send,
 } from 'lucide-react';
 import { api, useDesk, DeskError } from './client';
-import { Skeleton } from './Controls';
+import { Skeleton, Modal } from './Controls';
 import styles from './Inbox.module.css';
 
 type Thread = {
@@ -36,6 +36,8 @@ type Message = {
   status?: string;
 };
 type Meta = {
+  contact?: string;
+  status?: string;
   title: string;
   owner?: string;
   ownerId?: number;
@@ -47,7 +49,14 @@ type Meta = {
 };
 type Feed = { messages: Message[]; meta: Meta; more: boolean };
 type Threads = { threads: Thread[]; more: boolean; ready: boolean };
-const channelName: Record<string, string> = { sms: 'SMS', whatsapp: 'WhatsApp', chat: 'Live chat' };
+const channelName: Record<string, string> = {
+  chat: 'Live chat',
+  whatsapp: 'WhatsApp',
+  sms: 'SMS',
+  email: 'Email',
+  portal: 'Portal',
+  tickets: 'Tickets',
+};
 const labels: Record<string, string> = {
   assistant: 'Fluffy',
   waiting: 'Waiting',
@@ -86,14 +95,52 @@ function merge(messages: Message[], incoming: Message[]) {
 }
 
 export default function Inbox({ section }: { section: string }) {
-  return <InboxView key={section} section={section} />;
+  const { can } = useDesk();
+  const channels = Object.keys(channelName).filter((c) => can((modules[c] || c) + '.view'));
+  const [query, change] = useState(() => location.search);
+  useEffect(() => {
+    const sync = () => change(location.search);
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+  const chosen = new URLSearchParams(query).get('channel') || '';
+  const current = section === 'inbox' ? (channels.includes(chosen) ? chosen : channels[0]) : section;
+  return (
+    <div className="stack">
+      <nav className={styles.channels} aria-label="Inbox channels">
+        {channels.map((c) => (
+          <Link
+            key={c}
+            href={'/admin/inbox?channel=' + c}
+            onClick={(e) => {
+              if (section === 'inbox' && !e.metaKey && !e.ctrlKey) {
+                e.preventDefault();
+                window.history.pushState(null, '', '/admin/inbox?channel=' + c);
+                change(location.search);
+              }
+            }}
+            aria-current={current === c ? 'page' : undefined}
+          >
+            {channelName[c]}
+          </Link>
+        ))}
+      </nav>
+      <InboxView key={current} section={current} />
+    </div>
+  );
 }
 
+const modules: Record<string, string> = { email: 'inquiries', portal: 'agency-projects', tickets: 'tickets' };
+const targets: Record<string, string> = {
+  email: 'inquiries',
+  portal: 'agency-projects',
+  tickets: 'crm/tickets',
+};
 function InboxView({ section }: { section: string }) {
   const { can } = useDesk();
   const chat = section === 'chat';
   const params = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
-  const key = chat ? 'session_id' : 'phone';
+  const key = chat ? 'session_id' : modules[section] ? 'thread' : 'phone';
   const [selected, choose] = useState<string | null>(
     params.has(key) ? (params.get(key) || '').replace(/\D/g, '') : null,
   );
@@ -102,7 +149,17 @@ function InboxView({ section }: { section: string }) {
   const [q, setQ] = useState('');
   const [result, setResult] = useState<Threads>();
   const [error, setError] = useState('');
-  const [list, showList] = useState(false);
+  const [list, showList] = useState(!params.has(key) && matchMedia('(max-width:760px)').matches);
+  useEffect(() => {
+    function restore() {
+      const p = new URLSearchParams(location.search);
+      choose(p.has(key) ? (p.get(key) || '').replace(/\D/g, '') : null);
+      setClosed(chat && p.get('view') === 'closed');
+      showList(!p.has(key) && matchMedia('(max-width:760px)').matches);
+    }
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, [key, chat]);
   useEffect(() => {
     const desktop = window.matchMedia('(min-width:761px)');
     const reset = () => {
@@ -119,9 +176,9 @@ function InboxView({ section }: { section: string }) {
     if (history) url.searchParams.set('view', 'closed');
     else url.searchParams.delete('view');
     url.searchParams.delete('msg');
-    window.history.replaceState(window.history.state, '', url);
+    if (url.href !== location.href) window.history.pushState(null, '', url);
     choose(id);
-    showList(false);
+    showList(id === null && matchMedia('(max-width:760px)').matches);
   }
   function switchView(history: boolean) {
     open(null, history);
@@ -166,8 +223,8 @@ function InboxView({ section }: { section: string }) {
   return (
     <div className="stack">
       <div className="row">
-        <button className={'btn ' + styles.threads} onClick={() => showList(!list)}>
-          {list ? 'Conversation' : 'Threads'}
+        <button className={'btn ' + styles.threads} onClick={() => open(null)} hidden={list}>
+          <ChevronLeft size={16} /> Back to threads
         </button>
         {chat
           ? [false, true].map((history) => (
@@ -180,7 +237,8 @@ function InboxView({ section }: { section: string }) {
                 {history ? 'Resolved' : 'Open'}
               </button>
             ))
-          : can(section + '.send') && (
+          : !modules[section] &&
+            can(section + '.send') && (
               <button className="btn primary" onClick={() => open('')}>
                 <Plus size={16} />
                 New message
@@ -251,7 +309,7 @@ function InboxView({ section }: { section: string }) {
         </aside>
         {!result ? (
           <Skeleton />
-        ) : chat && !selected ? (
+        ) : (chat || modules[section]) && !selected ? (
           <div className={'panel ' + styles.empty}>
             <MessagesSquare />
             <h2>Inbox clear</h2>
@@ -295,10 +353,13 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
   const [phone, setPhone] = useState('');
   const [rev, update] = useState(0);
   const [older, loading] = useState(false);
-  const draftKey = 'desk.chat.' + user.id + '.' + thread;
+  const [details, showDetails] = useState(false);
+  const draftKey = 'desk.' + channel + '.' + user.id + '.' + thread;
+  const positionKey = draftKey + '.scroll';
+  const restored = useRef(false);
   const requestId = useRef('');
   const [text, setText] = useState(() => {
-    if (chat && thread)
+    if (thread)
       try {
         const saved = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
         if (saved?.message) {
@@ -312,16 +373,19 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
     field = useRef<HTMLTextAreaElement>(null);
   const stick = useRef(true),
     read = useRef(0);
-  const length = chat ? 2000 : wa ? 4096 : 1600;
+  const length = modules[channel] ? 3000 : chat ? 2000 : wa ? 4096 : 1600;
   const meta = feed?.meta,
     mine = meta?.ownerId === user.id;
-  const canReply = can(channel + '.send') && (!chat || (mine && meta?.state !== 'closed')) && !meta?.blocked;
+  const canReply =
+    can((modules[channel] || channel) + (channel === 'portal' ? '.edit' : '.send')) &&
+    (!chat || (mine && meta?.state !== 'closed')) &&
+    !meta?.blocked;
   const latest = feed?.messages.at(-1)?.id || 0;
   const history = base + '/messages?thread=' + encodeURIComponent(thread);
   const sms = smsEstimate(text.trim());
   function write(value: string) {
     setText(value);
-    if (chat) {
+    if (thread) {
       requestId.current = newRequestId();
       try {
         if (value)
@@ -382,12 +446,28 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
     const pin = () => {
       if (stick.current && el.clientHeight) el.scrollTop = el.scrollHeight;
     };
+    if (!restored.current && el.clientHeight) {
+      restored.current = true;
+      try {
+        const saved = sessionStorage.getItem(positionKey);
+        if (saved !== null) {
+          stick.current = false;
+          el.scrollTop = Number(saved);
+        }
+      } catch {}
+    }
     pin();
     let w = el.clientWidth,
       h = el.clientHeight;
     const scroll = () => {
-      if (h && w === el.clientWidth && h === el.clientHeight)
+      if (h && w === el.clientWidth && h === el.clientHeight) {
         stick.current = el.scrollHeight - h - el.scrollTop < 48;
+        if (!hidden && el.clientHeight)
+          try {
+            if (stick.current) sessionStorage.removeItem(positionKey);
+            else sessionStorage.setItem(positionKey, String(el.scrollTop));
+          } catch {}
+      }
     };
     const observer = new ResizeObserver(() => {
       w = el.clientWidth;
@@ -462,222 +542,254 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
   }
   if (thread && !feed)
     return <div className="panel">{syncError ? <p role="alert">{syncError}</p> : <Skeleton />}</div>;
+  const info = (
+    <div className={'stack ' + styles.info}>
+      <h3>Conversation details</h3>
+      <strong>{meta?.title || 'New message'}</strong>
+      <small>
+        {channelName[channel]} · {meta?.status || meta?.state || (ready ? 'Configured' : 'Setup required')}
+      </small>
+      {meta?.contact && <span>{meta.contact}</span>}
+      {meta?.owner && <p>Owner · {meta.owner}</p>}
+      {targets[channel] && (
+        <Link className="btn" href={'/admin/' + targets[channel] + '/' + thread}>
+          Open record <ExternalLink size={14} />
+        </Link>
+      )}
+      {!!feed?.messages.length && <small>Last message · {feed.messages.at(-1)?.created_at}</small>}
+    </div>
+  );
   return (
-    <section className={'panel ' + styles.pane} data-channel={channel}>
-      <header className="row spread">
-        <div>
-          <h2>{meta?.title || 'New message'}</h2>
-          <small>
-            {chat
-              ? [
-                  labels[meta?.state || ''],
-                  meta?.owner,
-                  meta?.rating ? 'Private rating ' + meta.rating + '/5' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' · ')
-              : channelName[channel]}
-          </small>
-        </div>
-        {wa && thread && (
-          <a className="btn" href={'https://wa.me/' + thread} target="_blank" rel="noopener noreferrer">
-            Open WhatsApp <ExternalLink size={15} />
-          </a>
+    <>
+      <section className={'panel ' + styles.pane} data-channel={channel}>
+        <header className="row spread">
+          <div>
+            <h2>{meta?.title || 'New message'}</h2>
+            <small>
+              {chat
+                ? [
+                    labels[meta?.state || ''],
+                    meta?.owner,
+                    meta?.rating ? 'Private rating ' + meta.rating + '/5' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
+                : channelName[channel]}
+            </small>
+          </div>
+          <button className={'btn ' + styles.detailsButton} onClick={() => showDetails(true)}>
+            Details
+          </button>
+          {wa && thread && (
+            <a className="btn" href={'https://wa.me/' + thread} target="_blank" rel="noopener noreferrer">
+              Open WhatsApp <ExternalLink size={15} />
+            </a>
+          )}
+          {chat && meta?.state !== 'closed' && (
+            <div className="row">
+              {can('chat.assign') && !meta?.ownerId && (
+                <button disabled={busy} className="btn primary" onClick={() => perform('claim')}>
+                  Take chat
+                </button>
+              )}
+              {meta?.agents?.some((a) => a.id !== user.id) && (
+                <select
+                  value=""
+                  aria-label="Assign to teammate"
+                  className="field"
+                  disabled={busy}
+                  onChange={(e) => perform('assign', { owner: Number(e.target.value) })}
+                >
+                  <option disabled value="">
+                    Assign
+                  </option>
+                  {meta.agents
+                    .filter((a) => a.id !== user.id)
+                    .map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.name}
+                      </option>
+                    ))}
+                </select>
+              )}
+              {can('chat.assign') && !!meta?.ownerId && (mine || user.role === 'super_admin') && (
+                <button disabled={busy} className="btn" onClick={() => perform('release')}>
+                  Release
+                </button>
+              )}
+              {mine && can('chat.edit') && (
+                <button disabled={busy} className="btn" onClick={() => perform('close')}>
+                  Resolve
+                </button>
+              )}
+            </div>
+          )}
+        </header>
+        {!ready && (
+          <p className={styles.banner}>
+            Sending unavailable. Check sender setup and PHP cURL.{' '}
+            {can('settings.view') && <Link href={'/admin/settings?tab=' + channel}>Settings</Link>}
+          </p>
         )}
-        {chat && meta?.state !== 'closed' && (
-          <div className="row">
-            {can('chat.assign') && !meta?.ownerId && (
-              <button disabled={busy} className="btn primary" onClick={() => perform('claim')}>
-                Take chat
-              </button>
-            )}
-            {meta?.agents?.some((a) => a.id !== user.id) && (
-              <select
-                value=""
-                aria-label="Assign to teammate"
-                className="field"
-                disabled={busy}
-                onChange={(e) => perform('assign', { owner: Number(e.target.value) })}
-              >
-                <option disabled value="">
-                  Assign
-                </option>
-                {meta.agents
-                  .filter((a) => a.id !== user.id)
-                  .map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name}
+        <div className={styles.log} role="log" aria-label="Messages" tabIndex={0} ref={log}>
+          {feed?.more && (
+            <button className="btn" disabled={older} onClick={previous}>
+              Earlier messages
+            </button>
+          )}
+          {!feed?.messages.length && (
+            <div className={styles.empty}>
+              <MessagesSquare />
+              <h3>Start a conversation</h3>
+            </div>
+          )}
+          {feed?.messages.map((m, i) => {
+            const day = m.created_at.slice(0, 10),
+              out = m.sender === 'admin',
+              status = m.status || '';
+            const warning = ['failed', 'undelivered', 'credentials_missing', 'unknown', 'canceled'].includes(
+              status,
+            );
+            return (
+              <div key={m.id}>
+                {day !== feed.messages[i - 1]?.created_at.slice(0, 10) && (
+                  <time className={styles.day} dateTime={day}>
+                    {dayLabel(day)}
+                  </time>
+                )}
+                <article data-out={out}>
+                  <p dir="auto">
+                    {m.sender === 'bot'
+                      ? m.message.replaceAll('**', '')
+                      : wa && out
+                        ? m.message.replace(/\*([^*\n]{1,80})\*/g, '$1')
+                        : m.message}
+                  </p>
+                  <small className={warning ? styles.warning : undefined}>
+                    {m.label} · {m.created_at.slice(11, 16)}
+                    {out &&
+                      (status === 'read' || status === 'delivered' ? (
+                        <CheckCheck size={16} className={status === 'read' ? styles.read : undefined} />
+                      ) : status === 'sent' ? (
+                        <Check size={16} />
+                      ) : null)}
+                  </small>
+                </article>
+              </div>
+            );
+          })}
+        </div>
+        {(syncError || error) && (
+          <p role="alert" className={styles.banner}>
+            {syncError || error}
+          </p>
+        )}
+        {meta?.blocked && (
+          <p className={styles.banner}>
+            {channel === 'tickets'
+              ? 'Reopen this ticket to reply.'
+              : 'This recipient opted out. They can text START to resume.'}
+          </p>
+        )}
+        {canReply && (
+          <form
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              perform('send');
+            }}
+          >
+            <div className="row">
+              {!chat && !thread && (
+                <input
+                  className="field"
+                  type="tel"
+                  aria-label="Recipient"
+                  placeholder="Phone with country code"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  disabled={busy}
+                />
+              )}
+              {chat ? (
+                <>
+                  <button type="button" className="btn" disabled={busy} onClick={() => perform('draft')}>
+                    Suggest reply
+                  </button>
+                  {meta?.ai && (
+                    <button
+                      type="button"
+                      className="btn"
+                      disabled={busy}
+                      onClick={() => perform('draft', { rewrite: true })}
+                    >
+                      AI rewrite
+                    </button>
+                  )}
+                </>
+              ) : (
+                <select
+                  className="field"
+                  aria-label="Insert template"
+                  value=""
+                  disabled={busy}
+                  onChange={async (e) => {
+                    const value = e.target.value;
+                    if (value && (!text || (await confirm('Replace your current draft?')))) write(value);
+                  }}
+                >
+                  <option value="">Insert template</option>
+                  {Object.entries(snippets).map(([name, message]) => (
+                    <option key={name} value={message}>
+                      {name}
                     </option>
                   ))}
-              </select>
-            )}
-            {can('chat.assign') && !!meta?.ownerId && (mine || user.role === 'super_admin') && (
-              <button disabled={busy} className="btn" onClick={() => perform('release')}>
-                Release
-              </button>
-            )}
-            {mine && can('chat.edit') && (
-              <button disabled={busy} className="btn" onClick={() => perform('close')}>
-                Resolve
-              </button>
-            )}
-          </div>
-        )}
-      </header>
-      {!ready && (
-        <p className={styles.banner}>
-          Sending unavailable. Check sender setup and PHP cURL.{' '}
-          {can('settings.view') && <Link href={'/admin/settings?tab=' + channel}>Settings</Link>}
-        </p>
-      )}
-      <div className={styles.log} role="log" aria-label="Messages" tabIndex={0} ref={log}>
-        {feed?.more && (
-          <button className="btn" disabled={older} onClick={previous}>
-            Earlier messages
-          </button>
-        )}
-        {!feed?.messages.length && (
-          <div className={styles.empty}>
-            <MessagesSquare />
-            <h3>Start a conversation</h3>
-          </div>
-        )}
-        {feed?.messages.map((m, i) => {
-          const day = m.created_at.slice(0, 10),
-            out = m.sender === 'admin',
-            status = m.status || '';
-          const warning = ['failed', 'undelivered', 'credentials_missing', 'unknown', 'canceled'].includes(
-            status,
-          );
-          return (
-            <div key={m.id}>
-              {day !== feed.messages[i - 1]?.created_at.slice(0, 10) && (
-                <time className={styles.day} dateTime={day}>
-                  {dayLabel(day)}
-                </time>
+                </select>
               )}
-              <article data-out={out}>
-                <p dir="auto">
-                  {m.sender === 'bot'
-                    ? m.message.replaceAll('**', '')
-                    : wa && out
-                      ? m.message.replace(/\*([^*\n]{1,80})\*/g, '$1')
-                      : m.message}
-                </p>
-                <small className={warning ? styles.warning : undefined}>
-                  {m.label} · {m.created_at.slice(11, 16)}
-                  {out &&
-                    (status === 'read' || status === 'delivered' ? (
-                      <CheckCheck size={16} className={status === 'read' ? styles.read : undefined} />
-                    ) : status === 'sent' ? (
-                      <Check size={16} />
-                    ) : null)}
-                </small>
-              </article>
+              <output>
+                {channel === 'sms'
+                  ? sms.kind +
+                    ' · ' +
+                    sms.units +
+                    ' units · ~' +
+                    sms.segments +
+                    ' segment' +
+                    (sms.segments === 1 ? '' : 's')
+                  : text.length + ' / ' + length}
+              </output>
             </div>
-          );
-        })}
-      </div>
-      {(syncError || error) && (
-        <p role="alert" className={styles.banner}>
-          {syncError || error}
-        </p>
-      )}
-      {meta?.blocked && (
-        <p className={styles.banner}>This recipient opted out. They can text START to resume.</p>
-      )}
-      {canReply && (
-        <form
-          noValidate
-          onSubmit={(e) => {
-            e.preventDefault();
-            perform('send');
-          }}
-        >
-          <div className="row">
-            {!chat && !thread && (
-              <input
+            <div className={styles.compose}>
+              <textarea
+                ref={field}
                 className="field"
-                type="tel"
-                aria-label="Recipient"
-                placeholder="Phone with country code"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                disabled={busy}
+                aria-label={chat ? 'Reply' : channelName[channel] + ' message'}
+                placeholder="Write a message…"
+                rows={1}
+                dir="auto"
+                value={text}
+                maxLength={length}
+                readOnly={busy}
+                onChange={(e) => write(e.target.value)}
               />
-            )}
-            {chat ? (
-              <>
-                <button type="button" className="btn" disabled={busy} onClick={() => perform('draft')}>
-                  Suggest reply
-                </button>
-                {meta?.ai && (
-                  <button
-                    type="button"
-                    className="btn"
-                    disabled={busy}
-                    onClick={() => perform('draft', { rewrite: true })}
-                  >
-                    AI rewrite
-                  </button>
-                )}
-              </>
-            ) : (
-              <select
-                className="field"
-                aria-label="Insert template"
-                value=""
-                disabled={busy}
-                onChange={async (e) => {
-                  const value = e.target.value;
-                  if (value && (!text || (await confirm('Replace your current draft?')))) write(value);
-                }}
+              <button
+                type="submit"
+                className="btn primary"
+                aria-label={'Send ' + (chat ? 'reply' : channelName[channel])}
+                disabled={busy || !text.trim() || !ready || (!thread && !phone.trim())}
               >
-                <option value="">Insert template</option>
-                {Object.entries(snippets).map(([name, message]) => (
-                  <option key={name} value={message}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            )}
-            <output>
-              {channel === 'sms'
-                ? sms.kind +
-                  ' · ' +
-                  sms.units +
-                  ' units · ~' +
-                  sms.segments +
-                  ' segment' +
-                  (sms.segments === 1 ? '' : 's')
-                : text.length + ' / ' + length}
-            </output>
-          </div>
-          <div className={styles.compose}>
-            <textarea
-              ref={field}
-              className="field"
-              aria-label={chat ? 'Reply' : channelName[channel] + ' message'}
-              placeholder="Write a message…"
-              rows={1}
-              dir="auto"
-              value={text}
-              maxLength={length}
-              readOnly={busy}
-              onChange={(e) => write(e.target.value)}
-            />
-            <button
-              type="submit"
-              className="btn primary"
-              aria-label={'Send ' + (chat ? 'reply' : channelName[channel])}
-              disabled={busy || !text.trim() || !ready || (!thread && !phone.trim())}
-            >
-              <Send size={17} />
-              <span>Send</span>
-            </button>
-          </div>
-        </form>
+                <Send size={17} />
+                <span>Send</span>
+              </button>
+            </div>
+          </form>
+        )}
+      </section>
+      <aside className={'panel ' + styles.side}>{info}</aside>
+      {details && (
+        <Modal drawer title="Details" close={() => showDetails(false)}>
+          {info}
+        </Modal>
       )}
-    </section>
+    </>
   );
 }

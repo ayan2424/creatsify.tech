@@ -322,7 +322,9 @@ Portal inbox, ticket priority, status, files, local waqt ka calendar, booking, w
 
 ## P4 — Rabtay aur marketing
 
-### P4.1 [planned] Mushtarka inbox
+### P4.1 [done] Mushtarka inbox
+
+**Tabdeeli** — Mushtarka inbox mein chat aur phone links ke sath email inquiries, portal projects aur tickets hain. Aath sizes par access, back, drawer, drafts aur scroll jaanchay. Bahar koi paigham nahi bheja.
 
 Live chat, WhatsApp, SMS, email, portal aur tickets ke mojooda routes bachayein. Desktop par list, guftagu aur tafseel hon. Phone par aik waqt mein aik screen, back aur drawer dein.
 

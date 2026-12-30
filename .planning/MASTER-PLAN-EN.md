@@ -322,7 +322,9 @@ Offer portal inbox, ticket priority, status, attachments, timezone-aware calenda
 
 ## P4 — Communications and growth
 
-### P4.1 [planned] Unified inbox
+### P4.1 [done] Unified inbox
+
+**Release** — The unified inbox keeps chat and phone links alongside email inquiries, portal projects and tickets. Tested row isolation, back navigation, drawer, drafts and scroll locally at eight widths. External sends were not exercised.
 
 Keep existing routes for live chat, WhatsApp, SMS, email, portal and tickets. Use list, conversation and details on desktop and one pane with back navigation and drawer on phones.
 

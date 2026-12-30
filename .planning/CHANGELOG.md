@@ -1,5 +1,11 @@
 # Release history
 
+## P4.1 · creatsify-p4.1 · done
+
+The unified inbox keeps chat and phone links alongside email inquiries, portal projects and tickets. Tested row isolation, back navigation, drawer, drafts and scroll locally at eight widths. External sends were not exercised.
+
+Baseline `0ad1e99`. Run `git revert creatsify-p4.1` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P3.6 · creatsify-p3.6 · done
 
 Passed twelve local support checks and eight browser widths. Super Admin publishes half-hour slots. Three active appointments per organization. In-app notices cover replies and bookings. External calendars and email were not used.

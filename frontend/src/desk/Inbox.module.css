@@ -256,3 +256,63 @@ button.threads {
     font-size: 11px;
   }
 }
+.channels {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.channels a {
+  padding: 9px 14px;
+  border-radius: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.channels a:hover,
+.channels a[aria-current] {
+  background: var(--hover);
+  color: var(--accent);
+}
+.info {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.info h3 {
+  font-size: 15px;
+}
+.side {
+  overflow: auto;
+  min-width: 0;
+}
+.desk {
+  height: clamp(520px, calc(100dvh - 290px), 1080px);
+}
+button.threads[hidden],
+button.detailsButton,
+.desk .side {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .desk {
+    grid-template-columns: clamp(222px, 24%, 330px) minmax(0, 1fr) clamp(204px, 22%, 305px);
+  }
+  .desk .side {
+    display: block;
+  }
+}
+@media (max-width: 1279px) {
+  button.detailsButton {
+    display: inline-flex;
+  }
+}
+@media (max-width: 760px) {
+  .channels a {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .desk {
+    height: clamp(500px, calc(100dvh - 270px), 900px);
+  }
+}

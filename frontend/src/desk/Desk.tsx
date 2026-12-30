@@ -78,6 +78,7 @@ const groups: [string, Item[]][] = [
   [
     'Communication',
     [
+      ['inbox', 'Unified inbox', InboxIcon],
       ['chat', 'Live chat', MessagesSquare],
       ['whatsapp', 'WhatsApp', MessageCircle],
       ['sms', 'SMS', Smartphone],
@@ -140,6 +141,7 @@ const modules: Record<string, ComponentType<{ section: string }>> = {
   services: Cms,
   packages: Cms,
   sections: Cms,
+  inbox: Inbox,
   chat: Inbox,
   whatsapp: Inbox,
   sms: Inbox,
@@ -180,7 +182,10 @@ export default function Desk({ route }: { route: string[] }) {
   }, []);
   const user = session?.user;
   const can = (permission: string) => session?.permissions.includes(permission) ?? false;
-  const allowed = (id: string) => id === 'security' || can(id + '.view');
+  const allowed = (id: string) =>
+    id === 'inbox'
+      ? ['chat', 'sms', 'whatsapp', 'inquiries', 'tickets', 'agency-projects'].some((k) => can(k + '.view'))
+      : id === 'security' || can(id + '.view');
   const items = groups.flatMap((g) => g[1]).filter(([id]) => allowed(id));
   const first = items[0]?.[0] || 'security';
   const section = (route[0] === 'crm' ? route[1] : route[0]) || 'overview';
