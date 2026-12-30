@@ -1,5 +1,11 @@
 # Release history
 
+## P3.4 · creatsify-p3.4 · done
+
+P2 balances matched after tax, credit, payment and refund. Invoice and two receipt PDFs tested locally at eight viewport widths. Enabled payment methods use existing staff-issued links. Real payments remain off.
+
+Baseline `c3d0ed8`. Run `git revert creatsify-p3.4` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P3.3 · creatsify-p3.3 · done
 
 Staff can publish updates and approved files under Delivery → Files. Ten local checks and eight widths passed, including private downloads, revocation, comments and version decisions.

@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P3 · Latest release P3.3**
+**Version 1.2 · P3 · Latest release P3.4**
 
-Next P3 step — P3.4. Keep the P0 external checks below open.
+Next P3 step — P3.5. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P3 checklist](phases/P3.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -15,6 +15,8 @@ Next P3 step — P3.4. Keep the P0 external checks below open.
 - P3.2 — Local empty and multi-project checks passed. Fluffy guidance remembers dismissal across visits at eight tested widths. File and meeting feeds populate with P3.3 and P3.6. Baseline `6373179`.
 
 - P3.3 — Staff can publish updates and approved files under Delivery → Files. Ten local checks and eight widths passed, including private downloads, revocation, comments and version decisions. Baseline `a8df5c4`.
+
+- P3.4 — P2 balances matched after tax, credit, payment and refund. Invoice and two receipt PDFs tested locally at eight viewport widths. Enabled payment methods use existing staff-issued links. Real payments remain off. Baseline `c3d0ed8`.
 
 ## P2 progress
 

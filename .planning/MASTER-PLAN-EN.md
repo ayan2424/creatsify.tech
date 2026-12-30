@@ -296,7 +296,9 @@ Share timelines, design previews, versioned downloads, comments, revisions, appr
 
 **Acceptance** — Verify private files stay private and approvals bind to versions.
 
-### P3.4 [planned] Client billing
+### P3.4 [done] Client billing
+
+**Release** — P2 balances matched after tax, credit, payment and refund. Invoice and two receipt PDFs tested locally at eight viewport widths. Enabled payment methods use existing staff-issued links. Real payments remain off.
 
 Expose approved quotes, contracts, invoices, enabled payment methods, balances, receipts, subscriptions and renewals.
 

@@ -296,7 +296,9 @@ Timeline, design previews, version ke sath downloads, comments, revisions, appro
 
 **Jaanch** — Private files mehfooz aur approval usi version ka ho.
 
-### P3.4 [planned] Client ka hisaab
+### P3.4 [done] Client ka hisaab
+
+**Tabdeeli** — Tax, credit, payment aur refund ke baad P2 se hisaab mila. Invoice aur do receipt PDFs aur aath screen sizes jaanchay. Payment ke liye staff ka jaari kiya hua link chahiye. Asal payments band hain.
 
 Manzoor quotes, contracts, invoices, on kiye payment tareeqay, baqaya, receipts, subscriptions aur renewals dikhayein.
 

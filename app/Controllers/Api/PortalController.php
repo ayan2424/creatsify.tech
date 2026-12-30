@@ -4,7 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Helpers\{DeskMfa,Mailer};
 use App\Models\{ClientHistory,DeskSession};
-use App\Portal\{Identity,Overview,Projects};
+use App\Portal\{Identity,Overview,Projects,Accounts};
 use Core\{Request,Response};
 use DomainException;
 
@@ -122,7 +122,16 @@ final class PortalController
                     } catch (\Throwable) { error_log('Client access request unavailable.'); }
                 });
             } elseif (!$user) throw new DomainException('Sign in to your client account.',401);
-            elseif (in_array($action,['project','file'],true)) {
+            elseif (!$post && $action==='billing') {
+                Accounts::ensure();
+                $client=(int)$user['client_id'];
+                if ($id=(int)$r->get('pdf')) {
+                    $receipt=(int)$r->get('receipt');
+                    $file=\App\Helpers\BillingPdf::render(Accounts::invoice($client,$id),$receipt);
+                    return $this->download(['name'=>$receipt?"receipt-$receipt.pdf":"invoice-$id.pdf",'content'=>$file]);
+                }
+                return Response::json(Accounts::read($client,(int)$r->get('page',1)),200,self::HEADERS);
+            } elseif (in_array($action,['project','file'],true)) {
                 Projects::ensure();
                 $client=(int)$user['client_id'];
                 $project=(int)$r->input('project');
