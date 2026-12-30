@@ -73,6 +73,9 @@ final class OperationsController
             }
             if($section==='tickets'){
                 $data['replies']=CrmTicket::getReplies($id);
+                \App\Portal\Support::ensure();
+                $data['files']=\App\Portal\Support::files($id);
+                $data['feedback']=db()->fetchOne('SELECT rating,feedback FROM portal_feedback WHERE ticket_id=?',[$id]);
             }
             if($section==='clients'){
                 if (!ClientWorkspace::notesAllowed($record)) unset($data['record']['notes_summary'],$data['record']['notes']);

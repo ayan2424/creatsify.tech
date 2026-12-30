@@ -1,5 +1,11 @@
 # Release history
 
+## P3.6 · creatsify-p3.6 · done
+
+Passed twelve local support checks and eight browser widths. Super Admin publishes half-hour slots. Three active appointments per organization. In-app notices cover replies and bookings. External calendars and email were not used.
+
+Baseline `f4c927c`. Run `git revert creatsify-p3.6` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P3.5 · creatsify-p3.5 · done
 
 Nine library checks and eight browser widths passed. Single-use ZIP tickets expire after five minutes. Revocations block prepared downloads. Real orders need Gumroad events and a private operator-managed release manifest.

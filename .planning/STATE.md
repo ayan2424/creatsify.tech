@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P3 · Latest release P3.5**
+**Version 1.2 · P3 · Latest release P3.6**
 
-Next P3 step — P3.6. Keep the P0 external checks below open.
+Next P3 step — owner review before P4. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P3 checklist](phases/P3.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -19,6 +19,12 @@ Next P3 step — P3.6. Keep the P0 external checks below open.
 - P3.4 — P2 balances matched after tax, credit, payment and refund. Invoice and two receipt PDFs tested locally at eight viewport widths. Enabled payment methods use existing staff-issued links. Real payments remain off. Baseline `c3d0ed8`.
 
 - P3.5 — Nine library checks and eight browser widths passed. Single-use ZIP tickets expire after five minutes. Revocations block prepared downloads. Real orders need Gumroad events and a private operator-managed release manifest. Baseline `8cfe0c3`.
+
+- P3.6 — Passed twelve local support checks and eight browser widths. Super Admin publishes half-hour slots. Three active appointments per organization. In-app notices cover replies and bookings. External calendars and email were not used. Baseline `f4c927c`.
+
+## P3 owner review
+
+Next after review · P4.1 unified inbox. [Portal setup](../docs/portal.md) covers invitations, software grants, collaboration and appointments. The admin must verify live SMTP, MFA configuration, seller callbacks and signed-in use. Financial providers remain independently controlled. Local records were used for all signed-in tests. No production invitations were sent. A transient 502 during P3.5 recovered on retry. Check deployment continuity before inviting clients.
 
 ## P2 progress
 

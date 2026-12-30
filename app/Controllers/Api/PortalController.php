@@ -4,7 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Helpers\{DeskMfa,Mailer};
 use App\Models\{ClientHistory,DeskSession};
-use App\Portal\{Identity,Overview,Projects,Accounts,Library,PackageDownload};
+use App\Portal\{Identity,Overview,Projects,Accounts,Library,PackageDownload,Support};
 use Core\{Request,Response};
 use DomainException;
 
@@ -36,6 +36,22 @@ final class PortalController
             'Content-Security-Policy'=>"default-src 'none'; sandbox",
             'Content-Disposition'=>($inline?'inline':'attachment')."; filename*=UTF-8''".rawurlencode($file['name']),
         ]);
+    }
+
+    public function calendar(Request $r): Response
+    {
+        try {
+            Identity::ensure();
+            Support::ensure();
+            if ($r->getMethod()==='GET' && $r->get('file')!==null) {
+                return $this->download(Support::attachment((int)$r->get('file'),null));
+            }
+            if (!has_role('super_admin')) throw new DomainException('Super Admin required.',403);
+            $post=$r->getMethod()==='POST';
+            $slots=Support::slots($post?$r->all():null);
+            if ($post) audit_log('portal_availability','booking',(int)$r->input('starts'),'Updated studio availability');
+            return Response::json(['slots'=>$slots],200,self::HEADERS);
+        } catch (DomainException $e) { return $this->error($e); }
     }
 
     public function project(Request $r): Response
@@ -122,7 +138,23 @@ final class PortalController
                     } catch (\Throwable) { error_log('Client access request unavailable.'); }
                 });
             } elseif (!$user) throw new DomainException('Sign in to your client account.',401);
-            elseif (in_array($action,['software','download'],true)) {
+            elseif (in_array($action,['support','ticket','attachment','booking','seen'],true)) {
+                Support::ensure();
+                $client=(int)$user['client_id'];
+                if (!$post && $action==='attachment') return $this->download(Support::attachment((int)$r->get('file'),$client));
+                if (!$post && $action==='support') return Response::json(Support::inbox($user,(int)$r->get('page',1)),200,self::HEADERS);
+                if ($post && DeskSession::limited('portal-support:'.$user['id'],60)) throw new DomainException('Please wait before sending again.',429);
+                if ($action==='ticket') {
+                    $id=$post?Support::write($user,$data,$r->file('upload')):(int)$r->get('ticket');
+                    return Response::json(Support::ticket($client,$id),200,self::HEADERS);
+                }
+                if ($post && $action==='booking') Support::book($client,$data);
+                elseif ($post && $action==='seen') {
+                    db()->query('INSERT INTO portal_seen(user_id,reply_id,alert_id) VALUES(?,?,?) ON DUPLICATE KEY UPDATE
+                        reply_id=GREATEST(reply_id,VALUES(reply_id)),alert_id=GREATEST(alert_id,VALUES(alert_id))',
+                        [$user['id'],(int)$r->input('reply'),(int)$r->input('alert')]);
+                } else throw new DomainException('Unknown action.',404);
+            } elseif (in_array($action,['software','download'],true)) {
                 Library::ensure();
                 $client=(int)$user['client_id'];
                 if ($action==='software' && !$post) return Response::json(['orders'=>Library::read($client)],200,self::HEADERS);

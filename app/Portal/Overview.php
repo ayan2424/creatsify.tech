@@ -31,7 +31,8 @@ final class Overview
             array_push($reviews,...$rows);
         }
         $files=Projects::recent($client);
-        $meetings=[];
+        Support::ensure();
+        $meetings=Support::meetings($client);
         return compact('projects','milestones','balances','tickets','messages','reviews','files','meetings');
     }
 }

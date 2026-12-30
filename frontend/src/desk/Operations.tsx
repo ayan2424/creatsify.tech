@@ -1,4 +1,5 @@
 'use client';
+import { Availability } from './Availability';
 import { useState, useEffect, type FormEvent } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -483,6 +484,7 @@ export default function Operations({ section }: { section: string }) {
               add('new', 'New ' + singular[section])}
           </div>
         </div>
+        {section === 'tickets' && <Availability />}
         {section === 'inquiries' && pipeline ? (
           <Pipeline />
         ) : calendar ? (
@@ -657,6 +659,16 @@ export default function Operations({ section }: { section: string }) {
       {section === 'tickets' && (
         <section className="panel stack">
           <h2>Conversation</h2>
+          {data.feedback && (
+            <p>
+              Client rating · {data.feedback.rating}/5 · {data.feedback.feedback}
+            </p>
+          )}
+          {data.files?.map((f: Row) => (
+            <a key={f.id} download href={'/api/v1/admin/portal-slots?file=' + f.id}>
+              {f.name}
+            </a>
+          ))}
           {data.replies.map((t: Row) => (
             <div className="record-item" key={t.id}>
               <b>{t.author_name}</b> · {t.created_at} {+t.is_internal_note ? ' · Internal' : ''}

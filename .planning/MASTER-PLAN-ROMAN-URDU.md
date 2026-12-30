@@ -312,7 +312,9 @@ Tasdeeq shuda orders par license, mehfooz download, versions, tabdeeliyan, docs,
 
 **Jaanch** — Expired links, wapas liye orders aur allowed upgrades azmayein.
 
-### P3.6 [planned] Madad aur bookings
+### P3.6 [done] Madad aur bookings
+
+**Tabdeeli** — Support ke barah local checks aur aath screen sizes pass. Super Admin aadhe ghante ke slots deta hai. Har company ki teen aanay wali bookings ho sakti hain. Jawab aur booking ki khabar portal mein aati hai. Bahar ka calendar ya email istemal nahi hua.
 
 Portal inbox, ticket priority, status, files, local waqt ka calendar, booking, waqt badalna, cancellation, notifications aur feedback dein.
 

@@ -312,7 +312,9 @@ Grant verified orders licenses, protected downloads, versions, changelogs, docum
 
 **Acceptance** — Test expired links, revoked orders and permitted upgrades.
 
-### P3.6 [planned] Support and bookings
+### P3.6 [done] Support and bookings
+
+**Release** — Passed twelve local support checks and eight browser widths. Super Admin publishes half-hour slots. Three active appointments per organization. In-app notices cover replies and bookings. External calendars and email were not used.
 
 Offer portal inbox, ticket priority, status, attachments, timezone-aware calendar, booking, reschedule, cancellation, notifications and feedback.
 
