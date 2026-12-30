@@ -73,8 +73,11 @@ final class Proposal
             $amount=$qty*$price;
             $subtotal+=$amount;
             if ($subtotal>999999999999) throw new \DomainException('Subtotal exceeds the draft limit.');
-            $lines[]=compact('description','qty','price','amount');
+            $line=compact('description','qty','price','amount');
+            if (isset($item['catalogue'])) $line['catalogue']=$item['catalogue'];
+            $lines[]=$line;
         }
+        if (array_column($lines,'catalogue')) ProposalCatalogue::validate($lines,$currency);
         $discount=self::minor($input['discount']??'0');
         $rate=self::minor($input['tax']??'0');
         if ($rate>10000 || $discount>$subtotal) throw new \DomainException('Check the discount and tax rate (0–100%).');

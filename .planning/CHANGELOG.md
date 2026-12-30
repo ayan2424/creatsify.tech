@@ -1,5 +1,13 @@
 # Release history
 
+## P2.3B · creatsify-p2.3b · done
+
+Drafts and team templates share a searchable picker for active, fixed-price service packages and available software. USD is used for dollar labels. Match the quote currency and retain billing units. Recheck price, description, promotion and availability on save. A manual line is an explicit override. Existing snapshots remain unchanged.
+
+**Acceptance** — Passed 16 local cases covering CMS prices, mixed currencies, promotion expiry, paging, permissions and preserved revisions. Checked production build, Chromium desktop, 320 px mobile, picker dismissal and draft totals.
+
+Baseline `c04600a`. Roll back code with `git revert creatsify-p2.3b`, then repeat build, tests and live checks. Preserve existing data.
+
 ## P2.3A · creatsify-p2.3a · done
 
 Shared templates use separate view, create and edit grants. A blank template editor shares pricing rules with private drafts. Search current versions, preview history and start a proposal from the latest version. Client details never autofill a template. Drafts retain the source revision.

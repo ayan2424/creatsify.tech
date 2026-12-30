@@ -35,9 +35,9 @@ final class ProposalTemplate
         if ($base===false || $base<0) throw new \DomainException('Select a valid template revision.');
         self::authorize($base?'edit':'create');
         // Only the fields accepted by the calculator are shared. Never copy a client snapshot.
-        $snapshot=Proposal::calculate($input);
         db()->beginTransaction();
         try {
+            $snapshot=Proposal::calculate($input);
             $series=bin2hex(random_bytes(16));
             $revision=1;
             if ($base) {

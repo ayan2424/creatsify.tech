@@ -184,7 +184,7 @@ Contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, 
 
 ### P2.3 [active] Proposals aur quotes
 
-**Tabdeeli** — Staff client profile par proposal ka private draft aur naya version save kar sakta hai. Items khud darj hote hain. Fixed discount ke baad tax aik dafa round hota hai. Kaam ki tafseel, exclusions, revisions, milestones aur muddat bhi hain. Do decimal wali 10 currencies hain. Har version mein client aur raqam ki us waqt ki copy aur draft PDF hai. Permissions aur assignment lagaye. 20 tests, CSRF, build, desktop PDF aur mobile revisions check kiye. Templates ki versions P2.3A mein shamil hain. Catalogue, mehdood muddat wali approval aur project aur invoice mein tabdeeli baqi hai.
+**Tabdeeli** — Staff client profile par proposal ka private draft aur naya version save kar sakta hai. Items khud darj hote hain. Fixed discount ke baad tax aik dafa round hota hai. Kaam ki tafseel, exclusions, revisions, milestones aur muddat bhi hain. Do decimal wali 10 currencies hain. Har version mein client aur raqam ki us waqt ki copy aur draft PDF hai. Permissions aur assignment lagaye. 20 tests, CSRF, build, desktop PDF aur mobile revisions check kiye. Templates ki versions P2.3A mein shamil hain. Catalogue P2.3B mein shamil hai. Mehdood muddat wali approval aur project aur invoice mein tabdeeli baqi hai.
 
 Templates, items, discount, tax, currency, kaam, exclusions, revisions, milestones aur waqt ki versions rakhein. PDF aur limited muddat ka mehfooz link dein. Client manzoor, inkar ya tabdeeli maang sake. Manzoor version se project aur invoice banayein.
 
@@ -195,6 +195,12 @@ Templates, items, discount, tax, currency, kaam, exclusions, revisions, mileston
 Team templates dekhne, banane aur edit karne ki alag permissions hain. Naya template khaali khulta hai aur raqam ka hisaab drafts jaisa hai. Latest template talash karein, purani versions dekhein aur latest se proposal banayein. Client ki details khud se template mein nahi aati. Draft mein asal version ka record rehta hai.
 
 **Jaanch** — 14 local tests mein aik waqt ki edits, privacy, permissions aur safhay check hue. Production build, Chromium desktop aur 320 px mobile checks pass hue.
+
+### P2.3B [done] Proposal mein catalogue se items
+
+Drafts aur team templates mein active service packages aur available software ke fixed prices talash kar sakte hain. Dollar ki raqam USD samjhi jati hai. Sirf quote ki currency ke items dikhte hain aur billing unit saath rehti hai. Save par price, tafseel, promotion aur availability dobara check hoti hai. Manual price alag se chunna hota hai. Purani versions ki raqam nahi badalti.
+
+**Jaanch** — 16 local tests mein CMS prices, mukhtalif currencies, promotion ki muddat, safhay, permissions aur purani versions check huin. Production build, Chromium desktop, 320 px mobile, picker band karna aur draft ka total bhi check kiya.
 
 ### P2.4 [planned] Muahiday
 

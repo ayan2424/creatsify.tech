@@ -1,12 +1,12 @@
 'use client';
 import { useState, useEffect, type FormEvent } from 'react';
-import { FileDown, Plus, Trash2, Library } from 'lucide-react';
+import { FileDown, Plus, Library } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Empty, Modal, Skeleton, Failure } from './Controls';
+import { ProposalItems, readItems, money, type Line } from './ProposalItems';
 import styles from './Proposals.module.css';
 
 const terms = ['scope', 'exclusions', 'revisions', 'milestones', 'timeline'] as const;
-type Line = { description: string; price: number; qty: number; amount: number };
 type Version = {
   id: number;
   title: string;
@@ -30,7 +30,6 @@ type Snapshot = Record<(typeof terms)[number], string> & {
   latest?: number;
   client?: { name: string; company: string | null; email: string };
 };
-const money = (n: number) => Math.floor(n / 100) + '.' + String(n % 100).padStart(2, '0');
 
 function TemplateLibrary({
   currencies,
@@ -194,7 +193,6 @@ function Draft({
   const template = !!useTemplate;
   const [draft, set] = useState<Snapshot | undefined>(source?.draft);
   const [editing, edit] = useState(!version);
-  const [keys, setKeys] = useState(source?.draft.lines.map((_, i) => i) ?? [0]);
   const [busy, wait] = useState(false);
   const [error, fail] = useState('');
   const path = template
@@ -207,7 +205,6 @@ function Draft({
       .then((d) => {
         if (live) {
           set(d);
-          setKeys(d.lines.map((_, i) => i));
         }
       })
       .catch((e) => {
@@ -221,11 +218,7 @@ function Draft({
     event.preventDefault();
     if (busy) return;
     const form = new FormData(event.currentTarget);
-    const lines = keys.map((key) => ({
-      description: form.get('description' + key),
-      price: form.get('price' + key),
-      qty: form.get('qty' + key),
-    }));
+    const lines = readItems(form);
     const fields = Object.fromEntries(
       [...terms, 'title', 'discount', 'tax', 'currency'].map((k) => [k, form.get(k)]),
     );
@@ -276,80 +269,17 @@ function Draft({
               From template #{source.version.id} · Revision {source.version.revision}
             </small>
           )}
-          <div className={styles.heading}>
-            <label>
-              Title
-              <input
-                className="field"
-                name="title"
-                data-initial-focus
-                defaultValue={draft?.title}
-                maxLength={140}
-              />
-            </label>
-            <label>
-              Currency
-              <select className="field" name="currency" defaultValue={draft?.currency}>
-                {currencies.map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {keys.map((key) => {
-            const row = draft?.lines[key];
-            return (
-              <div key={key} className={styles.item}>
-                <label>
-                  Service or item
-                  <input
-                    className="field"
-                    name={'description' + key}
-                    defaultValue={row?.description}
-                    maxLength={180}
-                  />
-                </label>
-                <label>
-                  Quantity
-                  <input
-                    className="field"
-                    inputMode="numeric"
-                    name={'qty' + key}
-                    defaultValue={row?.qty ?? 1}
-                  />
-                </label>
-                <label>
-                  Unit price
-                  <input
-                    className="field"
-                    inputMode="decimal"
-                    name={'price' + key}
-                    defaultValue={row ? money(row.price) : ''}
-                  />
-                </label>
-                <button
-                  type="button"
-                  className="icon-btn"
-                  disabled={keys.length === 1}
-                  aria-label={'Remove item ' + (key + 1)}
-                  onClick={() => setKeys(keys.filter((x) => x !== key))}
-                >
-                  <Trash2 />
-                </button>
-              </div>
-            );
-          })}
-          <div className="row">
-            <button
-              type="button"
-              className="btn"
-              disabled={keys.length === 30}
-              onClick={() => setKeys([...keys, Math.max(draft?.lines.length ?? 0, ...keys) + 1])}
-            >
-              <Plus />
-              Add item
-            </button>
-          </div>
+          <label>
+            Title
+            <input
+              className="field"
+              name="title"
+              data-initial-focus
+              defaultValue={draft?.title}
+              maxLength={140}
+            />
+          </label>
+          <ProposalItems draft={draft} currencies={currencies} disabled={busy} />
           <div className={styles.terms}>
             <label>
               Fixed discount
@@ -402,6 +332,7 @@ function Draft({
                   {line.description}
                   <small>
                     {line.qty} × {money(line.price)}
+                    {line.catalogue ? ' · Catalogue' : ''}
                   </small>
                 </span>
                 <b>{money(line.amount)}</b>
@@ -413,7 +344,11 @@ function Draft({
               Subtotal <b>{money(draft.subtotal)}</b>
             </div>
             <div>
-              Discount <b>−{money(draft.discount)}</b>
+              Discount{' '}
+              <b>
+                {draft.discount ? '−' : ''}
+                {money(draft.discount)}
+              </b>
             </div>
             <div>
               Tax ({money(draft.rate)}%) <b>{money(draft.tax)}</b>

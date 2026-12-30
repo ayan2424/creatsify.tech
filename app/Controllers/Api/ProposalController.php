@@ -3,11 +3,21 @@ declare(strict_types=1);
 namespace App\Controllers\Api;
 
 use App\Helpers\{DeskAccess,ProposalPdf};
-use App\Models\{Proposal,ProposalTemplate};
+use App\Models\{Proposal,ProposalTemplate,ProposalCatalogue};
 use Core\{Request,Response};
 
 final class ProposalController
 {
+    public function catalogue(Request $req): Response
+    {
+        try {
+            $items=ProposalCatalogue::browse((string)$req->get('q',''),(string)$req->get('currency',''),(int)$req->get('page',1));
+            return Response::json($items,200,['Cache-Control'=>'private, no-store']);
+        } catch (\DomainException $e) {
+            return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422);
+        }
+    }
+
     public function templates(Request $req): Response
     {
         $headers=['Cache-Control'=>'private, no-store'];

@@ -41,7 +41,7 @@ export function Modal({
     >
       <div className="row spread modal-head">
         <h2>{title}</h2>
-        <button className="icon-btn" onClick={close} aria-label="Close">
+        <button type="button" className="icon-btn" onClick={close} aria-label="Close">
           <X />
         </button>
       </div>
@@ -63,7 +63,7 @@ export function Failure({ message, retry }: { message: string; retry: () => void
   return (
     <div className="panel stack" role="alert">
       <strong>{message}</strong>
-      <button className="btn" onClick={retry}>
+      <button type="button" className="btn" onClick={retry}>
         Retry
       </button>
     </div>
