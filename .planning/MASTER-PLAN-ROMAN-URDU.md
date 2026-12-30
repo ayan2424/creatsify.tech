@@ -182,9 +182,9 @@ Contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, 
 
 **Jaanch** — Assigned access aur jure records ke totals dekhein.
 
-### P2.3 [active] Proposals aur quotes
+### P2.3 [done] Proposals aur quotes
 
-**Tabdeeli** — Staff client profile par proposal ka private draft aur naya version save kar sakta hai. Items khud darj hote hain. Fixed discount ke baad tax aik dafa round hota hai. Kaam ki tafseel, exclusions, revisions, milestones aur muddat bhi hain. Do decimal wali 10 currencies hain. Har version mein client aur raqam ki us waqt ki copy aur draft PDF hai. Permissions aur assignment lagaye. 20 tests, CSRF, build, desktop PDF aur mobile revisions check kiye. Templates ki versions P2.3A mein shamil hain. Catalogue P2.3B mein shamil hai. P2.3C mein email ki tasdeeq ke baad faisla shamil hai. P2.3D mein project banana shamil hai. Invoice ke liye P2.5 baqi hai.
+**Tabdeeli** — Staff client profile par proposal ka private draft aur naya version save kar sakta hai. Items khud darj hote hain. Fixed discount ke baad tax aik dafa round hota hai. Kaam ki tafseel, exclusions, revisions, milestones aur muddat bhi hain. Do decimal wali 10 currencies hain. Har version mein client aur raqam ki us waqt ki copy aur draft PDF hai. Permissions aur assignment lagaye. 20 tests, CSRF, build, desktop PDF aur mobile revisions check kiye. Templates ki versions P2.3A mein shamil hain. Catalogue P2.3B mein shamil hai. P2.3C mein email ki tasdeeq ke baad faisla shamil hai. P2.3D mein project banana shamil hai. P2.5 har manzoor version ko aik invoice se jorta hai.
 
 Templates, items, discount, tax, currency, kaam, exclusions, revisions, milestones aur waqt ki versions rakhein. PDF aur limited muddat ka mehfooz link dein. Client manzoor, inkar ya tabdeeli maang sake. Manzoor version se project aur invoice banayein.
 
@@ -222,7 +222,9 @@ Scope, NDA aur maintenance ki versions, manzoori ka saboot, renewal reminders au
 
 **Jaanch** — Tabdeeli ke baad sign karne wala, version aur access dekhein.
 
-### P2.5 [planned] Bill aur hisaab
+### P2.5 [done] Bill aur hisaab
+
+**Tabdeeli** — Staff manzoor proposal, milestone ya manual item se number wala invoice bana sakta hai. Payments, juzvi refunds, credits, kharch, tax, cancellation, reminders aur invoice, rasheed aur statement ki PDF shamil hain. 39 local checks aur 8 screen sizes par browser test pass hua. Asal mail nahi bheji. Har currency ka hisaab alag hai.
 
 Number ke sath branded PDF invoices dein. Milestone, qiston, pending, paid, overdue, refund, cancellation, credit, receipt, kharch, tax, reminder aur statement sambhalein. Asli currency aur durust raqam rakhein.
 

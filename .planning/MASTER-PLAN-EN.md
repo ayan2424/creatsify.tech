@@ -182,9 +182,9 @@ Connect contacts, timeline, meetings, notes, inquiries, projects, contracts, pro
 
 **Acceptance** — Check assigned visibility and totals across linked records.
 
-### P2.3 [active] Proposals and quotes
+### P2.3 [done] Proposals and quotes
 
-**Release** — Staff can save private proposal revisions on the client profile with manual lines, fixed discount, tax rounded once after discount, scope, exclusions, revisions, milestones and timeline. Ten two-decimal currencies are supported. Versions preserve client and price snapshots and export as draft PDFs. Added proposal grants and assignment checks. Tested 20 cases, CSRF, build, desktop PDF and mobile revisions. Template versions shipped in P2.3A. Catalogue selection shipped in P2.3B. P2.3C adds verified decisions. P2.3D adds project conversion. Invoice conversion awaits P2.5.
+**Release** — Staff can save private proposal revisions on the client profile with manual lines, fixed discount, tax rounded once after discount, scope, exclusions, revisions, milestones and timeline. Ten two-decimal currencies are supported. Versions preserve client and price snapshots and export as draft PDFs. Added proposal grants and assignment checks. Tested 20 cases, CSRF, build, desktop PDF and mobile revisions. Template versions shipped in P2.3A. Catalogue selection shipped in P2.3B. P2.3C adds verified decisions. P2.3D adds project conversion. P2.5 links each approved version to one invoice.
 
 Version templates, catalogue lines, discounts, tax, currency, scope, exclusions, revisions, milestones and timelines. Export PDF. Allow expiring, secure accept, decline and change requests. Convert approved versions to projects and invoices.
 
@@ -222,7 +222,9 @@ Record scope, NDA and maintenance agreements with versions, acceptance evidence,
 
 **Acceptance** — Verify signer, version and access after edits.
 
-### P2.5 [planned] Billing ledger
+### P2.5 [done] Billing ledger
+
+**Release** — Staff can issue numbered invoices from approved proposals, milestones or manual lines. Added payments, partial refunds, credits, expenses, tax, cancellations, reminders and PDF statements, invoices and receipts. Passed 39 local checks and an eight-width browser flow. Mail was simulated. Totals are separate per currency.
 
 Number branded PDF invoices. Handle milestone and partial payments, pending, paid, overdue, refunds, cancellations, credits, receipts, expenses, tax, reminders and statements. Use exact amounts and preserve original currency.
 

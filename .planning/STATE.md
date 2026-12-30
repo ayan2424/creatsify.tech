@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.4**
+**Version 1.2 · P2 · Latest release P2.5**
 
-Open P2 items — P2.2, P2.3, P2.5, P2.6, P2.7. Keep the P0 external checks below open.
+Open P2 items — P2.2, P2.6, P2.7. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P2 checklist](phases/P2.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -17,7 +17,9 @@ Open P2 items — P2.2, P2.3, P2.5, P2.6, P2.7. Keep the P0 external checks belo
 - P2.3D — Create a planning project once from a verified, accepted proposal revision. Preserve client, scope, terms, exact deal value and currency. Restrict access to the linked project. Do not record revenue or payment. Checked access, approval, project terms, exact totals, duplicate prevention and rollback locally. Production build and signed-in Chromium checks passed.
 - P2.4 — Versioned scope, NDA and maintenance agreements have expiring email verification, explicit optional typed signature consent and 30-day staff renewal reminders. Acceptance on previous revisions is preserved. Tested 15 local cases and Chromium at eight widths with a test inbox. No legal certification or live mail delivery was tested. Previous verified release `3b3202c`.
 
-Next P2 step — P2.5 billing ledger and accepted quote invoicing.
+- P2.5 — Staff can issue numbered invoices from approved proposals, milestones or manual lines. Added payments, partial refunds, credits, expenses, tax, cancellations, reminders and PDF statements, invoices and receipts. Passed 39 local checks and an eight-width browser flow. Mail was simulated. Totals are separate per currency. Previous verified release `48f2272`.
+
+Next P2 step — P2.6 payment policies and hosted methods.
 
 ## P1 review
 

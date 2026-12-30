@@ -116,6 +116,7 @@ class CrmClient
     public static function delete(int $id,int $confirmedDraft=0): int
     {
         Proposal::ensure();
+        Billing::ensure();
         Contract::ensure();
         try {
             db()->beginTransaction();
@@ -127,6 +128,9 @@ class CrmClient
             }
             if (db()->fetchValue('SELECT id FROM contract_versions WHERE client_id=? LIMIT 1',[$id])) {
                 throw new \DomainException('Retain clients with contract history.',409);
+            }
+            if (db()->fetchValue('SELECT id FROM billing_invoices WHERE client_id=? LIMIT 1',[$id])) {
+                throw new \DomainException('Retain clients with billing history.',409);
             }
             Proposal::removeClientDrafts($id,$confirmedDraft);
             db()->delete('crm_notes', '`client_id` = :id', ['id' => $id]);
