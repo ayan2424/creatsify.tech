@@ -230,7 +230,9 @@ Number ke sath branded PDF invoices dein. Milestone, qiston, pending, paid, over
 
 **Jaanch** — Partial refunds aur alag currencies ka hisaab milayein.
 
-### P2.6 [planned] Marzi se payment ke tareeqay
+### P2.6 [active] Marzi se payment ke tareeqay
+
+**Tabdeeli** — Super Admin inquiry, manual transfer ya manzoor online providers chun sakta hai. Link ki muddat, payments ka milan, subscription aur maintenance ke liye staff ki manzoori se dobara invoice banana shamil hai. Khud se paisa nahi kata jata. 43 local checks, build aur 8 browser sizes pass hue. Merchant ki tasdeeq aur asal provider tests alag hain.
 
 Custom kaam ka default manual invoice ya transfer aur software ka Gumroad ho. Sirf inquiry, invoice links, eligible international checkout, JazzCash, Easypaisa, subscriptions aur maintenance retainers optional hon. Har provider alag release ho. Settings, sandbox, chupay secrets, signature, raqam, currency, duplicate rokna, refund aur hisaab ki history dein.
 

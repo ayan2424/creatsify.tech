@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.5**
+**Version 1.2 · P2 · Latest release P2.6**
 
 Open P2 items — P2.2, P2.6, P2.7. Keep the P0 external checks below open.
 
@@ -19,7 +19,9 @@ Open P2 items — P2.2, P2.6, P2.7. Keep the P0 external checks below open.
 
 - P2.5 — Staff can issue numbered invoices from approved proposals, milestones or manual lines. Added payments, partial refunds, credits, expenses, tax, cancellations, reminders and PDF statements, invoices and receipts. Passed 39 local checks and an eight-width browser flow. Mail was simulated. Totals are separate per currency. Previous verified release `48f2272`.
 
-Next P2 step — P2.6 payment policies and hosted methods.
+- P2.6 — Super Admin can select inquiry-only, manual transfer or approved online providers. Added expiring links, payment reconciliation and staff-approved recurring invoices for subscriptions and maintenance. No automatic charges. Passed 43 local checks, a production build and Chromium tests at eight widths. Merchant onboarding and provider tests are separate. Previous verified release `5af977f`.
+
+Next P2 step — Register each hosted adapter individually and test the disabled default.
 
 ## P1 review
 

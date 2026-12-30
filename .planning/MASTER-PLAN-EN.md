@@ -230,7 +230,9 @@ Number branded PDF invoices. Handle milestone and partial payments, pending, pai
 
 **Acceptance** — Balance partial refunds and mixed currencies separately.
 
-### P2.6 [planned] Optional payment methods
+### P2.6 [active] Optional payment methods
+
+**Release** — Super Admin can select inquiry-only, manual transfer or approved online providers. Added expiring links, payment reconciliation and staff-approved recurring invoices for subscriptions and maintenance. No automatic charges. Passed 43 local checks, a production build and Chromium tests at eight widths. Merchant onboarding and provider tests are separate.
 
 Default custom work to manual invoicing or transfer and software to Gumroad. Offer inquiry-only, invoice links, eligible international hosted providers, JazzCash, Easypaisa, subscriptions and maintenance retainers. Ship each adapter separately with settings, sandbox, masked secrets, verified signatures, amount and currency checks, deduplication, refunds and reconciliation history.
 

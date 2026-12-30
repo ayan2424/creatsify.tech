@@ -1,4 +1,5 @@
 'use client';
+import { PaymentSettings } from './Payments';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -73,7 +74,8 @@ const titles: Fields = {
   site_logo_light: 'Light theme logo',
 };
 const notes: Fields = {
-  general: 'Confirm ownership before publishing WhatsApp. Use the country code. Leave unavailable channels blank.',
+  general:
+    'Confirm ownership before publishing WhatsApp. Use the country code. Leave unavailable channels blank.',
   founder: 'Manage founder details and public profile links.',
   appearance:
     'Use a six-digit hex color and local asset or upload paths. The public site uses its own theme components.',
@@ -420,5 +422,12 @@ function IntegrationHealth() {
 }
 
 export default function Settings({ section }: { section: string }) {
-  return section === 'integrations' ? <IntegrationHealth /> : <SettingsForm />;
+  return section === 'integrations' ? (
+    <div className="stack">
+      <IntegrationHealth />
+      <PaymentSettings />
+    </div>
+  ) : (
+    <SettingsForm />
+  );
 }

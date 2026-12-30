@@ -1,0 +1,70 @@
+.options {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.options :is(label, details, section) {
+  min-width: 0;
+}
+.options label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.options :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+}
+.options textarea {
+  resize: vertical;
+}
+.options summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.options :is(p, h3) {
+  margin: 0;
+}
+.options small {
+  color: var(--muted);
+}
+.options details[open] > summary {
+  margin-bottom: 12px;
+}
+.group,
+.entry {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.entry {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  font-size: 13px;
+}
+.entry small {
+  display: block;
+  margin-top: 3px;
+}
+.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+@media (max-width: 420px) {
+  .entry {
+    grid-template-columns: 1fr;
+  }
+  .amount {
+    text-align: left;
+  }
+}

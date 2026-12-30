@@ -9,6 +9,7 @@ require __DIR__.'/desk-lists.php';
 require __DIR__.'/desk-growth.php';
 require __DIR__.'/desk-operations.php';
 require __DIR__.'/desk-billing.php';
+require __DIR__.'/desk-payments.php';
 require __DIR__.'/desk-seo.php';
 require __DIR__.'/desk-cms.php';
 require __DIR__.'/desk-inbox.php';
