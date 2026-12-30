@@ -91,7 +91,7 @@ final class Settings
         return self::current()+['providers'=>$providers];
     }
 
-    public static function methods(array $settings,string $currency): array
+    public static function methods(array $settings,string $currency,?int $amount=null): array
     {
         $methods=[];
         if ($settings['policy']==='inquiry') return [];
@@ -100,6 +100,7 @@ final class Settings
         foreach (self::providers() as $name=>$class) {
             $mode=$settings['channels'][$name]??'off';
             if ($mode==='off' || !in_array($currency,$class::CURRENCIES,true)) continue;
+            if ($amount!==null && defined($class.'::MAX_MINOR') && $amount>$class::MAX_MINOR) continue;
             try {
                 self::origin();
                 self::gateway($name,$mode);

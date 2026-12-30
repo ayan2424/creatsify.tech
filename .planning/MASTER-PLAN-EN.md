@@ -238,6 +238,12 @@ Default custom work to manual invoicing or transfer and software to Gumroad. Off
 
 **Acceptance** — Test disabled, sandbox, wrong amount, duplicate and out-of-order callbacks.
 
+### P2.6A [done] Stripe hosted checkout
+
+**Release** — Registered disabled Stripe Checkout for eligible merchants. Verify timestamp, signature, order, mode and incremental refunds. Passed 31 Stripe fixtures and 43 shared payment checks. Merchant sandbox and live approval remain external.
+
+**Acceptance** — Verify signed payment and refund events without a real charge.
+
 ### P2.7 [planned] Project delivery
 
 Track tasks, dependencies, workload, time, billable costs, file versions, deadlines, discussions, approvals, handover checklists, health, margins and retainers.

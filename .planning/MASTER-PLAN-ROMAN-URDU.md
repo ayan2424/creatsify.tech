@@ -238,6 +238,12 @@ Custom kaam ka default manual invoice ya transfer aur software ka Gumroad ho. Si
 
 **Jaanch** — Band provider, sandbox, ghalat raqam, duplicate aur be-tarteeb callbacks azmayein.
 
+### P2.6A [done] Stripe par payment
+
+**Tabdeeli** — Eligible merchants ke liye Stripe Checkout default band hai. Waqt, signature, order, mode aur har refund check hota hai. Stripe ke 31 aur payments ke 43 local tests pass hue. Merchant sandbox aur live approval baqi hain.
+
+**Jaanch** — Asal charge ke baghair payment aur refund ki tasdeeq karein.
+
 ### P2.7 [planned] Project ki delivery
 
 Tasks, dependencies, workload, waqt, billable kharch, files ki versions, deadlines, baat cheet, approvals, handover checklist, haalat, margin aur retainers track karein.

@@ -1,5 +1,11 @@
 # Release history
 
+## P2.6A · creatsify-p2.6a · done
+
+Registered disabled Stripe Checkout for eligible merchants. Verify timestamp, signature, order, mode and incremental refunds. Passed 31 Stripe fixtures and 43 shared payment checks. Merchant sandbox and live approval remain external.
+
+Baseline `5cd1cc0`. Use `git revert creatsify-p2.6a` for code rollback, rebuild and recheck both branches and live routes. Retain history and reconcile external activity separately.
+
 ## P2.6 · creatsify-p2.6 · active
 
 Super Admin can select inquiry-only, manual transfer or approved online providers. Added expiring links, payment reconciliation and staff-approved recurring invoices for subscriptions and maintenance. No automatic charges. Passed 43 local checks, a production build and Chromium tests at eight widths. Merchant onboarding and provider tests are separate.

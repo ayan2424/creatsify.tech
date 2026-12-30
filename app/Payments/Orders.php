@@ -75,7 +75,7 @@ final class Orders
     {
         $invoice=self::invoice($id,false,true);
         $settings=Settings::current();
-        $methods=$invoice['balance']>0 ? Settings::methods($settings,$invoice['currency']) : [];
+        $methods=$invoice['balance']>0 ? Settings::methods($settings,$invoice['currency'],$invoice['balance']) : [];
         $links=db()->fetchAll("SELECT id,reference,gateway,mode,amount_minor,currency,
             CASE WHEN state IN ('issued','started') AND expires<=? THEN 'expired'
                  WHEN state='issued' AND (revision<>? OR amount_minor<>? OR last_entry<>?) THEN 'invalidated'
@@ -106,7 +106,7 @@ final class Orders
             if (($input['action']??'')==='issue') {
                 $settings=Settings::current(true);
                 $name=$input['gateway']??'';
-                $method=is_string($name)?Settings::methods($settings,$invoice['currency'])[$name]??null:null;
+                $method=is_string($name)?Settings::methods($settings,$invoice['currency'],$invoice['balance'])[$name]??null:null;
                 if (!$method || $method['mode']!==($input['mode']??'') || $invoice['balance']<=0 ||
                     $invoice['balance']!==($input['amount']??null)) {
                     throw new \DomainException('The balance or payment option changed. Reload this invoice.',409);
@@ -142,7 +142,7 @@ final class Orders
             $settings=Settings::current(true);
             if (!$row) throw new \DomainException(self::GONE,410);
             $name=$row['gateway'];
-            $method=Settings::methods($settings,$invoice['currency'])[$name]??null;
+            $method=Settings::methods($settings,$invoice['currency'],$invoice['balance'])[$name]??null;
             if (!$method || $row['state']!=='issued' || $row['expires']<=time() ||
                 $row['revision']!==$settings['revision'] || $method['mode']!==$row['mode'] ||
                 $invoice['currency']!==$row['currency'] || $invoice['balance']!==$row['amount_minor'] || $invoice['last_entry']!==$row['last_entry']) {

@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.6**
+**Version 1.2 · P2 · Latest release P2.6A**
 
 Open P2 items — P2.2, P2.6, P2.7. Keep the P0 external checks below open.
 
@@ -21,7 +21,9 @@ Open P2 items — P2.2, P2.6, P2.7. Keep the P0 external checks below open.
 
 - P2.6 — Super Admin can select inquiry-only, manual transfer or approved online providers. Added expiring links, payment reconciliation and staff-approved recurring invoices for subscriptions and maintenance. No automatic charges. Passed 43 local checks, a production build and Chromium tests at eight widths. Merchant onboarding and provider tests are separate. Previous verified release `5af977f`.
 
-Next P2 step — Register each hosted adapter individually and test the disabled default.
+- P2.6A — Registered disabled Stripe Checkout for eligible merchants. Verify timestamp, signature, order, mode and incremental refunds. Passed 31 Stripe fixtures and 43 shared payment checks. Merchant sandbox and live approval remain external. Previous verified release `5cd1cc0`.
+
+Next P2 step — P2.6B JazzCash.
 
 ## P1 review
 
