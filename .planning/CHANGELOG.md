@@ -1,5 +1,11 @@
 # Release history
 
+## P2.1 · creatsify-p2.1 · done
+
+Inquiries now share a scoped board and table with stage settings, owner, source, score, amount, probability, follow-ups and inactivity reminders. Lost leads need a reason. Reviewed same-email merges archive the duplicate and join visible history until restored. The board uses SQL window functions (MySQL 8 or compatible MariaDB). Tested 15 pipeline cases, role and CSRF checks, production build, desktop drag and table edits, and mobile merge review.
+
+Baseline `c569981`. Run `git revert creatsify-p2.1` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P1.6 · creatsify-p1.6 · done
 
 Ctrl/Cmd K searches permitted pages and five record types with arrow keys and six session-only recents. Search and locked inquiry edits recheck row scope. Chromium checked wide mobile content, hidden and pinned columns, saved widths, page boundaries and keyboard navigation. Local exports generated CSV, XLSX and PDF. Expired and reassigned data tests passed. Production worker verification remains under P0.8.

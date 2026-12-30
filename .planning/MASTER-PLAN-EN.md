@@ -166,7 +166,9 @@ Use one server-paged table with rows per page, sorting, filters, column visibili
 
 ## P2 — CRM, commerce and delivery
 
-### P2.1 [planned] Lead pipeline
+### P2.1 [done] Lead pipeline
+
+**Release** — Inquiries now share a scoped board and table with stage settings, owner, source, score, amount, probability, follow-ups and inactivity reminders. Lost leads need a reason. Reviewed same-email merges archive the duplicate and join visible history until restored. The board uses SQL window functions (MySQL 8 or compatible MariaDB). Tested 15 pipeline cases, role and CSRF checks, production build, desktop drag and table edits, and mobile merge review.
 
 Provide configurable Kanban and table stages from new inquiry through qualification, discovery, proposal, negotiation, won or lost, active and retained. Add drag, owner, source, scoring, value, probability, follow-ups, loss reasons, stale reminders and reviewed merges.
 

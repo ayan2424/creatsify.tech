@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, Plus, CalendarDays, ArrowUpRight } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Failure, Modal, Skeleton } from './Controls';
+import { Pipeline } from './Pipeline';
 import DataTable from './DataTable';
 import './operations.css';
 
@@ -301,6 +302,7 @@ export default function Operations({ section }: { section: string }) {
     [version, bump] = useState(0),
     [form, edit] = useState(''),
     [selection, select] = useState<Row[]>([]),
+    [pipeline, showPipeline] = useState(false),
     [calendar, toggle] = useState(false);
   const permission = (action: string) => can(section + '.' + action);
   const resource = '/records/' + section;
@@ -451,6 +453,11 @@ export default function Operations({ section }: { section: string }) {
         <div className="row spread">
           <h1>{titles[section]}</h1>
           <div className="row">
+            {section === 'inquiries' && (
+              <button className="btn" aria-pressed={pipeline} onClick={() => showPipeline(!pipeline)}>
+                {pipeline ? 'All inquiries' : 'Lead pipeline'}
+              </button>
+            )}
             {isProject && (
               <button className="btn" onClick={() => toggle(!calendar)}>
                 <CalendarDays size={17} />
@@ -463,7 +470,9 @@ export default function Operations({ section }: { section: string }) {
               add('new', 'New ' + singular[section])}
           </div>
         </div>
-        {calendar ? (
+        {section === 'inquiries' && pipeline ? (
+          <Pipeline />
+        ) : calendar ? (
           <Workload />
         ) : (
           <DataTable
@@ -619,6 +628,7 @@ export default function Operations({ section }: { section: string }) {
           <h2>History</h2>
           {data.history.map((h: Row, i: number) => (
             <div key={i}>
+              {h.inquiry_id !== id && <small>#{h.inquiry_id} · </small>}
               {h.description} · {h.name} · {h.created_at}
             </div>
           ))}

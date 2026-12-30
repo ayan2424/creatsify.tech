@@ -7,3 +7,8 @@ $router->group(['prefix'=>'/api/v1/admin/records','middleware'=>['auth','csrf','
     $r->get('/{section}',[OperationsController::class,'read']);
     $r->post('/{section}/{action}',[OperationsController::class,'write']);
 });
+
+$router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],static function(Router $r){
+    $r->get('/pipeline',[\App\Controllers\Api\PipelineController::class,'handle']);
+    $r->post('/pipeline/{action}',[\App\Controllers\Api\PipelineController::class,'handle']);
+});

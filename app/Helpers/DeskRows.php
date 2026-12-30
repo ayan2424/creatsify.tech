@@ -9,6 +9,7 @@ use App\Models\Inquiry;
 final class DeskRows
 {
     private const LISTS = [
+        'pipeline'=>['inquiries','name stage owner estimated_value currency follow_up probability score source project_type company email revision owner_id loss_reason last_change status created_at','stage'],
         'inquiries'=>['inquiries','name company status project_type owner_id created_at email phone budget timeline inquiry_kind archived_at revision','status'],
         'clients'=>['crm_clients','name company stage email assigned_to created_at phone whatsapp city country source deal_value currency','stage'],
         'tickets'=>['crm_tickets','ticket_number subject client_name status priority due_date assigned_to category client_email created_at','status'],
@@ -28,20 +29,27 @@ final class DeskRows
         'newsletter'=>['studio_subscribers','email segment state requested confirmed unsubscribed','state'],
     ];
 
+    private static function module(string $section): string
+    {
+        return match ($section) {
+            'campaigns'=>'newsletter','pipeline'=>'inquiries',default=>$section,
+        };
+    }
+
     public static function allowed(string $section, string $action='view'): bool
     {
-        return isset(self::LISTS[$section]) && DeskAccess::can(($section==='campaigns'?'newsletter':$section).'.'.$action);
+        return isset(self::LISTS[$section]) && DeskAccess::can((self::module($section)).'.'.$action);
     }
 
     public static function where(string $section): string
     {
         $uid = (int)auth_id();
         if (!$uid || !self::allowed($section)) return '1=0';
-        $scope = DeskAccess::scope($section==='campaigns'?'newsletter':$section);
+        $scope = DeskAccess::scope(self::module($section));
         if ($scope==='all') return '1=1';
         if ($scope!=='assigned') return '1=0';
         return match($section) {
-            'inquiries'=>"owner_id=$uid",
+            'pipeline','inquiries'=>"owner_id=$uid",
             'clients','tickets'=>"assigned_to=$uid",
             'notes'=>"client_id IN (SELECT id FROM crm_clients WHERE assigned_to=$uid)",
             'agency-projects'=>"id IN (SELECT m.agency_project_id FROM agency_project_members m
@@ -58,6 +66,7 @@ final class DeskRows
 
     private static function source(string $section): string
     {
+        if ($section==='pipeline') return \App\Models\LeadPipeline::source();
         if ($section !== 'reviews') return '`'.self::LISTS[$section][0].'`';
         \App\Models\ClientReview::ensureTableExists();
         return "(SELECT id, client_name, review_title, rating, is_featured, created_at, company_name,

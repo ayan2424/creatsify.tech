@@ -66,7 +66,7 @@ final class OperationsController
         if($id){
             if($section==='inquiries'){
                 $data['next']=Inquiry::NEXT[$record['status']]??[];
-                $data['history']=db()->fetchAll('SELECT h.description,h.created_at,u.name FROM inquiry_history h LEFT JOIN users u ON u.id=h.actor_id WHERE h.inquiry_id=? ORDER BY h.revision DESC LIMIT 50',[$id]);
+                $data['history']=\App\Models\LeadPipeline::timeline($id);
             }
             if($section==='tickets'){
                 $data['replies']=CrmTicket::getReplies($id);

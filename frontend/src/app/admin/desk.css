@@ -174,3 +174,4 @@ textarea.field{min-height:102px}
 .command-list a:is(:focus-visible,:hover){color:var(--accent);background:var(--hover);outline-offset:-3px}
 .command-list svg{width:17px;height:17px}
 .command-list svg:last-child{color:var(--muted)}
+.btn[aria-pressed=true]{background:var(--hover);color:var(--accent);border-color:var(--accent)}

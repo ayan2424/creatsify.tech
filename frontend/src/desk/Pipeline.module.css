@@ -1,0 +1,126 @@
+.board {
+  display: flex;
+  gap: 14px;
+  overflow: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  padding-bottom: 18px;
+  scrollbar-color: var(--muted) transparent;
+  scrollbar-width: thin;
+  min-height: 390px;
+}
+.lane {
+  flex: 0 0 min(288px, 92%);
+  min-width: 0;
+  scroll-snap-align: start;
+  background: color-mix(in srgb, var(--glass) 65%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  overflow-wrap: anywhere;
+  transition: background 0.16s;
+  --marker: var(--accent);
+}
+.lane[data-over='true'] {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+.lane:is([data-stage='won'], [data-stage='active'], [data-stage='retained']) {
+  --marker: var(--positive);
+}
+.lane[data-stage='lost'] {
+  --marker: var(--negative);
+}
+.lane:is([data-stage='proposal'], [data-stage='negotiation']) {
+  --marker: #b280ff;
+}
+.lane h3:before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--marker);
+  margin-right: 9px;
+}
+.lane > div {
+  padding: 6px 4px 14px;
+}
+.lane > div > b {
+  color: var(--muted);
+  font-size: 13px;
+}
+.card {
+  display: grid;
+  width: 100%;
+  gap: 7px;
+  text-align: left;
+  padding: 17px;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.card[draggable='true'] {
+  cursor: grab;
+}
+.card:hover {
+  border-color: var(--marker);
+}
+.card strong {
+  font-size: 16px;
+}
+.card > span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 12px;
+}
+.card > span svg {
+  flex: none;
+}
+.meta {
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+.meta span {
+  margin-left: auto;
+}
+.chance progress {
+  accent-color: var(--marker);
+  height: 8px;
+  flex: 1;
+  width: 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.stageEdit {
+  display: grid;
+  gap: 6px;
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.stageEdit label {
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.stageEdit input {
+  display: block;
+  width: 100%;
+}
+.review {
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.review p {
+  max-height: 160px;
+  overflow: auto;
+  white-space: pre-wrap;
+}

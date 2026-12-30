@@ -1,16 +1,16 @@
 # Where to resume
 
-**Version 1.2 · P1 · Latest release P1.6**
+**Version 1.2 · P2 · Latest release P2.1**
 
-Open P1 items — P1.3, P1.5. Keep the P0 external checks below open.
+Open P2 items — P2.2, P2.3, P2.4, P2.5, P2.6, P2.7. Keep the P0 external checks below open.
 
-1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P1 checklist](phases/P1.md).
+1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P2 checklist](phases/P2.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
 3. Record release evidence here and in history. Keep the next ID, plan statuses, checklist and roadmap counts aligned. Run `node --test tests/plans.test.mjs` and `node tools/check-plans.mjs --staged` from the repository root.
 
 ## P1 review
 
-Pause for owner review before P2. P1.1, P1.2, P1.4 and P1.6 passed local acceptance checks. Browser coverage was Chromium, including 320 to 1920 px on the overview. WebKit, Firefox and signed-in production were not exercised.
+P2 started after the owner requested continuation. P1.1, P1.2, P1.4 and P1.6 passed local acceptance checks. Browser coverage was Chromium, including 320 to 1920 px on the overview. WebKit, Firefox and signed-in production were not exercised.
 
 - P1.3 requires trusted geography and campaign configuration. Review the 90-day expiration option in INSTALL_GUIDE before enabling it. Keep project wins and payment attribution gated on P2. P1.5 reports first staff replies separately.
 - P1.5 needs actual won/lost decisions and P2 ledgers. Weekly and monthly CRM transfers are lead events. Keep revenue, margins, receivables and ROI hidden until reconciliation is possible.

@@ -485,7 +485,9 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
     change({ sort: key, dir: filters.sort === key && filters.dir === 'asc' ? 'desc' : 'asc' });
   const toggle = (id: number) =>
     select(checked.includes(id) ? checked.filter((i) => i !== id) : [...checked, id]);
-  const exportable = can((section === 'campaigns' ? 'newsletter' : section) + '.export');
+  const exportable = can(
+    (section === 'campaigns' ? 'newsletter' : section === 'pipeline' ? 'inquiries' : section) + '.export',
+  );
   const selectable = exportable || Boolean(bulk);
   const pageNumbers = Array.from(
     { length: Math.min(5, pages) },

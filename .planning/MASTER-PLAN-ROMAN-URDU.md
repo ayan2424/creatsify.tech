@@ -166,7 +166,9 @@ Aik reusable table mein server pagination, rows per page, sorting, filters, colu
 
 ## P2 — CRM, khareedari aur projects
 
-### P2.1 [planned] Lead se client tak
+### P2.1 [done] Lead se client tak
+
+**Tabdeeli** — Inquiries ke board aur table mein ijazat ke mutabiq leads, stages ki settings, owner, source, score, raqam, imkaan, follow-up aur dair ke reminders hain. Lost ki wajah lazmi hai. Ek email wali duplicate inquiry review ke baad archive hoti hai aur restore tak ijazat wali history saath dikhti hai. Board ke liye MySQL 8 ya munasib MariaDB chahiye. Pipeline ke 15 tests, permissions, CSRF, production build, desktop drag aur table edit aur mobile merge review check kiye.
 
 Kanban aur table mein nayi inquiry se qualification, discovery, proposal, baat cheet, won ya lost, active aur retained tak stages badal sakein. Drag, owner, source, score, value, imkaan, follow-up, haar ki wajah, reminder aur tasdeeq ke baad duplicate merge dein.
 
