@@ -123,7 +123,9 @@ final class Inquiry
         self::ensureColumnsExist();
         db()->beginTransaction();
         try {
-            $row = db()->fetchOne('SELECT * FROM inquiries WHERE id=? FOR UPDATE',[$id]);
+            // Re-check assignment under the row lock, including each item in a bulk update.
+            $scope = \App\Helpers\DeskRows::where('inquiries');
+            $row = db()->fetchOne("SELECT * FROM inquiries WHERE id=? AND $scope FOR UPDATE",[$id]);
             $reason = 'changed';
             if (!$row || (int)$row['revision']!==$revision || (bool)$row['archived_at']!==($action==='restore')) {
                 $reason = 'stale';

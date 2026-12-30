@@ -156,7 +156,9 @@ Report revenue by client, service and campaign, wins, losses, order averages, ou
 
 **Acceptance** — Match ledger periods, currencies and role scope. Hide unavailable metrics.
 
-### P1.6 [planned] Tables and command search
+### P1.6 [done] Tables and command search
+
+**Release** — Ctrl/Cmd K searches permitted pages and five record types with arrow keys and six session-only recents. Search and locked inquiry edits recheck row scope. Chromium checked wide mobile content, hidden and pinned columns, saved widths, page boundaries and keyboard navigation. Local exports generated CSV, XLSX and PDF. Expired and reassigned data tests passed. Production worker verification remains under P0.8.
 
 Use one server-paged table with rows per page, sorting, filters, column visibility, reorder, pin, resize, saved views and mobile actions. Authorize each bulk row. Support printable CSV, XLSX and PDF outputs, queued exports, history and expiry. Add scoped Ctrl/Cmd K search, recent records and keyboard navigation.
 

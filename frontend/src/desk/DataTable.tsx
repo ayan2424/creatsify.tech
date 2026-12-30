@@ -15,7 +15,7 @@ import {
   Search,
 } from 'lucide-react';
 import { api, useDesk } from './client';
-import { Failure, Modal, Skeleton } from './Controls';
+import { Empty, Failure, Modal, Skeleton } from './Controls';
 import styles from './DataTable.module.css';
 
 type Row = Record<string, any>;
@@ -475,10 +475,11 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
   }
   function resize(key: string, value: number) {
     if (!latest.current) return;
-    setPrefs({
+    latest.current = {
       ...latest.current,
       widths: { ...latest.current.widths, [key]: Math.max(96, Math.min(480, value)) },
-    });
+    };
+    setPrefs(latest.current);
   }
   const sort = (key: string) =>
     change({ sort: key, dir: filters.sort === key && filters.dir === 'asc' ? 'desc' : 'asc' });
@@ -557,7 +558,14 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
         </div>
       </div>
       {checked.length > 0 && bulk?.(rows.filter((row) => checked.includes(row.id)))}
-      <div className={styles.scroller} data-density={prefs.density}>
+      <div
+        className={styles.scroller}
+        data-density={prefs.density}
+        tabIndex={0}
+        role="region"
+        aria-label={label(section) + ' records'}
+        aria-busy={loading}
+      >
         <table
           aria-label={section + ' records'}
           style={{
@@ -611,7 +619,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
                     }}
                     onLostPointerCapture={(e) => {
                       e.currentTarget.onpointermove = null;
-                      write(prefs);
+                      write(latest.current ?? prefs);
                     }}
                     onKeyDown={(e) => {
                       if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
@@ -619,7 +627,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
                         resize(key, width(key) + (e.key === 'ArrowLeft' ? -12 : 12));
                       }
                     }}
-                    onBlur={() => write(prefs)}
+                    onBlur={() => write(latest.current ?? prefs)}
                   />
                 </th>
               ))}
@@ -668,9 +676,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
           </tbody>
         </table>
         {!rows.length && (
-          <p className={styles.empty}>
-            {filters.q || filters.facet ? 'No matching records.' : 'No records yet.'}
-          </p>
+          <Empty>{filters.q || filters.facet ? 'No matching records.' : 'No records yet.'}</Empty>
         )}
       </div>
       <div className={'row spread ' + styles.footer}>
@@ -722,7 +728,10 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
             onSubmit={(e) => {
               e.preventDefault();
               change({
-                page: Math.min(pages, Math.max(1, Number(new FormData(e.currentTarget).get('jump')) || 1)),
+                page: Math.min(
+                  pages,
+                  Math.max(1, Math.trunc(Number(new FormData(e.currentTarget).get('jump'))) || 1),
+                ),
               });
             }}
           >

@@ -54,6 +54,7 @@ const Security = dynamic(() => import('./Security'), { loading: () => <Skeleton 
 const Table = dynamic(() => import('./DataTable'), { loading: () => <Skeleton /> });
 const Growth = dynamic(() => import('./Growth'), { loading: () => <Skeleton /> });
 import Dashboard from './Dashboard';
+import { WorkspaceSearch } from './WorkspaceSearch';
 
 type Item = [string, string, LucideIcon];
 const groups: [string, Item[]][] = [
@@ -167,8 +168,6 @@ export default function Desk({ route }: { route: string[] }) {
   const [notice, toast] = useState(''),
     [dialog, ask] = useState<{ message: string; resolve: (v: boolean) => void }>();
   const [popup, pop] = useState(''),
-    [query, search] = useState(''),
-    [results, list] = useState<any[]>([]),
     [alerts, notify] = useState<any[]>([]);
   const router = useRouter();
   const refresh = useCallback(async () => {
@@ -233,7 +232,10 @@ export default function Desk({ route }: { route: string[] }) {
       if (e.key === 'Escape') open(false);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (!document.querySelector('dialog[open]')) { open(false); pop('search'); }
+        if (!document.querySelector('dialog[open]')) {
+          open(false);
+          pop('search');
+        }
       }
     }
     window.addEventListener('desk-expired', stale);
@@ -296,24 +298,6 @@ export default function Desk({ route }: { route: string[] }) {
       clearInterval(t);
     };
   }, [session, user]);
-  useEffect(() => {
-    list([]);
-    if (!session?.permissions.includes('overview.view') || query.trim().length < 2) return;
-    let live = true;
-    const t = setTimeout(
-      () =>
-        api('/search?q=' + encodeURIComponent(query))
-          .then((r) => {
-            if (live) list(r.results);
-          })
-          .catch(() => {}),
-      250,
-    );
-    return () => {
-      live = false;
-      clearTimeout(t);
-    };
-  }, [query, session]);
   if (loadingError)
     return (
       <main className="desk-login">
@@ -351,9 +335,21 @@ export default function Desk({ route }: { route: string[] }) {
     <DeskContext.Provider value={{ user, can, toast, confirm, refresh }}>
       <div className={'studio-desk' + (mini ? ' mini' : '') + (mobile ? ' drawer-open' : '')}>
         {mobile && (
-          <button className="desk-shade" tabIndex={-1} aria-label="Dismiss navigation" onClick={() => open(false)} />
+          <button
+            className="desk-shade"
+            tabIndex={-1}
+            aria-label="Dismiss navigation"
+            onClick={() => open(false)}
+          />
         )}
-        <aside id="desk-navigation" aria-label="Workspace" role={mobile ? "dialog" : undefined} aria-modal={mobile || undefined} className="desk-side" ref={nav}>
+        <aside
+          id="desk-navigation"
+          aria-label="Workspace"
+          role={mobile ? 'dialog' : undefined}
+          aria-modal={mobile || undefined}
+          className="desk-side"
+          ref={nav}
+        >
           <div className="brand-row">
             <Link href={href(first)}>
               <img
@@ -457,7 +453,12 @@ export default function Desk({ route }: { route: string[] }) {
               {theme === 'dark' ? <Sun /> : <Moon />}
             </button>
             {can('overview.view') && (
-              <button className="icon-btn" data-tip aria-label="Notifications" onClick={() => pop('notifications')}>
+              <button
+                className="icon-btn"
+                data-tip
+                aria-label="Notifications"
+                onClick={() => pop('notifications')}
+              >
                 <Bell />
                 {alerts.length > 0 && <i />}
               </button>
@@ -468,21 +469,21 @@ export default function Desk({ route }: { route: string[] }) {
           </header>
           <main key={section} className="admin-main">
             <WorkspaceBoundary>
-            {section === 'login' ? (
-              <Skeleton />
-            ) : !active ? (
-              <section className="panel">
-                <h2>This page is unavailable</h2>
-                <Link href={href(first)}>Return to workspace</Link>
-              </section>
-            ) : Page ? (
-              <Page section={section} />
-            ) : (
-              <div className="stack">
-                <h1>{active[1]}</h1>
-                <Table section={section} />
-              </div>
-            )}
+              {section === 'login' ? (
+                <Skeleton />
+              ) : !active ? (
+                <section className="panel">
+                  <h2>This page is unavailable</h2>
+                  <Link href={href(first)}>Return to workspace</Link>
+                </section>
+              ) : Page ? (
+                <Page section={section} />
+              ) : (
+                <div className="stack">
+                  <h1>{active[1]}</h1>
+                  <Table section={section} />
+                </div>
+              )}
             </WorkspaceBoundary>
           </main>
         </div>
@@ -501,32 +502,10 @@ export default function Desk({ route }: { route: string[] }) {
           </Modal>
         )}
         {popup === 'search' && (
-          <Modal title="Search workspace" close={() => pop('')}>
-            <div className="stack">
-              <input
-                data-initial-focus
-                type="search"
-                aria-label="Search"
-                placeholder="Find a page or record"
-                className="field"
-                value={query}
-                onChange={(e) => search(e.target.value)}
-              />
-              {results.map((r) => (
-                <a key={r.href} href={r.href}>
-                  {r.label} · {r.group}
-                </a>
-              ))}
-              {items
-                .filter(([, name]) => name.toLowerCase().includes(query.toLowerCase()))
-                .map(([id, name, Icon]) => (
-                  <Link className="row" key={id} href={href(id)} onClick={() => pop('')}>
-                    <Icon size={17} />
-                    {name}
-                  </Link>
-                ))}
-            </div>
-          </Modal>
+          <WorkspaceSearch
+            pages={items.map(([id, label, Icon]) => ({ label, Icon, href: href(id) }))}
+            close={() => pop('')}
+          />
         )}
         {popup === 'notifications' && (
           <Modal drawer title="Team notifications" close={() => pop('')}>

@@ -168,3 +168,9 @@ textarea.field{min-height:102px}
 .wide .group-list,.wide .trend-table{max-height:58dvh}
 .trend-table table{min-width:320px}
 @media(max-width:680px){.distribution{grid-template-columns:minmax(0,1fr)}.group-row{font-size:13px}.chart-switch button{width:38px;height:38px}}
+.command-list{overflow-y:auto;max-height:min(56dvh,520px);overscroll-behavior:contain;scrollbar-width:thin}
+.command-list h3{font:650 12px Jakarta,sans-serif;letter-spacing:0;color:var(--muted);padding:10px}
+.command-list a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;border-radius:var(--control-radius);gap:12px;padding:12px;min-height:46px;overflow-wrap:anywhere}
+.command-list a:is(:focus-visible,:hover){color:var(--accent);background:var(--hover);outline-offset:-3px}
+.command-list svg{width:17px;height:17px}
+.command-list svg:last-child{color:var(--muted)}

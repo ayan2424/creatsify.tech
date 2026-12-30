@@ -5,9 +5,11 @@ use App\Models\CrmClient;
 use Core\CsvResponse;
 require __DIR__.'/bootstrap.php';
 require 'app/Helpers/DeskAccess.php';
+require 'app/Helpers/DeskRows.php';
+require 'app/Models/Role.php';
 foreach (['core/Response','core/CsvResponse','app/Models/DeskPage','app/Models/Inquiry','app/Models/CrmClient','app/Models/CrmNote'] as $f) require $f.'.php';
 function auth_id(): int {return 1;}
-function auth(): array {return ['id'=>1,'name'=>'Tester'];}
+function auth(): array {return ['id'=>1,'name'=>'Tester','role'=>$GLOBALS['role']??'admin'];}
 foreach (['inquiries','users','crm_notes','crm_clients'] as $table) {
     $ddl = db()->fetchOne("SHOW CREATE TABLE $table")['Create Table'];
     db()->query(str_replace('CREATE TABLE','CREATE TEMPORARY TABLE',$ddl));
@@ -28,3 +30,7 @@ check(db()->fetchValue('SELECT COUNT(*) FROM inquiry_history')==3,'Record each c
 $id = CrmClient::createFromInquiry(1);
 check($id>0 && CrmClient::createFromInquiry(1)===$id && db()->fetchValue('SELECT COUNT(*) FROM crm_notes')==1,'Retry conversion without creating another lead or note');
 check(Inquiry::findById(1)['status']==='converted' && (float)db()->fetchValue('SELECT deal_value FROM crm_clients')===0.0,'Do not concatenate a quoted budget range');
+db()->query('CREATE TEMPORARY TABLE roles (slug VARCHAR(40), permissions TEXT)');
+db()->query("INSERT INTO roles VALUES ('sales_agent',?)",[json_encode(['permissions'=>['inquiries.view','inquiries.assign'],'scopes'=>['inquiries'=>'assigned']])]);
+$role='sales_agent';
+check(Inquiry::change(2,0,'assign','1',1)==='stale' && !Inquiry::findById(2)['owner_id'],'Deny a bulk change after assignment scope is lost');

@@ -84,6 +84,7 @@ final class OperationsController
                     'milestones'=>AgencyProject::milestones($id),'notes'=>AgencyProject::notes($id)];
             }
         }
+        if ($id) \App\Models\DeskSearch::remember($section,$id);
         return Response::json($data);
     }
 

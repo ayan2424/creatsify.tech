@@ -2,29 +2,58 @@
 declare(strict_types=1);
 namespace App\Models;
 
+use App\Helpers\DeskRows;
+
 final class DeskSearch
 {
+    private const SOURCES = [
+        'clients'=>['Client','crm_clients','crm/clients',"COALESCE(NULLIF(company,''),name)",['company','name','email']],
+        'agency-projects'=>['Delivery','agency_projects','agency-projects','title',['title','project_code']],
+        'tickets'=>['Ticket','crm_tickets','crm/tickets','subject',['subject','ticket_number']],
+        'notes'=>['Note','crm_notes','crm/notes','title',['title']],
+        'inquiries'=>['Inquiry','inquiries','inquiries','name',['name','company','email','project_type']],
+    ];
+
+    /** Keep IDs in the signed-in session only. Every read re-applies current access and row scope. */
+    public static function remember(string $section, int $id): void
+    {
+        if (!isset(self::SOURCES[$section]) || $id<1) return;
+        $key='desk_recent_'.auth_id();
+        $recent=session()->get($key,[]);
+        session()->set($key,array_slice(["$section/$id"=>[$section,$id]]+$recent,0,6,true));
+    }
+
     public static function find(string $term): array
     {
-        if (mb_strlen(trim($term)) < 2) return [];
-        AgencyProject::ensureSchema();
-        Inquiry::ensureColumnsExist();
-        $sources = [
-            ['Client','crm_clients','crm/clients',"COALESCE(NULLIF(company,''),name)",['company','name','email']],
-            ['Delivery','agency_projects','agency-projects','title',['title','project_code']],
-            ['Ticket','crm_tickets','crm/tickets','subject',['subject','ticket_number']],
-            ['Inquiry','inquiries','inquiries','name',['name','company','email','project_type']],
-        ];
-        $results = [];
-        foreach ($sources as [$group,$table,$path,$label,$columns]) {
-            $params = [];
-            $where = DeskPage::matchColumns($columns,mb_substr($term,0,90),$params);
-            if ($table==='inquiries') $where .= ' AND archived_at IS NULL';
-            foreach (db()->fetchAll("SELECT id,$label AS label FROM $table WHERE $where ORDER BY id DESC LIMIT 5",$params) as $row) {
-                $results[] = ['group'=>$group,'label'=>$row['label'],'href'=>url('/admin/'.$path.'/'.(int)$row['id'])];
+        $term=mb_substr(trim($term),0,90);
+        if ($term!=='' && mb_strlen($term)<2) return [];
+        $recent=$term==='' ? session()->get('desk_recent_'.auth_id(),[]) : [];
+        $results=[];
+        foreach (self::SOURCES as $section=>[$group,$table,$path,$label,$columns]) {
+            if (!DeskRows::allowed($section)) continue;
+            $params=[];
+            $where=DeskRows::where($section);
+            if ($term==='') {
+                $matches=array_filter($recent,static fn($pair)=>$pair[0]===$section);
+                if (!$matches) continue;
+                $params=array_column($matches,1);
+                $where.=' AND id IN ('.implode(',',array_fill(0,count($params),'?')).')';
+            } else {
+                $where.=' AND '.DeskPage::matchColumns($columns,$term,$params);
+            }
+            if ($section==='agency-projects') AgencyProject::ensureSchema();
+            if ($section==='inquiries') {
+                Inquiry::ensureColumnsExist();
+                $where.=' AND archived_at IS NULL';
+            }
+            $limit=$term==='' ? 6 : 5;
+            foreach (db()->fetchAll("SELECT id,$label AS label FROM $table WHERE $where ORDER BY id DESC LIMIT $limit",$params) as $row) {
+                $id=(int)$row['id'];
+                $results["$section/$id"]=['group'=>$group,'label'=>$row['label'],'href'=>"/admin/$path/$id"];
             }
         }
-        return $results;
+        if ($term==='') $results=array_filter(array_replace(array_fill_keys(array_keys($recent),null),$results));
+        return array_values($results);
     }
 
     /** Daily creations, independent of the current backlog shown in each card. */

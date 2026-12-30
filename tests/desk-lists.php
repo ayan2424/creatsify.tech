@@ -45,3 +45,24 @@ try {
     DeskReport::write($file,'csv','Clients',['name'],[['name'=>'=Example']]);
     check(str_contains(file_get_contents($file),"'=Example"),'Neutralize formulas in CSV');
 } finally { unlink($file); }
+
+require 'app/Models/DeskSearch.php';
+function session(): object {
+    static $store;
+    return $store ??= new class {
+        private array $data=[];
+        public function get($key,$fallback) { return $this->data[$key]??$fallback; }
+        public function set($key,$value) { $this->data[$key]=$value; }
+    };
+}
+use App\Models\DeskSearch;
+DeskSearch::remember('clients',3);
+DeskSearch::remember('clients',1);
+DeskSearch::remember('clients',5);
+DeskSearch::remember('clients',3);
+DeskSearch::remember('tickets',1);
+check(array_column(DeskSearch::find(''),'label')===['Client 3','Client 5'],'Recent records respect current permissions, reassignment, order and duplicates');
+check(!DeskSearch::find('Client 24') && !DeskSearch::find('%%') && count(DeskSearch::find('Client 23'))===1,'Scope search and escape wildcards');
+db()->query('CREATE TEMPORARY TABLE desk_exports (section VARCHAR(30),user_id INT,token VARCHAR(32),expires DATETIME)');
+db()->query("INSERT INTO desk_exports VALUES ('clients',77,'expired',NOW()-INTERVAL 1 HOUR)");
+check($controller->download(new Request(),'clients','expired')->getStatusCode()===404,'Expired downloads stay unavailable');

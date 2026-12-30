@@ -85,7 +85,9 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
             'clients'=>$clients,'priorities'=>DeskSearch::priorities((string)$request->get('due','all'),new DeskPage($request)),
             'notifications'=>Notification::unread()];
     },[$overview]);
-    $r->get('/search',static fn(Request $request)=>['results'=>DeskSearch::find((string)$request->get('q',''))],[$overview]);
+    $r->get('/search',static fn(Request $request)=>Response::json(
+        ['results'=>DeskSearch::find((string)$request->get('q',''))],200,['Cache-Control'=>'private, no-store']
+    ));
     $r->get('/notifications',static fn()=>['items'=>Notification::unread()],[$overview]);
     $r->post('/notifications/read',static function(){
         Notification::markAllRead();

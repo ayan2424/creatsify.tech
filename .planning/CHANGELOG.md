@@ -1,5 +1,11 @@
 # Release history
 
+## P1.6 · creatsify-p1.6 · done
+
+Ctrl/Cmd K searches permitted pages and five record types with arrow keys and six session-only recents. Search and locked inquiry edits recheck row scope. Chromium checked wide mobile content, hidden and pinned columns, saved widths, page boundaries and keyboard navigation. Local exports generated CSV, XLSX and PDF. Expired and reassigned data tests passed. Production worker verification remains under P0.8.
+
+Baseline `6cd2328`. Run `git revert creatsify-p1.6` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P1.5 · creatsify-p1.5 · blocked
 
 Released six weekly or monthly activity periods for inquiries, CRM transfers, new projects, deliveries and first staff replies. Local SQL, role checks and desktop/mobile Chromium passed, including the year boundary. Financial and win/loss reporting still requires P2 transaction and outcome records. No deal values are presented as payments.

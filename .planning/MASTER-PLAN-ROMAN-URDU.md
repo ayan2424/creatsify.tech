@@ -156,7 +156,9 @@ Client, service aur campaign ke hisaab se revenue, jeet, haar, ausat order, baqa
 
 **Jaanch** — Ledger, date range, currency aur role ki had se milayein. Ghair mojood numbers chupayein.
 
-### P1.6 [planned] Tables aur tez search
+### P1.6 [done] Tables aur tez search
+
+**Tabdeeli** — Ctrl/Cmd K par sirf ijazat wale pages aur paanch qisam ke records milte hain. Arrow keys aur session ke aakhri chhe records shamil hain. Search aur inquiry update par assignment dobara check hoti hai. Chromium mein mobile rows, columns, saved widths aur pagination pass huay. Local CSV, XLSX, PDF aur expiry tests pass huay. Live worker P0.8 mein verify hona hai.
 
 Aik reusable table mein server pagination, rows per page, sorting, filters, columns dikhana, tarteeb, pin, width, saved views aur mobile actions hon. Bulk mein har row ki permission check ho. Print, CSV, XLSX, PDF, bare exports ki queue, history aur expiry dein. Ctrl/Cmd K se sirf allowed aur recent records keyboard se khulein.
 

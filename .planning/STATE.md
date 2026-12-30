@@ -1,12 +1,20 @@
 # Where to resume
 
-**Version 1.2 · P1 · Latest release P1.5**
+**Version 1.2 · P1 · Latest release P1.6**
 
-Open P1 items — P1.3, P1.5, P1.6. Keep the P0 external checks below open.
+Open P1 items — P1.3, P1.5. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P1 checklist](phases/P1.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
 3. Record release evidence here and in history. Keep the next ID, plan statuses, checklist and roadmap counts aligned. Run `node --test tests/plans.test.mjs` and `node tools/check-plans.mjs --staged` from the repository root.
+
+## P1 review
+
+Pause for owner review before P2. P1.1, P1.2, P1.4 and P1.6 passed local acceptance checks. Browser coverage was Chromium, including 320 to 1920 px on the overview. WebKit, Firefox and signed-in production were not exercised.
+
+- P1.3 requires trusted geography and campaign configuration. Review the 90-day expiration option in INSTALL_GUIDE before enabling it. Keep project wins and payment attribution gated on P2. P1.5 reports first staff replies separately.
+- P1.5 needs actual won/lost decisions and P2 ledgers. Weekly and monthly CRM transfers are lead events. Keep revenue, margins, receivables and ROI hidden until reconciliation is possible.
+- During deployment one release probe returned 502 and a Next.js chunk returned 400 twice. Follow-up revision and public smoke checks passed after the build. Investigate staging builds separately from the running Next directory and retaining prior hashed chunks before switching releases. Do not infer zero downtime from successful post-deploy checks.
 
 ## P0 review
 
