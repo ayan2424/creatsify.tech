@@ -74,7 +74,7 @@ textarea.field{min-height:102px}
 .stat .row svg:first-child{background:#ffffff21;border:1px solid #ffffff44;width:35px;height:35px;padding:7px;border-radius:12px}
 .stat strong{font-size:29px;margin-top:3px}
 .stat span{font-size:12px;font-weight:700}
-.stat>svg{position:absolute;bottom:0;right:0;width:49%;opacity:.85;pointer-events:none}
+.stat small{color:#fff;font-size:11px;font-weight:600}.stat>svg{position:absolute;bottom:0;right:0;width:42%;opacity:.85;pointer-events:none}
 .stat.ticket{--start:#07997a;--end:#005343}
 .stat.tasks{--start:#d73565;--end:#a11951}
 .stat.clients{--start:#9350de;--end:#4d25af}
@@ -84,7 +84,7 @@ textarea.field{min-height:102px}
 .live-panel{background:radial-gradient(90% 65% at 100% 0,#01b98e19,transparent),var(--glass)}
 .live-panel a{margin-top:auto;font-weight:700;font-size:13px}
 .rankings{display:grid;gap:14px}
-.rankings>div{border-radius:2px;position:relative;text-transform:capitalize;font-size:13px;padding-bottom:6px;border-bottom:3px solid var(--line)}
+.rankings>div{position:relative;text-transform:capitalize;font-size:13px;padding-bottom:6px;border-bottom:3px solid var(--line)}
 .rankings i{position:absolute;inset:auto auto -3px 0;height:3px;border-radius:3px;background:linear-gradient(90deg,#6176f8,var(--accent))}
 .plot{height:clamp(202px,18vw,325px);position:relative;margin:0 16px 24px 39px;color:var(--accent);touch-action:pan-y}
 .wide .plot{height:50dvh}
@@ -129,7 +129,7 @@ textarea.field{min-height:102px}
 .traffic-grid,.dashboard-pair,.login-pair{grid-template-columns:minmax(0,1fr)}
 .admin-main{padding:18px 13px 32px}.desk-bar{padding:0 12px;gap:7px}.desk-bar b{font-size:15px}
 .desk-search{width:var(--target);padding:0;justify-content:center}.desk-search span{display:none}
-.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px 14px 28px;border-radius:20px}.stat>svg{width:55%}
+.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px 14px 32px;border-radius:20px}.stat>svg{width:55%}
 .plot{height:180px;margin-left:32px}.plot small{font-size:10px}.live-panel{gap:12px}
 .login-pair aside{padding:22px;height:140px;flex-direction:row;align-items:center}.login-fluffy{width:40%;height:120px}.login-pair aside img:not(.login-fluffy){width:110px}.login-pair aside>div{display:none}
 .login-pair form{padding:20px 14px}.chart-switch button{width:32px;height:32px}.chart-switch svg{width:15px;height:15px}
@@ -152,3 +152,8 @@ textarea.field{min-height:102px}
 }
 @media(max-width:740px){.field{font-size:16px}.desk-modal{padding:16px}.desk-modal .modal-head{flex-wrap:nowrap}.desk-group a{min-height:var(--target)}}
 @media(prefers-reduced-transparency:reduce){.desk-side,.desk-bar{background:var(--surface);backdrop-filter:none}.desk-bar:after{--veil:var(--surface)}}
+@media(max-width:600px){
+  .traffic-filters{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .traffic-filters .field,.traffic-filters .btn{padding-inline:9px;font-size:14px;width:100%}
+  .traffic-filters .btn{font-size:13px}
+}

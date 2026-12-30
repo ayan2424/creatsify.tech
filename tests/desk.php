@@ -36,3 +36,10 @@ db()->query('UPDATE inquiries SET created_at=?',[date('Y-m-d H:i:s')]);
 $trends = DeskSearch::weeklyActivity();
 check(count($trends['inbox'])===7 && $trends['inbox'][6]===11,'Weekly dashboard trends exclude archived inquiries');
 check(array_sum($trends['ticket'])===0,'No invented activity for empty series');
+
+db()->query("ALTER TABLE agency_projects ADD COLUMN status VARCHAR(32) DEFAULT 'active'");
+db()->query("INSERT INTO agency_projects (id,title,status) VALUES (2,'App','active'),(3,'End','delivered')");
+db()->query("CREATE TEMPORARY TABLE agency_project_members (agency_project_id INT,team_member_id INT,allocation_percent INT,assigned_at DATE,unassigned_at DATE)");
+db()->query("INSERT INTO agency_project_members VALUES (1,1,65,NULL,NULL),(2,1,45,NULL,NULL),
+    (2,2,100,NULL,NULL),(3,2,100,NULL,NULL),(1,3,100,NULL,CURDATE()),(2,4,100,CURDATE()+INTERVAL 1 DAY,NULL)");
+check(DeskSearch::capacity()===['members'=>2,'overloaded'=>1,'blocked'=>0],'Count active allocations once per member and exclude expired or future work');

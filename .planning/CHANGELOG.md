@@ -1,5 +1,11 @@
 # Release history
 
+## P1.2 · creatsify-p1.2 · done
+
+Traffic filters and saved chart preferences precede workload cards. Active allocations, handoffs, blocked tasks, alerts and owner-only worker health and audit events are separate from traffic. Financial totals stay hidden until P2. Chromium passed 320–1920 px. Local owner, admin, editor and assigned-role tests, build and types passed.
+
+Baseline `39cb435`. Run `git revert creatsify-p1.2` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P1.1 · creatsify-p1.1 · done
 
 Shared glass and control tokens, navigation focus, notification drawer, search focus, dismissible messages and section retry. Local Chromium covered both themes at 320 and 1440 px, reduced motion, keyboard and a simulated session failure. Production build and types passed.

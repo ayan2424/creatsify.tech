@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 use App\Helpers\DeskAccess;
-use App\Models\{AgencyProject,CrmClient,DeskPage,DeskSearch,Inquiry,Notification,Traffic};
+use App\Models\{AgencyProject,CrmClient,DeliveryQueue,DeskPage,DeskSearch,Inquiry,Notification,Traffic};
 use Core\{Request,Response,Router,CsvResponse};
 
 require __DIR__.'/desk-auth.php';
@@ -58,7 +58,18 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
             'project'=>$projects['counts']['active']??0,
             'discuss'=>(int)db()->fetchValue("SELECT COUNT(*) FROM chat_sessions WHERE status='handoff' AND owner_id IS NULL")
         ];
-        return ['cards'=>$cards,'trends'=>DeskSearch::weeklyActivity(),'projects'=>$projects['counts'],
+        $health = null;
+        if (DeskAccess::can('jobs.view')) {
+            DeliveryQueue::ensure();
+            $health = [
+                'enabled'=>DeliveryQueue::enabled(),
+                'heartbeat'=>db()->fetchValue('SELECT heartbeat FROM delivery_worker WHERE id=1') ?: null,
+                'review'=>(int)db()->fetchValue("SELECT COUNT(*) FROM delivery_jobs WHERE state IN ('uncertain','paused','rejected')"),
+            ];
+        }
+        $activity = DeskAccess::can('audit-logs.view')
+            ? db()->fetchAll("SELECT id,action,created_at FROM audit_logs ORDER BY id DESC LIMIT 4") : null;
+        return ['health'=>$health,'activity'=>$activity,'capacity'=>DeskSearch::capacity(),'cards'=>$cards,'trends'=>DeskSearch::weeklyActivity(),'projects'=>$projects['counts'],
             'clients'=>$clients,'priorities'=>DeskSearch::priorities((string)$request->get('due','all'),new DeskPage($request)),
             'notifications'=>Notification::unread()];
     },[$overview]);

@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P1 · Latest release P1.1**
+**Version 1.2 · P1 · Latest release P1.2**
 
-Open P1 items — P1.2, P1.3, P1.4, P1.5, P1.6. Keep the P0 external checks below open.
+Open P1 items — P1.3, P1.4, P1.5, P1.6. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P1 checklist](phases/P1.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.

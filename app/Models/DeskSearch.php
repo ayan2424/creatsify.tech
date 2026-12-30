@@ -51,6 +51,19 @@ final class DeskSearch
         return $series;
     }
 
+    /** Sum concurrent allocations per person before checking the capacity limit. */
+    public static function capacity(): array
+    {
+        $row = db()->fetchOne("SELECT COUNT(*) members, COALESCE(SUM(load_percent>100),0) overloaded
+            FROM (SELECT m.team_member_id,SUM(m.allocation_percent) load_percent
+            FROM agency_project_members m JOIN agency_projects p ON p.id=m.agency_project_id
+            WHERE p.status='active' AND (m.assigned_at IS NULL OR m.assigned_at<=CURDATE())
+              AND (m.unassigned_at IS NULL OR m.unassigned_at>CURDATE())
+            GROUP BY m.team_member_id) workload");
+        $row['blocked'] = db()->fetchValue("SELECT COUNT(*) FROM agency_project_tasks WHERE status='blocked'");
+        return array_map('intval',$row);
+    }
+
     public static function priorities(string $when, DeskPage $page): array
     {
         $sql = "FROM (

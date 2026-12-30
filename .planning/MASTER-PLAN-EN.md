@@ -124,7 +124,9 @@ Unify glass surfaces, curved sidebar and topbar, spacing, buttons and controls a
 
 **Acceptance** — Check 320px, keyboard focus, reduced motion, loading, failures and retry.
 
-### P1.2 [planned] Analytics first
+### P1.2 [done] Analytics first
+
+**Release** — Traffic filters and saved chart preferences precede workload cards. Active allocations, handoffs, blocked tasks, alerts and owner-only worker health and audit events are separate from traffic. Financial totals stay hidden until P2. Chromium passed 320–1920 px. Local owner, admin, editor and assigned-role tests, build and types passed.
 
 Start with title, date and filters, then traffic and source charts before colorful KPI cards with real trends, sparklines and drill-downs. Add urgent actions, pipeline, revenue, capacity, conversations, activity, alerts, health and saved preferences.
 

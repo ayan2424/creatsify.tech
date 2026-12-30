@@ -124,7 +124,9 @@ Dono themes mein glass panels, sidebar aur topbar ke gol kinare, faaslay, button
 
 **Jaanch** — 320px, keyboard focus, kam motion, loading, failure aur retry dekhein.
 
-### P1.2 [planned] Pehle analytics
+### P1.2 [done] Pehle analytics
+
+**Tabdeeli** — Traffic filters aur saved chart settings workload cards se pehle hain. Team ki allocation, chats, ruke huay tasks aur alerts alag hain. Worker aur audit ki tafseel sirf Super Admin ko milti hai. Maali totals P2 tak chhupe rahenge. Chromium 320–1920 px, chaar roles, build aur types ke tests pass huay.
 
 Pehle title, dates aur filters, phir traffic aur source charts, uske baad rangin KPI cards par asli trends, chhotay graphs aur tafseel kholne ki sahulat ho. Zaroori kaam, pipeline, revenue, workload, guftagu, activity, alerts, health aur saved preferences dikhayein.
 

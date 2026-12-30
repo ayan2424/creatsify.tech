@@ -17,7 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 import { api, useDesk } from './client';
-import { Modal, Failure, Skeleton } from './Controls';
+import { Modal, Failure, Skeleton, Empty } from './Controls';
 
 const labels = {
   sessions: 'Sessions',
@@ -175,7 +175,9 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
 }
 
 function Analytics({ detail }: { detail: boolean }) {
-  const { can } = useDesk();
+  const { can, user } = useDesk();
+  const key = 'desk-traffic-' + user.id;
+  const [ready, setReady] = useState(false);
   const [days, setDays] = useState('7'),
     [source, setSource] = useState(''),
     [device, setDevice] = useState('');
@@ -186,12 +188,28 @@ function Analytics({ detail }: { detail: boolean }) {
   const [traffic, load] = useState<Traffic>(),
     [error, fail] = useState(''),
     [version, refresh] = useState(0);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      if (['7','14','30'].includes(saved.days)) setDays(saved.days);
+      if (Object.hasOwn(labels, saved.metric)) setMetric(saved.metric);
+      if (['area','bar','table','line'].includes(saved.mode)) setMode(saved.mode);
+    } catch {}
+    setReady(true);
+  }, [key]);
+  useEffect(() => {
+    if (!ready) return;
+    try { localStorage.setItem(key, JSON.stringify({days, metric, mode})); } catch {}
+  }, [ready, key, days, metric, mode]);
+  const incomplete = days === 'custom' && (!dates.from || !dates.to);
   const query = new URLSearchParams({ days, source, device, ...(days === 'custom' ? dates : {}) }).toString();
   useEffect(() => {
-    if (days === 'custom' && (!dates.from || !dates.to)) return;
+    if (!ready) return;
+    load(undefined);
+    fail('');
+    if (incomplete) return;
     let live = true;
     const path = '/traffic?' + query;
-    fail('');
     api<Traffic>(path)
       .then((t) => {
         if (live) load(t);
@@ -211,7 +229,7 @@ function Analytics({ detail }: { detail: boolean }) {
       live = false;
       clearInterval(timer);
     };
-  }, [query, days, dates, version]);
+  }, [query, incomplete, ready, version]);
   const total = Number(traffic?.totals[metric]),
     prev = Number(traffic?.previous[metric]);
   const change = prev > 0 ? Math.round((100 * (total - prev)) / prev) : null;
@@ -280,33 +298,29 @@ function Analytics({ detail }: { detail: boolean }) {
               : 'Website activity'}
           </p>
         </div>
-        <div className="row">
-          {detail && (
-            <>
-              <select
-                aria-label="Source"
-                className="field"
-                value={source}
-                onChange={(e) => setSource(e.target.value)}
-              >
-                <option value="">All sources</option>
-                {['direct', 'search', 'social', 'referral', 'campaign'].map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
-              <select
-                aria-label="Device"
-                className="field"
-                value={device}
-                onChange={(e) => setDevice(e.target.value)}
-              >
-                <option value="">All devices</option>
-                {['desktop', 'tablet', 'mobile'].map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
-            </>
-          )}
+        <div className="row traffic-filters">
+          <select
+            aria-label="Source"
+            className="field"
+            value={source}
+            onChange={(e) => setSource(e.target.value)}
+          >
+            <option value="">All sources</option>
+            {['direct', 'search', 'social', 'referral', 'campaign'].map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Device"
+            className="field"
+            value={device}
+            onChange={(e) => setDevice(e.target.value)}
+          >
+            <option value="">All devices</option>
+            {['desktop', 'tablet', 'mobile'].map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
           <select
             aria-label="Date range"
             className="field"
@@ -320,7 +334,7 @@ function Analytics({ detail }: { detail: boolean }) {
             ))}
             <option value="custom">Custom dates</option>
           </select>
-          {can('analytics.export') && (
+          {can('analytics.export') && traffic && !incomplete && (
             <a className="btn" href={'/api/v1/admin/traffic?' + query + '&format=csv'}>
               <ArrowDownToLine size={16} />
               Export CSV
@@ -343,7 +357,7 @@ function Analytics({ detail }: { detail: boolean }) {
           ))}
         </div>
       )}
-      {error ? (
+      {incomplete ? <Empty>Select both dates to view activity.</Empty> : error ? (
         <Failure message={error} retry={() => refresh((v) => v + 1)} />
       ) : !traffic ? (
         <Skeleton />
@@ -400,7 +414,7 @@ function Ranking({ values }: { values: [string, number][] }) {
   const max = Math.max(1, ...values.map((v) => v[1]));
   return (
     <div className="rankings">
-      {!values.length && <p>No sessions in this period.</p>}
+      {!values.length && <Empty>No records in this period.</Empty>}
       {values.map(([label, v]) => (
         <div key={label}>
           <div className="row spread">
@@ -417,10 +431,12 @@ function Ranking({ values }: { values: [string, number][] }) {
 export default function Dashboard({ detail }: { detail: boolean }) {
   const [data, set] = useState<any>(),
     [error, fail] = useState(''),
+    [version, retry] = useState(0),
     [due, filter] = useState('all'),
     [page, move] = useState(1);
   useEffect(() => {
     if (detail) return;
+    fail('');
     let live = true;
     api('/overview?size=10&due=' + due + '&page=' + page)
       .then((d) => {
@@ -432,17 +448,21 @@ export default function Dashboard({ detail }: { detail: boolean }) {
     return () => {
       live = false;
     };
-  }, [detail, due, page]);
+  }, [detail, due, page, version]);
   return (
     <div className="stack">
       <Analytics detail={detail} />
       {!detail &&
         (error ? (
-          <Failure message={error} retry={() => location.reload()} />
+          <Failure message={error} retry={() => retry(version + 1)} />
         ) : !data ? (
           <Skeleton />
         ) : (
           <>
+            <div className="row spread">
+              <h2>Studio workload</h2>
+              <small>Current totals · Lines show new records over 7 days</small>
+            </div>
             <section className="stat-grid">
               {cards.map(([key, title, href, Icon]) => {
                 const points: number[] = data.trends[key] || [];
@@ -454,7 +474,8 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                     </div>
                     <strong>{num(data.cards[key])}</strong>
                     <span>{title}</span>
-                    <svg viewBox="0 0 120 34" aria-label="New records in the last seven days">
+                    {!!points.length && <small>{num(points.reduce((sum, value) => sum + Number(value), 0))} new in 7d</small>}
+                    {!!points.length && <svg viewBox="0 0 120 34" aria-label="New records in the last seven days">
                       <polyline
                         fill="none"
                         strokeWidth="2.5"
@@ -464,14 +485,17 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                           .map((v, i) => i * 20 + ',' + (31 - (27 * v) / Math.max(...points, 1)))
                           .join(' ')}
                       />
-                    </svg>
+                    </svg>}
                   </Link>
                 );
               })}
             </section>
             <section className="panel stack">
               <div className="row spread">
-                <h2>Today’s priorities</h2>
+                <div><h2>Today’s priorities</h2>
+                  <small className={data.priorities.overdue ? 'negative' : ''}>{data.priorities.overdue} overdue</small>
+                  <small> · {data.priorities.todayCount} due today</small>
+                </div>
                 <select
                   aria-label="Filter priorities"
                   className="field"
@@ -493,7 +517,7 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                   <small>{i.due}</small>
                 </Link>
               ))}
-              {!data.priorities.items.length && <p>No open tasks or follow-ups due.</p>}
+              {!data.priorities.items.length && <Empty>No open tasks or follow-ups due.</Empty>}
               {data.priorities.page.pages > 1 && (
                 <div className="row">
                   <button className="btn" disabled={page <= 1} onClick={() => move(page - 1)}>
@@ -521,6 +545,31 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                   />
                 </section>
               ))}
+              <section className="panel stack">
+                <h2>Delivery capacity</h2>
+                <Link href="/admin/agency-projects" className="row spread">Assigned to active projects <b>{data.capacity.members}</b></Link>
+                <div className="row spread">People allocated above 100% <b>{data.capacity.overloaded}</b></div>
+                <div className="row spread">Blocked tasks <b>{data.capacity.blocked}</b></div>
+              </section>
+              <section className="panel stack">
+                <h2>Team alerts</h2>
+                {data.notifications.slice(0,3).map((a: { id: number; title: string }) => <div key={a.id}>{a.title}</div>)}
+                {!data.notifications.length && <Empty>No unread notifications.</Empty>}
+                <Link className="row spread accent" href="/admin/chat">Chats awaiting handoff <b>{data.cards.discuss}</b></Link>
+              </section>
+              {data.activity && <section className="panel stack">
+                <h2>Recent activity</h2>
+                {data.activity.map((item: { id: number; action: string; created_at: string }) =>
+                  <div key={item.id} className="row spread">{item.action.replaceAll('_',' ')} <small>{item.created_at}</small></div>)}
+                {!data.activity.length && <Empty>No activity recorded.</Empty>}
+                <Link href="/admin/audit-logs" className="accent">View activity log</Link>
+              </section>}
+              {data.health && <section className="panel stack">
+                <h2>Alert delivery</h2>
+                <div className="row spread">Worker <b>{data.health.enabled ? 'Enabled' : 'Disabled'}</b></div>
+                <div className="row spread">Last heartbeat <b>{data.health.heartbeat || 'No signal yet'}</b></div>
+                <Link className="row spread accent" href="/admin/jobs">Jobs needing review <b>{data.health.review}</b></Link>
+              </section>}
             </div>
           </>
         ))}
