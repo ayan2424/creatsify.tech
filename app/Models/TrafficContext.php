@@ -82,6 +82,26 @@ final class TrafficContext
              $page,$page,$service,(int)($event==='package'),(int)($event==='checkout'),(int)($event==='chat'),(int)($event==='handoff')]);
     }
 
+    /** All dimensions use the same first-touch cohort as the daily totals. */
+    public static function breakdowns(string $where, array $params): array
+    {
+        self::ensure();
+        $groups = [];
+        $dimensions = [
+            'countries'=>'country','cities'=>"IF(city='Unknown',NULL,CONCAT(city,', ',country))",
+            'landing'=>'landing','exit'=>'exit_page','browsers'=>'browser','systems'=>'os',
+            'campaigns'=>'campaign','channels'=>'channel','medium'=>'medium','services'=>'service_key',
+            'returning'=>"CASE repeat_visit WHEN 1 THEN 'Returning' WHEN 0 THEN 'First observed' END",
+            'depth'=>"CASE WHEN views>=5 THEN '5+' ELSE CAST(views AS CHAR) END",
+        ];
+        $from = " FROM traffic_sessions LEFT JOIN traffic_context ON sid=id $where";
+        foreach ($dimensions as $key=>$expression) {
+            $groups[$key]=db()->fetchAll("SELECT COALESCE($expression,'Unknown') label,
+                COUNT(*) sessions,SUM(converted) inquiries $from GROUP BY label ORDER BY sessions DESC,label",$params);
+        }
+        return $groups;
+    }
+
     public static function prune(): void
     {
         self::ensure();

@@ -1,5 +1,11 @@
 # Release history
 
+## P1.4 · creatsify-p1.4 · done
+
+Added line, pie, donut and radial views alongside area, bars and tables. Twelve cohort breakdowns include landing and exit pages, geography, first service and inquiry rates. Missing days have an observed flag and gaps. SQL fixtures and Chromium checked shared filters, expanded views, empty results and totals against both CSV exports. Build and types passed.
+
+Baseline `6525c46`. Run `git revert creatsify-p1.4` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P1.3 · creatsify-p1.3 · active
 
 Consent, withdrawal, DNT/GPC, bot filtering, event aliases, first touch, normalized pages and browser families, repeat estimates, service, package, chat, handoff and checkout intent added. Local PHP and Chromium checks passed. Verified orders and staff replies remain separate from visitor attribution. P2 must supply project wins. Host GeoIP, approved campaign slugs and opt-in 90-day pruning need operator setup.

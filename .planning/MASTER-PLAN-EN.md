@@ -140,7 +140,9 @@ Track sessions, views, estimated returning browsers, approximate geography with 
 
 **Acceptance** — Prove opt-out, anonymization, alias deduplication and verified conversions.
 
-### P1.4 [planned] Interactive reports
+### P1.4 [done] Interactive reports
+
+**Release** — Added line, pie, donut and radial views alongside area, bars and tables. Twelve cohort breakdowns include landing and exit pages, geography, first service and inquiry rates. Missing days have an observed flag and gaps. SQL fixtures and Chromium checked shared filters, expanded views, empty results and totals against both CSV exports. Build and types passed.
 
 Share filters, comparisons and live views across area, line, bar, donut, pie and radial charts. Rank cities, countries, sources and pages. Add ordered funnels, service conversion, full screen, data tables and export.
 

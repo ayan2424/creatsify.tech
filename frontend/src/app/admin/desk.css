@@ -157,3 +157,14 @@ textarea.field{min-height:102px}
   .traffic-filters .field,.traffic-filters .btn{padding-inline:9px;font-size:14px;width:100%}
   .traffic-filters .btn{font-size:13px}
 }
+.distribution{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2fr);gap:var(--gap);align-items:center}
+.report-disc{width:min(220px,80%);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center}
+.report-disc b{display:grid;place-items:center;width:70%;height:70%;border-radius:50%;background:var(--surface);font:650 26px Sora,sans-serif}
+.group-list{max-height:380px;overflow:auto;overscroll-behavior:contain}
+.group-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px}
+.group-row>div:nth-child(2){text-align:right}.group-row small{display:block}
+.group-row i{border-radius:50%;width:11px;height:11px}
+.group-row progress{grid-column:1/-1;accent-color:var(--accent);width:100%;height:7px}
+.wide .group-list,.wide .trend-table{max-height:58dvh}
+.trend-table table{min-width:320px}
+@media(max-width:680px){.distribution{grid-template-columns:minmax(0,1fr)}.group-row{font-size:13px}.chart-switch button{width:38px;height:38px}}

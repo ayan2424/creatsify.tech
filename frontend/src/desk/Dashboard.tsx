@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   ChartColumn,
   ChartSpline,
+  ChartLine,
   CheckSquare,
   Folder,
   Inbox,
@@ -16,6 +17,7 @@ import {
   Ticket,
   Users,
 } from 'lucide-react';
+import { TrafficBreakdown, type Groups } from './TrafficBreakdown';
 import { api, useDesk } from './client';
 import { Modal, Failure, Skeleton, Empty } from './Controls';
 
@@ -26,8 +28,10 @@ const labels = {
   whatsapp: 'WhatsApp clicks',
 };
 type Metric = keyof typeof labels;
-type Point = Record<Metric, number> & { day: string };
+type Point = Record<Metric, number> & { day: string; observed: number };
 type Traffic = {
+  groups?: Groups;
+  intent?: Record<string, number | null>;
   daysList: Point[];
   totals: Point;
   previous: Point;
@@ -52,13 +56,19 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
   const step = Math.ceil(max / 4);
   const x = (i: number) => ((i + 0.5) * 700) / data.length;
   const y = (i: number) => 210 - (200 * data[i][metric]) / (4 * step);
-  const line = data
-    .map((_, i) =>
-      i
-        ? 'C' + [(x(i) + x(i - 1)) / 2, y(i - 1), (x(i) + x(i - 1)) / 2, y(i), x(i), y(i)].join(' ')
-        : 'M' + x(i) + ' ' + y(i),
-    )
-    .join(' ');
+  // Start a separate path after every missing day so the fill never bridges gaps.
+  const segments: { start: number; end: number; path: string }[] = [];
+  data.forEach((point, i) => {
+    if (!point.observed) return;
+    if (!data[i - 1]?.observed) {
+      segments.push({ start: i, end: i, path: 'M' + x(i) + ' ' + y(i) });
+      return;
+    }
+    const segment = segments[segments.length - 1];
+    const mid = (x(i) + x(i - 1)) / 2;
+    segment.path += ' C' + [mid, y(i - 1), mid, y(i), x(i), y(i)].join(' ');
+    segment.end = i;
+  });
   const active = at !== null && data[at] ? at : null;
   if (mode === 'table')
     return (
@@ -74,7 +84,7 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
             {data.map((p) => (
               <tr key={p.day}>
                 <td>{p.day}</td>
-                <td>{num(p[metric])}</td>
+                <td>{p.observed ? num(p[metric]) : 'No observations'}</td>
               </tr>
             ))}
           </tbody>
@@ -97,7 +107,14 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault();
-          pick(Math.min(data.length - 1, Math.max(0, (active ?? 0) + (e.key === 'ArrowRight' ? 1 : -1))));
+          const forward = e.key === 'ArrowRight';
+          pick(
+            active === null
+              ? forward
+                ? 0
+                : data.length - 1
+              : Math.min(data.length - 1, Math.max(0, active + (forward ? 1 : -1))),
+          );
         }
       }}
     >
@@ -127,29 +144,35 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
           ))
         ) : (
           <>
-            <path
-              d={line + ' L' + x(data.length - 1) + ' 210 L' + x(0) + ' 210 Z'}
-              fill="url(#fill-traffic)"
-            />
-            <path
-              d={line}
-              stroke="currentColor"
-              strokeWidth="3"
-              fill="none"
-              vectorEffect="non-scaling-stroke"
-            />
-            {data.length < 16 &&
-              data.map((p, i) => (
-                <circle
-                  key={p.day}
-                  cx={x(i)}
-                  cy={y(i)}
-                  r="4.5"
-                  fill="var(--surface)"
+            {segments.map(({ start, end, path }) => (
+              <g key={start}>
+                {mode === 'area' && (
+                  <path d={path + ' L' + x(end) + ' 210 L' + x(start) + ' 210 Z'} fill="url(#fill-traffic)" />
+                )}
+                <path
+                  d={path}
                   stroke="currentColor"
-                  strokeWidth="2.5"
+                  strokeWidth="3"
+                  fill="none"
+                  vectorEffect="non-scaling-stroke"
                 />
-              ))}
+              </g>
+            ))}
+            {data.map(
+              (p, i) =>
+                p.observed &&
+                (data.length < 16 || !data[i - 1]?.observed || !data[i + 1]?.observed) && (
+                  <circle
+                    key={p.day}
+                    cx={x(i)}
+                    cy={y(i)}
+                    r="4.5"
+                    fill="var(--surface)"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                  />
+                ),
+            )}
           </>
         )}
       </svg>
@@ -167,7 +190,7 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
           aria-live="polite"
           style={{ left: Math.max(18, Math.min(82, x(active) / 7)) + '%' }}
         >
-          {when(data[active].day)} · {num(data[active][metric])}
+          {when(data[active].day)} · {data[active].observed ? num(data[active][metric]) : 'No observations'}
         </b>
       )}
     </div>
@@ -191,18 +214,26 @@ function Analytics({ detail }: { detail: boolean }) {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
-      if (['7','14','30'].includes(saved.days)) setDays(saved.days);
+      if (['7', '14', '30'].includes(saved.days)) setDays(saved.days);
       if (Object.hasOwn(labels, saved.metric)) setMetric(saved.metric);
-      if (['area','bar','table','line'].includes(saved.mode)) setMode(saved.mode);
+      if (['area', 'bars', 'table', 'line'].includes(saved.mode)) setMode(saved.mode);
     } catch {}
     setReady(true);
   }, [key]);
   useEffect(() => {
     if (!ready) return;
-    try { localStorage.setItem(key, JSON.stringify({days, metric, mode})); } catch {}
+    try {
+      localStorage.setItem(key, JSON.stringify({ days, metric, mode }));
+    } catch {}
   }, [ready, key, days, metric, mode]);
   const incomplete = days === 'custom' && (!dates.from || !dates.to);
-  const query = new URLSearchParams({ days, source, device, ...(days === 'custom' ? dates : {}) }).toString();
+  const query = new URLSearchParams({
+    days,
+    source,
+    device,
+    detail: detail ? '1' : '0',
+    ...(days === 'custom' ? dates : {}),
+  }).toString();
   useEffect(() => {
     if (!ready) return;
     load(undefined);
@@ -252,6 +283,7 @@ function Analytics({ detail }: { detail: boolean }) {
           {(
             [
               ['area', ChartSpline],
+              ['line', ChartLine],
               ['bars', ChartColumn],
               ['table', Table2],
             ] as const
@@ -277,11 +309,14 @@ function Analytics({ detail }: { detail: boolean }) {
       <div className="row">
         <strong className="metric-total">{num(total)}</strong>
         <small className={change !== null && change < 0 ? 'negative' : 'positive'}>
-          {change !== null ? (change > 0 ? '+' : '') + change + '%' : 'Previous ' + num(prev)}
+          {change !== null ? (change > 0 ? '+' : '') + change + '%' : num(prev)}
         </small>
-        <small>vs previous period</small>
+        <small>{change === null ? 'in previous period' : 'vs previous period'}</small>
       </div>
       <Trend data={traffic.daysList} metric={metric} mode={mode} />
+      {traffic.daysList.some((day) => !day.observed) && (
+        <small>Gaps indicate days with no recorded sessions.</small>
+      )}
     </>
   );
   return (
@@ -357,7 +392,9 @@ function Analytics({ detail }: { detail: boolean }) {
           ))}
         </div>
       )}
-      {incomplete ? <Empty>Select both dates to view activity.</Empty> : error ? (
+      {incomplete ? (
+        <Empty>Select both dates to view activity.</Empty>
+      ) : error ? (
         <Failure message={error} retry={() => refresh((v) => v + 1)} />
       ) : !traffic ? (
         <Skeleton />
@@ -383,6 +420,7 @@ function Analytics({ detail }: { detail: boolean }) {
               )}
             </section>
           </div>
+          {detail && traffic.groups && <TrafficBreakdown groups={traffic.groups} query={query} />}
           {detail && (
             <div className="dashboard-pair">
               <div className="panel stack">
@@ -390,7 +428,8 @@ function Analytics({ detail }: { detail: boolean }) {
                 <Ranking values={traffic.devices.map((d) => [d.device, +d.sessions])} />
               </div>
               <div className="panel stack">
-                <h2>Journey to inquiry</h2>
+                <h2>Ordered inquiry funnel</h2>
+                <small>Only sessions completing each step in order count here.</small>
                 <Ranking
                   values={['service', 'work', 'brief', 'completed'].map((s) => [
                     s,
@@ -399,6 +438,17 @@ function Analytics({ detail }: { detail: boolean }) {
                 />
               </div>
             </div>
+          )}
+          {detail && traffic.intent && (
+            <section className="panel stack">
+              <h2>Engaged sessions</h2>
+              <Ranking
+                values={Object.entries(traffic.intent)
+                  .filter(([, value]) => value !== null)
+                  .map(([key, v]) => [key, Number(v)])}
+              />
+              <small>Checkout clicks show intent. Sales are verified separately.</small>
+            </section>
           )}
           {full && (
             <Modal title="Traffic report" wide close={() => expand(false)}>
@@ -474,26 +524,33 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                     </div>
                     <strong>{num(data.cards[key])}</strong>
                     <span>{title}</span>
-                    {!!points.length && <small>{num(points.reduce((sum, value) => sum + Number(value), 0))} new in 7d</small>}
-                    {!!points.length && <svg viewBox="0 0 120 34" aria-label="New records in the last seven days">
-                      <polyline
-                        fill="none"
-                        strokeWidth="2.5"
-                        stroke="white"
-                        strokeLinejoin="round"
-                        points={points
-                          .map((v, i) => i * 20 + ',' + (31 - (27 * v) / Math.max(...points, 1)))
-                          .join(' ')}
-                      />
-                    </svg>}
+                    {!!points.length && (
+                      <small>{num(points.reduce((sum, value) => sum + Number(value), 0))} new in 7d</small>
+                    )}
+                    {!!points.length && (
+                      <svg viewBox="0 0 120 34" aria-label="New records in the last seven days">
+                        <polyline
+                          fill="none"
+                          strokeWidth="2.5"
+                          stroke="white"
+                          strokeLinejoin="round"
+                          points={points
+                            .map((v, i) => i * 20 + ',' + (31 - (27 * v) / Math.max(...points, 1)))
+                            .join(' ')}
+                        />
+                      </svg>
+                    )}
                   </Link>
                 );
               })}
             </section>
             <section className="panel stack">
               <div className="row spread">
-                <div><h2>Today’s priorities</h2>
-                  <small className={data.priorities.overdue ? 'negative' : ''}>{data.priorities.overdue} overdue</small>
+                <div>
+                  <h2>Today’s priorities</h2>
+                  <small className={data.priorities.overdue ? 'negative' : ''}>
+                    {data.priorities.overdue} overdue
+                  </small>
                   <small> · {data.priorities.todayCount} due today</small>
                 </div>
                 <select
@@ -547,29 +604,54 @@ export default function Dashboard({ detail }: { detail: boolean }) {
               ))}
               <section className="panel stack">
                 <h2>Delivery capacity</h2>
-                <Link href="/admin/agency-projects" className="row spread">Assigned to active projects <b>{data.capacity.members}</b></Link>
-                <div className="row spread">People allocated above 100% <b>{data.capacity.overloaded}</b></div>
-                <div className="row spread">Blocked tasks <b>{data.capacity.blocked}</b></div>
+                <Link href="/admin/agency-projects" className="row spread">
+                  Assigned to active projects <b>{data.capacity.members}</b>
+                </Link>
+                <div className="row spread">
+                  People allocated above 100% <b>{data.capacity.overloaded}</b>
+                </div>
+                <div className="row spread">
+                  Blocked tasks <b>{data.capacity.blocked}</b>
+                </div>
               </section>
               <section className="panel stack">
                 <h2>Team alerts</h2>
-                {data.notifications.slice(0,3).map((a: { id: number; title: string }) => <div key={a.id}>{a.title}</div>)}
+                {data.notifications.slice(0, 3).map((a: { id: number; title: string }) => (
+                  <div key={a.id}>{a.title}</div>
+                ))}
                 {!data.notifications.length && <Empty>No unread notifications.</Empty>}
-                <Link className="row spread accent" href="/admin/chat">Chats awaiting handoff <b>{data.cards.discuss}</b></Link>
+                <Link className="row spread accent" href="/admin/chat">
+                  Chats awaiting handoff <b>{data.cards.discuss}</b>
+                </Link>
               </section>
-              {data.activity && <section className="panel stack">
-                <h2>Recent activity</h2>
-                {data.activity.map((item: { id: number; action: string; created_at: string }) =>
-                  <div key={item.id} className="row spread">{item.action.replaceAll('_',' ')} <small>{item.created_at}</small></div>)}
-                {!data.activity.length && <Empty>No activity recorded.</Empty>}
-                <Link href="/admin/audit-logs" className="accent">View activity log</Link>
-              </section>}
-              {data.health && <section className="panel stack">
-                <h2>Alert delivery</h2>
-                <div className="row spread">Worker <b>{data.health.enabled ? 'Enabled' : 'Disabled'}</b></div>
-                <div className="row spread">Last heartbeat <b>{data.health.heartbeat || 'No signal yet'}</b></div>
-                <Link className="row spread accent" href="/admin/jobs">Jobs needing review <b>{data.health.review}</b></Link>
-              </section>}
+              {data.activity && (
+                <section className="panel stack">
+                  <h2>Recent activity</h2>
+                  {data.activity.map((item: { id: number; action: string; created_at: string }) => (
+                    <div key={item.id} className="row spread">
+                      {item.action.replaceAll('_', ' ')} <small>{item.created_at}</small>
+                    </div>
+                  ))}
+                  {!data.activity.length && <Empty>No activity recorded.</Empty>}
+                  <Link href="/admin/audit-logs" className="accent">
+                    View activity log
+                  </Link>
+                </section>
+              )}
+              {data.health && (
+                <section className="panel stack">
+                  <h2>Alert delivery</h2>
+                  <div className="row spread">
+                    Worker <b>{data.health.enabled ? 'Enabled' : 'Disabled'}</b>
+                  </div>
+                  <div className="row spread">
+                    Last heartbeat <b>{data.health.heartbeat || 'No signal yet'}</b>
+                  </div>
+                  <Link className="row spread accent" href="/admin/jobs">
+                    Jobs needing review <b>{data.health.review}</b>
+                  </Link>
+                </section>
+              )}
             </div>
           </>
         ))}

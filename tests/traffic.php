@@ -53,6 +53,13 @@ TrafficContext::save('one','service','/contact',['service'=>'brand']);
 $context=db()->fetchOne("SELECT * FROM traffic_context WHERE sid='one'");
 check($context['landing']==='/work' && $context['exit_page']==='/contact' && $context['channel']==='google'
     && $context['service_key']==='web','Preserve first touch and update exit');
+$detail=Traffic::report(7,'','',false,null,true);
+check($detail['daysList'][0]['observed']===0 && $detail['daysList'][6]['observed']===1,'Separate missing days from recorded zero outcomes');
+foreach ($detail['groups'] as $key=>$rows) {
+    check(array_sum(array_column($rows,'sessions'))===3 && array_sum(array_column($rows,'inquiries'))===2,"Reconcile $key and unknown groups");
+}
+$filtered=Traffic::report(7,'search','mobile',false,null,true);
+check($filtered['groups']['services'][0]['label']==='web' && count($filtered['groups']['services'])===1,'Service conversion uses filtered first-touch cohort');
 db()->query("UPDATE traffic_context SET created_at=NOW()-INTERVAL 91 DAY");
 db()->query("UPDATE traffic_sessions SET started_at=NOW()-INTERVAL 91 DAY WHERE id='one'");
 TrafficContext::prune();

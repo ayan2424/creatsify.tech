@@ -34,11 +34,16 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
         $source=(string)$request->get('source','');
         $device=(string)$request->get('device','');
         $pulse=$request->get('pulse')==='1';
-        $current=Traffic::report($days,$source,$device,$pulse,$end);
+        $dimension=(string)$request->get('dimension','');
+        $current=Traffic::report($days,$source,$device,$pulse,$end,$dimension!=='' || $request->get('detail')==='1');
         if ($pulse) return $current;
         if ($request->get('format')==='csv') {
             if (!DeskAccess::can('analytics.export')) return Response::json(['error'=>'Export access required.'],403);
-            return new CsvResponse('traffic-'.date('Y-m-d').'.csv',['day',...array_keys($current['totals'])],$current['daysList']);
+            if ($dimension!=='') {
+                if (!isset($current['groups'][$dimension])) return Response::json(['error'=>'Invalid report.'],422);
+                return new CsvResponse('traffic-'.$dimension.'.csv',['label','sessions','inquiries'],$current['groups'][$dimension]);
+            }
+            return new CsvResponse('traffic-'.date('Y-m-d').'.csv',['day','observed',...array_keys($current['totals'])],$current['daysList']);
         }
         $current['previous']=Traffic::report($days,$source,$device,false,$end->modify("-$days days"))['totals'];
         return $current;

@@ -73,7 +73,7 @@ final class Traffic
         ]);
     }
 
-    public static function report(int $days, string $source, string $device, bool $pulseOnly = false, ?\DateTimeImmutable $end = null): array
+    public static function report(int $days, string $source, string $device, bool $pulseOnly = false, ?\DateTimeImmutable $end = null, bool $detail=false): array
     {
         self::ensure();
         $days = $end ? min(366,max(1,$days)) : (in_array($days,[7,14,30],true) ? $days : 7);
@@ -97,7 +97,7 @@ final class Traffic
         $daysList = [];
         for ($i=0;$i<$days;$i++) {
             $date = $start->modify("+$i days")->format('Y-m-d');
-            $daysList[] = ($series[$date] ?? ['day'=>$date]) + array_fill_keys(['sessions','views','inquiries','whatsapp','service','work','brief','completed'],0);
+            $daysList[] = ['observed'=>(int)isset($series[$date])] + ($series[$date] ?? ['day'=>$date]) + array_fill_keys(['sessions','views','inquiries','whatsapp','service','work','brief','completed'],0);
         }
         $totals = [];
         foreach (['sessions','views','inquiries','whatsapp','service','work','brief','completed'] as $key) {
@@ -106,6 +106,12 @@ final class Traffic
         $sources = db()->fetchAll("SELECT source, COUNT(*) sessions, SUM(converted) inquiries FROM traffic_sessions
             $where GROUP BY source ORDER BY sessions DESC",$params);
         $devices = db()->fetchAll("SELECT device,COUNT(*) sessions FROM traffic_sessions $where GROUP BY device ORDER BY sessions DESC",$params);
-        return compact('daysList','totals','recent','sources','devices');
+        $result=compact('daysList','totals','recent','sources','devices');
+        if ($detail) {
+            $result['groups']=TrafficContext::breakdowns($where,$params);
+            $result['intent']=db()->fetchOne("SELECT SUM(packages) packages,SUM(checkouts) checkouts,
+                SUM(chats) chats,SUM(handoffs) handoffs FROM traffic_sessions JOIN traffic_context ON sid=id $where",$params);
+        }
+        return $result;
     }
 }

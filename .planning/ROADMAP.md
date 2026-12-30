@@ -8,7 +8,7 @@ Each milestone ends with an owner review. Each line in its checklist is a separa
 | --- | --- | --- | --- |
 | [M00](phases/M00.md) | Plan and release history | Plan aur release ki history | 1/1 |
 | [P0](phases/P0.md) | Production priorities | Live website ke zaroori kaam | 5/9 |
-| [P1](phases/P1.md) | Staff dashboard and reporting | Staff dashboard aur reports | 2/6 |
+| [P1](phases/P1.md) | Staff dashboard and reporting | Staff dashboard aur reports | 3/6 |
 | [P2](phases/P2.md) | CRM, commerce and delivery | CRM, khareedari aur projects | 0/7 |
 | [P3](phases/P3.md) | Private client portal | Client ka private portal | 0/6 |
 | [P4](phases/P4.md) | Communications and growth | Rabtay aur marketing | 0/6 |

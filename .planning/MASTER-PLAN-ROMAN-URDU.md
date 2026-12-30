@@ -140,7 +140,9 @@ Sessions, views, wapas aane wale browser ka andaza, taqreebi ilaqa ya unknown, d
 
 **Jaanch** — Opt-out, pehchan chupana, duplicate events aur verified conversions jaanchein.
 
-### P1.4 [planned] Interactive reports
+### P1.4 [done] Interactive reports
+
+**Tabdeeli** — Area, bars aur tables ke saath line, pie, donut aur radial views shamil hain. 12 reports mein pehla aur aakhri page, ilaqa, pehli service aur inquiry rate milta hai. Baghair record wale din alag dikhte hain. SQL aur Chromium mein filters, bari view, khaali results aur dono CSV totals check huay. Build aur types pass huay.
 
 Area, line, bar, donut, pie aur radial charts par mushtarka filters, muqabla aur live views hon. Shehr, mulk, sources aur pages ki ranking, funnel ki tarteeb, service conversion, full screen, table aur export dein.
 
