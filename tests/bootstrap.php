@@ -18,3 +18,9 @@ function check(bool $ok, string $description): void {
     if (!$ok) throw new RuntimeException($description);
     echo "PASS $description\n";
 }
+
+spl_autoload_register(static function(string $class): void {
+    if (!str_starts_with($class,'App\\')) return;
+    $file='app/'.str_replace('\\','/',substr($class,4)).'.php';
+    if (is_file($file)) require_once $file;
+});

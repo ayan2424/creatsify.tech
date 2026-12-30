@@ -9,7 +9,13 @@ type Verified = {
   revision: number;
   proof: string;
   expires: number;
-  proposal: Quote & { client: { name: string; company?: string } };
+  proposal: Quote & {
+    terms?: string;
+    renewal?: string;
+    signature?: boolean;
+    kind?: string;
+    client: { name: string; company?: string };
+  };
 };
 const actions = { accepted: 'Accept proposal', changes: 'Request changes', declined: 'Decline proposal' };
 type Choice = keyof typeof actions;
@@ -19,7 +25,8 @@ const receipts = {
   declined: 'Proposal declined',
 };
 
-export default function Review() {
+export default function Review({ contract = false }: { contract?: boolean }) {
+  const noun = contract ? 'agreement' : 'proposal';
   const token = useRef('');
   const [ready, start] = useState(false),
     [busy, wait] = useState(false),
@@ -80,6 +87,7 @@ export default function Review() {
             name,
             feedback: note,
             confirmed: form?.has('confirm'),
+            signature: form?.has('signature'),
           }
         : action === 'verify'
           ? { code: form?.get('code') }
@@ -88,7 +96,7 @@ export default function Review() {
     fail('');
     try {
       const { csrf_token } = await fetch('/api/v1/csrf', { cache: 'no-store' }).then((r) => r.json());
-      const response = await fetch('/api/v1/proposal-review/' + action, {
+      const response = await fetch('/api/v1/' + (contract ? 'contract' : 'proposal') + '-review/' + action, {
         method: 'POST',
         cache: 'no-store',
         headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf_token },
@@ -144,14 +152,22 @@ export default function Review() {
         <div className={styles.columns}>
           <article>
             <small>
-              Proposal #{verified.version} · Revision {verified.revision}
+              {contract ? verified.proposal.kind : 'Proposal'} #{verified.version} · Revision{' '}
+              {verified.revision}
             </small>
             <h1>{verified.proposal.title}</h1>
             <p>
               Prepared for{' '}
               {[verified.proposal.client.name, verified.proposal.client.company].filter(Boolean).join(' · ')}
             </p>
-            <ProposalSummary draft={verified.proposal} />
+            {contract ? (
+              <>
+                {verified.proposal.renewal && <p>Renewal · {verified.proposal.renewal}</p>}
+                <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{verified.proposal.terms}</p>
+              </>
+            ) : (
+              <ProposalSummary draft={verified.proposal} />
+            )}
           </article>
           <form onSubmit={(e) => send('decide', e)}>
             <span>
@@ -169,7 +185,7 @@ export default function Review() {
                     onChange={() => choose(key as Choice)}
                     required
                   />
-                  {label}
+                  {label.replace('proposal', noun)}
                 </label>
               ))}
             </fieldset>
@@ -206,6 +222,12 @@ export default function Review() {
                 revision {verified.revision} and confirm this decision.
               </label>
             )}
+            {verified.proposal.signature && decision === 'accepted' && (
+              <label className={styles.check}>
+                <input type="checkbox" name="signature" required />I agree to sign revision{' '}
+                {verified.revision} electronically using my full name above.
+              </label>
+            )}
             {alert}
             <button disabled={busy || !decision}>
               {busy ? 'Submitting…' : 'Submit decision'}
@@ -219,7 +241,7 @@ export default function Review() {
           {receipt ? (
             <>
               <CircleCheck size={34} />
-              <h1>{receipts[receipt]}</h1>
+              <h1>{receipts[receipt].replace('Proposal', contract ? 'Agreement' : 'Proposal')}</h1>
               <p>Your decision has been recorded. You can close this page.</p>
             </>
           ) : !ready ? (
@@ -227,7 +249,7 @@ export default function Review() {
           ) : !token.current ? (
             <>
               <h1>Open your private link</h1>
-              {alert || <p>Use the complete link shared by Creatsify to open your proposal.</p>}
+              {alert || <p>Use the complete link shared by Creatsify to open your {noun}.</p>}
             </>
           ) : sent ? (
             <form onSubmit={(e) => send('verify', e)}>
@@ -246,7 +268,7 @@ export default function Review() {
               </label>
               {alert}
               <button disabled={busy}>
-                View proposal <ArrowRight size={18} />
+                View {noun} <ArrowRight size={18} />
               </button>
               <button
                 type="button"
@@ -260,17 +282,16 @@ export default function Review() {
           ) : (
             <>
               <ShieldCheck size={36} />
-              <h1>Review your proposal</h1>
+              <h1>Review your {noun}</h1>
               <p>
-                Verify your email to see the scope, pricing and timeline. We’ll send a code to the address on
-                the proposal.
+                Verify your email to read the {noun}. We’ll send a code to the address on the {noun}.
               </p>
               {alert}
               <button disabled={busy} onClick={() => send('code')}>
                 {busy ? 'Sending…' : 'Send verification code'}
                 <ArrowRight size={18} />
               </button>
-              <small>Only request a code if you were expecting this proposal.</small>
+              <small>Only request a code if you were expecting this {noun}.</small>
             </>
           )}
         </section>

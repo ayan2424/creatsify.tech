@@ -29,12 +29,14 @@ const date = (time: number) => new Date(time * 1000).toLocaleString();
 
 export function ReviewLink({
   client,
+  contract = false,
   version,
   latest,
   review,
   update,
 }: {
   client: number;
+  contract?: boolean;
   version: number;
   latest: boolean;
   review?: Review | null;
@@ -47,7 +49,9 @@ export function ReviewLink({
     [busy, wait] = useState(false);
   const pending = review?.state === 'pending';
   const allowed =
-    latest && can('proposals.send') && (!review || ['pending', 'revoked', 'expired'].includes(review.state));
+    latest &&
+    can(contract ? 'contracts.send' : 'proposals.send') &&
+    (!review || ['pending', 'revoked', 'expired'].includes(review.state));
   if (!allowed && !review) return null;
   async function manage(action: 'issue' | 'revoke') {
     if (busy) return;
@@ -63,14 +67,21 @@ export function ReviewLink({
     fail('');
     wait(true);
     try {
-      const data = await api<{ token?: string; review: Review }>('/proposals/review', {
-        client,
-        version,
-        days,
-        action,
-        previous: review?.id ?? 0,
-      });
-      show(data.token ? location.origin + '/proposal-review#' + data.token : '');
+      const data = await api<{ token?: string; review: Review }>(
+        contract ? '/contracts/review' : '/proposals/review',
+        {
+          client,
+          version,
+          days,
+          action,
+          previous: review?.id ?? 0,
+        },
+      );
+      show(
+        data.token
+          ? location.origin + (contract ? '/contract-review#' : '/proposal-review#') + data.token
+          : '',
+      );
       update(data.review);
       if (!data.token) toast('Link revoked.');
     } catch (e) {

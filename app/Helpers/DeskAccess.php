@@ -7,7 +7,7 @@ use App\Models\Role;
 final class DeskAccess
 {
     public const RESTRICTED = ['users','roles','settings','integrations','jobs','backups','audit-logs'];
-    public const ASSIGNABLE = ['inquiries','clients','proposals','tickets','notes','chat','agency-projects'];
+    public const ASSIGNABLE = ['inquiries','clients','contracts','proposals','tickets','notes','chat','agency-projects'];
     public const BUILTINS = ['super_admin','admin','editor'];
     private const CONTENT = ['sections','projects','services','packages','posts','reviews','media'];
     private const ACTIONS = ['view','create','edit','delete','export','assign','publish','send'];
@@ -20,6 +20,7 @@ final class DeskAccess
             'inquiries'=>'view edit delete assign export',
             'clients'=>'view create edit delete assign export',
             'proposal-templates'=>'view create edit',
+            'contracts'=>'view create edit send',
             'proposals'=>'view create edit delete export send',
             'tickets'=>'view create edit delete assign send export',
             'notes'=>'view create edit delete export',

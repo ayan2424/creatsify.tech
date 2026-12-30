@@ -214,7 +214,9 @@ Tasdeeq shuda manzoor version se sirf aik martaba planning project banayein. Cli
 
 **Jaanch** — Local jaanch mein ijazat, manzoori, sharaait, raqam, dohra project aur rollback check kiye. Build aur login ke saath Chromium checks pass hue.
 
-### P2.4 [planned] Muahiday
+### P2.4 [done] Muahiday
+
+**Tabdeeli** — Scope, NDA aur maintenance ke har version ka alag link, email tasdeeq aur marzi se naam likh kar dastakhat ki raza mandi hai. Purani manzoori mehfooz rehti hai. Client record par 30 din pehle renewal yaad dilate hain. 15 local tests aur Chromium ki 8 widths check ki hain. Asal email aur qanooni certification ki tasdeeq nahi hui.
 
 Scope, NDA aur maintenance ki versions, manzoori ka saboot, renewal reminders aur optional approved e-signature rakhein.
 

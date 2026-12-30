@@ -1,5 +1,11 @@
 # Release history
 
+## P2.4 · creatsify-p2.4 · done
+
+Versioned scope, NDA and maintenance agreements have expiring email verification, explicit optional typed signature consent and 30-day staff renewal reminders. Acceptance on previous revisions is preserved. Tested 15 local cases and Chromium at eight widths with a test inbox. No legal certification or live mail delivery was tested.
+
+Baseline `3b3202c`. Use `git revert creatsify-p2.4` for code rollback, rebuild and recheck both branches and live routes. Retain history and reconcile external activity separately.
+
 ## P2.3D · creatsify-p2.3d · done
 
 Create a planning project once from a verified, accepted proposal revision. Preserve client, scope, terms, exact deal value and currency. Restrict access to the linked project. Do not record revenue or payment.

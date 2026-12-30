@@ -94,10 +94,13 @@ class CrmClient
     {
         $data['updated_at'] = date('Y-m-d H:i:s');
         Proposal::ensure();
+        Contract::ensure();
         db()->beginTransaction();
         try {
             $old=db()->fetchValue('SELECT email FROM crm_clients WHERE id=? FOR UPDATE',[$id]);
             if (isset($data['email']) && $old!==$data['email']) {
+                db()->query("UPDATE contract_reviews SET state='revoked',closed=?,code_digest=NULL,proof_digest=NULL
+                    WHERE state='pending' AND version_id IN (SELECT id FROM contract_versions WHERE client_id=?)",[time(),$id]);
                 db()->query("UPDATE proposal_reviews SET state='revoked',closed=?,code_digest=NULL,proof_digest=NULL
                     WHERE state='pending' AND version_id IN (SELECT id FROM proposal_versions WHERE client_id=?)",[time(),$id]);
             }
@@ -113,6 +116,7 @@ class CrmClient
     public static function delete(int $id,int $confirmedDraft=0): int
     {
         Proposal::ensure();
+        Contract::ensure();
         try {
             db()->beginTransaction();
             $client=db()->fetchOne('SELECT * FROM crm_clients WHERE id=? AND '.DeskRows::where('clients').' FOR UPDATE',[$id]);
@@ -120,6 +124,9 @@ class CrmClient
             if (!ClientWorkspace::notesAllowed($client,'delete') && (!empty($client['notes_summary'])
                 || db()->fetchValue('SELECT id FROM crm_notes WHERE client_id=? LIMIT 1',[$id]))) {
                 throw new \DomainException('Linked records are protected.',403);
+            }
+            if (db()->fetchValue('SELECT id FROM contract_versions WHERE client_id=? LIMIT 1',[$id])) {
+                throw new \DomainException('Retain clients with contract history.',409);
             }
             Proposal::removeClientDrafts($id,$confirmedDraft);
             db()->delete('crm_notes', '`client_id` = :id', ['id' => $id]);

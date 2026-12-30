@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.3D**
+**Version 1.2 · P2 · Latest release P2.4**
 
-Open P2 items — P2.2, P2.3, P2.4, P2.5, P2.6, P2.7. Keep the P0 external checks below open.
+Open P2 items — P2.2, P2.3, P2.5, P2.6, P2.7. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P2 checklist](phases/P2.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -14,7 +14,10 @@ Open P2 items — P2.2, P2.3, P2.4, P2.5, P2.6, P2.7. Keep the P0 external check
 - P2.2 connects contacts, logged meetings, private notes, linked inquiries, support, projects and tasks. The P2.2 release reached both main branches and the live release endpoint at `2abe5e9` with 19 route checks and both tags verified. Connect later source records by verified IDs as they become available. Never count a deal estimate as paid lifetime value.
 - P2.3 internal drafts are available under Clients with separate proposal grants. P2.3A adds shared templates. Both main branches, release tags, 19 live routes and the deployed revision matched `c04600a`. P2.3B adds catalogue selection. Both main branches, tags, live release and 19 routes verified for P2.3B at `704e3bf`.
 - P2.3C — Staff with sending permission can create, replace or revoke an expiring link for the latest revision and share it manually. Verify access to the recorded mailbox with a limited-use code before revealing terms. Record one acceptance, decline or change request with name and feedback. Lock accepted proposals. This records mailbox verification, not a legal signature. 37 local checks covered expiry, code limits, superseded links, permissions and duplicate decisions. Production build and separate staff and guest Chromium sessions passed, including 320 px. Used a local mail stub. Real SMTP still needs verification. Both main branches, tags, live release and 19 routes verified for P2.3C at `6937a8d`.
-- P2.3D — Create a planning project once from a verified, accepted proposal revision. Preserve client, scope, terms, exact deal value and currency. Restrict access to the linked project. Do not record revenue or payment. Checked access, approval, project terms, exact totals, duplicate prevention and rollback locally. Production build and signed-in Chromium checks passed. Next, P2.4 contracts. Keep P2.3 active for invoice conversion after P2.5.
+- P2.3D — Create a planning project once from a verified, accepted proposal revision. Preserve client, scope, terms, exact deal value and currency. Restrict access to the linked project. Do not record revenue or payment. Checked access, approval, project terms, exact totals, duplicate prevention and rollback locally. Production build and signed-in Chromium checks passed.
+- P2.4 — Versioned scope, NDA and maintenance agreements have expiring email verification, explicit optional typed signature consent and 30-day staff renewal reminders. Acceptance on previous revisions is preserved. Tested 15 local cases and Chromium at eight widths with a test inbox. No legal certification or live mail delivery was tested. Previous verified release `3b3202c`.
+
+Next P2 step — P2.5 billing ledger and accepted quote invoicing.
 
 ## P1 review
 

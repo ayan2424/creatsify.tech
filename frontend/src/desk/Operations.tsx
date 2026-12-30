@@ -6,6 +6,7 @@ import { ArrowLeft, Plus, CalendarDays, ArrowUpRight } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Failure, Modal, Skeleton } from './Controls';
 import { ClientWorkspace } from './ClientWorkspace';
+import { Contracts } from './Contracts';
 import { Proposals } from './Proposals';
 import { Pipeline } from './Pipeline';
 import DataTable from './DataTable';
@@ -620,6 +621,7 @@ export default function Operations({ section }: { section: string }) {
       {section === 'clients' && data.proposals && (
         <Proposals key={'proposal' + id} client={id} latest={setLastDraft} />
       )}
+      {section === 'clients' && can('contracts.view') && <Contracts key={'contracts' + id} client={id} />}
       {section === 'clients' && <ClientWorkspace key={id} id={id} />}
       {section === 'tickets' && (
         <section className="panel stack">

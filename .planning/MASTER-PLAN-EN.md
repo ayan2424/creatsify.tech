@@ -214,7 +214,9 @@ Create a planning project once from a verified, accepted proposal revision. Pres
 
 **Acceptance** — Checked access, approval, project terms, exact totals, duplicate prevention and rollback locally. Production build and signed-in Chromium checks passed.
 
-### P2.4 [planned] Contracts
+### P2.4 [done] Contracts
+
+**Release** — Versioned scope, NDA and maintenance agreements have expiring email verification, explicit optional typed signature consent and 30-day staff renewal reminders. Acceptance on previous revisions is preserved. Tested 15 local cases and Chromium at eight widths with a test inbox. No legal certification or live mail delivery was tested.
 
 Record scope, NDA and maintenance agreements with versions, acceptance evidence, renewal reminders and optional approved e-signature.
 
