@@ -330,7 +330,9 @@ Live chat, WhatsApp, SMS, email, portal aur tickets ke mojooda routes bachayein.
 
 **Jaanch** — Seedha link, back, scroll aur draft ka bachna dekhein.
 
-### P4.2 [planned] Saaf guftagu
+### P4.2 [done] Saaf guftagu
+
+**Tabdeeli** — Browser mein lambay links, keyboard, nakaam send ka draft, hawala, file aur aath sizes check kiye. Saved replies isi tab mein rehti hain. Client se juray tickets par 2 MB tak private upload hai.
 
 Bubble ka contrast, tareekh, waqt, delivery, reply ka hawala, formatting, lamba matn, attachments, saved replies aur chhota composer behtar karein. Connection band ho to sahi batayein.
 

@@ -330,7 +330,9 @@ Keep existing routes for live chat, WhatsApp, SMS, email, portal and tickets. Us
 
 **Acceptance** — Verify deep links, back, scroll and draft preservation.
 
-### P4.2 [planned] Readable threads
+### P4.2 [done] Readable threads
+
+**Release** — Browser checks covered long links, keyboard submission, failed-send drafts, quoting, ticket attachments and eight widths. Saved replies stay in the current tab. Only linked tickets accept private uploads up to 2 MB.
 
 Improve bubble contrast, dates, times, delivery receipts, reply context, formatting, long wrapping, attachments, saved replies and compact composer. Show real disconnected states.
 

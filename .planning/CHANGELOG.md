@@ -1,5 +1,11 @@
 # Release history
 
+## P4.2 · creatsify-p4.2 · done
+
+Browser checks covered long links, keyboard submission, failed-send drafts, quoting, ticket attachments and eight widths. Saved replies stay in the current tab. Only linked tickets accept private uploads up to 2 MB.
+
+Baseline `ce808af`. Run `git revert creatsify-p4.2` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P4.1 · creatsify-p4.1 · done
 
 The unified inbox keeps chat and phone links alongside email inquiries, portal projects and tickets. Tested row isolation, back navigation, drawer, drafts and scroll locally at eight widths. External sends were not exercised.

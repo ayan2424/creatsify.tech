@@ -176,7 +176,7 @@ final class DeskInboxController
             $permission=RecordInbox::MODULES[$channel].($channel==='portal'?'.edit':'.send');
             if (!$this->visible($channel) || !DeskAccess::can($permission)) return $this->denied();
             try {
-                RecordInbox::send($channel,(int)$request->input('session_id'),trim((string)$request->input('message')));
+                RecordInbox::send($channel,(int)$request->input('session_id'),trim((string)$request->input('message')),$request->file('upload'));
                 return Response::json(['success'=>true]);
             } catch (\DomainException $e) {
                 return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422);

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App\Models;
 
+use App\Portal\{Support,Identity};
 use App\Helpers\{DeskRows,Mailer};
 use App\Portal\Projects;
 
@@ -54,7 +55,7 @@ final class RecordInbox
         $scope=DeskRows::where(self::MODULES[$channel]);
         $sql=match($channel) {
             'email'=>'SELECT name title,email contact,message,created_at,status FROM inquiries WHERE archived_at IS NULL',
-            'tickets'=>'SELECT subject title,client_name contact,description message,created_at,status FROM crm_tickets WHERE 1=1',
+            'tickets'=>'SELECT client_id,subject title,client_name contact,description message,created_at,status FROM crm_tickets WHERE 1=1',
             'portal'=>"SELECT title,project_code contact,status FROM agency_projects WHERE client_id IS NOT NULL AND status<>'archived'",
         };
         return db()->fetchOne("$sql AND id=? AND $scope",[$id])??throw new \DomainException('Record unavailable.',403);
@@ -76,20 +77,35 @@ final class RecordInbox
         $more=count($messages)>50;
         if ($more) array_pop($messages);
         elseif ($channel!=='portal') $messages[]=['id'=>0,'sender'=>'visitor','label'=>$row['contact'],'message'=>$row['message']??'','created_at'=>$row['created_at']];
-        unset($row['message'],$row['created_at']);
+        if ($channel==='tickets' && $row['client_id']) {
+            Support::ensure();
+            $row['files']=Support::files($id);
+            $row['upload']=true;
+        }
+        unset($row['client_id'],$row['message'],$row['created_at']);
         $row['blocked']=$channel==='tickets' && in_array($row['status'],['resolved','closed'],true);
         return ['messages'=>array_reverse($messages),'meta'=>$row,'more'=>$more];
     }
 
-    public static function send(string $channel,int $id,string $message): void
+    public static function send(string $channel,int $id,string $message,?array $upload=null): void
     {
         $row=self::record($channel,$id);
         if (!$message || mb_strlen($message)>3000) throw new \DomainException('Enter up to 3,000 characters.');
         if ($channel==='portal') {
             Projects::staff($id,['kind'=>'update','body'=>$message]);
         } elseif ($channel==='tickets') {
-            if (in_array($row['status'],['resolved','closed'],true)) throw new \DomainException('Reopen the ticket first.',409);
-            CrmTicket::addReply(['ticket_id'=>$id,'user_id'=>auth_id(),'author_type'=>'staff','author_name'=>auth()['name'],'message'=>$message,'is_internal_note'=>0]);
+            if ($upload) Support::ensure();
+            $file=$upload?DeliveryFiles::upload($upload):null;
+            Identity::transaction(function() use($id,$message,$file) {
+                $scope=DeskRows::where('tickets');
+                $ticket=db()->fetchOne("SELECT client_id,status FROM crm_tickets WHERE id=? AND $scope FOR UPDATE",[$id]);
+                if (!$ticket || in_array($ticket['status'],['resolved','closed'],true)) throw new \DomainException('Reopen the ticket first.',409);
+                if ($file) {
+                    if (!$ticket['client_id']) throw new \DomainException('Link a client before attaching files.');
+                    db()->insert('portal_attachments',$file+['ticket_id'=>$id,'client_id'=>$ticket['client_id']]);
+                }
+                CrmTicket::addReply(['ticket_id'=>$id,'user_id'=>auth_id(),'author_type'=>'staff','author_name'=>mb_substr(auth()['name'],0,100),'message'=>$message,'is_internal_note'=>0]);
+            });
         } else {
             if (!self::ready('email') || !filter_var($row['contact'],FILTER_VALIDATE_EMAIL)) throw new \DomainException('Verify SMTP and recipient settings first.',409);
             $key=db()->insert('inbox_email',['inquiry_id'=>$id,'sender'=>'admin','message'=>$message,'status'=>'uncertain']);

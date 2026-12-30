@@ -1,5 +1,7 @@
 'use client';
 
+import { SavedReplies, MessageBody } from './MessageTools';
+import { Paperclip, Reply } from 'lucide-react';
 import smsEstimate from './sms';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -36,6 +38,8 @@ type Message = {
   status?: string;
 };
 type Meta = {
+  files?: { id: number; name: string }[];
+  upload?: boolean;
   contact?: string;
   status?: string;
   title: string;
@@ -353,6 +357,8 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
   const [phone, setPhone] = useState('');
   const [rev, update] = useState(0);
   const [older, loading] = useState(false);
+  const [attachment, attach] = useState<File>();
+  const picker = useRef<HTMLInputElement>(null);
   const [details, showDetails] = useState(false);
   const draftKey = 'desk.' + channel + '.' + user.id + '.' + thread;
   const positionKey = draftKey + '.scroll';
@@ -519,7 +525,14 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
       const body = sending
         ? { message: text, phone: thread || phone, request_id: requestId.current }
         : { action, last_id: latest, ...extra };
-      const response = await api(base + (sending ? '/send' : '/action'), { ...body, session_id: thread });
+      const payload = { ...body, session_id: thread };
+      let upload: FormData | undefined;
+      if (sending && attachment) {
+        upload = new FormData();
+        for (const [name, value] of Object.entries(payload)) upload.set(name, String(value));
+        upload.set('upload', attachment);
+      }
+      const response = await api(base + (sending ? '/send' : '/action'), upload || payload);
       if (action === 'draft') {
         write(response.text);
         toast(response.label + ' · Review before sending');
@@ -527,6 +540,8 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
       }
       if (sending) {
         write('');
+        attach(undefined);
+        if (picker.current) picker.current.value = '';
         stick.current = true;
         if (!chat) toast('Submitted. Check the thread for delivery status.');
         if (!thread) open(phone.replace(/\D/g, '').replace(/^00/, ''));
@@ -549,6 +564,11 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
       <small>
         {channelName[channel]} · {meta?.status || meta?.state || (ready ? 'Configured' : 'Setup required')}
       </small>
+      {meta?.files?.map((file) => (
+        <a key={file.id} download href={'/api/v1/admin/portal-slots?file=' + file.id}>
+          <Paperclip size={14} /> {file.name}
+        </a>
+      ))}
       {meta?.contact && <span>{meta.contact}</span>}
       {meta?.owner && <p>Owner · {meta.owner}</p>}
       {targets[channel] && (
@@ -627,7 +647,9 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
         </header>
         {!ready && (
           <p className={styles.banner}>
-            Sending unavailable. Check sender setup and PHP cURL.{' '}
+            {channel === 'email'
+              ? 'Email disconnected. Check SMTP settings.'
+              : 'Sending unavailable. Check sender setup and PHP cURL.'}{' '}
             {can('settings.view') && <Link href={'/admin/settings?tab=' + channel}>Settings</Link>}
           </p>
         )}
@@ -647,9 +669,14 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
             const day = m.created_at.slice(0, 10),
               out = m.sender === 'admin',
               status = m.status || '';
-            const warning = ['failed', 'undelivered', 'credentials_missing', 'unknown', 'canceled'].includes(
-              status,
-            );
+            const warning = [
+              'failed',
+              'undelivered',
+              'credentials_missing',
+              'unknown',
+              'uncertain',
+              'canceled',
+            ].includes(status);
             return (
               <div key={m.id}>
                 {day !== feed.messages[i - 1]?.created_at.slice(0, 10) && (
@@ -658,15 +685,31 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
                   </time>
                 )}
                 <article data-out={out}>
-                  <p dir="auto">
-                    {m.sender === 'bot'
-                      ? m.message.replaceAll('**', '')
-                      : wa && out
-                        ? m.message.replace(/\*([^*\n]{1,80})\*/g, '$1')
-                        : m.message}
-                  </p>
+                  <MessageBody text={m.message} />
                   <small className={warning ? styles.warning : undefined}>
-                    {m.label} · {m.created_at.slice(11, 16)}
+                    <span>
+                      {m.label} ·{' '}
+                      <time dateTime={m.created_at.replace(' ', 'T')} title={m.created_at}>
+                        {m.created_at.slice(11, 16)}
+                      </time>
+                    </span>
+                    {canReply && (
+                      <button
+                        type="button"
+                        className={styles.quote}
+                        aria-label={'Quote message ' + m.id}
+                        disabled={busy}
+                        onClick={() => {
+                          const next = '> ' + m.message.replace(/\s+/g, ' ').slice(0, 130) + '\n' + text;
+                          if (next.length > length)
+                            return setError('Shorten the draft to include this quote.');
+                          write(next);
+                          field.current?.focus();
+                        }}
+                      >
+                        <Reply size={15} />
+                      </button>
+                    )}
                     {out &&
                       (status === 'read' || status === 'delivered' ? (
                         <CheckCheck size={16} className={status === 'read' ? styles.read : undefined} />
@@ -746,6 +789,38 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
                   ))}
                 </select>
               )}
+              <SavedReplies text={text} insert={write} max={length} />
+              {meta?.upload && (
+                <>
+                  <input
+                    type="file"
+                    hidden
+                    ref={picker}
+                    aria-label="Ticket attachment"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp,.txt"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file && file.size > 2097152) {
+                        setError('Choose a file up to 2 MB.');
+                        e.target.value = '';
+                        attach(undefined);
+                      } else {
+                        setError('');
+                        attach(file);
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    disabled={busy}
+                    aria-label="Attach file"
+                    className="icon-btn"
+                    onClick={() => picker.current?.click()}
+                  >
+                    <Paperclip size={17} />
+                  </button>
+                </>
+              )}
               <output>
                 {channel === 'sms'
                   ? sms.kind +
@@ -758,9 +833,36 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
                   : text.length + ' / ' + length}
               </output>
             </div>
+            {attachment && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  attach(undefined);
+                  if (picker.current) picker.current.value = '';
+                }}
+              >
+                Remove · {attachment.name}
+              </button>
+            )}
             <div className={styles.compose}>
               <textarea
                 ref={field}
+                onKeyDown={(e) => {
+                  if (
+                    e.key === 'Enter' &&
+                    !e.nativeEvent.isComposing &&
+                    (e.ctrlKey || e.metaKey) &&
+                    text.trim() &&
+                    ready &&
+                    !busy &&
+                    (thread || phone.trim())
+                  ) {
+                    e.preventDefault();
+                    e.currentTarget.form?.requestSubmit();
+                  }
+                }}
+                aria-keyshortcuts="Control+Enter Meta+Enter"
                 className="field"
                 aria-label={chat ? 'Reply' : channelName[channel] + ' message'}
                 placeholder="Write a message…"
@@ -775,7 +877,9 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
                 type="submit"
                 className="btn primary"
                 aria-label={'Send ' + (chat ? 'reply' : channelName[channel])}
-                disabled={busy || !text.trim() || !ready || (!thread && !phone.trim())}
+                disabled={
+                  busy || !text.trim() || !ready || text.length > length || (!thread && !phone.trim())
+                }
               >
                 <Send size={17} />
                 <span>Send</span>
