@@ -184,7 +184,7 @@ Contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, 
 
 ### P2.3 [active] Proposals aur quotes
 
-**Tabdeeli** — Staff client profile par proposal ka private draft aur naya version save kar sakta hai. Items khud darj hote hain. Fixed discount ke baad tax aik dafa round hota hai. Kaam ki tafseel, exclusions, revisions, milestones aur muddat bhi hain. Do decimal wali 10 currencies hain. Har version mein client aur raqam ki us waqt ki copy aur draft PDF hai. Permissions aur assignment lagaye. 20 tests, CSRF, build, desktop PDF aur mobile revisions check kiye. Templates ki versions P2.3A mein shamil hain. Catalogue P2.3B mein shamil hai. P2.3C mein email ki tasdeeq ke baad faisla shamil hai. Project aur invoice mein tabdeeli baqi hai.
+**Tabdeeli** — Staff client profile par proposal ka private draft aur naya version save kar sakta hai. Items khud darj hote hain. Fixed discount ke baad tax aik dafa round hota hai. Kaam ki tafseel, exclusions, revisions, milestones aur muddat bhi hain. Do decimal wali 10 currencies hain. Har version mein client aur raqam ki us waqt ki copy aur draft PDF hai. Permissions aur assignment lagaye. 20 tests, CSRF, build, desktop PDF aur mobile revisions check kiye. Templates ki versions P2.3A mein shamil hain. Catalogue P2.3B mein shamil hai. P2.3C mein email ki tasdeeq ke baad faisla shamil hai. P2.3D mein project banana shamil hai. Invoice ke liye P2.5 baqi hai.
 
 Templates, items, discount, tax, currency, kaam, exclusions, revisions, milestones aur waqt ki versions rakhein. PDF aur limited muddat ka mehfooz link dein. Client manzoor, inkar ya tabdeeli maang sake. Manzoor version se project aur invoice banayein.
 
@@ -207,6 +207,12 @@ Drafts aur team templates mein active service packages aur available software ke
 Ijazat wala staff naye version ka mehdood muddat ka link bana, badal ya band karke khud bhej sakta hai. Sharaait dikhane se pehle client ke email par code se tasdeeq hoti hai. Naam aur rai ke saath sirf aik faisla darj hota hai. Client manzoor, inkar ya tabdeeli ki darkhwast kar sakta hai. Manzoor proposal lock hota hai. Email ki tasdeeq ko qanooni dastakhat na samjhein.
 
 **Jaanch** — 37 local checks mein muddat, code ki had, purane links, ijazat aur dohray faisle check kiye. Build aur staff aur client ke alag Chromium sessions 320 px samait pass hue. Local test inbox istemal hua. Asal SMTP ki jaanch baqi hai.
+
+### P2.3D [done] Manzoor proposal se project
+
+Tasdeeq shuda manzoor version se sirf aik martaba planning project banayein. Client, kaam, sharaait, poori raqam aur currency mehfooz rakhein. Project sirf ijazat walon ko dikhayein. Is se payment ya aamdani darj nahi hoti.
+
+**Jaanch** — Local jaanch mein ijazat, manzoori, sharaait, raqam, dohra project aur rollback check kiye. Build aur login ke saath Chromium checks pass hue.
 
 ### P2.4 [planned] Muahiday
 

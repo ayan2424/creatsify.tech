@@ -50,6 +50,19 @@ final class ProposalReview
         return $row;
     }
 
+    /** Read approved terms inside a transaction holding the client row lock. */
+    public static function accepted(int $client,int $version,string $email): array
+    {
+        $row=self::version($client,$version);
+        $review=db()->fetchOne('SELECT * FROM proposal_reviews WHERE version_id=? ORDER BY id DESC LIMIT 1 FOR UPDATE',[$version]);
+        if (!$review || $review['state']!=='accepted' || !$review['verified'] || !$review['closed']
+            || !$review['signer'] || $review['email']!==$email
+            || !hash_equals($review['snapshot_digest'],hash('sha256',$row['snapshot']))) {
+            throw new \DomainException('A verified approval for this client and revision is required.',409);
+        }
+        return [json_decode($row['snapshot'],true,512,JSON_THROW_ON_ERROR),(int)$row['revision']];
+    }
+
     public static function manage(int $client,int $version,string $action,int $previous,int $days): array
     {
         if (!in_array($action,['issue','revoke'],true) || ($action==='issue' && !in_array($days,[1,3,7,14,30],true))) {

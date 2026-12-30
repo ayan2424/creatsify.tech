@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, type FormEvent } from 'react';
-import { FileDown, Plus, Library } from 'lucide-react';
+import Link from 'next/link';
+import { FileDown, Plus, Library, FolderPlus, ArrowUpRight } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Empty, Modal, Skeleton, Failure } from './Controls';
 import { ProposalItems, readItems, money, type Line } from './ProposalItems';
@@ -30,6 +31,8 @@ type Snapshot = Record<(typeof terms)[number], string> & {
   discount: number;
   lines: Line[];
   review?: Review | null;
+  project_id?: number;
+  can_convert?: boolean;
   template?: { id: number; revision: number };
   latest?: number;
   client?: { name: string; company: string | null; email: string };
@@ -252,6 +255,28 @@ function Draft({
       wait(false);
     }
   }
+  async function convert() {
+    if (busy || !version || !draft?.can_convert || !client) return;
+    if (
+      !(await confirm(
+        `Create a planning project for ${draft.currency} ${money(draft.total)} from revision ${version.revision}? This copies the approved scope and terms. No invoice or payment will be recorded.`,
+      ))
+    )
+      return;
+    wait(true);
+    fail('');
+    try {
+      const { project_id } = await api<{ project_id: number }>('/proposals/project', {
+        client,
+        version: version.id,
+      });
+      set({ ...draft, project_id, can_convert: false });
+    } catch (e) {
+      fail((e as Error).message);
+    } finally {
+      wait(false);
+    }
+  }
   return (
     <Modal
       wide
@@ -266,7 +291,7 @@ function Draft({
             ? version
               ? 'Revise proposal'
               : 'New proposal'
-            : 'Draft #' + version?.id + ' · Revision ' + version?.revision
+            : 'Proposal #' + version?.id + ' · Revision ' + version?.revision
       }
       close={() => {
         if (!busy) close();
@@ -352,6 +377,16 @@ function Draft({
             />
           )}
           <div className="row">
+            {draft.project_id && (
+              <Link className="btn primary" href={'/admin/agency-projects/' + draft.project_id}>
+                Open project <ArrowUpRight />
+              </Link>
+            )}
+            {draft.can_convert && (
+              <button className="btn primary" disabled={busy} onClick={convert}>
+                <FolderPlus /> {busy ? 'Creating project…' : 'Create project'}
+              </button>
+            )}
             {version && !!draft.latest && useTemplate && can('proposals.create') && (
               <button className="btn primary" onClick={() => useTemplate(version, draft)}>
                 Use template
@@ -371,6 +406,7 @@ function Draft({
               </a>
             )}
           </div>
+          {error && <p role="alert">{error}</p>}
         </div>
       ) : error ? (
         <p role="alert">{error}</p>

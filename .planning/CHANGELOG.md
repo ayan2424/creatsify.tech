@@ -1,5 +1,13 @@
 # Release history
 
+## P2.3D · creatsify-p2.3d · done
+
+Create a planning project once from a verified, accepted proposal revision. Preserve client, scope, terms, exact deal value and currency. Restrict access to the linked project. Do not record revenue or payment.
+
+**Acceptance** — Checked access, approval, project terms, exact totals, duplicate prevention and rollback locally. Production build and signed-in Chromium checks passed.
+
+Baseline `6937a8d`. Roll back code with `git revert creatsify-p2.3d`, then repeat build, tests and live checks. Preserve the records and decision history.
+
 ## P2.3C · creatsify-p2.3c · done
 
 Staff with sending permission can create, replace or revoke an expiring link for the latest revision and share it manually. Verify access to the recorded mailbox with a limited-use code before revealing terms. Record one acceptance, decline or change request with name and feedback. Lock accepted proposals. This records mailbox verification, not a legal signature.

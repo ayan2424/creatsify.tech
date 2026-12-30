@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
-use App\Models\{Proposal,ProposalReview as Review,CrmClient};
+use App\Models\{ProposalProject,Proposal,ProposalReview as Review,CrmClient};
 
 require __DIR__.'/bootstrap.php';
-foreach (['app/Helpers/DeskAccess','app/Helpers/DeskRows','app/Models/Role','app/Models/Proposal','app/Models/ProposalReview','app/Helpers/ProposalPdf','app/Models/CrmClient','app/Models/ClientWorkspace'] as $file) require "$file.php";
+foreach (['app/Helpers/DeskAccess','app/Helpers/DeskRows','app/Models/Role','app/Models/Proposal','app/Models/ProposalReview','app/Models/MemberPortfolio','app/Models/TeamMember','app/Models/AgencyProject','app/Models/ProposalProject','app/Helpers/ProposalPdf','app/Models/CrmClient','app/Models/ClientWorkspace'] as $file) require "$file.php";
 function auth_id(): int {return 11;}
 function auth(): array {return ['id'=>11,'role'=>$GLOBALS['role']];}
 function denied(callable $call, int $code,string $title): void {
@@ -12,7 +12,8 @@ function denied(callable $call, int $code,string $title): void {
 }
 $role='super_admin';
 Proposal::ensure();
-foreach (['crm_clients','proposal_versions','proposal_reviews','crm_notes','crm_tickets','agency_projects'] as $t) {
+ProposalProject::ensure();
+foreach (['crm_clients','proposal_versions','proposal_reviews','crm_notes','crm_tickets','agency_projects','proposal_projects','agency_project_members','team_members'] as $t) {
     db()->query("CREATE TEMPORARY TABLE draft_$t LIKE $t");
     db()->query("ALTER TABLE draft_$t RENAME TO $t");
 }
@@ -80,6 +81,7 @@ foreach (['changes','declined','accepted'] as $state) {
     $v=respond('verify',$token,['code'=>$inbox[1]]);
     $input=['proof'=>$v['proof'],'version'=>$id,'decision'=>$state,'feedback'=>'Please confirm']+$decision;
     respond('decide',$token,$input);
+    $versions[$state]=$id;
     $r=Review::status($id);
     check($r['state']===$state && $r['signer']==='Client' && $r['verified'] && $r['closed'],"Record $state and signer evidence");
     denied(fn()=>respond('decide',$token,$input),410,'Reject duplicate submission');
@@ -87,3 +89,56 @@ foreach (['changes','declined','accepted'] as $state) {
 denied(fn()=>Proposal::save(1,['base'=>$id]+$draft),409,'Lock accepted version');
 denied(fn()=>CrmClient::delete(1,$id),409,'Protect issued records from parent deletion');
 check(Proposal::history(1,1)['rows'][0]['review_state']==='accepted','Show decision in staff history');
+
+// Project conversion uses the same verified fixture and only temporary records.
+$large=Proposal::save(1,['lines'=>[['description'=>'Large delivery','qty'=>1,'price'=>'9999999999.99']]]+$draft);
+$token=Review::manage(1,$large,'issue',0,3)['token'];
+respond('code',$token);
+$v=respond('verify',$token,['code'=>$inbox[1]]);
+respond('decide',$token,['proof'=>$v['proof'],'version'=>$large,'decision'=>'accepted']+$decision);
+denied(fn()=>ProposalProject::convert(1,$large),422,'Never truncate an approved amount to fit the project column');
+foreach (['designer'=>'assigned','manager'=>'all'] as $slug=>$scope) {
+    db()->insert('roles',['slug'=>$slug,'permissions'=>json_encode([
+        'permissions'=>['clients.view','proposals.view','proposals.edit','agency-projects.view','agency-projects.create'],
+        'scopes'=>['clients'=>'assigned','proposals'=>'assigned','agency-projects'=>$scope]])]);
+}
+foreach (['rep','reader','designer'] as $role) {
+    denied(fn()=>ProposalProject::convert(1,$id),403,"Deny project creation for $role");
+}
+$role='manager';
+denied(fn()=>ProposalProject::convert(2,$id),404,'Enforce assigned client access');
+$role='super_admin';
+denied(fn()=>ProposalProject::convert(2,$id),410,'Reject another client’s revision');
+denied(fn()=>ProposalProject::convert(1,$first),410,'Reject superseded revision for conversion');
+foreach ([$second,$versions['changes'],$versions['declined']] as $v) {
+    denied(fn()=>ProposalProject::convert(1,$v),409,'Require acceptance before conversion');
+}
+db()->query("UPDATE proposal_versions SET snapshot=CONCAT(snapshot,' ') WHERE id=?",[$id]);
+denied(fn()=>ProposalProject::convert(1,$id),409,'Check the accepted snapshot digest again');
+db()->query("UPDATE proposal_versions SET snapshot=RTRIM(snapshot) WHERE id=?",[$id]);
+db()->query("UPDATE crm_clients SET email='changed@example.invalid' WHERE id=1");
+denied(fn()=>ProposalProject::convert(1,$id),409,'Detect changed client email');
+db()->query("UPDATE crm_clients SET email='test@example.invalid' WHERE id=1");
+$role='manager';
+check(ProposalProject::action(1,$id)===['can_convert'=>true],'Allow creation for authorized staff');
+db()->query('ALTER TABLE proposal_projects ADD CONSTRAINT simulate_failure CHECK (created_by <> 11)');
+try {
+    ProposalProject::convert(1,$id);
+    throw new RuntimeException('Expected simulated mapping failure');
+} catch (PDOException $e) {
+    check(str_contains($e->getMessage(),'simulate_failure') && !(int)db()->fetchValue('SELECT COUNT(*) FROM agency_projects'),
+        'Roll back the whole project if linking fails');
+}
+db()->query('DROP TEMPORARY TABLE proposal_projects');
+db()->query('CREATE TEMPORARY TABLE map_copy LIKE proposal_projects');
+db()->query('ALTER TABLE map_copy RENAME TO proposal_projects');
+$project=ProposalProject::convert(1,$id);
+$row=db()->fetchOne('SELECT * FROM agency_projects WHERE id=?',[$project]);
+check((int)$row['client_id']===1 && $row['title']===$draft['title'] && (int)$row['created_by']===11
+    && $row['summary']===$draft['scope'] && str_contains($row['scope_notes'],'2 × Design'),'Copy client and accepted terms');
+check($row['status']==='planning' && $row['deal_value']==='21.11' && $row['currency']==='USD','Preserve exact discounted, taxed value');
+denied(fn()=>ProposalProject::convert(1,$id),409,'Prevent duplicate conversion');
+check((int)db()->fetchValue('SELECT COUNT(*) FROM agency_projects')===1,'Keep a single project');
+check(ProposalProject::action(1,$id)===['project_id'=>$project],'Open existing project');
+$role='designer';
+check(ProposalProject::action(1,$id)===[],'Hide links to projects outside assignment');
