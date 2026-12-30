@@ -272,7 +272,9 @@ Tasks, dependencies, workload, waqt, billable kharch, files ki versions, deadlin
 
 ## P3 — Client ka private portal
 
-### P3.1 [planned] Client ki pehchan
+### P3.1 [done] Client ki pehchan
+
+**Tabdeeli** — CRM se dawat dein. Signup pehle band hai. Khareedari se activation ke liye staff ki jori hui sale aur email ki tasdeeq chahiye. Local access aur aath screen sizes pass. SMTP, MFA key aur live dawat ki jaanch baqi hai.
 
 /client ke login, activation, security, recovery, MFA aur devices staff se alag rakhein. Verified email par dawat ya khareedari aur email dono ka saboot lein. Public signup default band ho aur approval optional ho. Aik client ke kai contacts hon.
 

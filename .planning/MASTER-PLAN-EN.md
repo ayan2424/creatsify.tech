@@ -272,7 +272,9 @@ Track tasks, dependencies, workload, time, billable costs, file versions, deadli
 
 ## P3 — Private client portal
 
-### P3.1 [planned] Client identity
+### P3.1 [done] Client identity
+
+**Release** — Invite contacts from CRM. Registration defaults to off. Optional purchase activation requires a staff-linked sale and email proof. Passed local access and eight-width browser checks. Verify SMTP, MFA key and live invitations separately.
 
 Separate /client login, activation, security, recovery, MFA and device sessions from staff. Invite verified email contacts or confirm purchase ownership plus email. Keep open signup off by default with optional approval. Support several contacts per client.
 

@@ -1,0 +1,123 @@
+<?php
+declare(strict_types=1);
+namespace App\Controllers\Api;
+
+use App\Helpers\{DeskMfa,Mailer};
+use App\Models\{ClientHistory,DeskSession};
+use App\Portal\Identity;
+use Core\{Request,Response};
+use DomainException;
+
+final class PortalController
+{
+    private const HEADERS=['Cache-Control'=>'private, no-store','X-Content-Type-Options'=>'nosniff','Referrer-Policy'=>'no-referrer'];
+    private const COOKIE='creatsify_client';
+
+    private function mail(string $email,string $token,bool $reset=false): void
+    {
+        $origin=rtrim((string)env('APP_URL',''),'/');
+        if (!filter_var($origin,FILTER_VALIDATE_URL) || !str_starts_with($origin,'https://') ||
+            !setting('smtp_host') || !in_array(strtolower((string)setting('smtp_encryption','tls')),['ssl','tls'],true)) {
+            throw new DomainException('Configure HTTPS and secure SMTP first.',503);
+        }
+        $link=$origin.'/client#access='.$token;
+        $action=$reset?'Reset your client password within 15 minutes':'Activate your client account within 24 hours';
+        $sent=(new Mailer())->send($email,'Creatsify client access',
+            '<p><a href="'.e($link).'">'.$action.'</a></p><p>If this was unexpected, ignore this email.</p>',"$action at $link");
+        if (!$sent) throw new DomainException('Email could not be sent. Check SMTP and retry.',503);
+    }
+
+    public function staff(Request $r): Response
+    {
+        try {
+            if (!has_role('super_admin')) throw new DomainException('Super Admin required.',403);
+            Identity::ensure();
+            $id=(int)$r->input('client');
+            $contact=(int)$r->input('contact',-1);
+            if ($r->getMethod()==='POST') {
+                if ($contact<0 || $id<1) throw new DomainException('Select a contact.');
+                if ($r->input('action')==='invite') {
+                    [$email,$token]=Identity::invite($id,$contact);
+                    $this->mail($email,$token);
+                } elseif ($r->input('action')==='revoke') {
+                    db()->query('DELETE FROM portal_users WHERE client_id=? AND COALESCE(contact_id,0)=? AND id=?',[$id,$contact,(int)$r->input('account')]);
+                } else throw new DomainException('Invalid action.');
+                audit_log('portal_'.$r->input('action'),'client',$id,"Contact $contact");
+            }
+            return Response::json(['people'=>Identity::contacts($id)],200,self::HEADERS);
+        } catch (DomainException $e) { return $this->error($e); }
+    }
+
+    private function error(DomainException $e): Response
+    {
+        return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422,self::HEADERS);
+    }
+
+    public function handle(Request $r,string $action): Response
+    {
+        try {
+            Identity::ensure();
+            $token=$_COOKIE[self::COOKIE]??'';
+            $user=Identity::current($token);
+            $post=$r->getMethod()==='POST';
+            $data=$r->all();
+            foreach ($data as $value) if (!is_scalar($value)) throw new DomainException('Invalid form.');
+            $email=strtolower(trim($data['email']??''));
+            $pass=$data['password']??'';
+            $code=trim($data['code']??'');
+            $signup=env('PORTAL_REGISTRATION','off');
+            $options=['path'=>'/api/v1/client/','secure'=>$r->isSecure(),'httponly'=>true,'samesite'=>'Lax'];
+            if ($post && in_array($action,['login','forgot','password','security','request'],true)) {
+                $key=$action==='security'?($user['id']??0):$email;
+                if (DeskSession::limited('portal-ip:'.($_SERVER['REMOTE_ADDR']??''),100) ||
+                    ($action!=='password' && DeskSession::limited("portal:$action:$key",in_array($action,['forgot','request'],true)?3:12))) {
+                    throw new DomainException('Please wait 15 minutes before trying again.',429);
+                }
+            }
+            if (!$post && $action==='session') {
+                return Response::json(['user'=>$user,'csrf'=>csrf_token(),'registration'=>in_array($signup,['approval','purchase'],true)?$signup:'off'],200,self::HEADERS);
+            }
+            if ($post && $action==='login') {
+                $next=Identity::login($email,$pass,$code,$r->getUserAgent());
+                setcookie(self::COOKIE,$next,$options);
+            } elseif ($post && $action==='password') {
+                Identity::password($data['token']??'',$pass);
+            } elseif ($post && ($action==='forgot' || ($action==='request' && $signup==='purchase'))) {
+                $sale=$data['sale']??'';
+                register_shutdown_function(function() use($email,$action,$sale) {
+                    session_write_close();
+                    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+                    try {
+                        if (!filter_var($email,FILTER_VALIDATE_EMAIL)) return;
+                        if ($action==='forgot') {
+                            $proof=Identity::forgot($email);
+                            if ($proof) $this->mail($email,$proof,true);
+                        } else {
+                            ClientHistory::ensure();
+                            $client=db()->fetchValue('SELECT p.client_id FROM client_purchases p JOIN gumroad_sales s ON s.sale_id=p.sale_id JOIN crm_clients c ON c.id=p.client_id WHERE s.revoked=0 AND p.sale_id=? AND BINARY LOWER(c.email)=?',[$sale,$email]);
+                            if ($client) $this->mail(...Identity::invite((int)$client,0));
+                        }
+                    } catch (\Throwable) { error_log('Client access request unavailable.'); }
+                });
+            } elseif (!$user) throw new DomainException('Sign in to your client account.',401);
+            elseif ($post && $action==='logout') {
+                db()->query('DELETE FROM portal_devices WHERE digest=?',[hash('sha256',$token)]);
+                setcookie(self::COOKIE,'',$options+['expires'=>1]);
+            } elseif ($post && $action==='remove') {
+                db()->query('DELETE FROM portal_devices WHERE user_id=? AND id=?',[$user['id'],(int)$r->input('device')]);
+            } elseif ($post && $action==='setup' && !$user['mfa'] && $user['available']) {
+                $secret=random_bytes(20);
+                session()->set('portal_key',[$user['id'],hash('sha256',$token),time()+600,$secret]);
+                return Response::json(['key'=>DeskMfa::base32($secret)],200,self::HEADERS);
+            } elseif ($post && $action==='security') {
+                $key=session()->get('portal_key');
+                $secret=$key && $key[0]===$user['id'] && $key[1]===hash('sha256',$token) && $key[2]>time()?$key[3]:null;
+                $codes=Identity::security((int)$user['id'],$pass,$code,$secret);
+                session()->remove('portal_key');
+                db()->query('DELETE FROM portal_devices WHERE user_id=? AND digest<>?',[$user['id'],hash('sha256',$token)]);
+                return Response::json(['codes'=>$codes],200,self::HEADERS);
+            } else throw new DomainException('Unknown action.',404);
+            return Response::json(['ok'=>true],200,self::HEADERS);
+        } catch (DomainException $e) { return $this->error($e); }
+    }
+}

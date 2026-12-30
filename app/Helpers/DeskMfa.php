@@ -40,12 +40,12 @@ final class DeskMfa
         return null;
     }
 
-    public static function enroll(int $id,string $secret,int $step): array
+    public static function enroll(int $id,string $secret,int $step,bool $portal=false): array
     {
         $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
         $cipher = sodium_crypto_secretbox(pack('N',$id).$secret,$nonce,self::key());
         $codes = array_map(fn()=>bin2hex(random_bytes(10)),range(1,8));
-        db()->insert('desk_mfa',[
+        db()->insert($portal?'portal_mfa':'desk_mfa',[
             'user_id'=>$id,'secret'=>$nonce.$cipher,'used_step'=>$step,
             'recovery'=>json_encode(array_map(fn($code)=>hash('sha256',$code),$codes)),
         ]);
@@ -53,7 +53,7 @@ final class DeskMfa
     }
 
     /** Caller holds the user's MFA row lock until the authentication transaction completes. */
-    public static function consume(array $row,string $code): bool
+    public static function consume(array $row,string $code,bool $portal=false): bool
     {
         $id = (int)$row['user_id'];
         if (preg_match('/^[a-f0-9]{20}$/iD',$code)) {
@@ -61,7 +61,7 @@ final class DeskMfa
             $index = array_search(hash('sha256',strtolower($code)),$codes,true);
             if ($index===false) return false;
             unset($codes[$index]);
-            db()->query('UPDATE desk_mfa SET recovery=? WHERE user_id=?',[json_encode(array_values($codes)),$id]);
+            db()->query('UPDATE '.($portal?'portal_mfa':'desk_mfa').' SET recovery=? WHERE user_id=?',[json_encode(array_values($codes)),$id]);
             return true;
         }
         if (!self::available()) return false;
@@ -70,7 +70,7 @@ final class DeskMfa
         if (!$plain || substr($plain,0,4)!==pack('N',$id)) return false;
         $step = self::step(substr($plain,4),$code,time());
         if ($step===null || $step<=(int)$row['used_step']) return false;
-        db()->query('UPDATE desk_mfa SET used_step=? WHERE user_id=?',[$step,$id]);
+        db()->query('UPDATE '.($portal?'portal_mfa':'desk_mfa').' SET used_step=? WHERE user_id=?',[$step,$id]);
         return true;
     }
 }

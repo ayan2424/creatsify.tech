@@ -1,12 +1,16 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.2A**
+**Version 1.2 · P3 · Latest release P3.1**
 
-P2 implementation complete. Owner review is next. Keep the P0 external checks below open.
+Next P3 step — P3.2. Keep the P0 external checks below open.
 
-1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P2 checklist](phases/P2.md).
+1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P3 checklist](phases/P3.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
 3. Record release evidence here and in history. Keep the next ID, plan statuses, checklist and roadmap counts aligned. Run `node --test tests/plans.test.mjs` and `node tools/check-plans.mjs --staged` from the repository root.
+
+## P3 progress
+
+- P3.1 — Invite contacts from CRM. Registration defaults to off. Optional purchase activation requires a staff-linked sale and email proof. Passed local access and eight-width browser checks. Verify SMTP, MFA key and live invitations separately. Baseline `c63922e`.
 
 ## P2 progress
 
@@ -33,7 +37,7 @@ P2 implementation complete. Owner review is next. Keep the P0 external checks be
 
 ## P2 owner review
 
-Next after review — P3.1 private client identity. No automatic charges or emails were enabled. Review the [payment guide](../PAYMENT_GUIDE.md) before configuring any merchant account. All financial tests used isolated fixtures. Staff and client interactions used local Chromium. Production checks use guest routes and the Next build revision. PHP-only adapters were checked locally and on both remotes. The Next revision alone cannot attest to their deployment.
+P2.2A verified at c63922e. P3 authorized. No automatic charges or emails were enabled. Review the [payment guide](../PAYMENT_GUIDE.md) before configuring any merchant account. All financial tests used isolated fixtures. Staff and client interactions used local Chromium. Production checks use guest routes and the Next build revision. PHP-only adapters were checked locally and on both remotes. The Next revision alone cannot attest to their deployment.
 
 - Live provider callbacks, actual SMTP, Gumroad seller ownership, legal approval of electronic signatures and an authenticated production walkthrough need independent confirmation.
 - JazzCash needs the password-free MPAY profile. Easypaisa requires hosted POST returns and REST v4 inquiry. Only full Easypaisa reversals reconcile automatically. Merchant secrets remain server-side.

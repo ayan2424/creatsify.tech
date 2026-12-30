@@ -1,4 +1,5 @@
 'use client';
+import { PortalAccess } from './PortalAccess';
 import { useState, useEffect, type FormEvent } from 'react';
 import Link from 'next/link';
 import {
@@ -176,6 +177,7 @@ export function ClientWorkspace({
       <section className="panel stack">
         <div className="row spread">
           <h2>Client activity</h2>
+          <PortalAccess key={id} client={id} />
           <button className="icon-btn" aria-label="Refresh activity" onClick={() => refresh((v) => v + 1)}>
             <RefreshCw size={17} />
           </button>

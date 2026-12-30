@@ -1,5 +1,11 @@
 # Release history
 
+## P3.1 · creatsify-p3.1 · done
+
+Invite contacts from CRM. Registration defaults to off. Optional purchase activation requires a staff-linked sale and email proof. Passed local access and eight-width browser checks. Verify SMTP, MFA key and live invitations separately.
+
+Baseline `c63922e`. Run `git revert creatsify-p3.1` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P2.2A · creatsify-p2.2a · done
 
 Linked agreements, proposals, billing, payment history and private file revisions to the client timeline. Lifetime value separates net receipts and verified Gumroad sales by currency. Check seller, buyer, product and sale ID before linking. Passed 25 isolated checks and eight Chromium widths. Real Gumroad verification still requires the seller setup.
