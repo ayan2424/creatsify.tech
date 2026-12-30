@@ -176,13 +176,15 @@ Kanban aur table mein nayi inquiry se qualification, discovery, proposal, baat c
 
 ### P2.2 [active] Client ki poori history
 
-**Tabdeeli** — Har client ke saath 30 tak izafi contacts, meeting aur call ka record aur har safhay par 10 entries ki timeline hai. Record ID se link hota hai. Module aur assignment ke mutabiq ginti, notes ka khulasa aur editing ki ijazat check hoti hai. Purani contact revision se save nahi hota. Database ke 14 tests, local roles, CSRF, production build aur Chromium desktop aur mobile flows check kiye. Proposals, muahiday, billing, tasdeeq shuda khareedari, files aur lifetime value baqi hain. Meeting ka sirf andarooni record banta hai, invitation nahi jata.
+**Tabdeeli** — Har client ke saath 30 tak izafi contacts, meeting aur call ka record aur har safhay par 10 entries ki timeline hai. Record ID se link hota hai. Module aur assignment ke mutabiq ginti, notes ka khulasa aur editing ki ijazat check hoti hai. Purani contact revision se save nahi hota. Database ke 14 tests, local roles, CSRF, production build aur Chromium desktop aur mobile flows check kiye. P2.3 se private proposal drafts client ke saath hain. Manzoor shuda proposals, muahiday, billing, tasdeeq shuda khareedari, files aur lifetime value baqi hain. Meeting ka sirf andarooni record banta hai, invitation nahi jata.
 
 Contacts, timeline, meetings, notes, inquiries, projects, contracts, proposals, invoices, payments, support, khareedari, files, tasks aur ab tak ki total value aik jagah jorein. Androoni notes private rahein.
 
 **Jaanch** — Assigned access aur jure records ke totals dekhein.
 
-### P2.3 [planned] Proposals aur quotes
+### P2.3 [active] Proposals aur quotes
+
+**Tabdeeli** — Staff client profile par proposal ka private draft aur naya version save kar sakta hai. Items khud darj hote hain. Fixed discount ke baad tax aik dafa round hota hai. Kaam ki tafseel, exclusions, revisions, milestones aur muddat bhi hain. Do decimal wali 10 currencies hain. Har version mein client aur raqam ki us waqt ki copy aur draft PDF hai. Permissions aur assignment lagaye. 20 tests, CSRF, build, desktop PDF aur mobile revisions check kiye. Catalogue, templates, mehdood muddat wali approval aur project aur invoice mein tabdeeli baqi hai.
 
 Templates, items, discount, tax, currency, kaam, exclusions, revisions, milestones aur waqt ki versions rakhein. PDF aur limited muddat ka mehfooz link dein. Client manzoor, inkar ya tabdeeli maang sake. Manzoor version se project aur invoice banayein.
 

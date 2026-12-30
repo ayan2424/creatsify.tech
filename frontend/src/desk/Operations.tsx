@@ -6,6 +6,7 @@ import { ArrowLeft, Plus, CalendarDays, ArrowUpRight } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Failure, Modal, Skeleton } from './Controls';
 import { ClientWorkspace } from './ClientWorkspace';
+import { Proposals } from './Proposals';
 import { Pipeline } from './Pipeline';
 import DataTable from './DataTable';
 import './operations.css';
@@ -301,6 +302,7 @@ export default function Operations({ section }: { section: string }) {
   const [data, set] = useState<Row>(),
     [error, fail] = useState(''),
     [pending, wait] = useState(false),
+    [lastDraft, setLastDraft] = useState(0),
     [version, bump] = useState(0),
     [form, edit] = useState(''),
     [selection, select] = useState<Row[]>([]),
@@ -321,7 +323,10 @@ export default function Operations({ section }: { section: string }) {
     );
     api(resource + '?id=' + id + (section === 'clients' ? '&workspace=1' : ''))
       .then((value) => {
-        if (live) set(value);
+        if (live) {
+          set(value);
+          setLastDraft(value.lastDraft ?? 0);
+        }
       })
       .catch((e) => {
         if (live) fail(e.message);
@@ -578,7 +583,17 @@ export default function Operations({ section }: { section: string }) {
             ) : (
               <button
                 className="btn negative"
-                onClick={() => write('delete', {}, 'Permanently delete this record?')}
+                onClick={() =>
+                  section === 'clients'
+                    ? write(
+                        'delete',
+                        { confirmedDraft: lastDraft },
+                        lastDraft
+                          ? 'Permanently delete this client, all proposal drafts and revisions, contacts and notes?'
+                          : 'Permanently delete this client, contacts and notes?',
+                      )
+                    : write('delete', {}, 'Permanently delete this record?')
+                }
               >
                 Delete
               </button>
@@ -602,6 +617,9 @@ export default function Operations({ section }: { section: string }) {
             ))}
         </dl>
       </section>
+      {section === 'clients' && data.proposals && (
+        <Proposals key={'proposal' + id} client={id} latest={setLastDraft} />
+      )}
       {section === 'clients' && <ClientWorkspace key={id} id={id} />}
       {section === 'tickets' && (
         <section className="panel stack">

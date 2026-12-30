@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.2**
+**Version 1.2 · P2 · Latest release P2.3**
 
 Open P2 items — P2.2, P2.3, P2.4, P2.5, P2.6, P2.7. Keep the P0 external checks below open.
 
@@ -11,7 +11,8 @@ Open P2 items — P2.2, P2.3, P2.4, P2.5, P2.6, P2.7. Keep the P0 external check
 ## P2 progress
 
 - P2.1 reached both main branches and the live release endpoint at `50f107c`. The 19 live route checks and both release tags passed. Signed-in browser tests used local fixtures.
-- P2.2 connects contacts, logged meetings, private notes, linked inquiries, support, projects and tasks. Keep it active while implementing P2.3 proposal versions next. Connect later source records by verified IDs as they become available. Never count a deal estimate as paid lifetime value.
+- P2.2 connects contacts, logged meetings, private notes, linked inquiries, support, projects and tasks. The P2.2 release reached both main branches and the live release endpoint at `2abe5e9` with 19 route checks and both tags verified. Connect later source records by verified IDs as they become available. Never count a deal estimate as paid lifetime value.
+- P2.3 internal drafts are available under Clients with separate proposal grants. The next slice is versioned templates and catalogue selection. Require a verified signer and an explicit version before enabling public decisions. Protect any issued or accepted versions from draft removal before enabling that workflow.
 
 ## P1 review
 

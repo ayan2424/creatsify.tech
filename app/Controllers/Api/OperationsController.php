@@ -76,6 +76,12 @@ final class OperationsController
             }
             if($section==='clients'){
                 if (!ClientWorkspace::notesAllowed($record)) unset($data['record']['notes_summary'],$data['record']['notes']);
+                $data['proposals']=DeskAccess::can('proposals.view') && (DeskAccess::scope('proposals')==='all'
+                    || (int)$record['assigned_to']===auth_id());
+                if ($data['proposals'] && DeskAccess::can('clients.delete')) {
+                    \App\Models\Proposal::ensure();
+                    $data['lastDraft']=(int)db()->fetchValue('SELECT MAX(id) FROM proposal_versions WHERE client_id=?',[$id]);
+                }
                 $data['editSummary']=ClientWorkspace::notesAllowed($record,'edit');
                 if (!empty($record['inquiry_id']) && !$this->record('inquiries',(int)$record['inquiry_id'])) {
                     unset($data['record']['inquiry_id']);
@@ -179,8 +185,6 @@ final class OperationsController
             }
             if($create && DeskAccess::scope($section)==='assigned' && $owner!==auth_id())return $this->denied();
         }
-        if($section==='clients' && $action==='delete' && !ClientWorkspace::notesAllowed($record,'delete')
-            && (!empty($record['notes_summary']) || db()->fetchValue('SELECT id FROM crm_notes WHERE client_id=? LIMIT 1',[$id]))) return $this->denied();
         if($section==='clients'&&$action!=='delete'){
             if ($create && $req->input('inquiry_id')) return $this->denied();
             if(!filter_var($req->input('email'),FILTER_VALIDATE_EMAIL))return $invalid('Enter a valid email.');

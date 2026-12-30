@@ -1,5 +1,11 @@
 # Release history
 
+## P2.3 · creatsify-p2.3 · active
+
+Staff can save private proposal revisions on the client profile with manual lines, fixed discount, tax rounded once after discount, scope, exclusions, revisions, milestones and timeline. Ten two-decimal currencies are supported. Versions preserve client and price snapshots and export as draft PDFs. Added proposal grants and assignment checks. Tested 20 cases, CSRF, build, desktop PDF and mobile revisions. Catalogue and template versions, expiring decisions and approved conversions remain open.
+
+Baseline `2abe5e9`. Run `git revert creatsify-p2.3` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P2.2 · creatsify-p2.2 · active
 
 Client profiles now include up to 30 additional contacts, internal meeting and call logs, and a ten-item timeline filtered by module and assignment. Links use record IDs. Counts, notes summaries, edits and contact revisions are permission checked. Tested 14 database cases, local roles, CSRF, production build and Chromium desktop and mobile flows. Proposals, contracts, billing, verified purchase attribution, files and lifetime value remain open. Meetings are logged internally without sending invitations.

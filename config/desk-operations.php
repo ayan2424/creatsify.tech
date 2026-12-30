@@ -11,6 +11,8 @@ $router->group(['prefix'=>'/api/v1/admin/records','middleware'=>['auth','csrf','
 });
 
 $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],static function(Router $r){
+    $r->get('/proposals',[\App\Controllers\Api\ProposalController::class,'handle']);
+    $r->post('/proposals',[\App\Controllers\Api\ProposalController::class,'handle']);
     $r->get('/pipeline',[\App\Controllers\Api\PipelineController::class,'handle']);
     $r->post('/pipeline/{action}',[\App\Controllers\Api\PipelineController::class,'handle']);
 });

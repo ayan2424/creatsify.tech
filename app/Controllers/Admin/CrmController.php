@@ -112,7 +112,11 @@ class CrmController
 
     public function deleteClient(Request $request, string $id): Response
     {
-        CrmClient::delete((int)$id);
+        try {
+            CrmClient::delete((int)$id,(int)$request->input('confirmedDraft',0));
+        } catch (\DomainException $e) {
+            return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422);
+        }
         audit_log('delete_client', 'crm_client', (int)$id, "Deleted client #{$id}");
         flash('success', 'Client record and associated notes removed.');
         return Response::redirect('/admin/crm/clients');

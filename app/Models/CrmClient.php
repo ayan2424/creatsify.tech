@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Helpers\{DeskAccess,DeskRows};
+
 /**
  * Creatsify Studio - Agency CRM Client Model
  */
@@ -94,10 +96,18 @@ class CrmClient
         return db()->update('crm_clients', $data, '`id` = :id', ['id' => $id]);
     }
 
-    public static function delete(int $id): int
+    public static function delete(int $id,int $confirmedDraft=0): int
     {
+        Proposal::ensure();
         try {
             db()->beginTransaction();
+            $client=db()->fetchOne('SELECT * FROM crm_clients WHERE id=? AND '.DeskRows::where('clients').' FOR UPDATE',[$id]);
+            if (!$client || !DeskAccess::can('clients.delete')) throw new \DomainException('Client unavailable.',403);
+            if (!ClientWorkspace::notesAllowed($client,'delete') && (!empty($client['notes_summary'])
+                || db()->fetchValue('SELECT id FROM crm_notes WHERE client_id=? LIMIT 1',[$id]))) {
+                throw new \DomainException('Linked records are protected.',403);
+            }
+            Proposal::removeClientDrafts($id,$confirmedDraft);
             db()->delete('crm_notes', '`client_id` = :id', ['id' => $id]);
             db()->update('crm_tickets', ['client_id' => null], '`client_id` = :id', ['id' => $id]);
             try {
