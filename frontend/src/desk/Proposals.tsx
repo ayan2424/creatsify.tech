@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, type FormEvent } from 'react';
-import { FileDown, Plus, Trash2 } from 'lucide-react';
+import { FileDown, Plus, Trash2, Library } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Empty, Modal, Skeleton, Failure } from './Controls';
 import styles from './Proposals.module.css';
@@ -26,30 +26,180 @@ type Snapshot = Record<(typeof terms)[number], string> & {
   total: number;
   discount: number;
   lines: Line[];
-  client: { name: string; company: string | null; email: string };
+  template?: { id: number; revision: number };
+  latest?: number;
+  client?: { name: string; company: string | null; email: string };
 };
 const money = (n: number) => Math.floor(n / 100) + '.' + String(n % 100).padStart(2, '0');
+
+function TemplateLibrary({
+  currencies,
+  close,
+  useTemplate,
+}: {
+  currencies: string[];
+  close: () => void;
+  useTemplate: (source: Version, draft: Snapshot) => void;
+}) {
+  const { can, toast } = useDesk();
+  const [active, open] = useState<Version | 'create'>();
+  const [query, search] = useState('');
+  const [all, showAll] = useState(false);
+  const [page, go] = useState(1);
+  const [list, set] = useState<Omit<History, 'currencies'>>();
+  const [error, fail] = useState('');
+  const [change, refresh] = useState(0);
+  useEffect(() => {
+    let live = true;
+    set(undefined);
+    fail('');
+    const timeout = setTimeout(
+      () =>
+        api<Omit<History, 'currencies'>>(
+          '/proposals/templates?' +
+            new URLSearchParams({ q: query, history: all ? '1' : '0', page: String(page) }),
+        )
+          .then((value) => {
+            if (live) set(value);
+          })
+          .catch((e) => {
+            if (live) fail(e.message);
+          }),
+      180,
+    );
+    return () => {
+      live = false;
+      clearTimeout(timeout);
+    };
+  }, [page, all, query, change]);
+  if (active)
+    return (
+      <Draft
+        version={active === 'create' ? undefined : active}
+        currencies={currencies}
+        useTemplate={useTemplate}
+        close={() => open(undefined)}
+        saved={() => {
+          go(1);
+          search('');
+          showAll(false);
+          refresh((v) => v + 1);
+          open(undefined);
+          toast('Template saved.');
+        }}
+      />
+    );
+  return (
+    <Modal title="Proposal templates" wide close={close}>
+      <div className="stack">
+        <div className={'row ' + styles.library}>
+          <input
+            data-initial-focus
+            className="field"
+            type="search"
+            value={query}
+            maxLength={100}
+            aria-label="Search templates"
+            placeholder="Search templates"
+            onChange={(e) => {
+              search(e.target.value);
+              go(1);
+            }}
+          />
+          <label>
+            <input
+              type="checkbox"
+              checked={all}
+              onChange={(e) => {
+                showAll(e.target.checked);
+                go(1);
+              }}
+            />{' '}
+            Show past revisions
+          </label>
+          {can('proposal-templates.create') && (
+            <button className="btn primary" onClick={() => open('create')}>
+              <Plus />
+              New template
+            </button>
+          )}
+        </div>
+        {error ? (
+          <Failure message={error} retry={() => refresh((v) => v + 1)} />
+        ) : !list ? (
+          <Skeleton />
+        ) : !list.rows.length ? (
+          <Empty>{query ? 'No matching templates.' : 'No shared templates yet.'}</Empty>
+        ) : (
+          <>
+            <div>
+              {list.rows.map((v) => (
+                <VersionRow key={v.id} version={v} open={() => open(v)} />
+              ))}
+            </div>
+            {list.pages > 1 && (
+              <div className="row spread">
+                <button className="btn" disabled={list.page === 1} onClick={() => go(list.page - 1)}>
+                  Previous
+                </button>
+                <small>
+                  {list.page} / {list.pages}
+                </small>
+                <button className="btn" disabled={list.page === list.pages} onClick={() => go(list.page + 1)}>
+                  Next
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </Modal>
+  );
+}
+
+function VersionRow({ version: v, open }: { version: Version; open: () => void }) {
+  return (
+    <button className={styles.row} onClick={open}>
+      <span>
+        {v.title}
+        <small>
+          #{v.id} · Revision {v.revision} · {v.latest ? 'Latest' : 'Superseded'} · {v.created_at.slice(0, 10)}
+        </small>
+      </span>
+      <b>
+        {v.currency} {money(v.total_minor)}
+      </b>
+    </button>
+  );
+}
 
 function Draft({
   client,
   version,
+  source,
+  useTemplate,
   currencies,
   close,
   saved,
 }: {
-  client: number;
+  client?: number;
+  source?: { version: Version; draft: Snapshot };
+  useTemplate?: (source: Version, draft: Snapshot) => void;
   version?: Version;
   currencies: string[];
   close: () => void;
   saved: () => void;
 }) {
   const { can } = useDesk();
-  const [draft, set] = useState<Snapshot>();
+  const template = !!useTemplate;
+  const [draft, set] = useState<Snapshot | undefined>(source?.draft);
   const [editing, edit] = useState(!version);
-  const [keys, setKeys] = useState([0]);
+  const [keys, setKeys] = useState(source?.draft.lines.map((_, i) => i) ?? [0]);
   const [busy, wait] = useState(false);
   const [error, fail] = useState('');
-  const path = '/proposals?client=' + client + '&version=' + version?.id;
+  const path = template
+    ? '/proposals/templates?version=' + version?.id
+    : '/proposals?client=' + client + '&version=' + version?.id;
   useEffect(() => {
     if (!version) return;
     let live = true;
@@ -82,7 +232,13 @@ function Draft({
     wait(true);
     fail('');
     try {
-      await api('/proposals', { client, base: version?.id, lines, ...fields });
+      await api(template ? '/proposals/templates' : '/proposals', {
+        client,
+        base: version?.id,
+        template: source?.version.id,
+        lines,
+        ...fields,
+      });
       saved();
     } catch (e) {
       fail((e as Error).message);
@@ -94,11 +250,17 @@ function Draft({
     <Modal
       wide
       title={
-        editing
-          ? version
-            ? 'Revise proposal'
-            : 'New proposal'
-          : 'Draft #' + version?.id + ' · Revision ' + version?.revision
+        template
+          ? editing
+            ? version
+              ? 'Revise template'
+              : 'New template'
+            : 'Template #' + version?.id + ' · Revision ' + version?.revision
+          : editing
+            ? version
+              ? 'Revise proposal'
+              : 'New proposal'
+            : 'Draft #' + version?.id + ' · Revision ' + version?.revision
       }
       close={() => {
         if (!busy) close();
@@ -106,6 +268,14 @@ function Draft({
     >
       {editing ? (
         <form className={'stack ' + styles.editor} onSubmit={submit} noValidate>
+          {template && (
+            <small>Shared with staff who can view templates. Leave out private client details.</small>
+          )}
+          {source && (
+            <small>
+              From template #{source.version.id} · Revision {source.version.revision}
+            </small>
+          )}
           <div className={styles.heading}>
             <label>
               Title
@@ -206,16 +376,25 @@ function Draft({
               </label>
             ))}
           </div>
-          <small>Saved privately with the current client details. No email will be sent.</small>
+          {!template && (
+            <small>Saved privately with the current client details. No email will be sent.</small>
+          )}
           {error && <p role="alert">{error}</p>}
           <button className="btn primary" disabled={busy}>
-            {version ? 'Save revision' : 'Save draft'}
+            {version ? 'Save revision' : template ? 'Save template' : 'Save draft'}
           </button>
         </form>
       ) : draft ? (
         <div className={'stack ' + styles.detail}>
           <h2>{draft.title}</h2>
-          <p>{[draft.client.company, draft.client.name, draft.client.email].filter(Boolean).join(' · ')}</p>
+          {draft.client && (
+            <p>{[draft.client.company, draft.client.name, draft.client.email].filter(Boolean).join(' · ')}</p>
+          )}
+          {draft.template && (
+            <small>
+              From template #{draft.template.id} · Revision {draft.template.revision}
+            </small>
+          )}
           <div>
             {draft.lines.map((line, i) => (
               <div key={i} className={styles.row}>
@@ -256,12 +435,18 @@ function Draft({
               ),
           )}
           <div className="row">
-            {!!version?.latest && can('proposals.edit') && (
-              <button className="btn primary" onClick={() => edit(true)}>
-                New revision
+            {version && !!draft.latest && useTemplate && can('proposals.create') && (
+              <button className="btn primary" onClick={() => useTemplate(version, draft)}>
+                Use template
               </button>
             )}
-            {can('proposals.export') && (
+            {!!(template ? draft.latest : version?.latest) &&
+              can(template ? 'proposal-templates.edit' : 'proposals.edit') && (
+                <button className={template ? 'btn' : 'btn primary'} onClick={() => edit(true)}>
+                  New revision
+                </button>
+              )}
+            {!template && can('proposals.export') && (
               <a className="btn" href={'/api/v1/admin' + path + '&format=pdf'} download>
                 <FileDown />
                 Draft PDF
@@ -280,6 +465,8 @@ function Draft({
 
 export function Proposals({ client, latest }: { client: number; latest: (id: number) => void }) {
   const { can, toast } = useDesk();
+  const [library, showLibrary] = useState(false);
+  const [source, choose] = useState<{ version: Version; draft: Snapshot }>();
   const [history, set] = useState<History>();
   const [page, go] = useState(1);
   const [active, open] = useState<Version | 'create'>();
@@ -309,30 +496,44 @@ export function Proposals({ client, latest }: { client: number; latest: (id: num
     <section className="panel stack">
       <div className="row spread">
         <h2>Proposal drafts</h2>
-        {can('proposals.create') && (
-          <button className="btn" onClick={() => open('create')}>
-            <Plus />
-            New proposal
-          </button>
-        )}
+        <div className="row">
+          {can('proposal-templates.view') && (
+            <button className="btn" onClick={() => showLibrary(true)}>
+              <Library />
+              Templates
+            </button>
+          )}
+          {can('proposals.create') && (
+            <button
+              className="btn"
+              onClick={() => {
+                choose(undefined);
+                open('create');
+              }}
+            >
+              <Plus />
+              New proposal
+            </button>
+          )}
+        </div>
       </div>
+      {library && (
+        <TemplateLibrary
+          currencies={history.currencies}
+          close={() => showLibrary(false)}
+          useTemplate={(version, draft) => {
+            choose({ version, draft });
+            showLibrary(false);
+            open('create');
+          }}
+        />
+      )}
       {!history.rows.length ? (
         <Empty>No proposals for this client.</Empty>
       ) : (
         <div>
           {history.rows.map((v) => (
-            <button className={styles.row} key={v.id} onClick={() => open(v)}>
-              <span>
-                {v.title}
-                <small>
-                  #{v.id} · Revision {v.revision} · {v.latest ? 'Latest' : 'Superseded'} ·{' '}
-                  {v.created_at.slice(0, 10)}
-                </small>
-              </span>
-              <b>
-                {v.currency} {money(v.total_minor)}
-              </b>
-            </button>
+            <VersionRow key={v.id} version={v} open={() => open(v)} />
           ))}
         </div>
       )}
@@ -356,6 +557,7 @@ export function Proposals({ client, latest }: { client: number; latest: (id: num
       {active && (
         <Draft
           client={client}
+          source={active === 'create' ? source : undefined}
           version={active === 'create' ? undefined : active}
           currencies={history.currencies}
           close={() => open(undefined)}

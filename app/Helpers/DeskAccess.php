@@ -19,6 +19,7 @@ final class DeskAccess
             'analytics'=>'view export',
             'inquiries'=>'view edit delete assign export',
             'clients'=>'view create edit delete assign export',
+            'proposal-templates'=>'view create edit',
             'proposals'=>'view create edit delete export',
             'tickets'=>'view create edit delete assign send export',
             'notes'=>'view create edit delete export',

@@ -93,13 +93,16 @@ final class Proposal
     {
         $base=filter_var($input['base']??0,FILTER_VALIDATE_INT);
         if ($base===false || $base<0) throw new \DomainException('Select a valid revision.');
+        $template=filter_var($input['template']??0,FILTER_VALIDATE_INT);
+        if ($template===false || $template<0 || ($template && $base)) throw new \DomainException('Invalid template selection.');
+        if ($template) ProposalTemplate::ensure();
         db()->beginTransaction();
         try {
             $client=self::client($clientId,$base?'edit':'create',true);
             $series=bin2hex(random_bytes(16));
             $revision=1;
             if ($base) {
-                $old=db()->fetchOne('SELECT series,revision FROM proposal_versions WHERE client_id=? AND id=?',[$clientId,$base]);
+                $old=db()->fetchOne('SELECT series,revision,snapshot FROM proposal_versions WHERE client_id=? AND id=?',[$clientId,$base]);
                 if (!$old) throw new \DomainException('Draft unavailable.',404);
                 $series=$old['series'];
                 $revision=(int)$old['revision']+1;
@@ -108,6 +111,9 @@ final class Proposal
                 }
             }
             $snapshot=self::calculate($input)+['client'=>$client];
+            $source=$base ? (json_decode($old['snapshot'],true,512,JSON_THROW_ON_ERROR)['template']??null)
+                : ($template ? ProposalTemplate::source($template) : null);
+            if ($source) $snapshot['template']=$source;
             $id=db()->insert('proposal_versions',['client_id'=>$clientId,'series'=>$series,'revision'=>$revision,
                 'author_id'=>auth_id(),'title'=>$snapshot['title'],'total_minor'=>$snapshot['total'],'currency'=>$snapshot['currency'],
                 'snapshot'=>json_encode($snapshot,JSON_THROW_ON_ERROR)]);

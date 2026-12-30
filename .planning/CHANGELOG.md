@@ -1,5 +1,13 @@
 # Release history
 
+## P2.3A · creatsify-p2.3a · done
+
+Shared templates use separate view, create and edit grants. A blank template editor shares pricing rules with private drafts. Search current versions, preview history and start a proposal from the latest version. Client details never autofill a template. Drafts retain the source revision.
+
+**Acceptance** — Passed 14 local cases including concurrent edits, privacy, permissions and pagination, the production build and Chromium desktop and 320 px mobile flows.
+
+Baseline `5ae81ca`. Roll back code with `git revert creatsify-p2.3a`, then repeat build, tests and live checks. Preserve existing data.
+
 ## P2.3 · creatsify-p2.3 · active
 
 Staff can save private proposal revisions on the client profile with manual lines, fixed discount, tax rounded once after discount, scope, exclusions, revisions, milestones and timeline. Ten two-decimal currencies are supported. Versions preserve client and price snapshots and export as draft PDFs. Added proposal grants and assignment checks. Tested 20 cases, CSRF, build, desktop PDF and mobile revisions. Catalogue and template versions, expiring decisions and approved conversions remain open.

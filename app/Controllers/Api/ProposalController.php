@@ -3,11 +3,33 @@ declare(strict_types=1);
 namespace App\Controllers\Api;
 
 use App\Helpers\{DeskAccess,ProposalPdf};
-use App\Models\Proposal;
+use App\Models\{Proposal,ProposalTemplate};
 use Core\{Request,Response};
 
 final class ProposalController
 {
+    public function templates(Request $req): Response
+    {
+        $headers=['Cache-Control'=>'private, no-store'];
+        try {
+            if (!DeskAccess::can('proposals.view') || !DeskAccess::can('proposal-templates.view')) {
+                throw new \DomainException('Template access required.',403);
+            }
+            ProposalTemplate::ensure();
+            if ($req->getMethod()==='POST') {
+                $id=ProposalTemplate::save($req->all());
+                audit_log('template_save','proposal_template',$id,'Saved shared proposal template');
+                return Response::json(['id'=>$id],201,$headers);
+            }
+            $id=(int)$req->get('version');
+            $result=$id ? ProposalTemplate::read($id)
+                : ProposalTemplate::browse((int)$req->get('page',1),(string)$req->get('q',''),$req->get('history')==='1');
+            return Response::json($result,200,$headers);
+        } catch (\DomainException $e) {
+            return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422,$headers);
+        }
+    }
+
     public function handle(Request $req): Response
     {
         $headers=['Cache-Control'=>'private, no-store'];
