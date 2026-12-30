@@ -1,4 +1,5 @@
 'use client';
+import { Measurement } from './Measurement';
 import { track } from '@/lib/traffic';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
@@ -78,7 +79,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
     if (!pathname || window.parent !== window) return;
     track('pageview');
     const outbound = (event: MouseEvent) => {
-      if (event.target instanceof Element && event.target.closest('a[href^="https://wa.me/"]')) track('whatsapp');
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('[data-package-choice]')) track('package');
+      const link = event.target.closest('a');
+      if (link?.hostname === 'wa.me') track('whatsapp');
+      if (link && /(^|\.)gumroad\.com$/i.test(link.hostname) && link.pathname.startsWith('/l/')) track('checkout');
     };
     document.addEventListener('click', outbound);
     return () => document.removeEventListener('click', outbound);
@@ -87,6 +92,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      {pathname !== '/privacy' && <Measurement />}
     </ThemeContext.Provider>
   );
 }

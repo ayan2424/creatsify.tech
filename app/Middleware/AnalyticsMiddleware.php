@@ -2,7 +2,7 @@
 
 namespace App\Middleware;
 
-use App\Models\AnalyticsVisit;
+use App\Models\Traffic;
 use Core\Request;
 use Core\Response;
 
@@ -16,14 +16,8 @@ class AnalyticsMiddleware
         // Execute request first
         $response = $next($request);
 
-        // Record visit asynchronously / non-blocking
-        if (!str_starts_with($request->getPath(), '/admin')) {
-            AnalyticsVisit::log(
-                $request->getPath(),
-                $request->getIp(),
-                $request->getReferrer(),
-                $request->getUserAgent()
-            );
+        if ($request->getMethod()==='GET' && !str_starts_with($request->getPath(), '/admin')) {
+            Traffic::record('pageview','direct',$request->getPath());
         }
 
         return $response;

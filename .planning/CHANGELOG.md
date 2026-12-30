@@ -1,5 +1,11 @@
 # Release history
 
+## P1.3 · creatsify-p1.3 · active
+
+Consent, withdrawal, DNT/GPC, bot filtering, event aliases, first touch, normalized pages and browser families, repeat estimates, service, package, chat, handoff and checkout intent added. Local PHP and Chromium checks passed. Verified orders and staff replies remain separate from visitor attribution. P2 must supply project wins. Host GeoIP, approved campaign slugs and opt-in 90-day pruning need operator setup.
+
+Baseline `10b937a`. Run `git revert creatsify-p1.3` to roll back code, leaving additive database fields intact. Repeat regression, build and live checks.
+
 ## P1.2 · creatsify-p1.2 · done
 
 Traffic filters and saved chart preferences precede workload cards. Active allocations, handoffs, blocked tasks, alerts and owner-only worker health and audit events are separate from traffic. Financial totals stay hidden until P2. Chromium passed 320–1920 px. Local owner, admin, editor and assigned-role tests, build and types passed.

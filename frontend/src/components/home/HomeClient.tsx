@@ -33,7 +33,7 @@ export function HomeClient({ data }: { data: HomePayload }) {
   }, []);
 
   const chooseService = (id: string) => {
-    track('service');
+    track('service', id);
     setService(id);
     const mapping: Record<string, string> = { web: 'web-dev', mobile: 'mobile-app', brand: 'ui-ux-branding', growth: 'seo-geo' };
     if (data.categories[mapping[id]]) setCategory(mapping[id]);

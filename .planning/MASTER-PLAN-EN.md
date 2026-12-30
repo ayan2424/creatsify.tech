@@ -132,7 +132,9 @@ Start with title, date and filters, then traffic and source charts before colorf
 
 **Acceptance** — Check mobile order and role-specific totals with real, empty and delayed data.
 
-### P1.3 [planned] Privacy-aware analytics
+### P1.3 [active] Privacy-aware analytics
+
+**Release** — Consent, withdrawal, DNT/GPC, bot filtering, event aliases, first touch, normalized pages and browser families, repeat estimates, service, package, chat, handoff and checkout intent added. Local PHP and Chromium checks passed. Verified orders and staff replies remain separate from visitor attribution. P2 must supply project wins. Host GeoIP, approved campaign slugs and opt-in 90-day pruning need operator setup.
 
 Track sessions, views, estimated returning browsers, approximate geography with unknown fallback, device, OS, browser, landing, exit, depth, UTM and first touch. Filter bots and previews. Respect consent, DNT, GPC, minimization and retention. Use the event definitions below.
 

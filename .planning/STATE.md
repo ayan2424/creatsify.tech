@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.2 · P1 · Latest release P1.2**
+**Version 1.2 · P1 · Latest release P1.3**
 
 Open P1 items — P1.3, P1.4, P1.5, P1.6. Keep the P0 external checks below open.
 

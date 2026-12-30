@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/siteMetadata';
 import { PageFluffy } from '@/components/ui/PageFluffy';
+import { Measurement } from '@/components/Measurement';
 import React from 'react';
 import type { Metadata } from 'next';
 
@@ -34,10 +35,14 @@ export default function PrivacyPage() {
             When you submit a project inquiry, open a support ticket, leave a review, or message our live chat desk, we collect only the contact details and project specifications you explicitly submit. We never sell or rent client contact data to third parties.
           </p>
           <p className="mt-2">
-            We measure visits, broad referral channels, device types, service choices, portfolio previews,
-            project guide starts, WhatsApp clicks and successful inquiries. A random analytics identifier
-            expires after 30 minutes of inactivity. We respect Do Not Track and Global Privacy Control.
+            With your permission we measure page views, referral channels, approved campaign labels, device and
+            browser families, approximate location when available, service choices and inquiries. We also count
+            interest in packages, chat, WhatsApp and checkout. A click does not confirm a sale.
+            We keep raw IP addresses and full URLs out of these reports. A visit ends after 30 minutes of
+            inactivity. A 90-day preference cookie remembers your choice and a separate yes/no cookie estimates repeat visits.
+            We respect Do Not Track and Global Privacy Control. You can change your choice here at any time.
           </p>
+          <Measurement settings />
         </section>
 
         <section>

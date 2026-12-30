@@ -191,6 +191,7 @@ export function PackagesAndEstimatorSection({
 
                     {onSelectOffering ? (
                       <button
+                        data-package-choice
                         type="button"
                         onClick={() =>
                           onSelectOffering(
@@ -208,6 +209,7 @@ export function PackagesAndEstimatorSection({
                       </button>
                     ) : (
                       <Link
+                        data-package-choice
                         href={`/contact?offering=${encodeURIComponent(selectVal)}`}
                         className={isPop ? 'om-btn-gold' : 'om-btn-glass'}
                         style={{ width: '100%', justifyContent: 'center', marginTop: 'auto' }}

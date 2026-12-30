@@ -318,10 +318,10 @@ class PublicApiController
         if ($path === '' || !str_starts_with($path, '/')) {
             $path = '/';
         }
-        $event = (string)$request->input('event','pageview');
-        if (!in_array($event, Traffic::EVENTS, true)) return Response::json(['success'=>false],422);
+        $event = \App\Models\TrafficContext::publicEvent((string)$request->input('event','pageview'));
+        if ($event===null) return Response::json(['success'=>false],422);
         if (!str_starts_with($path, '/admin')) {
-            Traffic::record($event,(string)$request->input('source','direct'),$path);
+            Traffic::record($event,(string)$request->input('source','direct'),$path,(array)$request->input('tags',[]));
         }
 
         return Response::json(['success' => true]);

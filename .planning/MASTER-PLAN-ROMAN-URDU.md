@@ -132,7 +132,9 @@ Pehle title, dates aur filters, phir traffic aur source charts, uske baad rangin
 
 **Jaanch** — Mobile ki tarteeb aur role ke totals asli, khali aur dair se aane wale data par dekhein.
 
-### P1.3 [planned] Privacy ke sath analytics
+### P1.3 [active] Privacy ke sath analytics
+
+**Tabdeeli** — Ijazat, uski wapsi, DNT/GPC, bot filters, purane event names, pehla source, pages, browser, dobara visit ka andaza aur service, package, chat, handoff aur checkout ki ginti shamil hai. Local PHP aur Chromium pass huay. Tasdeeq shuda orders aur staff replies visitor se alag hain. Project wins P2 se milengi. GeoIP, campaign list aur 90 din ki safai ke liye server setup baqi hai.
 
 Sessions, views, wapas aane wale browser ka andaza, taqreebi ilaqa ya unknown, device, OS, browser, landing, exit, depth, UTM aur pehla source record karein. Bots aur previews alag hon. Consent, DNT, GPC aur data rakhne ki muddat ka khayal ho. Neeche diye events use karein.
 

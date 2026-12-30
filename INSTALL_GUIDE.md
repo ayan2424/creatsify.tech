@@ -171,3 +171,11 @@ Readiness reports required checks as PASS or FAIL. Optional CHECK entries may be
 The [versioned webhook](deploy/aapanel-webhook.sh) serializes deployments and checks the deployed frontend revision. A script pasted previously into aaPanel remains independent of Git. Review its contents before replacing it. For least-privilege migration, first stage an isolated checkout as a dedicated unprivileged PM2 owner with a read-only deploy key, matching Node version, isolated PM2 home, separate application credentials and no outbound providers. Confirm file ownership, private storage, process restart and rollback on a separate loopback port. Schedule any production user change separately to avoid running two processes on port 3010.
 
 **Local tests** — Run `bash tests/webhook.sh` for isolated build failure and recovery scenarios. With the report dependencies installed, PHP 8.4 and a disposable localhost database configured, run `CREATSIFY_LOCAL_TEST=1 php tests/operations/report-queue.php` for CSV, Excel and PDF queue processing. Keep production data out of test environments.
+
+### Optional visitor measurement
+
+Visitors opt in on the public site and can change their choice on /privacy. Reports count consenting sessions. The repeat estimate uses a boolean cookie for 90 days. The preference cookie also lasts 90 days. Neither holds a unique browser ID. A session expires after 30 minutes without activity. Expect a change in measured volume when comparing to pre-consent dates.
+
+- Set TRAFFIC_CAMPAIGNS to a comma-separated allowlist of lowercase public campaign slugs. Other values appear as Unknown. Do not put customer details in marketing URLs.
+- Country and city remain Unknown unless a trusted server-side GeoIP resolver supplies FastCGI parameters CREATSIFY_GEO_COUNTRY and CREATSIFY_GEO_CITY. Never map raw client headers to these values.
+- After verifying a backup and approving expiration, set TRAFFIC_PRUNE_ENABLED=true and schedule the existing studio-worker.php job. Each tick removes at most 2,000 rows per traffic table older than 90 days. Keep this off until approved. Review any older analytics_visits archive separately. The new tracker no longer writes to that archive.

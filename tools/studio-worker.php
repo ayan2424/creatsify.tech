@@ -13,6 +13,14 @@ try {
     $lock = fopen($root.'/storage/studio.lock','c');
     if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) exit(1);
     if (count($argv)===1) {
+        if (filter_var(env('TRAFFIC_PRUNE_ENABLED',false),FILTER_VALIDATE_BOOL)) {
+            try {
+                \App\Models\Traffic::ensure();
+                \App\Models\TrafficContext::prune();
+            } catch (Throwable $e) {
+                error_log('Traffic retention failed. Check database permissions.');
+            }
+        }
         echo 'Processed '.StudioJobs::tick()." jobs.\n";
     } elseif (($argv[1]??'')==='--restore-to-staging' && ($argv[3]??'')==='--confirm') {
         $dir = BackupVault::restoreToStaging($argv[2]);

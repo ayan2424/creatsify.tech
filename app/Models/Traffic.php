@@ -7,9 +7,8 @@ final class Traffic
 {
     public const SOURCES = ['direct','search','social','referral','campaign'];
     public const DEVICES = ['mobile','tablet','desktop'];
-    public const EVENTS = ['pageview','service','work','brief','whatsapp'];
 
-    private static function ensure(): void
+    public static function ensure(): void
     {
         try {
             db()->query('SELECT id FROM traffic_sessions LIMIT 0');
@@ -30,12 +29,14 @@ final class Traffic
         return preg_match('/mobile|android|iphone/i',$agent) ? 'mobile' : 'desktop';
     }
 
-    public static function record(string $event, string $source = 'direct', string $path = '/'): void
+    public static function record(string $event, string $source = 'direct', string $path = '/', array $tags = []): void
     {
         try {
             $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
-            if (auth() || ($_SERVER['HTTP_DNT'] ?? '') === '1' || ($_SERVER['HTTP_SEC_GPC'] ?? '') === '1'
-                || preg_match('/bot|spider|crawler|headless|preview/i',$ua)) return;
+            if (auth() || !TrafficContext::allowed($_SERVER,$_COOKIE)) {
+                session()->remove('traffic');
+                return;
+            }
             $path = AnalyticsVisit::normalize($path);
             $now = time();
             $state = session()->get('traffic',[]);
@@ -47,8 +48,10 @@ final class Traffic
             $state['last'] = $event.$path;
             session()->set('traffic',$state);
             self::save($state['id'],$state['source'],self::device($ua),$event);
-            if ($event === 'pageview') {
-                AnalyticsVisit::log($path,'',null,$ua);
+            TrafficContext::save($state['id'],$event,$path,$tags);
+            if (empty($_COOKIE['studio_seen'])) {
+                setcookie('studio_seen','1',['expires'=>time()+90*86400,'path'=>'/','samesite'=>'Lax',
+                    'secure'=>!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off']);
             }
         } catch (\Throwable $e) {
             error_log('Traffic capture unavailable');

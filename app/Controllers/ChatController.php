@@ -36,7 +36,9 @@ final class ChatController
         } catch (\DomainException $e) {
             return $this->messages($request,409);
         }
+        \App\Models\Traffic::record('chat');
         if ($notify) {
+            \App\Models\Traffic::record('handoff');
             try {
                 (new NotificationDispatcher())->dispatchChatHandoff(ChatSession::findById($id),$message);
             } catch (\Throwable) {
