@@ -338,7 +338,9 @@ Improve bubble contrast, dates, times, delivery receipts, reply context, formatt
 
 **Acceptance** — Check long URLs, keyboard, failed send and narrow screens.
 
-### P4.3 [planned] Staff handoff
+### P4.3 [done] Staff handoff
+
+**Release** — Revision checks reject competing claims. Tested transfer, release, staff-only notes, tags, availability, archive, response targets and responsive layouts. Inbox ownership does not grant CRM access.
 
 Claim, release, transfer and assign conversations. Track availability, internal notes, priority, tags, unread, archive, search, saved history, first response and resolution targets.
 

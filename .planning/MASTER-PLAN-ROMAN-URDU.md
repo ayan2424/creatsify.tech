@@ -338,7 +338,9 @@ Bubble ka contrast, tareekh, waqt, delivery, reply ka hawala, formatting, lamba 
 
 **Jaanch** — Lambay URLs, keyboard, failed send aur chhoti screen dekhein.
 
-### P4.3 [planned] Staff ko zimmedari
+### P4.3 [done] Staff ko zimmedari
+
+**Tabdeeli** — Aik hi waqt mein doosra claim reject hota hai. Transfer, release, private notes, tags, availability, archive, waqt ke targets aur responsive layout check kiye. Inbox assignment se CRM access nahi milta.
 
 Guftagu lena, chhorna, transfer aur assign karna dein. Availability, internal notes, priority, tags, unread, archive, search, history aur pehle jawab aur hal ka waqt track karein.
 

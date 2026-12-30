@@ -2,6 +2,7 @@
 
 import { SavedReplies, MessageBody } from './MessageTools';
 import { Paperclip, Reply } from 'lucide-react';
+import { Handoff } from './Handoff';
 import smsEstimate from './sms';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -21,6 +22,8 @@ import { Skeleton, Modal } from './Controls';
 import styles from './Inbox.module.css';
 
 type Thread = {
+  priority?: string;
+  tags?: string;
   thread: string;
   title: string;
   preview: string;
@@ -148,6 +151,7 @@ function InboxView({ section }: { section: string }) {
   const [selected, choose] = useState<string | null>(
     params.has(key) ? (params.get(key) || '').replace(/\D/g, '') : null,
   );
+  const [archived, archive] = useState(false);
   const [closed, setClosed] = useState(chat && params.get('view') === 'closed');
   const [page, setPage] = useState(1);
   const [q, setQ] = useState('');
@@ -202,7 +206,12 @@ function InboxView({ section }: { section: string }) {
           '/inbox/' +
             section +
             '?' +
-            new URLSearchParams({ page: String(page), view: closed ? 'closed' : 'open', q }),
+            new URLSearchParams({
+              archive: archived ? '1' : '0',
+              page: String(page),
+              view: closed ? 'closed' : 'open',
+              q,
+            }),
         );
         if (!active) return;
         setResult(data);
@@ -223,10 +232,20 @@ function InboxView({ section }: { section: string }) {
       clearTimeout(wait);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [q, page, closed, version, section, chat]);
+  }, [q, page, closed, version, section, chat, archived]);
   return (
     <div className="stack">
       <div className="row">
+        <button
+          className="btn"
+          aria-pressed={archived}
+          onClick={() => {
+            archive(!archived);
+            switchView(closed);
+          }}
+        >
+          {archived ? 'Return to inbox' : 'Archived'}
+        </button>
         <button className={'btn ' + styles.threads} onClick={() => open(null)} hidden={list}>
           <ChevronLeft size={16} /> Back to threads
         </button>
@@ -282,6 +301,7 @@ function InboxView({ section }: { section: string }) {
                   <strong>{t.title}</strong>
                   <span>{t.preview}</span>
                   <small>
+                    {t.priority && t.priority !== 'normal' ? t.priority + ' · ' : ''}
                     {labels[t.label] || t.label} · {dayLabel(t.stamp)} {t.stamp.slice(11, 16)}
                     {Number(t.unread) > 0 ? ' · ' + t.unread + ' unread' : ''}
                   </small>
@@ -575,6 +595,18 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
         <Link className="btn" href={'/admin/' + targets[channel] + '/' + thread}>
           Open record <ExternalLink size={14} />
         </Link>
+      )}
+      {thread && (
+        <Handoff
+          key={thread}
+          channel={channel}
+          thread={thread}
+          owner={meta?.ownerId}
+          reload={() => {
+            reload();
+            update((v) => v + 1);
+          }}
+        />
       )}
       {!!feed?.messages.length && <small>Last message · {feed.messages.at(-1)?.created_at}</small>}
     </div>

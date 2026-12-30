@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P4 · Latest release P4.2**
+**Version 1.2 · P4 · Latest release P4.3**
 
-Next P4 step — P4.3. Keep the P0 external checks below open.
+Next P4 step — P4.4. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P4 checklist](phases/P4.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -13,6 +13,8 @@ Next P4 step — P4.3. Keep the P0 external checks below open.
 - P4.1 — The unified inbox keeps chat and phone links alongside email inquiries, portal projects and tickets. Tested row isolation, back navigation, drawer, drafts and scroll locally at eight widths. External sends were not exercised. Baseline `0ad1e99`.
 
 - P4.2 — Browser checks covered long links, keyboard submission, failed-send drafts, quoting, ticket attachments and eight widths. Saved replies stay in the current tab. Only linked tickets accept private uploads up to 2 MB. Baseline `ce808af`.
+
+- P4.3 — Revision checks reject competing claims. Tested transfer, release, staff-only notes, tags, availability, archive, response targets and responsive layouts. Inbox ownership does not grant CRM access. Baseline `9f3a4a2`.
 
 ## P3 progress
 

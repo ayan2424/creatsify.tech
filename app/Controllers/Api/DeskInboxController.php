@@ -4,7 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Controllers\Admin\ChatController;
 use App\Helpers\{DeskAccess, MessageChannel, ReplyDraft, SmsHelper, WhatsAppHelper};
-use App\Models\{ChatSession,SmsMessage,RecordInbox};
+use App\Models\{ChatSession,SmsMessage,RecordInbox,InboxWork};
 use Core\{Request,Response};
 
 final class DeskInboxController
@@ -41,6 +41,17 @@ final class DeskInboxController
         return $agents;
     }
 
+    public function work(Request $request,string $channel): Response
+    {
+        try {
+            $change=$request->getMethod()==='POST'?$request->all():null;
+            $data=InboxWork::detail($channel,(string)$request->input('thread'),$change);
+            return Response::json($data,200,['Cache-Control'=>'private, no-store']);
+        } catch (\DomainException $e) {
+            return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422);
+        }
+    }
+
     public function threads(Request $request,string $channel): Response
     {
         if (!$this->visible($channel)) return $this->denied();
@@ -48,11 +59,13 @@ final class DeskInboxController
         $offset = ($page-1)*25;
         $term = trim(mb_substr((string)$request->get('q',''),0,90));
         $params = [];
-        $search = '';
+        InboxWork::ensure();
+        $archive=$request->get('archive')==='1';
+        $search=$archive?' WHERE archived IS NOT NULL AND archived>=stamp':' WHERE (archived IS NULL OR archived<stamp)';
         if ($term!=='') {
             $pattern = '%'.addcslashes($term,'\\%_').'%';
-            $search = ' WHERE (title LIKE ? OR preview LIKE ?)';
-            $params = [$pattern,$pattern];
+            $search .= ' AND (title LIKE ? OR preview LIKE ? OR tags LIKE ?)';
+            $params = [$pattern,$pattern,$pattern];
         }
         if (isset(RecordInbox::MODULES[$channel])) {
             $query=RecordInbox::query($channel);
@@ -76,10 +89,13 @@ final class DeskInboxController
                 status,created_at stamp,0 unread FROM $table WHERE id IN (SELECT MAX(id) FROM $table GROUP BY $contact)";
             $order = 'stamp DESC,thread';
         }
-        $threads = db()->fetchAll("SELECT * FROM ($query) history $search ORDER BY $order LIMIT 26 OFFSET $offset",$params);
+        $query="SELECT h.*,w.priority,w.tags,w.archived,w.flag,w.read_at FROM ($query) h
+            LEFT JOIN inbox_work w ON w.channel=? AND BINARY w.thread=h.thread";
+        $threads = db()->fetchAll("SELECT * FROM ($query) history $search ORDER BY $order LIMIT 26 OFFSET $offset",[$channel,...$params]);
         $more = count($threads)>25;
         if ($more) array_pop($threads);
         foreach ($threads as &$item) {
+            if ($item['flag'] || ($channel!=='chat' && ($item['read_at']??'')<$item['stamp'])) $item['unread']=max(1,$item['unread']);
             $item['label'] = $channel==='chat' ? ChatSession::state($item)['status'] : MessageChannel::label($item['status']);
             unset($item['status'],$item['is_human_handoff'],$item['owner_id']);
         }

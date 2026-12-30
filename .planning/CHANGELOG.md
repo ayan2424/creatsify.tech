@@ -1,5 +1,11 @@
 # Release history
 
+## P4.3 · creatsify-p4.3 · done
+
+Revision checks reject competing claims. Tested transfer, release, staff-only notes, tags, availability, archive, response targets and responsive layouts. Inbox ownership does not grant CRM access.
+
+Baseline `9f3a4a2`. Run `git revert creatsify-p4.3` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P4.2 · creatsify-p4.2 · done
 
 Browser checks covered long links, keyboard submission, failed-send drafts, quoting, ticket attachments and eight widths. Saved replies stay in the current tab. Only linked tickets accept private uploads up to 2 MB.
