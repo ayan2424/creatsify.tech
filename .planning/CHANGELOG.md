@@ -1,5 +1,11 @@
 # Release history
 
+## P2.6B · creatsify-p2.6b · done
+
+Added an off-by-default PKR JazzCash adapter for password-free hosted MPAY profiles. Passed 16 local form and signature checks. Verify the merchant profile, signed refunds and sandbox delivery before activation.
+
+Baseline `971e26d`. Use `git revert creatsify-p2.6b` for code rollback, rebuild and recheck both branches and live routes. Retain history and reconcile external activity separately.
+
 ## P2.6A · creatsify-p2.6a · done
 
 Registered disabled Stripe Checkout for eligible merchants. Verify timestamp, signature, order, mode and incremental refunds. Passed 31 Stripe fixtures and 43 shared payment checks. Merchant sandbox and live approval remain external.

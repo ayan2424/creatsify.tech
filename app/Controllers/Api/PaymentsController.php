@@ -60,12 +60,19 @@ final class PaymentsController
 
     public function callback(Request $req,string $gateway,string $mode): Response
     {
-        return $this->run(static function() use ($req,$gateway,$mode) {
+        $response=$this->run(static function() use ($req,$gateway,$mode) {
             $headers=function_exists('getallheaders')?array_change_key_case(getallheaders(),CASE_LOWER):[];
             $headers['stripe-signature']??=$req->getHeader('Stripe-Signature');
             $status=Settlement::callback($gateway,$mode,$req->getRawBody(),$headers);
             if ($status==='review') throw new \DomainException('Settlement requires review.',409);
             return ['status'=>$status];
         });
+        // Only browser returns need a landing page. Server notifications retain JSON.
+        if ($response->getStatusCode()===200 && in_array($gateway,['jazzcash','easypaisa'],true)
+            && str_contains(strtolower((string)$req->getHeader('Accept')),'text/html')) {
+            return new Response('',303,['Location'=>'/pay?returned=1','Cache-Control'=>'private, no-store',
+                'Referrer-Policy'=>'no-referrer']);
+        }
+        return $response;
     }
 }

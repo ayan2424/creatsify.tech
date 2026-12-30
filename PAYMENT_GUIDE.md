@@ -27,3 +27,5 @@ Use only with an eligible Stripe merchant account. This adapter accepts one-time
 4. For live activation, create a separate webhook ending in `/stripe/live` with the same event types. Configure `PAY_STRIPE_LIVE_SECRET_KEY` and `PAY_STRIPE_LIVE_WEBHOOK_SECRET`. Confirm the merchant’s live status and enable Live in Studio.
 
 Only an authenticated paid session can settle a balance. A refund requires its own successful Stripe refund object matched to the payment intent. Early refunds receive a retry response until the payment is available. Keep the host clock synchronized. Stripe retries require fresh delivery signatures. If the customer cancels checkout, allow the reserved window to expire before issuing a replacement.
+
+[JazzCash setup and supported merchant profiles](docs/jazzcash.md)

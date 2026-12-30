@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.2 · P2 · Latest release P2.6A**
+**Version 1.2 · P2 · Latest release P2.6B**
 
 Open P2 items — P2.2, P2.6, P2.7. Keep the P0 external checks below open.
 
@@ -23,7 +23,9 @@ Open P2 items — P2.2, P2.6, P2.7. Keep the P0 external checks below open.
 
 - P2.6A — Registered disabled Stripe Checkout for eligible merchants. Verify timestamp, signature, order, mode and incremental refunds. Passed 31 Stripe fixtures and 43 shared payment checks. Merchant sandbox and live approval remain external. Previous verified release `5cd1cc0`.
 
-Next P2 step — P2.6B JazzCash.
+- P2.6B — Added an off-by-default PKR JazzCash adapter for password-free hosted MPAY profiles. Passed 16 local form and signature checks. Verify the merchant profile, signed refunds and sandbox delivery before activation. Previous verified release `971e26d`.
+
+Next P2 step — P2.6C Easypaisa.
 
 ## P1 review
 

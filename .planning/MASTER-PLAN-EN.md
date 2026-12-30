@@ -244,6 +244,12 @@ Default custom work to manual invoicing or transfer and software to Gumroad. Off
 
 **Acceptance** — Verify signed payment and refund events without a real charge.
 
+### P2.6B [done] JazzCash hosted checkout
+
+**Release** — Added an off-by-default PKR JazzCash adapter for password-free hosted MPAY profiles. Passed 16 local form and signature checks. Verify the merchant profile, signed refunds and sandbox delivery before activation.
+
+**Acceptance** — Reject mismatched merchant, currency, signatures and repeated events.
+
 ### P2.7 [planned] Project delivery
 
 Track tasks, dependencies, workload, time, billable costs, file versions, deadlines, discussions, approvals, handover checklists, health, margins and retainers.

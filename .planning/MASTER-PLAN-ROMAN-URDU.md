@@ -244,6 +244,12 @@ Custom kaam ka default manual invoice ya transfer aur software ka Gumroad ho. Si
 
 **Jaanch** — Asal charge ke baghair payment aur refund ki tasdeeq karein.
 
+### P2.6B [done] JazzCash par payment
+
+**Tabdeeli** — PKR JazzCash ke liye password ke baghair hosted MPAY ka option band halat mein shamil hai. Form aur signature ke 16 local tests pass hue. Chalane se pehle merchant profile, signed refund aur sandbox ki tasdeeq karein.
+
+**Jaanch** — Ghalat merchant, currency, signature aur dohray events rokein.
+
 ### P2.7 [planned] Project ki delivery
 
 Tasks, dependencies, workload, waqt, billable kharch, files ki versions, deadlines, baat cheet, approvals, handover checklist, haalat, margin aur retainers track karein.
