@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P3 · Latest release P3.1**
+**Version 1.2 · P3 · Latest release P3.2**
 
-Next P3 step — P3.2. Keep the P0 external checks below open.
+Next P3 step — P3.3. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P3 checklist](phases/P3.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -11,6 +11,8 @@ Next P3 step — P3.2. Keep the P0 external checks below open.
 ## P3 progress
 
 - P3.1 — Invite contacts from CRM. Registration defaults to off. Optional purchase activation requires a staff-linked sale and email proof. Passed local access and eight-width browser checks. Verify SMTP, MFA key and live invitations separately. Baseline `c63922e`.
+
+- P3.2 — Local empty and multi-project checks passed. Fluffy guidance remembers dismissal across visits at eight tested widths. File and meeting feeds populate with P3.3 and P3.6. Baseline `6373179`.
 
 ## P2 progress
 

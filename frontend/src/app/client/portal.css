@@ -198,3 +198,50 @@ body:has(.portal) {
     padding: 8px 12px;
   }
 }
+.portal fieldset {
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+.portal .welcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(110deg, #155361, #19344c);
+}
+.portal .welcome img {
+  object-fit: contain;
+}
+.portal .welcome > div {
+  flex: 1 1 250px;
+}
+.portal progress {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 10px;
+}
+.portal .skeleton {
+  min-height: 160px;
+  background: linear-gradient(110deg, #142333 30%, #1a3746 48%, #142333 65%);
+  background-size: 240% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal .skeleton {
+    animation: sweep 1.3s linear infinite;
+  }
+  @keyframes sweep {
+    to {
+      background-position: -240% 0;
+    }
+  }
+}
+.portal article p {
+  white-space: pre-wrap;
+}
+.portal [role='alert'] {
+  color: #ffc1ab;
+}
+.portal .grid > .card {
+  height: 100%;
+}

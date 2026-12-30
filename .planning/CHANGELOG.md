@@ -1,5 +1,11 @@
 # Release history
 
+## P3.2 · creatsify-p3.2 · done
+
+Local empty and multi-project checks passed. Fluffy guidance remembers dismissal across visits at eight tested widths. File and meeting feeds populate with P3.3 and P3.6.
+
+Baseline `6373179`. Run `git revert creatsify-p3.2` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P3.1 · creatsify-p3.1 · done
 
 Invite contacts from CRM. Registration defaults to off. Optional purchase activation requires a staff-linked sale and email proof. Passed local access and eight-width browser checks. Verify SMTP, MFA key and live invitations separately.

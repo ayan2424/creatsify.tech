@@ -280,7 +280,9 @@ Tasks, dependencies, workload, waqt, billable kharch, files ki versions, deadlin
 
 **Jaanch** — Expired dawat, doosray record ki ID, hataye gaye contact aur staff ki judai jaanchein.
 
-### P3.2 [planned] Client ka dashboard
+### P3.2 [done] Client ka dashboard
+
+**Tabdeeli** — Khali aur kai projects wale accounts ki jaanch pass. Aath sizes par Fluffy ki rehnumai aur band karne ki setting theek hain. Files P3.3 aur meetings P3.6 se aayengi.
 
 Progress, aglay milestones, payments, approvals, meetings, messages, files aur support client ke hisaab se dikhayein. Pehli dafa Fluffy rehnumai kare.
 

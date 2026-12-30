@@ -280,7 +280,9 @@ Separate /client login, activation, security, recovery, MFA and device sessions 
 
 **Acceptance** — Test expired invites, guessed record IDs, removed contacts and staff separation.
 
-### P3.2 [planned] Client overview
+### P3.2 [done] Client overview
+
+**Release** — Local empty and multi-project checks passed. Fluffy guidance remembers dismissal across visits at eight tested widths. File and meeting feeds populate with P3.3 and P3.6.
 
 Personalize progress, upcoming milestones, payments, approvals, meetings, messages, files and support. Guide first visits with Fluffy.
 

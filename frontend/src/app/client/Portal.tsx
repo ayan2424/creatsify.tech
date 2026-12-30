@@ -1,4 +1,5 @@
 'use client';
+import { Overview } from './Overview';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ShieldCheck, LogOut, ArrowRight, Monitor } from 'lucide-react';
 import { request, type Session, type User } from './session';
@@ -227,7 +228,7 @@ export default function Portal() {
   const [session, set] = useState<Session>(),
     [issue, fail] = useState(''),
     [proof, remember] = useState(''),
-    [tab, go] = useState('Security');
+    [tab, go] = useState('Overview');
   async function refresh() {
     set(await request<Session>('session'));
     fail('');
@@ -273,12 +274,13 @@ export default function Portal() {
             <small>{user.company || 'Client workspace'}</small>
             <h1>{user.name}</h1>
             <nav aria-label="Workspace">
-              {['Security'].map((item) => (
+              {['Overview', 'Security'].map((item) => (
                 <button key={item} aria-current={tab === item ? 'page' : undefined} onClick={() => go(item)}>
                   {item}
                 </button>
               ))}
             </nav>
+            {tab === 'Overview' && <Overview user={user} refresh={refresh} />}
             {tab === 'Security' && <Security user={user} refresh={refresh} />}
           </>
         )}

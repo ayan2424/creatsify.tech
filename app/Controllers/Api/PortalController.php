@@ -4,7 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Helpers\{DeskMfa,Mailer};
 use App\Models\{ClientHistory,DeskSession};
-use App\Portal\Identity;
+use App\Portal\{Identity,Overview};
 use Core\{Request,Response};
 use DomainException;
 
@@ -100,7 +100,11 @@ final class PortalController
                     } catch (\Throwable) { error_log('Client access request unavailable.'); }
                 });
             } elseif (!$user) throw new DomainException('Sign in to your client account.',401);
-            elseif ($post && $action==='logout') {
+            elseif (!$post && $action==='overview') {
+                return Response::json(Overview::read((int)$user['client_id']),200,self::HEADERS);
+            } elseif ($post && $action==='welcome') {
+                db()->query('UPDATE portal_users SET welcome=0 WHERE id=?',[$user['id']]);
+            } elseif ($post && $action==='logout') {
                 db()->query('DELETE FROM portal_devices WHERE digest=?',[hash('sha256',$token)]);
                 setcookie(self::COOKIE,'',$options+['expires'=>1]);
             } elseif ($post && $action==='remove') {

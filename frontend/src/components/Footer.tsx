@@ -83,6 +83,7 @@ export function Footer({ contact, footerProducts }: FooterProps) {
               <li><Link href="/reviews">Client reviews</Link></li>
               <li><Link href="/blog">Studio notes</Link></li>
               <li><Link href="/support">Client support</Link></li>
+              <li><Link href="/client">Client portal</Link></li>
             </ul>
           </div>
 
