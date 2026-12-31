@@ -5,9 +5,7 @@ import { useHomeBlock } from './LayoutContext';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useReveal } from '@/components/ui/useReveal';
 import { Plus, Send } from 'lucide-react';
 import type { PackageItem, ProjectItem } from '@/types/creatsify';
 import { useIntakeGuard } from '@/components/ui/IntakeGuard';
@@ -15,7 +13,6 @@ import { fetchClientCsrfToken } from '@/lib/api';
 import { whatsappLink } from '@/lib/utils';
 import { Magnetic } from '@/components/ui/Magnetic';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface ContactSectionProps {
   products: ProjectItem[];
@@ -82,34 +79,7 @@ export function ContactSection({
     .flat()
     .map((p) => `${p.title} (${p.price_label})`);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (!sectionRef.current) return;
-        gsap.fromTo(
-          sectionRef.current.querySelectorAll('.om-contact-left, .om-contact-form'),
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            stagger: 0.12,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 84%',
-              once: true,
-              fastScrollEnd: true,
-            },
-          }
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
+  useReveal(sectionRef, '.om-contact-left, .om-contact-form', 0, 24, .65, .12);
 
   useEffect(() => {
     if (!requested) return;

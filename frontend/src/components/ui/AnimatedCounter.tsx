@@ -1,11 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
 interface AnimatedCounterProps {
   value: number;
   decimals?: number;
@@ -58,47 +53,30 @@ export function AnimatedCounter({
       return;
     }
 
-    if (mode === 'reactive') {
-      const tween = gsap.to(proxyRef.current, {
-        n: value,
-        duration: 0.42,
-        ease: 'power3.out',
-        overwrite: true,
-        onUpdate: () => setDisplay(formatNum(proxyRef.current.n)),
-      });
-      return () => {
-        tween.kill();
+    const start = mode === 'reactive' ? proxyRef.current.n : 0;
+    if (start === value) { setDisplay(formatNum(value)); return; }
+    let frame = 0;
+    const play = () => {
+      const begin = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, now - begin) / (mode === 'reactive' ? 420 : Math.max(1, duration * 1000)));
+        proxyRef.current.n = value + (start - value) * (1 - t) ** 4;
+        setDisplay(formatNum(proxyRef.current.n));
+        if (t < 1) frame = requestAnimationFrame(step);
       };
-    }
-
-    const el = spanRef.current;
-    if (!el) return;
-
-    proxyRef.current.n = 0;
-    const tween = gsap.to(proxyRef.current, {
-      n: value,
-      duration,
-      ease: 'power3.out',
-      paused: true,
-      onUpdate: () => setDisplay(formatNum(proxyRef.current.n)),
-    });
-
-    const st = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 90%',
-      once: true,
-      onEnter: () => tween.play(),
-    });
-
-    return () => {
-      st.kill();
-      tween.kill();
+      frame = requestAnimationFrame(step);
     };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { observer.disconnect(); play(); }
+    });
+    if (mode === 'scroll' && spanRef.current) observer.observe(spanRef.current);
+    else play();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [value, decimals, prefix, suffix, mode, duration, formatLocale]);
 
   return (
-    <span ref={spanRef} className={`tabular-nums ${className}`}>
+    <span><span className="sr-only">{formatNum(value)}</span><span aria-hidden="true" ref={spanRef} className={`tabular-nums ${className}`}>
       {display}
-    </span>
+    </span></span>
   );
 }

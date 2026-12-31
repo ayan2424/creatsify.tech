@@ -3,12 +3,9 @@
 import { useHomeBlock } from './LayoutContext';
 
 import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useReveal } from '@/components/ui/useReveal';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const STEPS = [
   { num: '01', title: 'Scope', desc: 'Meet your project team and agree on deliverables, milestones and costs.' },
@@ -21,34 +18,7 @@ export function WorkflowSection() {
   const copy = useHomeBlock('workflow');
   const sectionRef = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (!sectionRef.current) return;
-        gsap.fromTo(
-          sectionRef.current.querySelectorAll('.om-how-card'),
-          { opacity: 0, y: 26 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.62,
-            stagger: 0.1,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: sectionRef.current.querySelector('.ag-workflow-4grid'),
-              start: 'top 85%',
-              once: true,
-              fastScrollEnd: true,
-            },
-          }
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
+  useReveal(sectionRef, '.om-how-card', 0, 26, .62, .1);
 
   return (
     <section ref={sectionRef} id="how" className="om-how-sec">

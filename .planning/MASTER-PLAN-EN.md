@@ -488,7 +488,9 @@ Profile shared progressive loading and texture compression against roughly 10 MB
 
 ## P7 — Release quality and resilience
 
-### P7.1 [planned] Speed and stability
+### P7.1 [active] Speed and stability
+
+**Release** — First load JS 234 to 192 kB. Checked 21 paths and eight widths. Local Lighthouse LCP 5.6 s, CLS 0. Consent-based field measurement shipped. Physical phones, GPU frame rates and field p75 pending.
 
 Target field p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, 60 fps desktop and 30 fps low-end 3D. Profile Lighthouse, bundles, fonts, images, lazy loading, queries and CDN.
 

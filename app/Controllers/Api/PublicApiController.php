@@ -96,9 +96,9 @@ class PublicApiController
         }
 
         try {
-            $portfolioWorks    = array_map([$this, 'hydrateProject'], Project::portfolioWorks());
+            // The unfiltered portfolio uses exactly the same rows and order as all().
             $readyMadeProducts = array_map([$this, 'hydrateProject'], Project::readyMadeProducts());
-            $projects          = array_map([$this, 'hydrateProject'], Project::all());
+            $projects = $portfolioWorks = array_map([$this, 'hydrateProject'], Project::all());
         } catch (\Throwable $e) {
             $portfolioWorks    = [];
             $readyMadeProducts = [];
@@ -327,6 +327,12 @@ class PublicApiController
 
     public function analyticsHit(Request $request): Response
     {
+        if ($request->input('event') === 'vital') {
+            if (!auth() && is_string($request->input('name'))) {
+                \App\Models\WebVitals::record($request->input('name'),$request->input('value'),$_SERVER,$_COOKIE);
+            }
+            return Response::json(['success'=>true]);
+        }
         $path = trim((string)$request->input('path', '/'));
         if ($path === '' || !str_starts_with($path, '/')) {
             $path = '/';

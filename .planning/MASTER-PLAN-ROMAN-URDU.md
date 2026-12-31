@@ -488,7 +488,9 @@ Taqreeban 10 MB lite aur 13 MB full ko madde nazar rakh kar shared progressive l
 
 ## P7 — Release ka mayaar aur hifazat
 
-### P7.1 [planned] Raftaar aur stability
+### P7.1 [active] Raftaar aur stability
+
+**Tabdeeli** — Pehli load ki JS 234 se 192 kB. 21 rastay aur aath widths check huin. Local Lighthouse LCP 5.6 s aur CLS 0. Ijazat par metrics jama hote hain. Asli phones, GPU aur field p75 baqi hain.
 
 Asli traffic mein p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, desktop 60 fps aur kamzor device par 3D 30 fps maqsad ho. Lighthouse, bundle, fonts, images, lazy load, queries aur CDN naapain.
 

@@ -1,5 +1,11 @@
 # Release history
 
+## P7.1 · creatsify-p7.1 · active
+
+First load JS 234 to 192 kB. Checked 21 paths and eight widths. Local Lighthouse LCP 5.6 s, CLS 0. Consent-based field measurement shipped. Physical phones, GPU frame rates and field p75 pending.
+
+Baseline `7a451dc`. Run `git revert creatsify-p7.1` for code rollback, rebuild, check both remotes and live routes. Keep private backups and additive tables intact. Review external settings separately.
+
 ## P6.9 · creatsify-p6.9 · done
 
 Shared lite and full body downloads, mobile poster and context recovery. Tested offscreen pause, tab resume, retry and reduced motion in Chromium. See docs/fluffy-v7.md for software timings. Real phones remain a P7 check.

@@ -5,14 +5,11 @@ import { useHomeBlock } from './LayoutContext';
 import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useReveal } from '@/components/ui/useReveal';
 import type { ProjectItem } from '@/types/creatsify';
 import { hasValidLiveUrl } from '@/lib/utils';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface ReadyMadeSoftwareProps {
   products: ProjectItem[];
@@ -31,36 +28,7 @@ export function ReadyMadeSoftwareSection({
   const sectionRef = useRef<HTMLElement>(null);
   const visible = limit ? products.slice(0, limit) : products;
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (!sectionRef.current) return;
-        const cards = sectionRef.current.querySelectorAll('.om-prod-card');
-        if (cards.length === 0) return;
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            stagger: 0.09,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: sectionRef.current.querySelector('.om-prod-grid'),
-              start: 'top 86%',
-              once: true,
-              fastScrollEnd: true,
-            },
-          }
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
+  useReveal(sectionRef, '.om-prod-card', 0, 28, .65, .09);
 
   if (visible.length === 0) return null;
 

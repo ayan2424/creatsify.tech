@@ -6,9 +6,7 @@ import React, { useRef } from 'react';
 import { Fluffy } from '@/components/ui/Fluffy';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useReveal } from '@/components/ui/useReveal';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,7 +21,6 @@ import { Contour } from '@/components/ui/Contour';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Magnetic } from '@/components/ui/Magnetic';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const STUDIO_PILLARS = [
   {
@@ -92,34 +89,7 @@ export function ServicesSection({
   const sectionRef = useRef<HTMLElement>(null);
   const active = STUDIO_PILLARS.find((p) => p.id === activeId) || STUDIO_PILLARS[0];
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (!sectionRef.current) return;
-        gsap.fromTo(
-          sectionRef.current.querySelectorAll('.svc-track-row'),
-          { opacity: 0, x: -18 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 80%',
-              once: true,
-              fastScrollEnd: true,
-            },
-          }
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
+  useReveal(sectionRef, '.svc-track-row', -18, 0, .55);
 
   return (
     <section

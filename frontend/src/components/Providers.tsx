@@ -1,6 +1,7 @@
 'use client';
 import { Measurement } from './Measurement';
-import { track } from '@/lib/traffic';
+import { useReportWebVitals } from 'next/web-vitals';
+import { measurementChoice, track } from '@/lib/traffic';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
@@ -23,7 +24,16 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+function reportVital({ name, value }: { name: string; value: number }) {
+  if (!['LCP', 'INP', 'CLS'].includes(name) || measurementChoice() !== 'yes') return;
+  void fetch('/api/v1/analytics/hit', {
+    method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event: 'vital', name, value }),
+  }).catch(() => {});
+}
+
 export function Providers({ children }: { children: React.ReactNode }) {
+  useReportWebVitals(reportVital);
   const [theme, setThemeState] = useState<Theme>('dark');
   const pathname = usePathname();
 
