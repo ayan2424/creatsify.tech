@@ -406,7 +406,9 @@ Trigger, shart, dair, action aur nateeja set karein. Assignment, follow-up, beja
 
 ## P6 — Website, CMS aur Fluffy
 
-### P6.1 [planned] Design ki jaanch
+### P6.1 [done] Design ki jaanch
+
+**Tabdeeli** — Dono themes mein 17 routes ki tasveerain leen. Mobile 404 par 578 px ka overflow theek kiya. Aath widths aur keyboard se jaanch ki.
 
 Har page par tarteeb, matn, faasla, contrast, asli images, responsive layout, interactions, band rastay aur conversion dekhein.
 

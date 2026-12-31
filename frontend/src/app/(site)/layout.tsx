@@ -86,10 +86,11 @@ export default async function RootLayout({
         <div className="vg" aria-hidden="true" />
         <AmbientCursorHalo />
         <Providers>
+          <a href="#top" className="skip-content">Skip to content</a>
           <ScrollProgress />
           <PageMotion />
           <Header />
-          <main id="top" className="relative">
+          <main id="top" tabIndex={-1} className="relative">
             {children}
           </main>
           <Footer

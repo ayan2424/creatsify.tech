@@ -406,7 +406,9 @@ Configure trigger, conditions, delay, action and result. Cover assignment, follo
 
 ## P6 — Portfolio, CMS and Fluffy
 
-### P6.1 [planned] Visual audit
+### P6.1 [done] Visual audit
+
+**Release** — Captured 17 routes in both themes. Fixed the 578 px mobile overflow on missing pages and tested keyboard entry and recovery at eight widths. See docs/portfolio-audit.md.
 
 Review hierarchy, copy, spacing, contrast, authentic imagery, responsive layouts, interaction states, dead ends and conversion on each route.
 

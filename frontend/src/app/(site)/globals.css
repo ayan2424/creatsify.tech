@@ -554,3 +554,10 @@ footer .om-ft-cta-box { box-shadow:none; border:0; }
   body:has(main :is(input,textarea,select):focus) button[aria-label="Open live chat"] { visibility:hidden; }
 }
 @media(max-width:365px) { .guide-options button svg { display:none; } }
+
+.skip-content {
+  position:fixed; z-index:100000; inset:12px auto auto 12px;
+  padding:12px 20px; background:var(--text); color:var(--bg);
+  transform:translateY(-160%); border-radius:99px;
+}
+.skip-content:focus { transform:none }

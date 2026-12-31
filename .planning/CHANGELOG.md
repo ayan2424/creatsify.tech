@@ -1,5 +1,11 @@
 # Release history
 
+## P6.1 · creatsify-p6.1 · done
+
+Captured 17 routes in both themes. Fixed the 578 px mobile overflow on missing pages and tested keyboard entry and recovery at eight widths. See docs/portfolio-audit.md.
+
+Baseline `f7e8843`. Run `git revert creatsify-p6.1` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P5.4 · creatsify-p5.4 · done
 
 Fourteen triggers support team alerts, with optional inquiry assignment and approved welcome emails. Dry runs, delayed cancellation, replay, retry, opt-out, access revocation and eight browser widths passed. Verify the production worker and mail provider separately.
