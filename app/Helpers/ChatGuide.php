@@ -31,6 +31,15 @@ final class ChatGuide
     public static function answer(string $query): string
     {
         $topic = self::topic($query);
+        if (preg_match('/\b(support|help desk|bug|ticket|madad)\b/i',$query)) {
+            return 'For an existing product or project, open a ticket at /support. Include the product name and what went wrong. Keep passwords and payment details private. Type “human” to continue with the team.';
+        }
+        if (preg_match('/\b(guarantee\w*|deadline|timeline|how long|delivery time|kitna waqt)\b/i',$query)) {
+            return 'Timing and results depend on your scope. Share your requirements and preferred date in a project brief so the team can review them.';
+        }
+        if (preg_match('/\b(faqs?|how (does it work|do (we|i) start)|get started)\b/i',$query)) {
+            return 'Compare published options at /packages. Build a project brief in this chat or use /contact for a tailored quote. Existing customers can use /support.';
+        }
         if ($topic==='pricing') {
             foreach (Project::readyMadeProducts() as $row) {
                 $name = str_replace('-', ' ', $row['slug']);
@@ -43,7 +52,10 @@ final class ChatGuide
         }
         if ($topic!=='brief') {
             $service = db()->fetchOne('SELECT title,short_description FROM services WHERE is_active=1 AND slug=?',[$topic]);
-            if ($service) return $service['title']."\n".strip_tags($service['short_description'])."\nExplore /services or tell us about your project.";
+            if ($service) {
+                $answer=$service['title']."\n".strip_tags((string)$service['short_description'])."\nExplore /services or tell us about your project.";
+                return $answer;
+            }
         }
         return 'What are you building, who is it for, and when would you like to launch? You can also share a brief at /contact.';
     }

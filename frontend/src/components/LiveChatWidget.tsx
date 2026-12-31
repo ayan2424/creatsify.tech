@@ -6,17 +6,19 @@ import { Fluffy } from '@/components/ui/Fluffy';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, MessageCircleMore, Send, X } from 'lucide-react';
 
+import { FluffyBrief } from './FluffyBrief';
 import { useLiveChat } from './useLiveChat';
 
 const TOPICS = [
   { label: 'Packages and pricing', message: 'What are your service packages and pricing?' },
-  { label: 'SEO and paid ads', message: 'Tell me about SEO and Social Media Ads' },
+  { label: 'Support & FAQs', message: 'How do I get support?' },
   { label: 'Web and app technology', message: 'What is your web and mobile app tech stack?' },
   { label: 'Talk to a person', message: 'I want to talk to a human specialist' },
 ];
 
 export function LiveChatWidget() {
   const path = usePathname();
+  const [planning,plan]=useState(false);
   const [overControls, setOverControls] = useState(false);
   const [open, setOpen] = useState(false);
   const {messages,status,rated,input,setInput,sending,unread,error,offline,sendMessage,restart,rate} = useLiveChat(open);
@@ -102,7 +104,7 @@ export function LiveChatWidget() {
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: 'bottom right' }}
-            className="chat-sheet flex h-[min(510px,calc(100dvh-2.5rem))] w-[min(376px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]"
+            className="chat-sheet flex h-[min(610px,calc(100dvh-2.5rem))] w-[min(376px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]"
             role="dialog"
             aria-label="Creatsify Live Chat"
           >
@@ -132,10 +134,12 @@ export function LiveChatWidget() {
               </button>
             </div>
 
+            {planning && !isHandoff ? <FluffyBrief back={()=>plan(false)} send={value=>{sendMessage(value);plan(false)}} busy={sending}/> : <>
             <div ref={scrollRef} data-lenis-prevent role="log" aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4 text-[13.5px]">
               <p className="font-display text-lg font-semibold leading-snug text-[var(--text)]">
                 What would you like to build?
               </p>
+              {!isHandoff && <div className="chat-topics"><button type="button" disabled={sending} onClick={()=>plan(true)}>Build a project brief <ArrowUpRight size={16}/></button></div>}
               {messages.length === 0 && !isHandoff && (
                 <div className="chat-topics">
                   {TOPICS.map(({ label, message }) => (
@@ -160,8 +164,8 @@ export function LiveChatWidget() {
                           : 'rounded-tl-sm border border-[var(--line)] bg-[var(--bg-subtle)] text-[var(--text)]'
                       }`}
                     >
-                      {m.sender_type === 'bot' ? m.message.replace(/\*\*/g, '').split(/(\/(?:services|packages|contact|software)\b)/).map((part,i) =>
-                        /^\/(services|packages|contact|software)$/.test(part) ?
+                      {m.sender_type === 'bot' ? m.message.replace(/\*\*/g, '').split(/(\/(?:services|packages|contact|software|support)\b)/).map((part,i) =>
+                        /^\/(services|packages|contact|software|support)$/.test(part) ?
                           <a key={i} href={part} className="underline">{part.slice(1)}</a> : part
                       ) : m.message}
                     </div>
@@ -205,6 +209,7 @@ export function LiveChatWidget() {
                 <Send className="h-4 w-4" />
               </button>
             </form>}
+            </>}
           </motion.div>
         )}
       </AnimatePresence>

@@ -21,7 +21,7 @@ export function Measurement({ settings = false }: { settings?: boolean }) {
     if (enabled && choice !== 'yes') track('pageview');
   }
   return (
-    <aside aria-label="Optional analytics" className={settings ? 'mt-4' :
+    <aside data-consent-banner={settings ? undefined : true} aria-label="Optional analytics" className={settings ? 'mt-4' :
       'fixed bottom-20 sm:bottom-4 left-4 z-[90] w-[min(380px,calc(100vw-2rem))] rounded-3xl border border-white/15 bg-[#101c30] p-5 text-white shadow-2xl'}>
       <div className="text-sm leading-relaxed" aria-live="polite">
         {settings ? 'Optional analytics are ' + (choice === 'yes' ? 'on.' : 'off.') :

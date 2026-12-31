@@ -380,7 +380,9 @@ Make models and providers optional. Set budgets, track usage, redact sensitive i
 
 **Acceptance** — Test disabled, exhausted budget and timeout.
 
-### P5.2 [planned] Fluffy assistant
+### P5.2 [done] Fluffy assistant
+
+**Release** — Added a bilingual brief builder, current package estimates and support guidance. Tested missing knowledge, price changes, handoff context and consent banner clearance at eight widths. Handoff was simulated without sending alerts.
 
 Recommend services and packages, collect requirements and prepare editable briefs, approved estimates, FAQs, support and human handoff. Use English with optional languages. Never invent prices, guarantees, outcomes or timelines.
 

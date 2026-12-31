@@ -1,5 +1,11 @@
 # Release history
 
+## P5.2 · creatsify-p5.2 · done
+
+Added a bilingual brief builder, current package estimates and support guidance. Tested missing knowledge, price changes, handoff context and consent banner clearance at eight widths. Handoff was simulated without sending alerts.
+
+Baseline `fdf0aa6`. Run `git revert creatsify-p5.2` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P5.1 · creatsify-p5.1 · done
 
 Local by default. Super Admin controls the OpenAI model and shared daily call cap. Tested disabled mode, redaction, exhausted quota, timeout and eight screen widths with simulated responses. No paid provider requests.

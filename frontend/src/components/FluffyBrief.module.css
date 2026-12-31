@@ -1,0 +1,66 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px 24px;
+  color: var(--text);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.body h3 {
+  font-size: 20px;
+  font-weight: 650;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.body button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--accent);
+  cursor: pointer;
+  min-height: 36px;
+}
+.body label {
+  display: grid;
+  gap: 5px;
+  font-weight: 550;
+}
+.body :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--bg-subtle);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+}
+.body label {
+  grid-template-columns: minmax(0, 1fr);
+}
+.body button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 99px;
+  font-weight: 650;
+  min-height: 44px;
+}
+.body button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.body small {
+  color: var(--muted);
+  font-size: 13px;
+}

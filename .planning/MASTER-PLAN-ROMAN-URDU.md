@@ -380,7 +380,9 @@ Models aur providers optional hon. Budget, istemal, private data chupana, manzoo
 
 **Jaanch** — Band service, budget khatam aur timeout dekhein.
 
-### P5.2 [planned] Fluffy ki rehnumai
+### P5.2 [done] Fluffy ki rehnumai
+
+**Tabdeeli** — English aur Roman Urdu brief, current package qeemat aur support rehnumai shamil hain. Ghayab maloomat, badli qeemat, handoff aur consent banner aath widths par check kiye. Live alert nahi bheja.
 
 Services aur packages batayein, zarooriyat lein, editable brief, approved estimate, FAQ, support aur insani madad dein. English ke sath doosri zaban optional ho. Qeemat, guarantee, nateeja ya waqt khud se na banayein.
 

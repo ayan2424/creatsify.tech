@@ -2,6 +2,7 @@
 declare(strict_types=1);
 use App\Models\ChatSession;
 use App\Models\ChatMessage;
+use App\Helpers\ChatGuide;
 use App\Helpers\ReplyDraft;
 require __DIR__.'/bootstrap.php';
 foreach (['Models/ChatSession','Models/ChatMessage','Helpers/ReplyDraft','Helpers/ChatGuide'] as $file) require "app/$file.php";
@@ -36,3 +37,10 @@ try {
 db()->insert('services',['title'=>'Websites','slug'=>'custom-web-development','short_description'=>'Published copy','is_active'=>1]);
 $draft = ReplyDraft::suggest('I need a website, name@example.invalid',false);
 check(str_contains($draft['text'],'Published copy') && !str_contains($draft['text'],'example.invalid'),'Local draft uses published copy only');
+check(str_contains(ChatGuide::answer('How do I get support?'),'/support'),'Route support without requesting secrets');
+check(str_contains(ChatGuide::answer('Can you guarantee a website timeline?'),'review'),'Do not invent a project deadline');
+check(str_contains(ChatGuide::answer('I need holograms'),'/contact'),'Unknown service asks for scope');
+$brief="Insaan se baat karni hai.\nWebsite for local shops\nPackage preference · Ask the team";
+check(ChatGuide::wantsPerson($brief),'Roman Urdu handoff');
+[$briefId,$alert]=ChatSession::receive('brief',$brief,'sample-request',true,'Queued');
+check($alert && db()->fetchValue("SELECT message FROM chat_messages WHERE session_id=? AND sender_type='visitor'",[$briefId])===$brief,'Team receives the edited brief intact');

@@ -158,3 +158,9 @@ main :is(.studio-page,#form) :is(input:not([type=checkbox]):not([type=radio]),se
 main :is(.project-shot, .journal-cover), .chat-sheet { border-radius:24px; }
 main .hero-copy .hero-primary { box-shadow:0 10px 32px -15px var(--accent); }
 #products .om-prod-card .om-prod-media-frame { border-radius:19px; }
+
+/* A narrow chat sheet needs the same space as the optional analytics banner.
+   Restore the unanswered choice as soon as chat closes. */
+@media (max-width: 820px) {
+  body:has(.chat-sheet) aside[data-consent-banner] { display: none; }
+}
