@@ -414,7 +414,9 @@ Har page par tarteeb, matn, faasla, contrast, asli images, responsive layout, in
 
 **Jaanch** — Dono themes mein pehle aur baad ki tasveer rakhein.
 
-### P6.2 [planned] Hero aur homepage ki tarteeb
+### P6.2 [done] Hero aur homepage ki tarteeb
+
+**Tabdeeli** — Software ab work ke baad aur sawal form ke neeche hain. Pehle se publish ki gayi tarteeb mehfooz hai. Dobara visit, poster, dono haath ke links aur buttons check kiye.
 
 Pehli nazar mein services, faida aur agla qadam samajh aaye. Light theme ki apni roshni aur gehraai, Fluffy ke haathon par service chips, halki scroll aur pehli visit ka chhota loader ho. Earth hataein. Hero, technology aur bharosa, services, phir work, software, process, packages, verified reviews, Plan with Fluffy, contact, FAQ aur footer rakhein.
 

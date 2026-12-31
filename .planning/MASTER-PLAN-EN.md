@@ -414,7 +414,9 @@ Review hierarchy, copy, spacing, contrast, authentic imagery, responsive layouts
 
 **Acceptance** — Record before and after shots across both themes.
 
-### P6.2 [planned] Hero and home journey
+### P6.2 [done] Hero and home journey
+
+**Release** — Default order puts software after work and questions after the form. Preserved published layouts. Tested repeat visits, poster fallback, both paw links and calls to action at eight widths.
 
 Introduce services and value immediately with clear actions. Use light-specific depth, cinematic lighting, Fluffy paw service chips, gentle scroll and a brief first-visit loader. Omit Earth. Order hero, technology and credibility, services before work, software, process, packages, verified reviews, Plan with Fluffy, contact, FAQ and footer.
 

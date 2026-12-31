@@ -376,3 +376,13 @@ main .scene-header h1 + p { color:color-mix(in srgb,var(--text) 76%,var(--muted)
   .paw-link { flex-direction:column; gap:4px; padding:6px 7px; font-size:10.5px; line-height:1.25; }
   .paw-link svg { width:17px; height:17px; }
 }
+
+[data-theme=light] .studio-hero {
+  background:linear-gradient(115deg,#fff 6%,#f5f9ff 46%,#e7efff 80%,#eef9ff);
+}
+[data-theme=light] .silk-front { filter:saturate(1.22) }
+.stack-note { color:var(--muted); font-size:14px; margin:0 16px 24px; text-align:center }
+.brief-questions { display:grid; gap:28px; align-items:start; margin-top:clamp(40px,7vw,96px); padding-top:36px; border-top:1px solid var(--line) }
+.brief-questions .ag-faq-mini { margin:0 }
+.brief-questions .ag-faq-mini :is(button,p) { font-size:15px; line-height:1.6 }
+@media(min-width:900px) { .brief-questions { grid-template-columns: 2fr 3fr } }

@@ -1,5 +1,11 @@
 # Release history
 
+## P6.2 · creatsify-p6.2 · done
+
+Default order puts software after work and questions after the form. Preserved published layouts. Tested repeat visits, poster fallback, both paw links and calls to action at eight widths.
+
+Baseline `f02fc6d`. Run `git revert creatsify-p6.2` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.1 · creatsify-p6.1 · done
 
 Captured 17 routes in both themes. Fixed the 578 px mobile overflow on missing pages and tested keyboard entry and recovery at eight widths. See docs/portfolio-audit.md.

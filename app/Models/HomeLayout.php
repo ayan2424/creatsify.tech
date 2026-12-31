@@ -7,7 +7,7 @@ final class HomeLayout
 {
     public const BLOCKS = [
         'hero'=>'Hero', 'marquee_tech'=>'Technology strip', 'services'=>'Services', 'work'=>'Selected work',
-        'workflow'=>'Process', 'packages'=>'Pricing', 'products'=>'Software', 'reviews'=>'Client reviews',
+        'products'=>'Software', 'workflow'=>'Process', 'packages'=>'Pricing', 'reviews'=>'Client reviews',
         'plan'=>'Project guide', 'contact'=>'Contact form',
     ];
 

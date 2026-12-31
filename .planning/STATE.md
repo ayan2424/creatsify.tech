@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P6 · Latest release P6.1**
+**Version 1.2 · P6 · Latest release P6.2**
 
-Next P6 step — P6.2. Keep the P0 external checks below open.
+Next P6 step — P6.3. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P6 checklist](phases/P6.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -11,6 +11,8 @@ Next P6 step — P6.2. Keep the P0 external checks below open.
 ## P6 progress
 
 - P6.1 — Captured 17 routes in both themes. Fixed the 578 px mobile overflow on missing pages and tested keyboard entry and recovery at eight widths. See docs/portfolio-audit.md. Baseline `f7e8843`.
+
+- P6.2 — Default order puts software after work and questions after the form. Preserved published layouts. Tested repeat visits, poster fallback, both paw links and calls to action at eight widths. Baseline `f02fc6d`.
 
 ## P5 progress
 

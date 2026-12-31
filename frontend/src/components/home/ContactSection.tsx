@@ -245,48 +245,6 @@ export function ContactSection({
             </a>
           </div> : <a className="btn-ghost" href="#form">Send a project brief</a>}
 
-          {/* Silky Smooth Animated FAQ Accordion */}
-          <div className="ag-faq-mini">
-            {FAQS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left font-display text-[13.5px] font-bold text-[var(--text)] cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <Plus
-                      className={`h-4 w-4 shrink-0 text-[var(--accent)] transition-transform duration-200 ${
-                        isOpen ? 'rotate-45' : ''
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="answer"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-4 pb-4 text-[13px] leading-relaxed text-[var(--muted)]">
-                          {faq.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
         </div>
 
         <form id="form" tabIndex={-1} aria-label="Review your project brief" className="om-contact-form" onSubmit={handleSubmit}>
@@ -438,6 +396,50 @@ export function ContactSection({
           </Magnetic>
         </form>
       </div>
+      <section className="wrap brief-questions" aria-labelledby="project-faq">
+        <h2 className="om-sec-heading" id="project-faq">Common questions</h2>
+          <div className="ag-faq-mini">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.q}
+                  className="overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left font-display text-[13.5px] font-bold text-[var(--text)] cursor-pointer"
+                  >
+                    <span>{faq.q}</span>
+                    <Plus
+                      className={`h-4 w-4 shrink-0 text-[var(--accent)] transition-transform duration-200 ${
+                        isOpen ? 'rotate-45' : ''
+                      }`}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="answer"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-4 pb-4 text-[13px] leading-relaxed text-[var(--muted)]">
+                          {faq.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+      </section>
     </section>
   );
 }

@@ -45,6 +45,7 @@ const ARSENAL_STACK = [
 export function TechnologyStrip() {
   return (
       <div className="om-partners-bar ag-arsenal-section">
+        <p className="stack-note">From design files to source code, you own what we build for you.</p>
         <div
           className="ag-arsenal-marquee edge-fade-x"
           aria-label="Core Technology & Marketing Stack"

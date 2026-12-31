@@ -22,3 +22,4 @@ try {
 $previous = json_decode(HomeLayout::history()[2]['layout_json'],true);
 HomeLayout::save(array_column($previous,null,'key'),true,3);
 check(HomeLayout::current() === $initial, 'Restore previous layout');
+check(array_keys($input) === ['hero','marquee_tech','services','work','products','workflow','packages','reviews','plan','contact'], 'Default studio journey puts software immediately after work');

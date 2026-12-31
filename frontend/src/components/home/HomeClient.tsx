@@ -87,6 +87,14 @@ export function HomeClient({ data }: { data: HomePayload }) {
         onCategory={setCategory}
       />
     ),
+    products: (
+      <ReadyMadeSoftwareSection
+        products={data.ready_made_products}
+        onSelectOffering={handleSelectOffering}
+        showBrowseAll={true}
+        limit={3}
+      />
+    ),
     workflow: (
       <WorkflowSection />
     ),
@@ -96,14 +104,6 @@ export function HomeClient({ data }: { data: HomePayload }) {
         onSelectOffering={handleSelectOffering}
         showEstimator={false}
         showCompareButton={true}
-      />
-    ),
-    products: (
-      <ReadyMadeSoftwareSection
-        products={data.ready_made_products}
-        onSelectOffering={handleSelectOffering}
-        showBrowseAll={true}
-        limit={3}
       />
     ),
     reviews: (

@@ -26,12 +26,12 @@ export function HeroSection({ avgRating, totalReviews, onService }: {
           <h1 id="agency-title">
             {copy?.title ? <span>{copy.title}</span> : <>
             <span className="title-line">Websites &amp; apps</span>{' '}
-            <span className="title-line">that turn clicks</span>{' '}
-            <span className="title-line">into customers.</span>
+            <span className="title-line">for the way</span>{' '}
+            <span className="title-line">you do business.</span>
             </>}
           </h1>
           <p>
-            {copy?.subtitle || 'We’re Creatsify. We build online stores and mobile apps, design brands and bring you leads with SEO and paid ads.'}
+            {copy?.subtitle || 'Creatsify designs brands and builds online stores, mobile apps and SaaS. We stay with you after launch for SEO and paid campaigns.'}
           </p>
           <div className="hero-actions">
             <Magnetic>
