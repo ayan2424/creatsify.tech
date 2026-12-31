@@ -206,12 +206,13 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
 .om-footer .om-ft-bottom-bar { padding:26px 0 0; }
 .footer-wordmark {
   display:block; width:100%; margin:clamp(40px,5vw,82px) auto 0;
-  mask-image:linear-gradient(180deg,#000 10%,#000b 53%,#0002 94%,transparent);
+  outline-offset:4px;
 }
 .footer-wordmark img {
   display:block; width:100%; height:auto;
   filter:brightness(0) invert(1);
-  opacity:.34;
+  opacity:.31;
+  mask-image:linear-gradient(180deg,#000 14%,#000c 49%,#0002 90%,transparent);
 }
 @media(max-width:760px) {
   #work .project-shot { aspect-ratio:1.52; }
@@ -259,7 +260,7 @@ html[data-theme] footer.om-footer.studio-footer {
   .footer-connect span { display:none; }
   .studio-footer .om-ft-col-title { margin-bottom:8px; }
   .studio-footer .om-ft-bottom-bar { font-size:12px; gap:6px 12px; padding-top:14px; }
-  .studio-footer .om-ft-top-btn { font-size:12px; gap:4px; }
+  .studio-footer .om-ft-top-btn { font-size:13px; gap:4px; }
 }
 
 /* Route transitions use a single overlay, with no scene assets on inner pages. */
@@ -409,4 +410,14 @@ main .scene-header h1 + p { color:color-mix(in srgb,var(--text) 76%,var(--muted)
   }
   #work .project-shot img { translate:0 calc(var(--position,0) * 6%); scale:1.13 }
   #work .project-story { translate:0 calc(var(--position,0) * -6svh) }
+}
+
+.studio-footer .om-ft-bottom-bar { flex-wrap:wrap; color:#c0cce0; overflow-wrap:anywhere }
+.studio-footer .om-ft-bottom-bar a { display:inline-flex; align-items:center; min-height:44px; color:#e4eefc; white-space:nowrap }
+.studio-footer .om-ft-bottom-bar > span { max-width:100% }
+.studio-footer .om-ft-main-grid > div { min-width:0; overflow-wrap:anywhere }
+.studio-footer a:focus-visible { outline:2px solid #86e6ff; outline-offset:3px }
+@media (max-width:480px) {
+  .studio-footer .om-ft-bottom-bar > span { flex-basis:100%; text-align:left; font-size:13px }
+  .studio-footer .om-ft-bottom-bar { justify-content:space-between; align-items:center }
 }

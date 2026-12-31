@@ -454,7 +454,9 @@ Group CMS navigation. Use typed sections, order, visibility, drafts, previews, v
 
 **Acceptance** — Test unpublished changes, scheduled publication and rollback.
 
-### P6.6 [planned] Footer
+### P6.6 [done] Footer
+
+**Release** — Kept newsletter and navigation above the centered white mark. Tested dark and light contrast, keyboard return, responsive credit and wrapping at eight widths with newsletter enabled locally.
 
 Organize links and newsletter above the large centered, softly faded white official wordmark. Place credit and Back to top below it.
 

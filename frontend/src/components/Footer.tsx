@@ -28,6 +28,15 @@ const journeys: Record<string, [string, string, string, string]> = {
 };
 
 export function Footer({ contact, footerProducts }: FooterProps) {
+  function returnToTop(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const main = document.getElementById('top');
+    if (!main) return;
+    event.preventDefault();
+    main.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  }
   const [footerGreeting, setFooterGreeting] = useState(0);
   const path = usePathname();
   const [heading, description, label, destination] = journeys[path.split('/')[1]] ??
@@ -146,12 +155,12 @@ export function Footer({ contact, footerProducts }: FooterProps) {
 
         <Newsletter/>
         <Link className="footer-wordmark" href="/" aria-label="Creatsify home">
-          <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" alt="Creatsify" />
+          <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" loading="lazy" alt="Creatsify" />
         </Link>
         <div className="om-ft-bottom-bar">
           <span>&copy; {year} {contact.credit || contact.name}</span>
           <Link href="/privacy">Privacy &amp; terms</Link>
-          <a className="om-ft-top-btn" href="#top">Back to top <ArrowUp size={15}/></a>
+          <a className="om-ft-top-btn" href="#top" onClick={returnToTop}>Back to top <ArrowUp size={15}/></a>
         </div>
       </div>
     </footer>

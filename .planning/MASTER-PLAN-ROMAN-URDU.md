@@ -454,7 +454,9 @@ CMS menu alag ho. Typed sections, tarteeb, visibility, draft, preview, version w
 
 **Jaanch** — Draft, waqt par publish aur purana version wapas lana dekhein.
 
-### P6.6 [planned] Footer
+### P6.6 [done] Footer
+
+**Tabdeeli** — Newsletter aur links ke neeche safed logo aur us ke baad credit aur wapsi ka link rakha. Dono themes mein keyboard, spacing aur newsletter aath widths par check kiye.
 
 Links aur newsletter ke neeche bara safed halka faded official logo beech mein rakhein. Credit aur Back to top us se neeche hon.
 

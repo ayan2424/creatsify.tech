@@ -1,5 +1,11 @@
 # Release history
 
+## P6.6 · creatsify-p6.6 · done
+
+Kept newsletter and navigation above the centered white mark. Tested dark and light contrast, keyboard return, responsive credit and wrapping at eight widths with newsletter enabled locally.
+
+Baseline `ad4a9fa`. Run `git revert creatsify-p6.6` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.3A · creatsify-p6.3a · done
 
 Owner change in version 1.3. Removed preview dialogs, added a full collection and responsive 3D scrolling on both routes. Checked CTA, touch, back, filters and reduced motion. Fixed blank menu defaults.

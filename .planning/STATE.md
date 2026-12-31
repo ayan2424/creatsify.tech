@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.3 · P6 · Latest release P6.3A**
+**Version 1.3 · P6 · Latest release P6.6**
 
-Next P6 step — P6.6. Keep the P0 external checks below open.
+Next P6 step — P6.7. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P6 checklist](phases/P6.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -21,6 +21,8 @@ Next P6 step — P6.6. Keep the P0 external checks below open.
 - P6.5 — Tested draft isolation, scheduled publication, cancellation, rollback, hidden work, opt-in profiles and eight editor widths. Added menu, logo and credit controls, image optimization and alt text. Production worker timing remains unverified. Baseline `32c2f7a`.
 
 - P6.3A — Owner change in version 1.3. Removed preview dialogs, added a full collection and responsive 3D scrolling on both routes. Checked CTA, touch, back, filters and reduced motion. Fixed blank menu defaults. Baseline `9820786`.
+
+- P6.6 — Kept newsletter and navigation above the centered white mark. Tested dark and light contrast, keyboard return, responsive credit and wrapping at eight widths with newsletter enabled locally. Baseline `ad4a9fa`.
 
 ## P5 progress
 

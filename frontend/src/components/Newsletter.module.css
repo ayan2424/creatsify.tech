@@ -19,3 +19,6 @@
 @media(max-width:640px){
   .band>div,.band :is(button,select,input[type=email]) {width:100%;font-size:1rem}
 }
+footer .band form { background:transparent; border:0; box-shadow:none; padding:0; margin:0; min-width:0 }
+footer .band form :is(select,input[type=email]) { background:#111a29; color:#fff; border:1px solid #ffffff42; color-scheme:dark }
+footer .band form button { background:#71e9fa; color:#041421 }
