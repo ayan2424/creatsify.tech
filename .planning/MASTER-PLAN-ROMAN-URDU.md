@@ -430,7 +430,9 @@ Achi mockups, demos, scroll parallax, touch aur hover, pehle aur baad ka farq, v
 
 **Jaanch** — Modal mein focus, Escape, focus ki wapsi aur kam motion check karein.
 
-### P6.4 [planned] Andar ke pages
+### P6.4 [done] Andar ke pages
+
+**Tabdeeli** — Har page ka agla qadam, login rehnumai aur error par wapsi behtar ki. Seedha link, foran wapsi aur offline retry check kiye. Live server band nahi kiya.
 
 About, service, portfolio, store, pricing, review, journal, guided contact, support, privacy, login, 404, 500 aur offline screens har maqsad ke mutabiq hon. Transition ke dauran bhi action ho sake.
 

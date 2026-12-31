@@ -430,7 +430,9 @@ Use high-quality mockups, demos, scroll parallax, touch and hover equivalents, b
 
 **Acceptance** — Check modal focus trapping, Escape, focus return and reduced motion.
 
-### P6.4 [planned] Inner journeys
+### P6.4 [done] Inner journeys
+
+**Release** — Added page-specific next steps, sign-in guidance and error boundaries. Checked direct entry, quick back navigation, responsive layout and offline retry. No production outage was induced.
 
 Tailor About, service, portfolio, store, pricing, review, journal, guided contact, support, privacy, login, 404, 500 and offline screens. Keep transitions interruptible and actions clear.
 

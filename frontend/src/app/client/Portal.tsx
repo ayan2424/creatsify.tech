@@ -124,7 +124,7 @@ function Auth({
           ) : registration === 'approval' ? (
             <a href="/support">Request access from the studio</a>
           ) : (
-            <small>New here? Use the invitation in your email.</small>
+            <small>New here? Use the invitation in your email. <a href="/support">Get help</a></small>
           ))}
       </form>
     </section>

@@ -15,9 +15,23 @@ interface FooterProps {
   footerProducts: Array<{ slug: string; title: string; price?: string | null }>;
 }
 
+const journeys: Record<string, [string, string, string, string]> = {
+  about: ['Meet our work', 'See how our team designs stores, dashboards and mobile apps.', 'Explore projects', '/portfolio'],
+  services: ['See the results', 'Browse projects by service and try available demos.', 'Find an example', '/portfolio'],
+  portfolio: ['Have a similar idea?', 'Tell us which project caught your eye and what you would change.', 'Discuss a project', '/contact'],
+  software: ['Need a custom version?', 'Share your preferred product and the changes you need.', 'Discuss customization', '/contact?kind=software_presale&offering=Customize+Ready-Made+Software'],
+  packages: ['Between two packages?', 'Send us your priorities for a tailored estimate.', 'Request an estimate', '/contact'],
+  reviews: ['Explore the work', 'See the products and services behind the feedback.', 'View projects', '/portfolio'],
+  blog: ['Plan your next build', 'Compare deliverables before you set your budget.', 'Compare packages', '/packages'],
+  support: ['Track your request', 'Sign in to follow your tickets and share updates.', 'Client portal', '/client'],
+  privacy: ['Questions about data?', 'Send a privacy or account request to the support team.', 'Contact support', '/support'],
+};
+
 export function Footer({ contact, footerProducts }: FooterProps) {
   const [footerGreeting, setFooterGreeting] = useState(0);
   const path = usePathname();
+  const [heading, description, label, destination] = journeys[path.split('/')[1]] ??
+    ['Ready to build?', 'Tell us what you need for a plan, timeline and quote.', 'Start a project', '/contact'];
   const year = new Date().getFullYear();
   const waHref = whatsappLink(
     contact.whatsapp_number,
@@ -30,9 +44,9 @@ export function Footer({ contact, footerProducts }: FooterProps) {
         {path !== '/' && path !== '/contact' && <ScrollReveal y={26}>
           <div className="om-ft-cta-box">
             <div className="om-ft-cta-left">
-              <h2 className="om-ft-cta-title">Ready to build?</h2>
+              <h2 className="om-ft-cta-title">{heading}</h2>
               <p className="om-ft-cta-desc">
-                Share your idea and we’ll send a plan, timeline and quote.
+                {description}
               </p>
 
             </div>
@@ -41,21 +55,11 @@ export function Footer({ contact, footerProducts }: FooterProps) {
               <Magnetic>
                 <Link
                   className="om-btn-gold"
-                  href="/contact"
+                  href={destination}
                   onMouseEnter={() => setFooterGreeting((n) => n + 1)}
                   onFocus={() => setFooterGreeting((n) => n + 1)}
                 >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </svg>
-                  <span>Start a project</span>
+                  <span>{label}</span><ArrowUpRight size={17} aria-hidden />
                 </Link>
               </Magnetic>
               {waHref && <a

@@ -228,6 +228,9 @@ export function ContactSection({
             {standalone && <PageFluffy scene="contact" />}
           </div>
 
+          {standalone && <p className="my-5 text-sm leading-7">
+            Already bought software? <a href="/support" className="underline">Open a support ticket</a>
+          </p>}
           {waHref ? <div className="om-whatsapp-card">
             <a
               href={waHref}

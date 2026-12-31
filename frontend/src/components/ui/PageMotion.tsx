@@ -16,10 +16,10 @@ export function PageMotion() {
       { transform:'translateY(-100%)', opacity:0 },
       { transform:'translateY(-28%)', opacity:.8, offset:.36 },
       { transform:'translateY(100%)', opacity:0 }
-    ], {duration:560, easing:'cubic-bezier(.23,.68,.25,1)'});
+    ], {duration:330, easing:'cubic-bezier(.23,.68,.25,1)'});
     const content = document.querySelector('main')?.animate([
-      { opacity:.24, translate:'0 14px' }, { opacity:1, translate:'0 0' }
-    ], {duration:440, easing:'cubic-bezier(.18,.78,.24,1)'});
+      { opacity:.72, translate:'0 8px' }, { opacity:1, translate:'0 0' }
+    ], {duration:240, easing:'cubic-bezier(.18,.78,.24,1)'});
     return () => { transition?.cancel(); content?.cancel(); };
   }, [path]);
   return <div ref={sweep} className="route-sweep" aria-hidden="true" />;

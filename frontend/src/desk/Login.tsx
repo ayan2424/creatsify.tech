@@ -106,6 +106,7 @@ export default function Login({
             {busy ? 'Checking…' : code ? 'Verify' : 'Sign in'} <ArrowRight size={17} />
           </button>
           <Recovery />
+          {!code && <a className="btn" href="/client">Looking for the client portal?</a>}
         </form>
       </div>
     </main>

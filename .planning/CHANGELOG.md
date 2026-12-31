@@ -1,5 +1,11 @@
 # Release history
 
+## P6.4 · creatsify-p6.4 · done
+
+Added page-specific next steps, sign-in guidance and error boundaries. Checked direct entry, quick back navigation, responsive layout and offline retry. No production outage was induced.
+
+Baseline `3ac18a6`. Run `git revert creatsify-p6.4` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.3 · creatsify-p6.3 · done
 
 Tested responsive previews, keyboard containment, Escape, focus return, parallax and reduced motion. Before views are labelled wireframe studies. No historical client screenshots were supplied.
