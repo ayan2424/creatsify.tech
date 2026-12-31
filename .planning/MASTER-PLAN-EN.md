@@ -470,7 +470,9 @@ Preserve the corrected Blender and GLB lineage, smooth hair and shoes, mouth clo
 
 **Acceptance** — Compare front, profile, back, idle and raised paw against the approved V7.
 
-### P6.8 [planned] Contextual gestures
+### P6.8 [done] Contextual gestures
+
+**Release** — Checked project gestures, simulated errors and handoff, private welcome poses, repeated taps and seasonal expiry. Ramadan and Eid use Umm al-Qura in Karachi time and can differ from local sightings.
 
 Coordinate gaze, idle, tap, drag, high five, welcome, handoff, celebration, service selection, projects, form feedback, onboarding, admin and scheduled Eid or Ramadan gestures.
 

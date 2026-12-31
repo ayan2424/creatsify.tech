@@ -1,5 +1,11 @@
 # Release history
 
+## P6.8 · creatsify-p6.8 · done
+
+Checked project gestures, simulated errors and handoff, private welcome poses, repeated taps and seasonal expiry. Ramadan and Eid use Umm al-Qura in Karachi time and can differ from local sightings.
+
+Baseline `9de296c`. Run `git revert creatsify-p6.8` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.7 · creatsify-p6.7 · done
 
 Compared five views, verified 27 Blender tracks, closing mouth, forward palms, artwork and six optimized models. No geometry change was needed. Frontend tree is unchanged.

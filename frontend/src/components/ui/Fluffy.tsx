@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { gestures, gestureGate, seasonalGesture, type Feedback } from '@/lib/fluffyGestures';
 import { renderingMode } from '@/lib/rendering';
 import { useTheme } from '@/components/Providers';
 
@@ -34,6 +35,7 @@ type Props = {
   placement: Placement;
   cue?: string | number;
   gesture?: string;
+  feedback?: Feedback;
   busy?: boolean;
   reply?: string;
   className?: string;
@@ -51,8 +53,9 @@ function react(player: Player, action: string) {
   if (player.clips.includes(action)) player.play(action, '');
 }
 
-export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }: Props) {
+export function Fluffy({ placement, cue, gesture, feedback, busy, reply, className = '' }: Props) {
   const { theme } = useTheme();
+  const [allow] = useState(() => gestureGate());
   const previousTheme = useRef(theme);
   const frame = useRef<PlayerFrame>(null);
   const host = useRef<HTMLSpanElement>(null);
@@ -69,7 +72,7 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
   const main = placement === 'hero';
   const think = placement === 'lost' || placement === 'services';
   const mode = chat ? 'chat' : main || placement === 'studio' ? 'pro' : 'hero';
-  const poster = chat ? 'face' : ((think || (placement === 'studio' && cue === 'Think')) !== still) ? 'think' : 'wave';
+  const poster = feedback ? (feedback === 'error' ? 'think' : 'wave') : chat ? 'face' : ((think || (placement === 'studio' && cue === 'Think')) !== still) ? 'think' : 'wave';
 
   useEffect(() => {
     const el = host.current;
@@ -140,7 +143,8 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
       if (!win?.Fluffy) return;
       clearTimeout(timer);
       const player = win.Fluffy;
-      if (gesture) react(player, gesture);
+      if (main) react(player, seasonalGesture() || 'Wave');
+      else if (gesture) react(player, gesture);
       else if (mode === 'pro' || chat) react(player, greetings[placement]);
       if (think) react(player, 'Think');
       // Wait for the first rendered frame before removing the transparent poster.
@@ -221,18 +225,23 @@ export function Fluffy({ placement, cue, gesture, busy, reply, className = '' }:
     if (!ready) return;
     const player = (frame.current?.contentWindow as PlayerWindow | null)?.Fluffy;
     if (!player) return;
+    if (feedback) {
+      const name = gestures[feedback];
+      if (allow(name, performance.now())) react(player, player.clips.includes(name) ? name : 'Nod');
+      return;
+    }
     if (busy) { react(player, 'Think'); return; }
     if (placement === 'chat' && reply) {
       player.talk(Math.min(5, Math.max(1.4, reply.length * 0.04)));
     } else if (cue !== lastCue.current) {
       const action = gesture || (typeof cue === 'string' ? (placement === 'studio' ? cue : serviceActions[cue]) : main ? 'Cheer' : greetings[placement]);
-      if (action) react(player, action);
+      if (action && allow(action, performance.now())) react(player, action);
     }
     lastCue.current = cue;
-  }, [cue, busy, reply, ready, placement, main, gesture]);
+  }, [cue, busy, reply, ready, placement, main, gesture, feedback, allow]);
 
   return (
-    <span ref={host} data-fluffy={placement} data-ready={ready} className={'fluffy ' + className}
+    <span ref={host} data-fluffy={placement} data-ready={ready} data-response={feedback} className={'fluffy ' + className}
       onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse' && !reduced && renderingMode() === 'accelerated') setRequested(true); }}>
       {!ready && <img className="fluffy-poster" src={loop ? '/fluffy/welcome.webp?v=7.1' : '/fluffy/poster-' + poster + '.webp?v=7.1'}
         srcSet={hdLoop ? '/fluffy/welcome.webp?v=7.1 520w, /fluffy/welcome-hd.webp?v=7.1 896w' : undefined}

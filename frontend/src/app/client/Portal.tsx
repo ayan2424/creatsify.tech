@@ -1,4 +1,5 @@
 'use client';
+import { FluffyGreeting } from '@/components/ui/FluffyGreeting';
 import { Support } from './Support';
 import { Software } from './Software';
 import { Billing } from './Billing';
@@ -47,7 +48,7 @@ function Auth({
   return (
     <section className="gate card">
       <div className="portrait">
-        <img src="/fluffy/Wave.webp" alt="Fluffy waving" />
+        <FluffyGreeting thinking={busy || mode !== 'login'} />
         <div>
           <small>CREATSIFY STUDIO</small>
           <h1>Your client workspace</h1>

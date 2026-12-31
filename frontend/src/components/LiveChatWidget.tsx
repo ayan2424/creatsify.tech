@@ -110,7 +110,9 @@ export function LiveChatWidget() {
           >
             <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--bg-subtle)] px-4 py-2.5">
               <div className="flex items-center gap-2.5">
-                <Fluffy placement="chat" busy={sending && !isHandoff} reply={!isHandoff && messages.at(-1)?.sender_type === 'bot' ? messages.at(-1)?.message : undefined} cue={headerCheer} className="-my-1 -ml-1 h-[58px] w-[62px]" />
+                <Fluffy placement="chat"
+                  feedback={error ? 'error' : status === 'closed' ? 'closed' : isHandoff ? 'handoff' : undefined}
+                  busy={sending && !isHandoff} reply={!isHandoff && messages.at(-1)?.sender_type === 'bot' ? messages.at(-1)?.message : undefined} cue={headerCheer} className="-my-1 -ml-1 h-[58px] w-[62px]" />
                 <div>
                   <p className="font-display text-sm font-bold text-[var(--text)]">
                     {isHandoff ? 'Creatsify support' : 'Fluffy · Creatsify'}

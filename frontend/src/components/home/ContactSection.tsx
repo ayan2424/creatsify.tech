@@ -225,7 +225,7 @@ export function ContactSection({
               <Heading className="om-sec-heading">{copy?.title || 'Start a project'}</Heading>
               <p className="om-sec-sub">{copy?.subtitle || 'Tell us what you need and when you want to launch.'}</p>
             </div>
-            {standalone && <PageFluffy scene="contact" />}
+            {standalone && <PageFluffy scene="contact" feedback={status?.type} />}
           </div>
 
           {standalone && <p className="my-5 text-sm leading-7">
@@ -288,6 +288,8 @@ export function ContactSection({
                 color: status.type === 'success' ? '#10b981' : '#fb7185',
               }}
             >
+              {!standalone && <img className="mr-2 inline-block" width={44} height={44} alt=""
+                src={'/fluffy/poster-' + (status.type === 'success' ? 'wave' : 'think') + '.webp'} />}
               {status.text}
             </motion.div>
           )}

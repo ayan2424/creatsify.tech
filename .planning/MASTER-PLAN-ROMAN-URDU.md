@@ -470,7 +470,9 @@ Durust Blender aur GLB ki history bachayein. Naram baal aur shoes, munh ka khuln
 
 **Jaanch** — Front, side, peechay, idle aur uthi hatheli approved V7 se milayein.
 
-### P6.8 [planned] Mauqay ke mutabiq gestures
+### P6.8 [done] Mauqay ke mutabiq gestures
+
+**Tabdeeli** — Project, form, chat, login aur onboarding par Fluffy ke ishare check kiye. Ramadan aur Eid ke liye Karachi waqt aur Umm al-Qura calendar hai. Maqami chand ki tareekh mukhtalif ho sakti hai.
 
 Nazar, idle, tap, drag, high five, welcome, handoff, khushi, service selection, project, form feedback, onboarding, admin aur waqt ke mutabiq Eid ya Ramadan ke gestures dein.
 

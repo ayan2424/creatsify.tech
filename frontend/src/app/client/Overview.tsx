@@ -1,3 +1,4 @@
+import { FluffyGreeting } from '@/components/ui/FluffyGreeting';
 import {
   CalendarDays,
   Files,
@@ -33,7 +34,7 @@ export function Overview({ user, refresh }: { user: User; refresh: () => void })
         <div className="stack">
           {!!user.welcome && (
             <section className="card welcome">
-              <img alt="Fluffy" width="112" height="112" src="/fluffy/Wave.webp" />
+              <FluffyGreeting />
               <div>
                 <h2>Welcome to your workspace</h2>
                 <p>

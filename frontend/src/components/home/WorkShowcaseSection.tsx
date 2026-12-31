@@ -41,6 +41,12 @@ export function WorkShowcaseSection({
   const [localCategory, setLocalCategory] = useState(initialCategory);
   const choice = category ?? localCategory;
   const activeCat = Object.hasOwn(filters, choice) ? choice : 'all';
+  const [selected, setSelected] = useState(false);
+  useEffect(() => {
+    if (!selected) return;
+    const timer = window.setTimeout(() => setSelected(false), 1200);
+    return () => clearTimeout(timer);
+  }, [selected]);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -100,11 +106,11 @@ export function WorkShowcaseSection({
             <Heading id="work-heading">{copy?.title || heading}</Heading>
             <p className="om-sec-sub">{copy?.subtitle || subcopy}</p>
           </div>
-          {!showViewAllButton && <PageFluffy scene="portfolio" />}
+          {!showViewAllButton && <PageFluffy scene="portfolio" feedback={selected ? 'project' : undefined} />}
           {showViewAllButton && <Link className="text-link" href={'/portfolio?cat=' + activeCat}>Portfolio <ArrowRight size={17} /></Link>}
         </div>
         <ServiceFilter scope="work" label="Choose a service" options={Object.entries(filters)}
-        value={activeCat} onChange={onCategory ?? setLocalCategory} />
+        value={activeCat} onChange={key => { (onCategory ?? setLocalCategory)(key); if (!showViewAllButton) setSelected(true); }} />
       <span role="status" className="sr-only">{filtered.length} projects for {filters[activeCat]}</span>
         <div className="project-list" ref={list} key={activeCat}>
           {filtered.map((project, index) => (

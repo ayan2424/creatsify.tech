@@ -126,7 +126,7 @@ export function SupportClient({
             </p>
           </header>
         </div>
-        <PageFluffy scene="support" />
+        <PageFluffy scene="support" feedback={result?.type} />
       </div>
 
       <div className="mt-12 grid gap-8 lg:grid-cols-12">

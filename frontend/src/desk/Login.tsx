@@ -1,4 +1,5 @@
 'use client';
+import { FluffyGreeting } from '@/components/ui/FluffyGreeting';
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
 import Recovery from './Recovery';
@@ -41,7 +42,7 @@ export default function Login({
           <a href="/">
             <img width="148" src="/assets/brand/creatsify-logo-dark.svg" alt="Creatsify" />
           </a>
-          <img className="login-fluffy" src="/fluffy/poster-wave.webp" alt="Fluffy waving" />
+          <FluffyGreeting className="login-fluffy" thinking={!!error || code || busy} />
           <div>
             <b>Creatsify Studio</b>
             <p>Projects, conversations and the people behind them.</p>
