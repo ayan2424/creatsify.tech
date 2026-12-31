@@ -13,3 +13,16 @@ Keep both the PNG and WebP textures. Lite reduces large texture dimensions and u
 Run `node --experimental-strip-types --test tests/fluffy-gestures.test.mjs` with Node 22.6+ to check repeat suppression and seasonal boundaries. Hero startup uses the Umm al-Qura calendar in Karachi time, with a nod during Ramadan and a celebration on 1–3 Shawwal and 10–12 Dhu al-Hijjah. Local moon sightings can differ. Unsupported calendars use the regular greeting. The choice is evaluated when the 3D hero starts.
 
 Project selection, form failure or acceptance, and human handoff update the nearest character. On the staff sign-in and client onboarding screens Fluffy switches poses with touch, Enter or Space without starting WebGL. The private screens never pass account or form data to the player.
+
+## Adaptive loading
+
+Each body player reads the same compressed bytes for its quality level. The page retains at most one lite and one full body blob. Each frame parses its own buffer, then owns its scene, gestures and renderer. Head-only chat uses separate assets. A failed download clears the matching cache entry so a retry can fetch a fresh copy.
+
+| Body | File bytes | Embedded PNG and WebP bytes | Median frame interval | JS heap |
+| --- | ---: | ---: | ---: | ---: |
+| web-lite | 10,440,856 | 4,431,748 | 920.5 ms | 65.0 MiB |
+| web | 13,585,760 | 7,500,714 | 780.1 ms | 71.8 MiB |
+
+These are Chromium SwiftShader observations at 280 × 310. CPU rendering was slow on both variants. The heap sample excludes GPU allocations. Measure real-device frame times separately before setting performance expectations. Both renders retained the V7 artwork.
+
+To check the portfolio integration, use mobile emulation with reduced motion, disable HTTP caching and inspect GLB requests. Expect a poster until a tap, then a single lite body download. Switch tabs, return, scroll the hero offscreen for over 6.5 seconds and come back. Drawing should pause while hidden and the remounted hero should reuse the first download. Simulate context loss using WEBGL_lose_context in a test browser. Expect the poster while lost, then the character on restoration or a retry button after eight seconds. Also check an interrupted download and a fresh tap. Repeat on a hardware-accelerated desktop with motion allowed.

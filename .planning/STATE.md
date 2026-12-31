@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.3 · P6 · Latest release P6.8**
+**Version 1.3 · P6 · Latest release P6.9**
 
-Next P6 step — P6.9. Keep the P0 external checks below open.
+Next P6 step — owner review before P7. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P6 checklist](phases/P6.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -27,6 +27,8 @@ Next P6 step — P6.9. Keep the P0 external checks below open.
 - P6.7 — Compared five views, verified 27 Blender tracks, closing mouth, forward palms, artwork and six optimized models. No geometry change was needed. Frontend tree is unchanged. Baseline `7c4c3da`.
 
 - P6.8 — Checked project gestures, simulated errors and handoff, private welcome poses, repeated taps and seasonal expiry. Ramadan and Eid use Umm al-Qura in Karachi time and can differ from local sightings. Baseline `9de296c`.
+
+- P6.9 — Shared lite and full body downloads, mobile poster and context recovery. Tested offscreen pause, tab resume, retry and reduced motion in Chromium. See docs/fluffy-v7.md for software timings. Real phones remain a P7 check. Baseline `10df11b`.
 
 ## P5 progress
 

@@ -478,7 +478,9 @@ Nazar, idle, tap, drag, high five, welcome, handoff, khushi, service selection, 
 
 **Jaanch** — Touch, error, dobara trigger aur event ki muddat dekhein.
 
-### P6.9 [planned] Device ke mutabiq 3D
+### P6.9 [done] Device ke mutabiq 3D
+
+**Tabdeeli** — Lite aur full model ki download dobara istemal hoti hai. Mobile poster, kam motion, tab ki wapsi, retry aur WebGL recovery Chromium par check ki. Software timings docs/fluffy-v7.md mein hain. Asli phone ki jaanch P7 mein hogi.
 
 Taqreeban 10 MB lite aur 13 MB full ko madde nazar rakh kar shared progressive loading aur texture compression naapain. Nazar se bahar ya hidden tab mein rokein. WebGL recovery, mobile poster aur kam motion dein.
 

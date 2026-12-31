@@ -1,5 +1,11 @@
 # Release history
 
+## P6.9 · creatsify-p6.9 · done
+
+Shared lite and full body downloads, mobile poster and context recovery. Tested offscreen pause, tab resume, retry and reduced motion in Chromium. See docs/fluffy-v7.md for software timings. Real phones remain a P7 check.
+
+Baseline `10df11b`. Run `git revert creatsify-p6.9` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.8 · creatsify-p6.8 · done
 
 Checked project gestures, simulated errors and handoff, private welcome poses, repeated taps and seasonal expiry. Ramadan and Eid use Umm al-Qura in Karachi time and can differ from local sightings.

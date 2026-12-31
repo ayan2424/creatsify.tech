@@ -478,7 +478,9 @@ Coordinate gaze, idle, tap, drag, high five, welcome, handoff, celebration, serv
 
 **Acceptance** — Check touch, errors, repeated triggers and calendar expiry.
 
-### P6.9 [planned] Adaptive rendering
+### P6.9 [done] Adaptive rendering
+
+**Release** — Shared lite and full body downloads, mobile poster and context recovery. Tested offscreen pause, tab resume, retry and reduced motion in Chromium. See docs/fluffy-v7.md for software timings. Real phones remain a P7 check.
 
 Profile shared progressive loading and texture compression against roughly 10 MB lite and 13 MB full. Pause offscreen and hidden tabs. Recover WebGL and offer a mobile poster and reduced motion.
 

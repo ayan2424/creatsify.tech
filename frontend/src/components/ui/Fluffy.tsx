@@ -12,22 +12,22 @@ type Player = {
   play: (name: string, message?: string, duration?: number) => void;
   talk: (seconds: number) => void;
 };
-// A single page-scoped promise survives iframe unmounts. Some mobile browsers
-// evict large GLBs from the HTTP cache between sections. Keep only the mobile
-// full-body blob here, never a scene, renderer, or a reference to an iframe.
-type PlayerFrame = HTMLIFrameElement & { mobileBody?: () => Promise<Blob> };
-let mobileBody: Promise<Blob> | undefined;
-function loadMobileBody() {
-  if (!mobileBody) {
-    mobileBody = fetch('/fluffy/web-lite.glb?v=7.1').then(response => {
-      if (!response.ok) throw new Error('Fluffy model unavailable');
-      return response.blob();
-    }).catch(error => {
-      mobileBody = undefined;
-      throw error;
-    });
-  }
-  return mobileBody;
+// Share compressed bytes only. Every player keeps its own rig, mixer and WebGL context.
+// Body variants can use the web clip superset at matching texture resolution.
+type PlayerFrame = HTMLIFrameElement & { bodyAsset?: (lite: boolean) => Promise<Blob> };
+const bodies = new Map<boolean, Promise<Blob>>();
+function loadBody(lite: boolean) {
+  const cached = bodies.get(lite);
+  if (cached) return cached;
+  const request = fetch('/fluffy/web' + (lite ? '-lite' : '') + '.glb?v=7.1').then(response => {
+    if (!response.ok) throw new Error('Fluffy model unavailable');
+    return response.blob();
+  }).catch(error => {
+    bodies.delete(lite);
+    throw error;
+  });
+  bodies.set(lite, request);
+  return request;
 }
 
 type PlayerWindow = Window & { Fluffy?: Player };
@@ -66,6 +66,7 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
   const [reduced, setReduced] = useState(false);
   const [unsupported, setUnsupported] = useState(false);
   const [standby, setStandby] = useState(false);
+  const [background, setBackground] = useState(false);
   const [still, setStill] = useState(false);
   const lastCue = useRef(cue);
   const chat = placement === 'launcher' || placement === 'chat';
@@ -78,13 +79,20 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
     const el = host.current;
     if (!el) return;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const check = () => setReduced(motion.matches);
-    check();
+    const visibility = () => setBackground(document.hidden);
+    visibility();
+    document.addEventListener('visibilitychange', visibility);
+    const check = () => {
+      setReduced(motion.matches);
+      if (motion.matches) setRequested(false);
+    };
+    setReduced(motion.matches);
     motion.addEventListener('change', check);
     const connection = (navigator as Navigator & {connection?: {saveData?: boolean}}).connection;
     // Avoid downloading extra scenes when a visitor scrolls past a section.
     let pending = 0;
     const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setStandby(false);
       const automatic = !connection?.saveData && placement !== 'launcher' && !motion.matches
         && renderingMode() === 'accelerated';
       if (entry.isIntersecting && !chat && !motion.matches) {
@@ -102,6 +110,7 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
     observer.observe(el);
     return () => {
       clearTimeout(pending);
+      document.removeEventListener('visibilitychange', visibility);
       observer.disconnect();
       motion.removeEventListener('change', check);
     };
@@ -115,10 +124,11 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
   }, [cue, gesture]);
 
   const mount = live && !failed && (!reduced || requested);
-  const loop = standby && !reduced && !still && (main || (!chat && !live));
+  const loop = standby && !background && !failed && !reduced && !still &&
+    !matchMedia('(pointer:coarse)').matches && renderingMode() === 'software' && !live;
   // Only the software-rendered hero needs a full-size loop. Never race the
   // live GLB with an HD preview on hardware-accelerated devices.
-  const hdLoop = main && loop && renderingMode() !== 'accelerated';
+  const hdLoop = main && loop;
 
   useEffect(() => {
     const changed = previousTheme.current !== theme;
@@ -134,13 +144,31 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
     }
     const el = frame.current;
     if (!el) return;
-    // Both lite body variants have identical geometry and textures. The larger
-    // animation set supports every hero-mode interaction and the guide.
-    if (!chat && matchMedia('(pointer: coarse)').matches) el.mobileBody = loadMobileBody;
+    if (!chat) el.bodyAsset = loadBody;
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    const lite = matchMedia('(pointer:coarse)').matches || nav.connection?.saveData ||
+      (nav.deviceMemory ?? 8) <= 4 || renderingMode() === 'software';
     let win: PlayerWindow | null = null;
     let timer = 0;
+    let lost = false;
+    const fail = () => {
+      clearTimeout(timer);
+      setReady(false);
+      setFailed(true);
+    };
+    const onLoss = (event: Event) => {
+      event.preventDefault();
+      lost = true;
+      setReady(false);
+      clearTimeout(timer);
+      timer = window.setTimeout(fail, 8000);
+    };
+    const onRestore = () => {
+      lost = false;
+      reactWhenReady();
+    };
     const reactWhenReady = () => {
-      if (!win?.Fluffy) return;
+      if (!win?.Fluffy || lost) return;
       clearTimeout(timer);
       const player = win.Fluffy;
       if (main) react(player, seasonalGesture() || 'Wave');
@@ -148,7 +176,7 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
       else if (mode === 'pro' || chat) react(player, greetings[placement]);
       if (think) react(player, 'Think');
       // Wait for the first rendered frame before removing the transparent poster.
-      win.requestAnimationFrame(() => win?.requestAnimationFrame(() => setReady(true)));
+      win.requestAnimationFrame(() => win?.requestAnimationFrame(() => { if (win && !lost) setReady(true); }));
     };
     const loaded = () => {
       win = el.contentWindow;
@@ -156,6 +184,9 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
         setFailed(true);
         return;
       }
+      win.addEventListener('webglcontextlost', onLoss, true);
+      win.addEventListener('webglcontextrestored', onRestore, true);
+      win.addEventListener('fluffy:failed', fail);
       if (win.Fluffy) reactWhenReady();
       else win.addEventListener('fluffy:ready', reactWhenReady, { once: true });
     };
@@ -163,11 +194,14 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
     el.addEventListener('load', loaded);
     const params = new URLSearchParams({ embed: '1', mode });
     if (main) params.set('paws', '1');
-    if (mode === 'hero' && placement !== 'about') params.set('quality', 'lite');
-    el.src = '/fluffy/index.html?v=7.1&' + params;
+    if (lite || (mode === 'hero' && placement !== 'about')) params.set('quality', 'lite');
+    el.src = '/fluffy/index.html?v=7.2&' + params;
     return () => {
       clearTimeout(timer);
-      delete el.mobileBody;
+      delete el.bodyAsset;
+      win?.removeEventListener('webglcontextlost', onLoss, true);
+      win?.removeEventListener('webglcontextrestored', onRestore, true);
+      win?.removeEventListener('fluffy:failed', fail);
       el.removeEventListener('load', loaded);
       win?.removeEventListener('fluffy:ready', reactWhenReady);
       win = null;
@@ -242,14 +276,14 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
 
   return (
     <span ref={host} data-fluffy={placement} data-ready={ready} data-response={feedback} className={'fluffy ' + className}
-      onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse' && !reduced && renderingMode() === 'accelerated') setRequested(true); }}>
+      onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse' && !reduced && renderingMode() === 'accelerated') { setFailed(false); setRequested(true); } }}>
       {!ready && <img className="fluffy-poster" src={loop ? '/fluffy/welcome.webp?v=7.1' : '/fluffy/poster-' + poster + '.webp?v=7.1'}
         srcSet={hdLoop ? '/fluffy/welcome.webp?v=7.1 520w, /fluffy/welcome-hd.webp?v=7.1 896w' : undefined}
         sizes={hdLoop ? '(max-width: 760px) 84vw, (max-width: 1120px) 45vw, 590px' : undefined}
         alt={chat ? '' : 'Fluffy, the Creatsify kitten'} decoding="async" loading={main || chat ? 'eager' : 'lazy'} fetchPriority={main ? 'high' : 'auto'} />}
       {mount && <iframe ref={frame} title={chat ? 'Fluffy, chat assistant' : 'Fluffy — drag to turn, tap to play, Enter to wave'}
         aria-hidden={chat} tabIndex={chat ? -1 : 0} style={{opacity: ready ? 1 : 0, pointerEvents: chat || !ready ? 'none' : 'auto'}} />}
-      {!chat && !ready && <button type="button" className="fluffy-activate" aria-label="Play with Fluffy"
+      {!chat && !ready && <button type="button" className="fluffy-activate" aria-label={failed ? 'Retry Fluffy in 3D' : 'Play with Fluffy'}
         onClick={() => {
           if (renderingMode() !== 'unavailable') {
             setFailed(false);

@@ -172,7 +172,7 @@ body.embed #say { font:700 13px Manrope,sans-serif }
 @media(max-width:300px){body.embed #say{display:none}}
 </style>
 <script>
-// The portfolio can supply a shared mobile body. Each iframe parses its own
+// The portfolio can supply a shared body. Each iframe parses its own
 // copy, keeping the original renderer, animation mixer and camera independent.
 // Use the same orthographic camera and oversized transparent canvas as the
 // original player. Only the landing page asks for screen-space paw anchors.
@@ -228,13 +228,18 @@ function recoverDensity(delta, current) {
 }
 
 function loadFluffyAsset(loader, file, ready, fail) {
-  const loadFile = () => loader.load('./' + file + '?v=7.1', ready, undefined, fail)
+  const unavailable = error => {
+    window.dispatchEvent(new Event('fluffy:failed'))
+    fail(error)
+  }
   const host = window.frameElement
-  if (!host?.mobileBody || !['web-lite.glb', 'hero-lite.glb'].includes(file)) return loadFile()
-  host.mobileBody().then(async blob => {
-    const data = await new Blob([blob]).arrayBuffer()
-    if (host.isConnected) loader.parse(data, './', ready, fail)
-  }).catch(() => { if (host.isConnected) loadFile() })
+  if (!host?.bodyAsset || !/^(web|hero)(-lite)?\.glb$/.test(file)) {
+    return loader.load('./' + file + '?v=7.1', ready, undefined, unavailable)
+  }
+  // GLTFLoader checks instanceof ArrayBuffer in this iframe, not the parent window.
+  host.bodyAsset(file.endsWith('-lite.glb')).then(blob => new Blob([blob]).arrayBuffer()).then(data => {
+    if (host.isConnected) loader.parse(data, './', ready, unavailable)
+  }).catch(error => { if (host.isConnected) unavailable(error) })
 }
 if (location.search.includes("embed=1")) {
   // Ordinary wheel gestures scroll the portfolio, Ctrl+wheel still zooms Fluffy.

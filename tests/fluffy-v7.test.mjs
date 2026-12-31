@@ -27,6 +27,13 @@ for (const [file, digest] of Object.entries(sources.web)) {
     const count = mime => gltf.images.filter(i => i.mimeType === mime).length;
     assert.equal(count('image/webp'), head ? 4 : 11);
     assert.equal(count('image/png'), head ? 9 : 11);
+    if (file.startsWith('web')) {
+      const lite = file.endsWith('-lite.glb');
+      const textures = gltf.images.reduce((total, image) =>
+        total + gltf.bufferViews[image.bufferView].byteLength, 0);
+      assert.ok(textures <= (lite ? 4_500_000 : 7_600_000), 'Texture budget exceeded');
+      assert.ok(data.length <= (lite ? 10_500_000 : 13_600_000), 'Shared body budget exceeded');
+    }
     const start = 28 + data.readUInt32LE(12);
     for (const image of gltf.images) {
       const pos = start + (gltf.bufferViews[image.bufferView].byteOffset ?? 0);
