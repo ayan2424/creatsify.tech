@@ -1,5 +1,11 @@
 # Release history
 
+## P7.6 · creatsify-p7.6 · done
+
+Owner change in version 1.4. Unified trend and breakdown chart view toggles into one shared compact icon toolbar with vertical separator, arrow-key navigation, persisted breakdown mode, and anchored hint tooltips. Checked eight widths in both themes, keyboard controls, modal expand and local full-stack smoke routes.
+
+Baseline `29974e8`. Run `git revert creatsify-p7.6` for code rollback, rebuild, check both remotes and live routes. Keep private backups and additive tables intact.
+
 ## P7.5 · creatsify-p7.5 · done
 
 Tested route alerts, deduplication, recovery, expiry thresholds and a clean fixture revert. 23 preflight checks passed. Schedule the monitor externally. The local worker was idle and direct TLS expiry is unverified behind the proxy.

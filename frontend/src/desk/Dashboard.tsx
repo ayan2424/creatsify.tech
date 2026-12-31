@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import {
   Activity,
   ArrowDownToLine,
@@ -11,13 +11,13 @@ import {
   CheckSquare,
   Folder,
   Inbox,
-  Maximize2,
   MessagesSquare,
   Table2,
   Ticket,
   Users,
 } from 'lucide-react';
 import { BusinessSummary } from './BusinessSummary';
+import { ChartSwitcher, type ChartOption } from './ChartSwitcher';
 import { TrafficBreakdown, type Groups } from './TrafficBreakdown';
 import { api, useDesk } from './client';
 import { Modal, Failure, Skeleton, Empty } from './Controls';
@@ -28,6 +28,13 @@ const labels = {
   inquiries: 'Inquiries',
   whatsapp: 'WhatsApp clicks',
 };
+type TrendMode = 'area' | 'line' | 'bars' | 'table';
+const trendViews: readonly ChartOption<TrendMode>[] = [
+  { value: 'area', label: 'Show area chart', short: 'Area', icon: ChartSpline },
+  { value: 'line', label: 'Show line chart', short: 'Line', icon: ChartLine },
+  { value: 'bars', label: 'Show bar chart', short: 'Bars', icon: ChartColumn },
+  { value: 'table', label: 'Show data table', short: 'Table', icon: Table2 },
+];
 type Metric = keyof typeof labels;
 type Point = Record<Metric, number> & { day: string; observed: number };
 type Traffic = {
@@ -204,13 +211,14 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
 function Analytics({ detail }: { detail: boolean }) {
   const { can, user } = useDesk();
   const key = 'desk-traffic-' + user.id;
+  const trendId = useId();
   const [ready, setReady] = useState(false);
   const [days, setDays] = useState('7'),
     [source, setSource] = useState(''),
     [device, setDevice] = useState('');
   const [dates, setDates] = useState({ from: '', to: '' });
   const [metric, setMetric] = useState<Metric>('sessions'),
-    [mode, setMode] = useState('area'),
+    [mode, setMode] = useState<TrendMode>('area'),
     [full, expand] = useState(false);
   const [traffic, load] = useState<Traffic>(),
     [error, fail] = useState(''),
@@ -220,7 +228,7 @@ function Analytics({ detail }: { detail: boolean }) {
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
       if (['7', '14', '30'].includes(saved.days)) setDays(saved.days);
       if (Object.hasOwn(labels, saved.metric)) setMetric(saved.metric);
-      if (['area', 'bars', 'table', 'line'].includes(saved.mode)) setMode(saved.mode);
+      if (['area', 'bars', 'table', 'line'].includes(saved.mode)) setMode(saved.mode as TrendMode);
     } catch {}
     setReady(true);
   }, [key]);
@@ -283,32 +291,15 @@ function Analytics({ detail }: { detail: boolean }) {
             </option>
           ))}
         </select>
-        <div className="row chart-switch">
-          {(
-            [
-              ['area', ChartSpline],
-              ['line', ChartLine],
-              ['bars', ChartColumn],
-              ['table', Table2],
-            ] as const
-          ).map(([key, Icon]) => (
-            <button
-              key={key}
-              className="icon-btn"
-              title={key}
-              aria-label={key === 'table' ? 'Show data table' : 'Show ' + key + ' chart'}
-              aria-pressed={mode === key}
-              onClick={() => setMode(key)}
-            >
-              <Icon />
-            </button>
-          ))}
-          {!full && (
-            <button className="icon-btn" aria-label="Expand chart" onClick={() => expand(true)}>
-              <Maximize2 />
-            </button>
-          )}
-        </div>
+        <ChartSwitcher
+          label="Trend chart options"
+          controlsId={trendId}
+          options={trendViews}
+          value={mode}
+          onChange={setMode}
+          onExpand={!full ? () => expand(true) : undefined}
+          expandLabel="Expand chart"
+        />
       </div>
       <div className="row">
         <strong className="metric-total">{num(total)}</strong>
@@ -317,7 +308,9 @@ function Analytics({ detail }: { detail: boolean }) {
         </small>
         <small>{change === null ? 'in previous period' : 'vs previous period'}</small>
       </div>
-      <Trend data={traffic.daysList} metric={metric} mode={mode} />
+      <div id={trendId}>
+        <Trend data={traffic.daysList} metric={metric} mode={mode} />
+      </div>
       {traffic.daysList.some((day) => !day.observed) && (
         <small>Gaps indicate days with no recorded sessions.</small>
       )}

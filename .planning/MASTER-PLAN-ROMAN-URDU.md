@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.3
+Version 1.4
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -527,3 +527,11 @@ Snapshots encrypt karein, keys alag rakhein, retention aur optional off-site S3 
 Uptime, Node, PHP, queue, errors, disk, database, backups, providers, SSL aur links dekhein. Zimmedar shakhs, dobara checks, deployment recovery aur rollback likhein.
 
 **Jaanch** — Alerts, route failure aur aakhri theek release wapas lana azmayein.
+
+### P7.6 [done] Chhota chart icon switcher
+
+**Tabdeeli** — Version 1.4 mein malik ki hidayat par trend aur breakdown charts ke options aik mushtarka compact icon toolbar mein jama kiye. Vertical separator, keyboard arrow navigation, saved breakdown mode aur anchored tooltips shamil hain. Aath widths, dono themes, expand modal aur local routes check kiye.
+
+Overview aur analytics charts par alag gol buttons ki jagah aik compact icon switcher dein jismein accessible labels, keyboard navigation, theme contrast aur fullscreen expand mehfooz hon.
+
+**Jaanch** — Dark aur light themes, 320px se aath widths, keyboard navigation, saved mode aur fullscreen dialog check karein.

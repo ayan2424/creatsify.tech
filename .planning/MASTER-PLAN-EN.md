@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.3
+Version 1.4
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -527,3 +527,11 @@ Encrypt snapshots, separate keys, configure retention and optional off-site S3. 
 Monitor uptime, Node, PHP, queue, errors, disk, database, backups, providers, SSL and links. Document ownership, regression checks, deployment recovery and rollback.
 
 **Acceptance** — Rehearse alerts, route failures and restoring the last healthy release.
+
+### P7.6 [done] Compact chart switcher
+
+**Release** — Owner change in version 1.4. Unified trend and breakdown chart view toggles into one shared compact icon toolbar with vertical separator, arrow-key navigation, persisted breakdown mode, and anchored hint tooltips. Checked eight widths in both themes, keyboard controls, modal expand and local full-stack smoke routes.
+
+Replace loose circular chart buttons on overview and analytics with a shared compact segmented icon switcher, preserving accessible labels, keyboard navigation, theme contrast and fullscreen expand.
+
+**Acceptance** — Check dark and light themes, eight responsive widths from 320px, keyboard navigation, mode persistence and fullscreen dialog.

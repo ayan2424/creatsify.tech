@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { ChartBar, ChartPie, CircleGauge, Donut, Download, Maximize2, Table2 } from 'lucide-react';
+import { useEffect, useId, useState } from 'react';
+import { ChartBar, ChartPie, CircleGauge, Donut, Download, Table2 } from 'lucide-react';
+import { ChartSwitcher, type ChartOption } from './ChartSwitcher';
 import { Empty, Modal } from './Controls';
 import { useDesk } from './client';
 
@@ -20,23 +21,41 @@ const dimensions = {
   medium: 'UTM media',
 };
 type Dimension = keyof typeof dimensions;
+type BreakdownMode = 'Bars' | 'Donut' | 'Pie' | 'Radial' | 'Table';
 type Row = { label: string; sessions: number; inquiries: number };
 export type Groups = Record<Dimension, Row[]>;
 const palette = ['#4286ee', '#10ad90', '#9359e6', '#ec8550', '#e0538e', '#8395ae'];
 const percent = (part: number, total: number) => (total ? ((100 * part) / total).toFixed(1) + '%' : '—');
-const views = [
-  ['Bars', ChartBar],
-  ['Donut', Donut],
-  ['Pie', ChartPie],
-  ['Radial', CircleGauge],
-  ['Table', Table2],
-] as const;
+const views: readonly ChartOption<BreakdownMode>[] = [
+  { value: 'Bars', label: 'Show bar breakdown', short: 'Bars', icon: ChartBar },
+  { value: 'Donut', label: 'Show donut breakdown', short: 'Donut', icon: Donut },
+  { value: 'Pie', label: 'Show pie breakdown', short: 'Pie', icon: ChartPie },
+  { value: 'Radial', label: 'Show radial breakdown', short: 'Radial', icon: CircleGauge },
+  { value: 'Table', label: 'Show breakdown table', short: 'Table', icon: Table2 },
+];
+const validModes = new Set<string>(views.map((v) => v.value));
 
 export function TrafficBreakdown({ groups, query }: { groups: Groups; query: string }) {
-  const { can } = useDesk();
+  const { can, user } = useDesk();
+  const storageKey = 'desk-breakdown-' + user.id;
+  const panelId = useId();
   const [dimension, change] = useState<Dimension>('services');
-  const [mode, display] = useState<string>('Bars');
+  const [mode, display] = useState<BreakdownMode>('Bars');
+  const [ready, setReady] = useState(false);
   const [full, expand] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && validModes.has(saved)) display(saved as BreakdownMode);
+    } catch {}
+    setReady(true);
+  }, [storageKey]);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      localStorage.setItem(storageKey, mode);
+    } catch {}
+  }, [ready, storageKey, mode]);
   const rows = groups[dimension];
   const total = rows.reduce((n, row) => n + Number(row.sessions), 0);
   const circular = mode === 'Donut' || mode === 'Pie';
@@ -77,26 +96,17 @@ export function TrafficBreakdown({ groups, query }: { groups: Groups; query: str
             </option>
           ))}
         </select>
-        <div className="row chart-switch">
-          {views.map(([name, Icon]) => (
-            <button
-              className="icon-btn"
-              data-tip
-              key={name}
-              aria-label={name + ' breakdown'}
-              aria-pressed={name === mode}
-              onClick={() => display(name)}
-            >
-              <Icon />
-            </button>
-          ))}
-          {!full && (
-            <button className="icon-btn" aria-label="Expand breakdown" onClick={() => expand(true)}>
-              <Maximize2 />
-            </button>
-          )}
-        </div>
+        <ChartSwitcher
+          label="Breakdown chart options"
+          controlsId={panelId}
+          options={views}
+          value={mode}
+          onChange={display}
+          onExpand={!full ? () => expand(true) : undefined}
+          expandLabel="Expand breakdown"
+        />
       </div>
+      <div id={panelId}>
       {!total ? (
         <Empty>No matching sessions.</Empty>
       ) : mode === 'Table' ? (
@@ -171,6 +181,7 @@ export function TrafficBreakdown({ groups, query }: { groups: Groups; query: str
           </div>
         </div>
       )}
+      </div>
       <div className="row spread">
         <small>
           {total.toLocaleString()} {total === 1 ? 'session' : 'sessions'} · Conversion counts sessions with an
