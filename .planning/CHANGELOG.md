@@ -1,5 +1,11 @@
 # Release history
 
+## P7.4 · creatsify-p7.4 · done
+
+Local staging restored 105 tables and 897 rows in 1.12 s. Tested retention, separate keys, uploads, corruption rejection and mocked S3 failures. Real bucket access and production rotation were not used.
+
+Baseline `817b55f`. Run `git revert creatsify-p7.4` for code rollback, rebuild, check both remotes and live routes. Keep private backups and additive tables intact. Review external settings separately.
+
 ## P7.3 · creatsify-p7.3 · done
 
 Clean install and npm audit passed. Report-only CSP checked on seven local surfaces including Fluffy. Retain only daily directive counts and sanitized incident logs. Review production reports before opt-in enforcement.

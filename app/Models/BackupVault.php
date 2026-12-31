@@ -5,16 +5,31 @@ namespace App\Models;
 /** Stream authenticated frames. Only the CLI worker can create or extract a snapshot. */
 final class BackupVault
 {
+    private const NAME='/^studio-[0-9]{8}-[0-9]{6}-[0-9a-f]{8}\.vault$/D';
+
     private static function key(): string
     {
-        $key = base64_decode((string)env('BACKUP_KEY'),true);
+        $file = trim((string)env('BACKUP_KEY_FILE',''));
+        if ($file !== '') {
+            $real = realpath($file);
+            if (!$real || $real !== $file || !is_file($real) || (fileperms($real)&077)!==0
+                || filesize($real)>128 || str_starts_with($real,self::root().'/')
+                || str_starts_with($real,dirname(__DIR__,2).'/')) {
+                throw new \RuntimeException('Use a separate private backup key file.');
+            }
+            $encoded = trim((string)file_get_contents($real));
+        } else {
+            $encoded = (string)env('BACKUP_KEY');
+        }
+        $key = base64_decode($encoded,true);
         if (!$key || strlen($key)!==32) throw new \RuntimeException('A 32-byte backup key is required.');
         return $key;
     }
 
     private static function root(): string
     {
-        $directory = realpath((string)env('BACKUP_DIR',''));
+        $config = (string)env('BACKUP_DIR','');
+        $directory = $config !== '' ? realpath($config) : false;
         $project = realpath(dirname(__DIR__,2));
         if (!$directory || str_starts_with($directory.'/',$project.'/') || !is_dir($directory)
             || (fileperms($directory)&077)!==0 || !is_writable($directory)) {
@@ -38,15 +53,18 @@ final class BackupVault
     {
         $out = [];
         if (!self::ready()) return [];
-        foreach (array_reverse(glob(self::root().'/studio-*.vault') ?: []) as $path) {
-            if (!is_link($path) && is_file($path)) $out[] = ['name'=>basename($path),'size'=>filesize($path)];
+        $root=self::root();
+        foreach (scandir($root,SCANDIR_SORT_DESCENDING) ?: [] as $name) {
+            if (!preg_match(self::NAME,$name)) continue;
+            $path=$root.'/'.$name;
+            if (!is_link($path) && is_file($path)) $out[] = ['name'=>$name,'size'=>filesize($path)];
         }
         return $out;
     }
 
     public static function path(string $name): string
     {
-        if (!preg_match('/^studio-[0-9]{8}-[0-9]{6}-[0-9a-f]{8}\.vault$/D',$name)) throw new \DomainException('Invalid archive.');
+        if (!preg_match(self::NAME,$name)) throw new \DomainException('Invalid archive.');
         $path = self::root().'/'.$name;
         if (is_link($path) || !is_file($path)) throw new \DomainException('Archive unavailable.');
         return $path;
@@ -134,9 +152,13 @@ final class BackupVault
             if (is_file($path.'.part')) unlink($path.'.part');
         }
         if ($prune) {
+            // Verify locally first. A failed upload must never remove a good restore point.
+            OffsiteBackup::copy($path);
             $keep = max(2,(int)db()->fetchValue('SELECT keep_count FROM studio_worker WHERE id=1'));
-            foreach (array_slice(self::files(),$keep) as $file) {
-                if ($file['name']!==$name) unlink(self::path($file['name']));
+            // Two jobs can complete in the same UTC second. Always retain this snapshot.
+            $older = array_filter(self::files(),static fn($file)=>$file['name']!==$name);
+            foreach (array_slice($older,$keep-1) as $file) {
+                if (!unlink(self::path($file['name']))) throw new \RuntimeException('Retention failed.');
             }
         }
         return $name;

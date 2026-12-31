@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.3 · P7 · Latest release P7.3**
+**Version 1.3 · P7 · Latest release P7.4**
 
-Next P7 step — P7.4. Keep the P0 external checks below open.
+Next P7 step — P7.5. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P7 checklist](phases/P7.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -15,6 +15,8 @@ Next P7 step — P7.4. Keep the P0 external checks below open.
 - P7.2 — All 24 automated axe route checks passed. Verified chart announcements, table mode, focus return, reduced motion and 200% equivalent reflow. Physical assistive technology review remains separate. Baseline `48a140a`.
 
 - P7.3 — Clean install and npm audit passed. Report-only CSP checked on seven local surfaces including Fluffy. Retain only daily directive counts and sanitized incident logs. Review production reports before opt-in enforcement. Baseline `b94e5ba`.
+
+- P7.4 — Local staging restored 105 tables and 897 rows in 1.12 s. Tested retention, separate keys, uploads, corruption rejection and mocked S3 failures. Real bucket access and production rotation were not used. Baseline `817b55f`.
 
 ## P6 progress
 

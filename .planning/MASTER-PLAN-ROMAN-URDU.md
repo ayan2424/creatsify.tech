@@ -512,7 +512,9 @@ Pehle CSP report-only, phir enforcement karein. Dependencies, log se private dat
 
 **Jaanch** — Release se pehle permissions dobara aur policy reports check karein.
 
-### P7.4 [planned] Backup se wapsi
+### P7.4 [done] Backup se wapsi
+
+**Tabdeeli** — Local staging mein 105 tables aur 897 rows 1.12 second mein wapas aaye. Retention, alag key, uploads, kharab backup aur farzi S3 failure check kiye. Live bucket aur production keys nahi badlein.
 
 Snapshots encrypt karein, keys alag rakhein, retention aur optional off-site S3 set karein. Staging mein restore karke data aur waqt check karein.
 

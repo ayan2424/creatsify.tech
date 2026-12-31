@@ -512,7 +512,9 @@ Stage CSP report-only before enforcement. Review dependencies, log redaction, re
 
 **Acceptance** — Run permission regressions and check policy reports before rollout.
 
-### P7.4 [planned] Recovery drills
+### P7.4 [done] Recovery drills
+
+**Release** — Local staging restored 105 tables and 897 rows in 1.12 s. Tested retention, separate keys, uploads, corruption rejection and mocked S3 failures. Real bucket access and production rotation were not used.
 
 Encrypt snapshots, separate keys, configure retention and optional off-site S3. Restore to staging and verify integrity and recovery times.
 
