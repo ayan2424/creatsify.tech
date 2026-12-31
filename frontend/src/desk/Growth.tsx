@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Clock, DatabaseBackup, Download, Mail, Plus, RefreshCw, ShieldCheck, Workflow } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Modal, Failure, Skeleton } from './Controls';
+import { AutomationBuilder, type Flows } from './AutomationBuilder';
 import DataTable from './DataTable';
 import styles from './Growth.module.css';
 
@@ -33,6 +34,7 @@ type Campaign = {
   sent: number;
 };
 type Reports = {
+  flows: Flows;
   worker: { heartbeat: string | null; cadence: string; keep_count: number };
   ready: boolean;
   segments: string[];
@@ -164,12 +166,6 @@ export default function Growth({ section }: { section: string }) {
               New campaign
             </button>
           )}
-          {section === 'automations' && can('automations.create') && (
-            <button className="btn primary" onClick={() => show('add')}>
-              <Plus size={16} />
-              New rule
-            </button>
-          )}
           {section === 'backups' && (
             <button
               className="btn primary"
@@ -190,7 +186,7 @@ export default function Growth({ section }: { section: string }) {
             {section === 'newsletter'
               ? 'Audience & delivery'
               : section === 'automations'
-                ? 'Team reminders'
+                ? 'Automation builder'
                 : section === 'backups'
                   ? 'Encrypted snapshots'
                   : 'Queue activity'}
@@ -217,10 +213,7 @@ export default function Growth({ section }: { section: string }) {
           </p>
         )}
         {section === 'automations' && (
-          <p>
-            Match new records and send one internal notification per record. A paused rule can catch up when
-            reactivated.
-          </p>
+          <p>Review a dry run before activation. Pausing cancels pending workflow runs.</p>
         )}
         {section === 'backups' && (
           <p>
@@ -282,14 +275,10 @@ export default function Growth({ section }: { section: string }) {
           />
         </>
       )}
-      {section === 'automations' && (
+      {section === 'automations' && info.flows && <AutomationBuilder data={info.flows} refresh={refresh} />}
+      {section === 'automations' && info.rules.length > 0 && (
         <div className={styles.rules}>
-          {!info.rules.length && (
-            <section className="panel stack">
-              <h2>Set a reminder</h2>
-              <p>Try a five-minute reminder for a chat waiting for a specialist.</p>
-            </section>
-          )}
+          <h2>Legacy reminders</h2>
           {info.rules.map((rule) => (
             <article className="panel stack" key={rule.id}>
               <div className="row spread">
@@ -635,34 +624,6 @@ export default function Growth({ section }: { section: string }) {
               )}
             </div>
           </div>
-        </Modal>
-      )}
-      {panel === 'add' && (
-        <Modal title="New reminder" close={close}>
-          <form className={'stack ' + styles.form} noValidate onSubmit={(e) => save('add', e)}>
-            <label>
-              When
-              <select className="field" name="event">
-                {Object.entries(info.events).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Minimum record age in minutes
-              <input className="field" name="minutes" type="number" min="0" max="43200" defaultValue="5" />
-            </label>
-            <label>
-              Internal notification
-              <input className="field" name="label" maxLength={120} placeholder="Review the support queue" />
-            </label>
-            {formError && <p role="alert">{formError}</p>}
-            <button className="btn primary" disabled={sending}>
-              Save paused rule
-            </button>
-          </form>
         </Modal>
       )}
     </div>

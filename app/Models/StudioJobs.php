@@ -17,7 +17,7 @@ final class StudioJobs
 
     public static function ensure(bool $temporary=false): void
     {
-        $schemas = Newsletter::SCHEMA + [
+        $schemas = Newsletter::SCHEMA + Workflows::SCHEMA + [
             'inbox_suppression'=>InboxDispatch::SUPPRESSION,
             'studio_subscribers'=>"id BIGINT AUTO_INCREMENT PRIMARY KEY,email VARCHAR(254) UNIQUE NOT NULL,
                 state VARCHAR(20) DEFAULT 'pending',segment VARCHAR(50) DEFAULT 'Studio updates',requested DATETIME,
@@ -194,6 +194,7 @@ final class StudioJobs
         db()->query('DELETE FROM studio_limits WHERE created_at<NOW()-INTERVAL 2 DAY');
         db()->query("UPDATE studio_jobs SET state='uncertain' WHERE state='processing' AND updated<NOW()-INTERVAL 2 HOUR");
         foreach (db()->fetchAll('SELECT * FROM studio_rules WHERE enabled=1') as $rule) self::notify($rule,false);
+        WorkflowWorker::tick();
         BackupVault::schedule();
         $send = self::ready();
         $mail = $send ? new Mailer() : null;

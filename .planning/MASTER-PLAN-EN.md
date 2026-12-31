@@ -396,7 +396,9 @@ Draft replies, summaries, lead triage, proposals, requirements, task breakdowns,
 
 **Acceptance** — Verify record scope and no automatic dispatch.
 
-### P5.4 [planned] Automation builder
+### P5.4 [done] Automation builder
+
+**Release** — Fourteen triggers support team alerts, with optional inquiry assignment and approved welcome emails. Dry runs, delayed cancellation, replay, retry, opt-out, access revocation and eight browser widths passed. Verify the production worker and mail provider separately.
 
 Configure trigger, conditions, delay, action and result. Cover assignment, follow-up, unanswered chats, proposal expiry, invoices, deadlines, milestones, onboarding, reviews, renewals, escalation, payment failures and welcome messages. Include dry run, retries, history, deduplication, consent and disable.
 

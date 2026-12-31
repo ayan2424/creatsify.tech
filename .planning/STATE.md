@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P5 · Latest release P5.3**
+**Version 1.2 · P5 · Latest release P5.4**
 
-Next P5 step — P5.4. Keep the P0 external checks below open.
+Next P5 step — owner review before P6. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P5 checklist](phases/P5.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -15,6 +15,12 @@ Next P5 step — P5.4. Keep the P0 external checks below open.
 - P5.2 — Added a bilingual brief builder, current package estimates and support guidance. Tested missing knowledge, price changes, handoff context and consent banner clearance at eight widths. Handoff was simulated without sending alerts. Baseline `fdf0aa6`.
 
 - P5.3 — Eleven local draft types support CRM, support, delivery, traffic and content. Tested access isolation, forbidden actions, editing and eight widths. Staff must verify text and use the original approval flow. Baseline `4b3a090`.
+
+- P5.4 — Fourteen triggers support team alerts, with optional inquiry assignment and approved welcome emails. Dry runs, delayed cancellation, replay, retry, opt-out, access revocation and eight browser widths passed. Verify the production worker and mail provider separately. Baseline `c3532bc`.
+
+## P5 owner review
+
+Review `creatsify-p5.1` through `creatsify-p5.4` and the [AI and automation guide](../docs/ai-automation.md). External AI is optional and defaults to local. Verify production credentials, worker heartbeat and consent-based delivery separately. No real customer was contacted in tests. Pause workflows before rollback. Next after review is P6.1, the visual audit.
 
 ## P4 progress
 

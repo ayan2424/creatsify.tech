@@ -396,7 +396,9 @@ Jawab, khulasa, lead ki priority, proposal, zarooriyat, tasks, meeting notes, an
 
 **Jaanch** — Record ki had aur khud se send na hona dekhein.
 
-### P5.4 [planned] Automation banana
+### P5.4 [done] Automation banana
+
+**Tabdeeli** — 14 triggers par team alerts, inquiry assignment aur approved welcome email ke options hain. Dry run, delay cancel, duplicate, retry, unsubscribe, access wapsi aur aath widths pass hue. Production worker aur mail provider ki tasdeeq alag hai.
 
 Trigger, shart, dair, action aur nateeja set karein. Assignment, follow-up, bejawab chat, proposal expiry, invoices, deadlines, milestones, onboarding, reviews, renewal, escalation, payment failure aur welcome ke rules hon. Dry run, retry, history, duplicate rokna, consent aur band karna dein.
 

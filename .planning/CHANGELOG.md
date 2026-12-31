@@ -1,5 +1,11 @@
 # Release history
 
+## P5.4 · creatsify-p5.4 · done
+
+Fourteen triggers support team alerts, with optional inquiry assignment and approved welcome emails. Dry runs, delayed cancellation, replay, retry, opt-out, access revocation and eight browser widths passed. Verify the production worker and mail provider separately.
+
+Baseline `c3532bc`. Run `git revert creatsify-p5.4` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P5.3 · creatsify-p5.3 · done
 
 Eleven local draft types support CRM, support, delivery, traffic and content. Tested access isolation, forbidden actions, editing and eight widths. Staff must verify text and use the original approval flow.

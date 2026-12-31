@@ -6,6 +6,7 @@ use App\Helpers\DeskAccess;
 use App\Models\BackupVault;
 use App\Models\StudioJobs;
 use App\Models\Newsletter;
+use App\Models\Workflows;
 use Core\Request;
 use Core\Response;
 
@@ -59,8 +60,9 @@ final class StudioJobsController
                 'profile'=>$req->get('subscriber')?Newsletter::profile((int)$req->get('subscriber')):null,
             ],
             'automations'=>[
+                'flows'=>Workflows::overview(),
                 'events'=>array_map(static fn($row)=>$row[0],StudioJobs::EVENTS),
-                'rules'=>db()->fetchAll("SELECT r.*,(SELECT COUNT(*) FROM studio_jobs j WHERE kind='reminder' AND source_id=r.id) runs FROM studio_rules r ORDER BY id DESC LIMIT 50"),
+                'rules'=>array_values(array_filter(db()->fetchAll("SELECT r.*,(SELECT COUNT(*) FROM studio_jobs j WHERE kind='reminder' AND source_id=r.id) runs FROM studio_rules r ORDER BY id DESC LIMIT 50"),fn($row)=>self::legacyVisible($row['event']))),
             ],
             'backups'=>['ready'=>BackupVault::ready(),'files'=>BackupVault::files()],
             'jobs'=>[
@@ -71,12 +73,20 @@ final class StudioJobsController
         return $this->json($data+['worker'=>$worker]);
     }
 
+    private static function legacyVisible(string $event): bool
+    {
+        $module=match($event){
+            'inquiry'=>'inquiries','ticket'=>'tickets','chat'=>'chat','task','project'=>'agency-projects',default=>null,
+        };
+        return $module && DeskAccess::can("$module.view") && DeskAccess::scope($module)==='all';
+    }
+
     public function update(Request $req,string $section): Response
     {
         $action = (string)$req->input('action');
         $caps = [
             'newsletter'=>['draft'=>'create','approve'=>'send','cancel'=>'send','suppress'=>'edit','test'=>'send','tags'=>'edit','resolve'=>'send'],
-            'automations'=>['add'=>'create','toggle'=>'publish','preview'=>'view','delete'=>'delete'],
+            'automations'=>['createFlow'=>'create','simulate'=>'view','enable'=>'publish','disable'=>'publish','archive'=>'delete','retryFlow'=>'publish','toggle'=>'publish','preview'=>'view','delete'=>'delete'],
             'backups'=>['schedule'=>'edit','backup'=>'create'],
             'jobs'=>['retry'=>'edit'],
         ];
@@ -95,6 +105,10 @@ final class StudioJobsController
 
     private function change(Request $req,string $section,string $action,int $id): string
     {
+        if ($section==='automations' && in_array($action,['toggle','preview','delete'],true)
+            && !self::legacyVisible((string)db()->fetchValue('SELECT event FROM studio_rules WHERE id=?',[$id]))) {
+            throw new \DomainException('Reminder unavailable.');
+        }
         switch ($action) {
             case 'draft':
                 $subject = trim((string)$req->input('subject'));
@@ -133,15 +147,13 @@ final class StudioJobsController
             case 'suppress':
                 Newsletter::suppress($id,'suppressed');
                 return 'Address suppressed.';
-            case 'add':
-                $label = trim((string)$req->input('label'));
-                $event = (string)$req->input('event');
-                $minutes = (int)$req->input('minutes');
-                if (!isset(StudioJobs::EVENTS[$event]) || !$label || mb_strlen($label)>120 || $minutes<0 || $minutes>43200)
-                    throw new \DomainException('Enter an event, reminder and delay up to 30 days.');
-                if (db()->fetchValue('SELECT COUNT(*) FROM studio_rules')>=50) throw new \DomainException('Remove an existing rule before adding another.');
-                db()->insert('studio_rules',compact('label','event','minutes')+['enabled'=>0]);
-                return 'Rule saved. Enable it to start reminders.';
+            case 'createFlow':
+            case 'simulate':
+            case 'enable':
+            case 'disable':
+            case 'archive':
+            case 'retryFlow':
+                return Workflows::change($action,$id,$req->all());
             case 'toggle':
                 db()->query('UPDATE studio_rules SET enabled=1-enabled WHERE id=?',[$id]);
                 return 'Rule updated.';
