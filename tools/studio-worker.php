@@ -21,6 +21,11 @@ try {
                 error_log('Traffic retention failed. Check database permissions.');
             }
         }
+        try {
+            if (\App\Models\HomeLayout::publishDue(time())) echo "Published scheduled homepage.\n";
+        } catch (Throwable $error) {
+            error_log('Homepage publication deferred. Check revisions and database access.');
+        }
         echo 'Processed '.StudioJobs::tick()." jobs.\n";
     } elseif (($argv[1]??'')==='--restore-to-staging' && ($argv[3]??'')==='--confirm') {
         $dir = BackupVault::restoreToStaging($argv[2]);

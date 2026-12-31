@@ -1,4 +1,6 @@
 export interface SiteConfig {
+  menu?: string;
+  credit?: string;
   name: string;
   title: string;
   meta_description: string;
@@ -14,6 +16,7 @@ export interface SiteConfig {
 }
 
 export interface ProjectItem {
+  image_alt?: string;
   id: number;
   title: string;
   slug: string;

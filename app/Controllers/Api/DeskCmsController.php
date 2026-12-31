@@ -19,6 +19,10 @@ final class DeskCmsController
         $history=HomeLayout::history();
         foreach ($history as &$revision) {
             $revision['blocks']=json_decode($revision['layout_json'],true,512,JSON_THROW_ON_ERROR);
+            if ($revision['kind']==='scheduled') {
+                $revision['due']=$revision['blocks']['due'];
+                $revision['blocks']=$revision['blocks']['blocks'];
+            }
             unset($revision['layout_json']);
         }
         return Response::json(['history'=>$history,'current'=>HomeLayout::current(),'labels'=>HomeLayout::BLOCKS]);
@@ -72,11 +76,15 @@ final class DeskCmsController
         $kind=$section==='team' && $member ? 'portfolio' : $section;
         try {
             if ($section==='sections') {
-                if (!in_array($action,['draft','publish'],true)) return $this->error('Choose draft or publish.',422);
-                if (!DeskAccess::can('sections.edit') || ($action==='publish' && !DeskAccess::can('sections.publish'))) return $this->error();
+                if (!in_array($action,['draft','publish','schedule'],true)) return $this->error('Choose draft, schedule or publish.',422);
+                if (!DeskAccess::can('sections.edit') || ($action!=='draft' && !DeskAccess::can('sections.publish'))) return $this->error();
                 $blocks=$request->input('blocks');
                 if (!is_array($blocks)) return $this->error('Supply the complete layout.',422);
-                HomeLayout::save($blocks,$action==='publish',(int)$request->input('version',-1));
+                $version=(int)$request->input('version',-1);
+                if ((HomeLayout::history()[0]['kind'] ?? '')==='scheduled' && !DeskAccess::can('sections.publish')) {
+                    return $this->error('A publisher must clear the current schedule first.');
+                }
+                HomeLayout::save($blocks,$action==='publish',$version,$action==='schedule'?(int)$request->input('due',0):null);
                 audit_log('homepage_'.$action,'section');
                 return $this->layout();
             }

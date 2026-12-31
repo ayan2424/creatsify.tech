@@ -17,7 +17,10 @@ const NAV_ITEMS = [
   { href: '/about', label: 'About' },
 ];
 
-export function Header() {
+export function Header({ site }: { site: import('@/types/creatsify').SiteConfig }) {
+  const chosen = Array.from(new Set(site.menu?.split(',').map(key => key.trim())))
+    .flatMap(key => NAV_ITEMS.filter(item => item.href === (key === 'home' ? '/' : '/' + key)));
+  const menu = chosen.length ? chosen : NAV_ITEMS;
   const pathname = usePathname() || '/';
   const { toggleTheme } = useTheme();
   const drawer = useRef<HTMLDialogElement>(null);
@@ -67,20 +70,20 @@ export function Header() {
           <Link href="/" className="brand-link" aria-label="Creatsify Home">
             <img
               className="brand-logo logo-dark"
-              src="/assets/brand/creatsify-logo-dark.svg"
+              src={site.logo_dark}
               alt="Creatsify"
               height={40}
             />
             <img
               className="brand-logo logo-light"
-              src="/assets/brand/creatsify-logo-light.svg"
+              src={site.logo_light}
               alt="Creatsify"
               height={40}
             />
           </Link>
 
           <nav id="nav" aria-label="Main">
-            {NAV_ITEMS.map((item) => {
+            {menu.map((item) => {
               const active = isActive(item.href);
               const cls = [item.hot ? 'nav-hot' : '', active ? 'act' : '']
                 .filter(Boolean)
@@ -208,13 +211,13 @@ export function Header() {
           <Link href="/" className="brand-link" aria-label="Creatsify Home">
             <img
               className="brand-logo logo-dark"
-              src="/assets/brand/creatsify-logo-dark.svg"
+              src={site.logo_dark}
               alt="Creatsify"
               height={36}
             />
             <img
               className="brand-logo logo-light"
-              src="/assets/brand/creatsify-logo-light.svg"
+              src={site.logo_light}
               alt="Creatsify"
               height={36}
             />
@@ -241,7 +244,7 @@ export function Header() {
         </div>
 
         <nav className="mobile-drawer-links" aria-label="Mobile">
-          {[...NAV_ITEMS, { href: '/contact', label: 'Contact' }].map((item) => {
+          {[...menu, { href: '/contact', label: 'Contact' }].map((item) => {
             const active = isActive(item.href);
             return (
               <Link

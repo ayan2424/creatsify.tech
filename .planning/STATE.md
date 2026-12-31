@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P6 · Latest release P6.4**
+**Version 1.2 · P6 · Latest release P6.5**
 
-Next P6 step — P6.5. Keep the P0 external checks below open.
+Next P6 step — P6.6. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P6 checklist](phases/P6.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -17,6 +17,8 @@ Next P6 step — P6.5. Keep the P0 external checks below open.
 - P6.3 — Tested responsive previews, keyboard containment, Escape, focus return, parallax and reduced motion. Before views are labelled wireframe studies. No historical client screenshots were supplied. Baseline `85c4171`.
 
 - P6.4 — Added page-specific next steps, sign-in guidance and error boundaries. Checked direct entry, quick back navigation, responsive layout and offline retry. No production outage was induced. Baseline `3ac18a6`.
+
+- P6.5 — Tested draft isolation, scheduled publication, cancellation, rollback, hidden work, opt-in profiles and eight editor widths. Added menu, logo and credit controls, image optimization and alt text. Production worker timing remains unverified. Baseline `32c2f7a`.
 
 ## P5 progress
 

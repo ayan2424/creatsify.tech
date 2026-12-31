@@ -149,7 +149,7 @@ export function Footer({ contact, footerProducts }: FooterProps) {
           <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" alt="Creatsify" />
         </Link>
         <div className="om-ft-bottom-bar">
-          <span>&copy; {year} Creatsify</span>
+          <span>&copy; {year} {contact.credit || contact.name}</span>
           <Link href="/privacy">Privacy &amp; terms</Link>
           <a className="om-ft-top-btn" href="#top">Back to top <ArrowUp size={15}/></a>
         </div>

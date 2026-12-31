@@ -75,6 +75,8 @@ const titles: Fields = {
   studio_linkedin: 'Studio LinkedIn URL',
   studio_instagram: 'Studio Instagram URL',
   dark_mode_default: 'Default theme',
+  header_menu: 'Menu order (comma-separated page names)',
+  footer_credit: 'Footer credit',
   site_logo_light: 'Light theme logo',
 };
 const notes: Fields = {
@@ -82,7 +84,7 @@ const notes: Fields = {
     'Confirm ownership before publishing WhatsApp. Use the country code. Leave unavailable channels blank.',
   founder: 'Manage founder details and public profile links.',
   appearance:
-    'Use a six-digit hex color and local asset or upload paths. The public site uses its own theme components.',
+    'Use local logo paths. Choose menu order and visibility with home, services, portfolio, packages, software, reviews, about. Leave blank to restore all.',
   custom_code: 'Stored for compatibility. The Next.js site does not execute custom scripts or styles.',
   mail: 'Leave passwords blank to keep existing credentials. Changing the SMTP host clears the old password.',
   sms: 'Use international numbers. Enter the Twilio token when updating the account SID.',

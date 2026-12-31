@@ -50,6 +50,13 @@ class TeamMember
             // Seed default founder & core teammates if table is freshly created
             self::seedDefaults();
         }
+        foreach (['profile_public'=>'TINYINT(1) NOT NULL DEFAULT 0', 'cv_url'=>'VARCHAR(255) NULL'] as $column=>$type) {
+            try { db()->query("SELECT `$column` FROM team_members LIMIT 0"); }
+            catch (\PDOException $e) {
+                if ($e->getCode()!=='42S22') throw $e;
+                db()->query("ALTER TABLE team_members ADD COLUMN `$column` $type");
+            }
+        }
     }
 
     private static function seedDefaults(): void

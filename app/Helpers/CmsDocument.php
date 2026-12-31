@@ -13,14 +13,14 @@ final class CmsDocument
         'posts'=>Post::class,'team'=>TeamMember::class,'portfolio'=>MemberPortfolio::class,
     ];
     private const FIELDS = [
-        'projects'=>'title slug category subcategory client status summary description tech_stack image_url live_url is_software sale_mode gumroad_product_id gumroad_url license_options license_terms price promo_price promo_until_utc featured sort_order',
+        'projects'=>'title slug category subcategory client status summary description tech_stack image_url image_alt live_url is_software sale_mode gumroad_product_id gumroad_url license_options license_terms price promo_price promo_until_utc featured sort_order',
         'services'=>'title slug icon short_description full_description deliverables sort_order is_active',
         'packages'=>'title slug track tier_badge subtitle price_label billing_cycle delivery_time features cta_text sort_order is_popular is_active',
         'posts'=>'title slug category cover_image excerpt content is_published',
-        'team'=>'name slug role_title avatar email phone bio skills github_url linkedin_url portfolio_url sort_order is_active',
+        'team'=>'name slug role_title avatar email phone bio skills github_url linkedin_url portfolio_url cv_url profile_public sort_order is_active',
         'portfolio'=>'title slug category client role_in_project completion_date summary description tech_stack image_url project_url sort_order is_featured',
     ];
-    private const FLAGS = ['is_active','is_published','is_popular','featured','is_featured','is_software'];
+    private const FLAGS = ['profile_public','is_active','is_published','is_popular','featured','is_featured','is_software'];
     private const LONG = ['license_terms','summary','description','short_description','full_description','deliverables','subtitle','features','excerpt','content','bio'];
     private const IMAGES = ['image_url','cover_image','avatar'];
     private const LENGTH = [
@@ -41,7 +41,7 @@ final class CmsDocument
         $fields = [];
         foreach (explode(' ',self::FIELDS[$kind]) as $name) {
             $options = match(true) {
-                $name==='sale_mode'=>['direct'=>'Gumroad when configured','inquiry'=>'Request only','unavailable'=>'Unavailable'],
+                $name==='sale_mode'=>['direct'=>'Gumroad when configured','inquiry'=>'Request only','unavailable'=>'Visible, unavailable','hidden'=>'Hidden from public listings'],
                 $name==='category' && $kind==='projects'=>Project::categories(),
                 $name==='track'=>array_map(fn($t)=>$t['short'],ServicePackage::tracks()),
                 default=>null,
@@ -88,6 +88,9 @@ final class CmsDocument
             }
             if ($text!=='' && $name==='email' && !filter_var($text,FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Check the email.');
             $data[$name] = $name==='sort_order' ? (int)$text : $text;
+        }
+        if ($kind==='team' && $data['cv_url']!=='' && !preg_match('~^/assets/uploads/[a-f0-9]{32}\.pdf$~D',$data['cv_url'])) {
+            throw new InvalidArgumentException('Use a public PDF path from the media library.');
         }
         if ($kind === 'projects') {
             if ($data['gumroad_url'] !== '' && !Project::checkoutUrl($data['gumroad_url'])) {

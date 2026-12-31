@@ -438,7 +438,9 @@ About, service, portfolio, store, pricing, review, journal, guided contact, supp
 
 **Jaanch** — Seedha link, back, darmiyan mein page badalna aur recovery azmayein.
 
-### P6.5 [planned] CMS se publish karna
+### P6.5 [done] CMS se publish karna
+
+**Tabdeeli** — Draft, schedule, mansookhi, purani tarteeb, chhupay projects, profile ki ijazat aur editor check kiye. Menu, logo, credit aur tasveer ke controls shamil hain. Live worker ka waqt verify nahi hua.
 
 CMS menu alag ho. Typed sections, tarteeb, visibility, draft, preview, version wapsi, schedule, optimized media, alt text, team, CV, portfolio, menu, brand, footer, SEO aur cache refresh dein. Chhupa hua aur unavailable alag hon.
 

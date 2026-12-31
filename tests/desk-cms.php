@@ -25,3 +25,9 @@ foreach ([
         check(true,'Reject invalid '.$kind.' '.array_key_first($input));
     }
 }
+check(CmsDocument::validate('team',['name'=>'A','role_title'=>'Designer'])['profile_public']===0,'Team publicity requires opt-in');
+check(CmsDocument::validate('projects',['title'=>'A','sale_mode'=>'hidden'])['sale_mode']==='hidden','Store public visibility choice');
+try {
+    CmsDocument::validate('team',['name'=>'A','role_title'=>'Designer','cv_url'=>'https://example.org/file.pdf']);
+    throw new RuntimeException('Accepted arbitrary CV URL');
+} catch (InvalidArgumentException) { check(true,'Restrict CVs to approved local upload paths'); }

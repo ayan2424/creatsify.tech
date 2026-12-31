@@ -47,6 +47,9 @@ const labels: Record<string, string> = {
   linkedin_url: 'LinkedIn URL',
   github_url: 'GitHub URL',
   project_url: 'Project URL',
+  profile_public: 'Show profile and featured work on About (obtain permission first)',
+  cv_url: 'Public CV · approved PDF path from Media',
+  image_alt: 'Describe the project image for screen readers',
   portfolio_url: 'Portfolio URL',
 };
 const label = (name: string) =>
@@ -70,6 +73,21 @@ type Draft = Record<string, string | number>;
 const accepted = '.jpg,.jpeg,.png,.gif,.webp,.ico,.pdf,.mp4';
 async function upload(file: File) {
   if (file.size > 20 * 1024 * 1024) throw Error('Choose a file up to 20 MB.');
+  if (/^image\/(jpeg|png|webp)$/.test(file.type) && file.size > 500000 && typeof createImageBitmap === 'function') {
+    const image = await createImageBitmap(file);
+    const scale = Math.min(1, 1920 / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.width * scale);
+    canvas.height = Math.round(image.height * scale);
+    const context = canvas.getContext('2d');
+    context?.drawImage(image, 0, 0, canvas.width, canvas.height);
+    image.close();
+    if (context) {
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/webp', .9));
+      if (blob?.type === 'image/webp' && blob.size < file.size)
+        file = new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: blob.type });
+    }
+  }
   const payload = new FormData();
   payload.set('file', file);
   payload.set('action', 'upload');

@@ -3,7 +3,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Star } from 'lucide-react';
-import { getBootstrap } from '@/lib/api';
+import { getBootstrap, getPublicTeam } from '@/lib/api';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 
 export const revalidate = 60;
@@ -16,7 +16,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const boot = await getBootstrap();
+  const [boot, team] = await Promise.all([getBootstrap(), getPublicTeam()]);
   const stats = boot.review_stats;
   const practices = [
     ['Web & SaaS', 'We build storefronts, dashboards and subscription platforms with Next.js, PHP and MySQL.'],
@@ -62,6 +62,24 @@ export default async function AboutPage() {
           </section>
         ))}
       </div>
+      {!!team.length && <section className="mt-12">
+        <h2 className="om-sec-heading">Studio team</h2>
+        {team.map((person, index) => (
+          <article key={index} className="mt-6 flex flex-wrap items-start gap-6 border-t border-[var(--line)] py-8">
+            {person.avatar && <img loading="lazy" src={person.avatar} alt="" className="size-20 rounded-full object-cover" />}
+            <div className="max-w-xl min-w-0 break-words">
+              <h3 className="text-2xl font-bold">{person.name}</h3>
+              <p className="my-2 text-[var(--muted)]">{person.role_title}</p>
+              <p>{person.bio}</p>
+              {person.work.map((item,i) => <details className="mt-4" key={i}>
+                <summary className="cursor-pointer font-bold">{item.title}</summary>
+                <p className="mt-2">{item.summary}</p>
+              </details>)}
+              {person.cv_url && <a href={person.cv_url} className="text-link mt-5">View {person.name}’s CV (PDF) <ArrowUpRight size={16}/></a>}
+            </div>
+          </article>
+        ))}
+      </section>}
     </div>
   );
 }

@@ -4,16 +4,16 @@ import { useState } from 'react';
 import { ProjectImage, isProjectArt } from './ProjectImage';
 import styles from './ProjectComparison.module.css';
 
-type Props = { src: string; title: string; sizes: string; compact?: boolean };
+type Props = { src: string; alt?: string; title: string; sizes: string; compact?: boolean };
 
 // A labelled layout study, never a claim about a client's previous site.
-export function ProjectComparison({ src, title, sizes, compact }: Props) {
+export function ProjectComparison({ src, alt, title, sizes, compact }: Props) {
   const [layout, setLayout] = useState(false);
   const art = isProjectArt(src);
   return (
     <figure className={compact ? undefined : 'case-figure'}>
       <div className={styles.stage}>
-        <ProjectImage src={src} alt={title} sizes={sizes} aria-hidden={layout} />
+        <ProjectImage src={src} alt={alt || title} sizes={sizes} aria-hidden={layout} />
         {layout && <div className={styles.sketch} role="img" aria-label={'Illustrative wireframe for ' + title}>
           <strong>{title}</strong>
           <div className={styles.copy} />

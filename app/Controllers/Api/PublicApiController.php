@@ -43,6 +43,19 @@ class PublicApiController
         ], 200, ['Cache-Control' => 'no-store, private']);
     }
 
+    public function team(Request $request): Response
+    {
+        \App\Models\TeamMember::ensureTableExists();
+        $rows = db()->fetchAll("SELECT id,name,role_title,bio,avatar,cv_url FROM team_members
+            WHERE is_active=1 AND profile_public=1 ORDER BY sort_order,id");
+        foreach ($rows as &$row) {
+            $row['work'] = db()->fetchAll("SELECT title,summary FROM member_portfolios
+                WHERE member_id=? AND is_featured=1 ORDER BY sort_order,id LIMIT 6", [$row['id']]);
+            unset($row['id']);
+        }
+        return Response::json(['team'=>$rows]);
+    }
+
     public function bootstrap(Request $request): Response
     {
         $reviewStats = $this->safeReviewStats();
@@ -50,7 +63,7 @@ class PublicApiController
         try {
             Project::ensureColumnsExist();
             $rows = db()->fetchAll("SELECT id, slug, title, price, promo_price, promo_until_utc, sale_mode, gumroad_product_id, gumroad_url, status, is_software
-                FROM projects WHERE (status = 'For sale' OR is_software = 1) AND slug != 'sawi-store'
+                FROM projects WHERE (status = 'For sale' OR is_software = 1) AND slug != 'sawi-store' AND " . Project::VISIBLE . "
                 ORDER BY featured DESC, sort_order ASC, id DESC LIMIT 4");
             $footerProducts = array_map([Project::class, 'offer'], $rows);
         } catch (\Throwable $e) {
@@ -329,12 +342,19 @@ class PublicApiController
 
     private function siteConfig(): array
     {
+        $asset = static function(string $key, string $fallback): string {
+            $path = (string)setting($key, '');
+            return preg_match('~^/(assets|uploads)/[\w./-]+\.(?:png|webp|svg|jpg)$~iD',$path)
+                && !str_contains($path,'..') && is_file(dirname(__DIR__,3).'/public'.$path) ? $path : $fallback;
+        };
         return \App\Helpers\PublicContact::channels() + [
+            'menu'=>(string)setting('header_menu',''),
+            'credit'=>(string)setting('footer_credit',''),
             'name'             => (string)setting('site_name', 'Creatsify'),
             'title'            => (string)setting('site_title', 'Creatsify — Web, Mobile & SaaS Development Agency'),
             'meta_description' => (string)setting('meta_description', 'Custom web apps, Flutter mobile apps, SaaS, website redesigns, branding and SEO — built by a senior team with fixed milestones and full source-code ownership.'),
-            'logo_dark'        => '/assets/brand/creatsify-logo-dark.svg',
-            'logo_light'       => '/assets/brand/creatsify-logo-light.svg',
+            'logo_dark'        => $asset('site_logo','/assets/brand/creatsify-logo-dark.svg'),
+            'logo_light'       => $asset('site_logo_light','/assets/brand/creatsify-logo-light.svg'),
             'icon'             => '/assets/brand/creatsify-icon.svg',
         ];
     }

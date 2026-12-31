@@ -89,7 +89,7 @@ export default async function RootLayout({
           <a href="#top" className="skip-content">Skip to content</a>
           <ScrollProgress />
           <PageMotion />
-          <Header />
+          <Header site={boot.site} />
           <main id="top" tabIndex={-1} className="relative">
             {children}
           </main>

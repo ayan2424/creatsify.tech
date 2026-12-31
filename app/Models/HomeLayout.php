@@ -69,8 +69,22 @@ final class HomeLayout
         }
     }
 
-    public static function save(array $blocks, bool $publish, int $version): void
+    // Only the latest revision can run. A newer edit supersedes the pending slot.
+    public static function publishDue(int $now): bool
     {
+        $latest = self::history()[0] ?? null;
+        if (!$latest || $latest['kind'] !== 'scheduled') return false;
+        $job = json_decode($latest['layout_json'], true, 512, JSON_THROW_ON_ERROR);
+        if (empty($job['due']) || $job['due'] > $now) return false;
+        self::save(array_column($job['blocks'], null, 'key'), true, (int)$latest['id']);
+        return true;
+    }
+
+    public static function save(array $blocks, bool $publish, int $version, ?int $due = null): void
+    {
+        if ($due !== null && ($publish || $due <= time() || $due > time()+366*86400)) {
+            throw new \InvalidArgumentException('Choose a future time within one year.');
+        }
         $rows = self::normalize($blocks);
         self::history();
         db()->beginTransaction();
@@ -92,7 +106,9 @@ final class HomeLayout
                     else db()->insert('sections', ['section_key'=>$row['key']] + $fields);
                 }
             }
-            db()->insert('homepage_revisions', ['kind'=>$publish?'published':'draft','layout_json'=>json_encode($rows, JSON_THROW_ON_ERROR)]);
+            $kind = $due ? 'scheduled' : ($publish ? 'published' : 'draft');
+            $payload = $due ? ['due'=>$due, 'blocks'=>$rows] : $rows;
+            db()->insert('homepage_revisions', ['kind'=>$kind,'layout_json'=>json_encode($payload, JSON_THROW_ON_ERROR)]);
             db()->commit();
         } catch (\Throwable $e) {
             db()->rollback();

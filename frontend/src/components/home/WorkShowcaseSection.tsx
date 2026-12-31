@@ -113,7 +113,7 @@ export function WorkShowcaseSection({
             <article className="work-editorial-card" key={project.slug}>
               <button className="project-shot" type="button" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({preventScroll:true}); track('work'); setPreview(project); }} aria-label={'Preview ' + project.title}>
                 {project.image_resolved
-                  ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.title} loading={!showViewAllButton && index === 0 ? 'eager' : 'lazy'} />
+                  ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.image_alt || project.title} loading={!showViewAllButton && index === 0 ? 'eager' : 'lazy'} />
                   : <Monitor size={48} />}
                 <span><Maximize2 size={15} /> Preview</span>
               </button>

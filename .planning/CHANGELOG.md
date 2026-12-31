@@ -1,5 +1,11 @@
 # Release history
 
+## P6.5 · creatsify-p6.5 · done
+
+Tested draft isolation, scheduled publication, cancellation, rollback, hidden work, opt-in profiles and eight editor widths. Added menu, logo and credit controls, image optimization and alt text. Production worker timing remains unverified.
+
+Baseline `32c2f7a`. Run `git revert creatsify-p6.5` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.4 · creatsify-p6.4 · done
 
 Added page-specific next steps, sign-in guidance and error boundaries. Checked direct entry, quick back navigation, responsive layout and offline retry. No production outage was induced.

@@ -17,7 +17,7 @@ final class DeskSettingsController
 {
     private const FIELDS = [
         'general'=>'site_name site_title site_tagline site_email site_phone whatsapp_number whatsapp_visibility site_location business_hours studio_linkedin studio_instagram meta_description',
-        'appearance'=>'primary_accent dark_mode_default site_icon site_logo site_logo_light',
+        'appearance'=>'primary_accent dark_mode_default site_icon site_logo site_logo_light header_menu footer_credit',
         'founder'=>'founder_name founder_title founder_bio founder_github founder_linkedin',
         'mail'=>'smtp_host smtp_port smtp_user smtp_pass smtp_encryption smtp_from_email smtp_from_name',
         'whatsapp'=>'wa_phone_number_id wa_admin_notification_phone wa_access_token wa_verify_token wa_auto_reply_enabled',
@@ -82,6 +82,8 @@ final class DeskSettingsController
                 'founder_github','founder_linkedin'=>str_starts_with($value,'https://') && filter_var($value,FILTER_VALIDATE_URL),
                 'smtp_port'=>in_array($value,['25','465','587','2525'],true),
                 'smtp_host'=>filter_var($value,FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME) && !filter_var($value,FILTER_VALIDATE_IP),
+                'footer_credit'=>mb_strlen($value)<=80,
+                'header_menu'=>!array_diff(array_map('trim',explode(',',$value)),['home','services','portfolio','packages','software','reviews','about']),
                 'primary_accent'=>preg_match('/^#[a-f0-9]{6}$/iD',$value),
                 'sms_twilio_sid'=>preg_match('/^AC[a-f0-9]{32}$/iD',$value),
                 'wa_phone_number_id'=>ctype_digit($value),

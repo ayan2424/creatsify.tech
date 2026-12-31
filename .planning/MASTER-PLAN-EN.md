@@ -438,7 +438,9 @@ Tailor About, service, portfolio, store, pricing, review, journal, guided contac
 
 **Acceptance** — Check direct entry, back, interrupted navigation and recovery.
 
-### P6.5 [planned] CMS publishing
+### P6.5 [done] CMS publishing
+
+**Release** — Tested draft isolation, scheduled publication, cancellation, rollback, hidden work, opt-in profiles and eight editor widths. Added menu, logo and credit controls, image optimization and alt text. Production worker timing remains unverified.
 
 Group CMS navigation. Use typed sections, order, visibility, drafts, previews, version rollback, scheduling, optimized media and alt text, team profiles, CVs, portfolios, menus, branding, footer, SEO and cache refresh. Separate hidden from unavailable.
 

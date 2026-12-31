@@ -144,7 +144,7 @@ export default async function ProjectDetailPage({
 
         {/* Showcase Frame */}
         {project.image_resolved && (
-          <ProjectComparison src={project.image_resolved} title={project.title}
+          <ProjectComparison src={project.image_resolved} alt={project.image_alt} title={project.title}
             sizes="(max-width: 960px) 94vw, 900px" />
         )}
 

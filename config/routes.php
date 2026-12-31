@@ -27,6 +27,7 @@ $router->get('/sitemap.xml', [\App\Controllers\SitemapController::class, 'index'
 // Public API Endpoints (Next.js Headless Bridge, Chat Engine, Contact AJAX, Meta Webhooks)
 // --------------------------------------------------------------------------
 $router->get('/api/v1/csrf', [\App\Controllers\Api\PublicApiController::class, 'csrf']);
+$router->get('/api/v1/team', [\App\Controllers\Api\PublicApiController::class, 'team']);
 $router->get('/api/v1/bootstrap', [\App\Controllers\Api\PublicApiController::class, 'bootstrap']);
 $router->get('/api/v1/home', [\App\Controllers\Api\PublicApiController::class, 'home']);
 $router->get('/api/v1/projects', [\App\Controllers\Api\PublicApiController::class, 'projects']);

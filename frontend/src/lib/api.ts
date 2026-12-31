@@ -242,3 +242,13 @@ export async function fetchClientCsrfToken(): Promise<string> {
     return '';
   }
 }
+
+type PublicProfile = {
+  name: string; role_title: string; bio?: string; avatar?: string; cv_url?: string;
+  work: { title: string; summary?: string }[];
+};
+
+export async function getPublicTeam() {
+  const response = await fetchBackend<{team: PublicProfile[]}>('/api/v1/team', 0);
+  return response?.team || [];
+}

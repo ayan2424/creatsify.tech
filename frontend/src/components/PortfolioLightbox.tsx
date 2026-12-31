@@ -47,7 +47,7 @@ export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) 
           </header>
           <div className="brief-content">
             {project.image_resolved && (
-              <ProjectComparison compact src={project.image_resolved} title={project.title}
+              <ProjectComparison compact src={project.image_resolved} alt={project.image_alt} title={project.title}
                 sizes="(max-width: 740px) 95vw, 540px" />
             )}
             <div className="brief-copy">

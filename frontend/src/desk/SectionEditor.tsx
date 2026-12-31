@@ -7,7 +7,7 @@ import styles from './Cms.module.css';
 
 type Block = { key: string; title: string; subtitle: string; active: boolean };
 type Layout = {
-  history: { blocks: Block[]; kind: string; id: number; created_at: string }[];
+  history: { blocks: Block[]; kind: string; due?: number; id: number; created_at: string }[];
   current: Block[];
   labels: Record<string, string>;
 };
@@ -69,6 +69,7 @@ export default function SectionEditor() {
     [revision, select] = useState(0),
     [dirty, mark] = useState(false),
     [width, preview] = useState(0);
+  const [when, schedule] = useState('');
   const dragged = useRef<number | null>(null);
   function choose(layout: Layout, id: number) {
     const revision = layout.history.find((row) => Number(row.id) === id);
@@ -99,19 +100,29 @@ export default function SectionEditor() {
     };
   }, [retry]);
   if (!data) return error ? <Failure message={error} retry={() => restart((n) => n + 1)} /> : <Skeleton />;
-  async function save(action: 'publish' | 'draft') {
+  const pending = data.history[0]?.due;
+  async function save(action: 'publish' | 'draft' | 'schedule') {
+    const due = Math.floor(Date.parse(when) / 1000);
+    if (action === 'schedule' && (!Number.isFinite(due) || due <= Date.now()/1000)) {
+      fail('Choose a future date and time.');
+      return;
+    }
+    if (pending && !(await confirm('This save cancels the previous schedule. Continue?'))) return;
+    if (action === 'schedule' && !(await confirm('Publish this version on ' + new Date(when).toLocaleString() + '?'))) return;
     if (action === 'publish' && !(await confirm('Publish this layout on the public homepage?'))) return;
     fail('');
     wait(true);
     try {
       const response = await api<Layout>('/cms/sections', {
         action,
+        due: action === 'schedule' ? due : undefined,
         blocks: Object.fromEntries(blocks.map((b) => [b.key, b])),
         version: Number(data?.history[0]?.id || 0),
       });
       load(response);
-      choose(response, action === 'draft' ? Number(response.history[0].id) : 0);
-      toast(action === 'draft' ? 'Private draft saved.' : 'Published. Refresh the homepage in one minute.');
+      schedule('');
+      choose(response, action !== 'publish' ? Number(response.history[0].id) : 0);
+      toast(action === 'schedule' ? 'Homepage scheduled.' : action === 'draft' ? 'Private draft saved.' : 'Published. Refresh the homepage in one minute.');
     } catch (e) {
       fail((e as Error).message);
     } finally {
@@ -178,6 +189,13 @@ export default function SectionEditor() {
         )}
         {dirty && <small role="status">Unsaved changes</small>}
       </div>
+      {pending && <p role="status">Scheduled for {new Date(pending*1000).toLocaleString()}. Save a draft to cancel.</p>}
+      {edit && can('sections.publish') && <div className="row">
+        <label>Publish in your local time
+          <input className="field" type="datetime-local" value={when} onChange={e => schedule(e.target.value)} />
+        </label>
+        <button className="btn" disabled={!when || busy} onClick={() => save('schedule')}>Schedule layout</button>
+      </div>}
       {error && <p role="alert">{error}</p>}
       {blocks.map((block, index) => {
         const fixed = ['hero', 'contact'].includes(block.key),

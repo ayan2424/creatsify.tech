@@ -30,7 +30,7 @@ final class ProposalCatalogue
         $package=$kind==='package';
         $sql=$package ? 'SELECT id,title,price,billing_unit FROM service_packages WHERE is_active=1'
             : "SELECT id,title,price,status,is_software,promo_price,promo_until_utc,sale_mode FROM projects
-                WHERE (is_software=1 OR status='For sale') AND slug<>'sawi-store'";
+                WHERE (is_software=1 OR status='For sale') AND slug<>'sawi-store' AND COALESCE(sale_mode,'') <> 'hidden'";
         $args=[];
         if ($ids!==null) {
             if (!$ids) return;
