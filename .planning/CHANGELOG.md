@@ -1,5 +1,11 @@
 # Release history
 
+## P7.2 · creatsify-p7.2 · done
+
+All 24 automated axe route checks passed. Verified chart announcements, table mode, focus return, reduced motion and 200% equivalent reflow. Physical assistive technology review remains separate.
+
+Baseline `48a140a`. Run `git revert creatsify-p7.2` for code rollback, rebuild, check both remotes and live routes. Keep private backups and additive tables intact. Review external settings separately.
+
 ## P7.1 · creatsify-p7.1 · active
 
 First load JS 234 to 192 kB. Checked 21 paths and eight widths. Local Lighthouse LCP 5.6 s, CLS 0. Consent-based field measurement shipped. Physical phones, GPU frame rates and field p75 pending.

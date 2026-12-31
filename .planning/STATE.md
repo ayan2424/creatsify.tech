@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.3 · P7 · Latest release P7.1**
+**Version 1.3 · P7 · Latest release P7.2**
 
-Next P7 step — P7.2. Keep the P0 external checks below open.
+Next P7 step — P7.3. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P7 checklist](phases/P7.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -11,6 +11,8 @@ Next P7 step — P7.2. Keep the P0 external checks below open.
 ## P7 progress
 
 - P7.1 — First load JS 234 to 192 kB. Checked 21 paths and eight widths. Local Lighthouse LCP 5.6 s, CLS 0. Consent-based field measurement shipped. Physical phones, GPU frame rates and field p75 pending. Baseline `7a451dc`.
+
+- P7.2 — All 24 automated axe route checks passed. Verified chart announcements, table mode, focus return, reduced motion and 200% equivalent reflow. Physical assistive technology review remains separate. Baseline `48a140a`.
 
 ## P6 progress
 

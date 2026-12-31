@@ -358,7 +358,7 @@ export function SupportClient({
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
               Deploying a Creatsify PHP MVC script on aaPanel? Paste strictly these rules inside your site&apos;s <strong>URL Rewrite</strong> box (never add an outer <code>server</code> or duplicate <code>gzip</code> block):
             </p>
-            <pre className="mt-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[#080a10] p-4 font-mono text-xs leading-relaxed text-cyan-200">
+            <pre tabIndex={0} role="region" aria-label="Nginx configuration" className="mt-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[#080a10] p-4 font-mono text-xs leading-relaxed text-cyan-200">
 {`location / {
     try_files $uri $uri/ /index.php?$query_string;
 }

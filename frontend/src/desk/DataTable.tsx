@@ -569,7 +569,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
         aria-busy={loading}
       >
         <table
-          aria-label={section + ' records'}
+          aria-label={label(section) + ' records'}
           style={{
             width: visible.reduce((a, k) => a + width(k), 0) + (selectable ? 50 : 0) + (actions ? 170 : 0),
           }}
@@ -577,7 +577,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
           <thead>
             <tr>
               {selectable && (
-                <th style={{ width: 50 }}>
+                <th scope="col" style={{ width: 50 }}>
                   <input
                     type="checkbox"
                     aria-label="Select page"
@@ -587,11 +587,11 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
                 </th>
               )}
               {visible.map((key, i) => (
-                <th
+                <th scope="col"
                   key={key}
                   style={{ width: width(key), ...pinned(key, i) }}
                   aria-sort={
-                    filters.sort !== key ? 'none' : filters.dir === 'asc' ? 'ascending' : 'descending'
+                    filters.sort !== key ? undefined : filters.dir === 'asc' ? 'ascending' : 'descending'
                   }
                 >
                   <button className={styles.sort} onClick={() => sort(key)}>
@@ -633,7 +633,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
                   />
                 </th>
               ))}
-              {actions && <th style={{ width: 170 }}>Actions</th>}
+              {actions && <th scope="col" style={{ width: 170 }}>Actions</th>}
             </tr>
           </thead>
           <tbody>

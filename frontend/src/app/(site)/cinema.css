@@ -148,7 +148,7 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
 @keyframes line-in { from { opacity:0; transform:translateY(19px); } }
 @keyframes weave { from { transform:translateX(9%); opacity:0; } }
 @keyframes drift { to { transform:translateY(18%) scale(1.06); } }
-@keyframes arrive { from { opacity:.25; translate:0 26px; } to { opacity:1; translate:0 0; } }
+@keyframes arrive { from { translate:0 26px; } to { opacity:1; translate:0 0; } }
 @keyframes trace { from { transform:scaleX(0); } }
 @keyframes draw { from { stroke-dasharray:650; stroke-dashoffset:650; } to { stroke-dasharray:650; stroke-dashoffset:0; } }
 
@@ -420,4 +420,23 @@ main .scene-header h1 + p { color:color-mix(in srgb,var(--text) 76%,var(--muted)
 @media (max-width:480px) {
   .studio-footer .om-ft-bottom-bar > span { flex-basis:100%; text-align:left; font-size:13px }
   .studio-footer .om-ft-bottom-bar { justify-content:space-between; align-items:center }
+}
+
+/* A focused strip scrolls with the arrow keys and shows each item once. */
+.ag-arsenal-section .ag-arsenal-marquee:focus {
+  overflow-x:auto;
+  mask-image:none;
+  outline-offset:-3px;
+}
+.ag-arsenal-marquee:focus .ag-arsenal-track { animation:none }
+.ag-arsenal-marquee:focus .ag-arsenal-track [aria-hidden=true] { display:none }
+:is(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+  scroll-margin-block:100px 24px;
+}
+@media (pointer:coarse) {
+  .ag-arsenal-section .ag-arsenal-marquee { overflow-x:auto; mask-image:none }
+  .ag-arsenal-marquee .ag-arsenal-track { animation:none }
+  .ag-arsenal-marquee .ag-arsenal-track [aria-hidden=true] { display:none }
 }

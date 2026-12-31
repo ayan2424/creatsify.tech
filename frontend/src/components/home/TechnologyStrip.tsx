@@ -48,6 +48,7 @@ export function TechnologyStrip() {
         <p className="stack-note">From design files to source code, you own what we build for you.</p>
         <div
           className="ag-arsenal-marquee edge-fade-x"
+          tabIndex={0} role="region"
           aria-label="Core Technology & Marketing Stack"
         >
           <div className="ag-arsenal-track">

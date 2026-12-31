@@ -16,7 +16,7 @@ export function useReveal(ref: RefObject<HTMLElement | null>, selector?: string,
         observer.unobserve(target);
         if (target.contains(document.activeElement)) continue;
         const a = target.animate([
-          { transform: `translate(${x}px,${y}px)`, opacity: .6 },
+          { transform: `translate(${x}px,${y}px)` },
           { transform: 'none', opacity: 1 }
         ], { duration: duration * 1000, delay: 1000 * (delay + Math.min(order++, 4) * stagger),
           easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });

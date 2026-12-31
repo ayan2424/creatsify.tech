@@ -49,7 +49,7 @@ export function ReadyMadeSoftwareSection({
             return (
               <SpotlightCard as="article" key={pr.slug} className="om-prod-card">
                 <div className="relative z-10 flex flex-1 flex-col">
-                  <Link href={`/portfolio/${pr.slug}`} aria-label={`View ${pr.title}`} className="om-prod-media-frame">
+                  <Link href={`/portfolio/${pr.slug}`} className="om-prod-media-frame">
                     <div className="om-prod-bar">
                       <span className="om-prod-badge-price">
                         {pr.available === false ? 'Unavailable' : priceStr !== ''

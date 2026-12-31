@@ -66,7 +66,7 @@ export function HeroSection({ avgRating, totalReviews, onService }: {
           </svg>
           <Fluffy placement="hero" cue={greeting} />
           <a href={href('services', '/services')} className="paw-link paw-web" onClick={() => onService('web')}
-            aria-label="Explore websites and SaaS">
+            aria-label="Web &amp; SaaS services">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="3" />
               <path d="M3 9h18M6 6.5h.1M9 6.5h.1M10 12l-2.5 2.5L10 17m4-5 2.5 2.5L14 17" />

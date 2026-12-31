@@ -73,18 +73,18 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
   const active = at !== null && data[at] ? at : null;
   if (mode === 'table')
     return (
-      <div className="trend-table">
-        <table>
+      <div className="trend-table" role="region" tabIndex={0} aria-label={labels[metric] + ' by date'}>
+        <table aria-label={'Daily ' + labels[metric]}>
           <thead>
             <tr>
-              <th>Day</th>
-              <th>{labels[metric]}</th>
+              <th scope="col">Day</th>
+              <th scope="col">{labels[metric]}</th>
             </tr>
           </thead>
           <tbody>
             {data.map((p) => (
               <tr key={p.day}>
-                <td>{p.day}</td>
+                <th scope="row">{p.day}</th>
                 <td>{p.observed ? num(p[metric]) : 'No observations'}</td>
               </tr>
             ))}
@@ -94,7 +94,7 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
     );
   return (
     <div
-      className="plot"
+      className="plot" role="group"
       tabIndex={0}
       aria-label={labels[metric] + '. Use arrow keys for daily totals.'}
       onPointerMove={(e) => {
@@ -185,10 +185,13 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
             </small>
           ),
       )}
+      <span className="sr-only" role="status" aria-atomic="true">
+        {active !== null && (when(data[active].day) + ', ' + (data[active].observed ? num(data[active][metric]) : 'No observations'))}
+      </span>
       {active !== null && (
         <b
           className="plot-tip"
-          aria-live="polite"
+          aria-hidden="true"
           style={{ left: Math.max(18, Math.min(82, x(active) / 7)) + '%' }}
         >
           {when(data[active].day)} · {data[active].observed ? num(data[active][metric]) : 'No observations'}
@@ -293,7 +296,7 @@ function Analytics({ detail }: { detail: boolean }) {
               key={key}
               className="icon-btn"
               title={key}
-              aria-label={key}
+              aria-label={key === 'table' ? 'Show data table' : 'Show ' + key + ' chart'}
               aria-pressed={mode === key}
               onClick={() => setMode(key)}
             >

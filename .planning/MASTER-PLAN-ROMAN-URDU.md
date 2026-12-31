@@ -496,7 +496,9 @@ Asli traffic mein p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, desktop 60 fps aur 
 
 **Jaanch** — Asli iOS aur Android, JavaScript errors aur tootay links dekhein. Lab aur live numbers alag rakhein.
 
-### P7.2 [planned] Sab ke liye istemal
+### P7.2 [done] Sab ke liye istemal
+
+**Tabdeeli** — Axe ke 24 route checks pass. Chart announcements, table, focus ki wapsi, kam motion aur 200% jitni chhoti screen check ki. Asli device par screen reader review alag baqi hai.
 
 Contrast, touch, screen reader, 200% zoom, keyboard, motion, tables, charts aur dialogs ko WCAG 2.2 AA ke mutabiq karein.
 

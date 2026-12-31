@@ -496,7 +496,9 @@ Target field p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1, 60 fps desktop and 30 fp
 
 **Acceptance** — Check physical iOS and Android, JavaScript errors and broken links. Separate lab and field data.
 
-### P7.2 [planned] Accessibility
+### P7.2 [done] Accessibility
+
+**Release** — All 24 automated axe route checks passed. Verified chart announcements, table mode, focus return, reduced motion and 200% equivalent reflow. Physical assistive technology review remains separate.
 
 Meet WCAG 2.2 AA for contrast, touch, screen reader, 200% zoom, keyboard, motion, tables, charts and dialogs.
 
