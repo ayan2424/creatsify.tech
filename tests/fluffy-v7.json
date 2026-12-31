@@ -1,0 +1,18 @@
+{
+  "original": {
+    "Fluffy-v7.blend": "35362603b920538ce5cde48092d2881a3ebda61343c113af8169ec29d37d5544",
+    "Fluffy-v7.glb": "c6b82af4373ce6d0be04ecd7412b6e94033adf4602ef06830263aef93ba3272a"
+  },
+  "corrected": {
+    "Fluffy-v7-Fixed.blend": "4bca38a43af3d95ff4f2ffbd452f7a1221ab9f24563481063559ef72dca7227c",
+    "Fluffy-v7-Fixed.glb": "a8a797603a72c22c8fe391ae1c6a9c3313129915634fef22be29f2b5415d153a"
+  },
+  "web": {
+    "head-lite.glb": "31283f02446d2a668909b8d51b5c51e10b1c29711317a9c0feb5a798d2763e67",
+    "head.glb": "1ef3fab9ce1ee0e8e39989019ecf79fe985fec82b32712a4f12081af69b0d801",
+    "hero-lite.glb": "14b2aaf0c5648c1f4d845277a3010d81b5abd1d5ff53ecba32c280d01f67fb0f",
+    "hero.glb": "d26176240a54759bf14a9031ce842e649f1e3fcabe848f09f61f91da2a45b3fe",
+    "web-lite.glb": "f220dea2e6a171655c18bfb85824234ca6c74a5785faa8d2b59bbf228d7c8e90",
+    "web.glb": "adbbc920f6df20b5953d3474125151726ef5e308dab75eeacfed2ffd9afc4e12"
+  }
+}

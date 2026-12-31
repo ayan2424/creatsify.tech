@@ -462,7 +462,9 @@ Organize links and newsletter above the large centered, softly faded white offic
 
 **Acceptance** — Check contrast, wrapping and keyboard return.
 
-### P6.7 [planned] Fluffy V7 fidelity
+### P6.7 [done] Fluffy V7 fidelity
+
+**Release** — Compared five views, verified 27 Blender tracks, closing mouth, forward palms, artwork and six optimized models. No geometry change was needed. Frontend tree is unchanged.
 
 Preserve the corrected Blender and GLB lineage, smooth hair and shoes, mouth closing and opening, aligned headphones, chin, single hem, clean hood, raised palm, official artwork and gestures.
 

@@ -462,7 +462,9 @@ Links aur newsletter ke neeche bara safed halka faded official logo beech mein r
 
 **Jaanch** — Contrast, line tootna aur keyboard se wapsi dekhein.
 
-### P6.7 [planned] Fluffy V7 ki shakal
+### P6.7 [done] Fluffy V7 ki shakal
+
+**Tabdeeli** — Paanch angles, Blender ke 27 tracks, munh ka band hona, seedhi hatheli, logo aur chhay models check kiye. Durust V7 ki shakal aur frontend files qaim rakheen.
 
 Durust Blender aur GLB ki history bachayein. Naram baal aur shoes, munh ka khulna band hona, seedhay headphones, chin, aik hem, saaf hood, uthi hatheli, official logo aur gestures qaim rakhein.
 

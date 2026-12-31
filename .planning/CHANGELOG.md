@@ -1,5 +1,11 @@
 # Release history
 
+## P6.7 · creatsify-p6.7 · done
+
+Compared five views, verified 27 Blender tracks, closing mouth, forward palms, artwork and six optimized models. No geometry change was needed. Frontend tree is unchanged.
+
+Baseline `7c4c3da`. Run `git revert creatsify-p6.7` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.6 · creatsify-p6.6 · done
 
 Kept newsletter and navigation above the centered white mark. Tested dark and light contrast, keyboard return, responsive credit and wrapping at eight widths with newsletter enabled locally.

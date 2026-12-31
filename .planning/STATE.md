@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.3 · P6 · Latest release P6.6**
+**Version 1.3 · P6 · Latest release P6.7**
 
-Next P6 step — P6.7. Keep the P0 external checks below open.
+Next P6 step — P6.8. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P6 checklist](phases/P6.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -23,6 +23,8 @@ Next P6 step — P6.7. Keep the P0 external checks below open.
 - P6.3A — Owner change in version 1.3. Removed preview dialogs, added a full collection and responsive 3D scrolling on both routes. Checked CTA, touch, back, filters and reduced motion. Fixed blank menu defaults. Baseline `9820786`.
 
 - P6.6 — Kept newsletter and navigation above the centered white mark. Tested dark and light contrast, keyboard return, responsive credit and wrapping at eight widths with newsletter enabled locally. Baseline `ad4a9fa`.
+
+- P6.7 — Compared five views, verified 27 Blender tracks, closing mouth, forward palms, artwork and six optimized models. No geometry change was needed. Frontend tree is unchanged. Baseline `7c4c3da`.
 
 ## P5 progress
 
