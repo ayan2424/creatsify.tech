@@ -6,7 +6,7 @@
 return [
     'name' => env('APP_NAME', 'Creatsify Studio'),
     'env' => env('APP_ENV', 'production'),
-    'debug' => (bool) env('APP_DEBUG', true),
+    'debug' => env('APP_ENV','production') === 'local' && env('APP_DEBUG',false) === true,
     'url' => env('APP_URL', 'http://localhost'),
     'timezone' => env('APP_TIMEZONE', 'Asia/Karachi'),
     'locale' => 'en',

@@ -504,7 +504,9 @@ Meet WCAG 2.2 AA for contrast, touch, screen reader, 200% zoom, keyboard, motion
 
 **Acceptance** — Test core journeys manually and with automated checks.
 
-### P7.3 [planned] Security and privacy
+### P7.3 [done] Security and privacy
+
+**Release** — Clean install and npm audit passed. Report-only CSP checked on seven local surfaces including Fluffy. Retain only daily directive counts and sanitized incident logs. Review production reports before opt-in enforcement.
 
 Stage CSP report-only before enforcement. Review dependencies, log redaction, retention, alerts, disabled demo routes, authentication and webhook verification.
 

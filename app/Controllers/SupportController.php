@@ -179,7 +179,7 @@ class SupportController
                     'whatsapp' => $whatsapp,
                 ]);
             } catch (\Throwable $e) {
-                @error_log('Failed to dispatch support notification: ' . $e->getMessage());
+                @error_log('Failed to dispatch support notification: ' . get_debug_type($e));
             }
 
             $success = "Support ticket #{$ticketNumber} has been created. We will reply through email or WhatsApp after reviewing it.";

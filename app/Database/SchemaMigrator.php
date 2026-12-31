@@ -341,7 +341,7 @@ class SchemaMigrator
                 try {
                     $db->query("ALTER TABLE `" . $table . "` ADD COLUMN `" . $col . "` " . $def);
                 } catch (\Throwable $e) {
-                    error_log('[schema heal] ' . $table . '.' . $col . ': ' . $e->getMessage());
+                    error_log('[schema heal] ' . $table . '.' . $col . ': ' . get_debug_type($e));
                     $allGood = false;
                 }
             }

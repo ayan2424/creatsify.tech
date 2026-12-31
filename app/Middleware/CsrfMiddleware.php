@@ -16,6 +16,7 @@ class CsrfMiddleware
         '/api/chat/messages',
         '/api/chat/poll',
         '/api/v1/analytics/hit',
+        '/api/v1/csp-report',
     ];
 
     public function handle(Request $request, callable $next): Response

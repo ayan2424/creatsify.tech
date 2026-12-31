@@ -325,6 +325,16 @@ class PublicApiController
         ]);
     }
 
+    public function policyReport(Request $request): Response
+    {
+        $type = strtolower(trim(explode(';',$request->getHeader('Content-Type') ?? '')[0]));
+        $site = $request->getHeader('Sec-Fetch-Site');
+        if ($type==='application/csp-report' && (!$site || $site==='same-origin' || $site==='none')) {
+            \App\Models\PolicyReports::receive($request->getRawBody());
+        }
+        return Response::make('',204,['Cache-Control'=>'no-store']);
+    }
+
     public function analyticsHit(Request $request): Response
     {
         if ($request->input('event') === 'vital') {

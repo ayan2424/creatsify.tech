@@ -186,13 +186,16 @@ class App
     private function handleException(\Throwable $e): void
     {
         $debug = (bool)($this->config('app.debug', false));
-        $logPath = $this->basePath . '/storage/logs/error.log';
-        @error_log("[" . date('Y-m-d H:i:s') . "] " . $e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine() . "\n" . $e->getTraceAsString() . "\n", 3, $logPath);
-
+        $logPath = $this->basePath . '/storage/logs/application-' . gmdate('Y-m-d') . '.log';
+        $incident = bin2hex(random_bytes(6));
+        // Exception text and stack arguments can contain raw SQL, credentials and customer records.
+        @error_log(sprintf("%s %s %s %s:%d\n", gmdate('c'), $incident, get_debug_type($e),
+            basename($e->getFile()), $e->getLine()), 3, $logPath);
         if ($this->request->isAjax() || str_starts_with($this->request->getPath(), '/api')) {
             $code = $e->getCode() >= 400 && $e->getCode() < 600 ? $e->getCode() : 500;
             Response::json([
                 'success' => false,
+                'incident' => $incident,
                 'error' => $debug ? $e->getMessage() : 'An unexpected server error occurred.',
                 'trace' => $debug ? explode("\n", $e->getTraceAsString()) : null
             ], $code)->send();
@@ -210,7 +213,7 @@ class App
             || str_contains($msg, 'Unknown database')
             || str_contains($msg, 'no such table');
 
-        if ($isDbSetupError) {
+        if ($debug && $isDbSetupError) {
             echo "<!DOCTYPE html><html><head><title>Database Setup Required | Creatsify Studio</title><style>body{background:#07080e;color:#eef0f7;font-family:'Segoe UI',sans-serif;padding:40px 20px;display:flex;justify-content:center;align-items:center;min-height:90vh;}div.box{background:#12131c;border:1px solid #252736;padding:36px;border-radius:14px;max-width:640px;box-shadow:0 20px 50px rgba(0,0,0,0.6);}h2{color:#ff4d6d;margin-top:0;font-size:22px;}p{color:#a3a7bb;font-size:14px;line-height:1.6;margin-bottom:18px;}code{background:#090a10;border:1px solid #252736;padding:2px 8px;border-radius:4px;color:#8b7bff;font-size:13px;word-break:break-all;}ol{margin-left:20px;color:#cbd0e3;font-size:13.5px;line-height:1.8;}li strong{color:#eef0f7;}.btn{display:inline-block;margin-top:20px;background:#8b7bff;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;}</style></head><body>";
             echo "<div class='box'>";
             echo "<h2>Database Setup or Migration Required</h2>";

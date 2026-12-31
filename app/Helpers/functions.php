@@ -270,7 +270,7 @@ if (!function_exists('audit_log')) {
                 'created_at' => date('Y-m-d H:i:s')
             ]);
         } catch (\Throwable $e) {
-            @error_log("Failed to write audit log: " . $e->getMessage());
+            @error_log("Failed to write audit log: " . get_debug_type($e));
         }
     }
 }

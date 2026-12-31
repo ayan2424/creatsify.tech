@@ -1,5 +1,11 @@
 # Release history
 
+## P7.3 · creatsify-p7.3 · done
+
+Clean install and npm audit passed. Report-only CSP checked on seven local surfaces including Fluffy. Retain only daily directive counts and sanitized incident logs. Review production reports before opt-in enforcement.
+
+Baseline `b94e5ba`. Run `git revert creatsify-p7.3` for code rollback, rebuild, check both remotes and live routes. Keep private backups and additive tables intact. Review external settings separately.
+
 ## P7.2 · creatsify-p7.2 · done
 
 All 24 automated axe route checks passed. Verified chart announcements, table mode, focus return, reduced motion and 200% equivalent reflow. Physical assistive technology review remains separate.

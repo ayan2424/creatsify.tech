@@ -13,6 +13,8 @@ try {
     $lock = fopen($root.'/storage/studio.lock','c');
     if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) exit(1);
     if (count($argv)===1) {
+        try { \App\Models\PolicyReports::prune(); }
+        catch (Throwable) { error_log('Policy retention failed.'); }
         try { \App\Models\WebVitals::prune(); }
         catch (Throwable) { error_log("Web vitals retention failed."); }
         if (filter_var(env('TRAFFIC_PRUNE_ENABLED',false),FILTER_VALIDATE_BOOL)) {

@@ -124,7 +124,7 @@ class WhatsAppHelper
                 'created_at' => date('Y-m-d H:i:s')
             ]);
         } catch (\Throwable $e) {
-            @error_log("WhatsApp log error: " . $e->getMessage());
+            @error_log("WhatsApp log error: " . get_debug_type($e));
         }
     }
 }

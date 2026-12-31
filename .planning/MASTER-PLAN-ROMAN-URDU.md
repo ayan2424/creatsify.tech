@@ -504,7 +504,9 @@ Contrast, touch, screen reader, 200% zoom, keyboard, motion, tables, charts aur 
 
 **Jaanch** — Aham rastay khud aur automatic checks se azmayein.
 
-### P7.3 [planned] Security aur privacy
+### P7.3 [done] Security aur privacy
+
+**Tabdeeli** — Clean install aur npm audit pass. Fluffy samait saat local screens par report-only CSP check hui. Sirf rozana directive counts aur saaf incident logs rehte hain. Enforcement se pehle live reports dekhein.
 
 Pehle CSP report-only, phir enforcement karein. Dependencies, log se private data hatana, retention, alerts, band demo routes, login aur webhook tasdeeq jaanchein.
 

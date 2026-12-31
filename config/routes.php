@@ -38,6 +38,7 @@ $router->get('/api/v1/reviews', [\App\Controllers\Api\PublicApiController::class
 $router->post('/api/v1/reviews', [\App\Controllers\ReviewsController::class, 'store'], ['csrf']);
 $router->get('/api/v1/posts', [\App\Controllers\Api\PublicApiController::class, 'posts']);
 $router->get('/api/v1/posts/{slug}', [\App\Controllers\Api\PublicApiController::class, 'postShow']);
+$router->post('/api/v1/csp-report', [\App\Controllers\Api\PublicApiController::class, 'policyReport']);
 $router->post('/api/v1/analytics/hit', [\App\Controllers\Api\PublicApiController::class, 'analyticsHit']);
 
 $router->post('/api/contact', [\App\Controllers\ContactController::class, 'submit'], ['csrf']);

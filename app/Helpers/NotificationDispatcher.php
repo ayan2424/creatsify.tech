@@ -188,7 +188,7 @@ class NotificationDispatcher
                 'created_at' => date('Y-m-d H:i:s')
             ]);
         } catch (\Throwable $e) {
-            @error_log("Failed to insert notification: " . $e->getMessage());
+            @error_log("Failed to insert notification: " . get_debug_type($e));
         }
     }
 }
