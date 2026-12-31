@@ -1,5 +1,11 @@
 # Release history
 
+## P4.5 · creatsify-p4.5 · done
+
+Owner-only controls cover inbox modes, local sandbox checks, TLS probes, usage, limits and reconciliation. Tested role denial, redaction, holds and mode changes at eight widths. Live provider authentication and worker health still need operator verification.
+
+Baseline `be4cab8`. Run `git revert creatsify-p4.5` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P4.4 · creatsify-p4.4 · done
 
 Tested WhatsApp reply windows and opt-out, SMS units, delayed receipts, signed relay events, duplicate submissions and uncertain-send holds. Static Meta templates, provider keys and USD estimates require operator setup. No live sends.

@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P4 · Latest release P4.4**
+**Version 1.2 · P4 · Latest release P4.5**
 
-Next P4 step — P4.5. Keep the P0 external checks below open.
+Next P4 step — P4.6. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P4 checklist](phases/P4.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -17,6 +17,8 @@ Next P4 step — P4.5. Keep the P0 external checks below open.
 - P4.3 — Revision checks reject competing claims. Tested transfer, release, staff-only notes, tags, availability, archive, response targets and responsive layouts. Inbox ownership does not grant CRM access. Baseline `9f3a4a2`.
 
 - P4.4 — Tested WhatsApp reply windows and opt-out, SMS units, delayed receipts, signed relay events, duplicate submissions and uncertain-send holds. Static Meta templates, provider keys and USD estimates require operator setup. No live sends. Baseline `a704358`.
+
+- P4.5 — Owner-only controls cover inbox modes, local sandbox checks, TLS probes, usage, limits and reconciliation. Tested role denial, redaction, holds and mode changes at eight widths. Live provider authentication and worker health still need operator verification. Baseline `be4cab8`.
 
 ## P3 progress
 

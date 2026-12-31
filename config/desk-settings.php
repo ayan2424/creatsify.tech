@@ -9,5 +9,6 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
     $r->post('/settings',[DeskSettingsController::class,'save']);
     $r->post('/settings/test-email',[DeskSettingsController::class,'test']);
     $r->get('/integrations',[DeskSettingsController::class,'health']);
+    $r->post('/integrations/{channel}/control',[DeskSettingsController::class,'control']);
     $r->post('/integrations/{id}/resume',[DeskSettingsController::class,'resume']);
 });

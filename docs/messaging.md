@@ -45,3 +45,9 @@ Keep `INBOX_EVENT_KEY` unset to disable. Use a dedicated high-entropy secret of 
 ```
 
 Use bounce for permanent failures only. Unknown inquiry and sender pairs are ignored. Use the regional relay for inbound SMS only. Native Twilio and Meta status endpoints handle receipts. An HTTP success from the regional gateway indicates submission only.
+
+### Super admin delivery controls
+
+Open Integrations, then Channels. The initial live policy preserves existing sender setup. It still requires valid credentials, consent and applicable templates. Paused, disabled and sandbox modes prevent staff inbox dispatch. Disabled also disables probes. Sandbox simulations run locally. A live connection check only verifies the TLS transport, without credentials or an external message. The supported SMTP probe ports are 465, 587 and 2525. Check the sender account separately. Staff alert jobs, password resets and newsletter jobs are separate systems.
+
+The daily limit resets at database midnight. Pending and unconfirmed submissions reserve quota. A failed submission frees that reservation. After ten minutes, interrupted reservations appear alongside uncertain outcomes. Match the channel, time, masked recipient and units against the provider log before choosing Accepted or Rejected. If no unique match exists, leave it on hold. Neither option sends a message. After a confirmed rejection the agent can retry from the original thread. Staff alert retries and worker heartbeat remain in the queue panel.

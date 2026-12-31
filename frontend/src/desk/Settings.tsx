@@ -1,4 +1,5 @@
 'use client';
+import { ChannelControls, type DeliveryHealth } from './ChannelControls';
 import { PaymentSettings } from './Payments';
 
 import Link from 'next/link';
@@ -31,6 +32,7 @@ type Status = {
   channels: Record<string, [string, string, string | null]>;
   activity: Fields;
   accepted: Fields;
+  delivery: Record<string, DeliveryHealth>;
   jobs: Job[];
 };
 const titles: Fields = {
@@ -370,7 +372,7 @@ function IntegrationHealth() {
         )}
       </section>
       <h2>Channels</h2>
-      <p>These checks read your configuration without sending messages.</p>
+      <p>Limits apply to inbox replies. Staff alerts, account emails and newsletters run separately.</p>
       <div className={styles.grid}>
         {Object.entries(info.channels).map(([key, [name, status, tab]]) => (
           <section className="panel stack" key={key}>
@@ -384,6 +386,14 @@ function IntegrationHealth() {
             </div>
             <p>{status}</p>
             {info.activity[key] && <small>Latest message · {info.activity[key]}</small>}
+            {info.delivery?.[key] && (
+              <ChannelControls
+                key={key + info.delivery[key].mode + info.delivery[key].quota}
+                channel={key}
+                data={info.delivery[key]}
+                refresh={refresh}
+              />
+            )}
             {info.accepted[key] && <small>Last worker submission · {info.accepted[key]}</small>}
           </section>
         ))}

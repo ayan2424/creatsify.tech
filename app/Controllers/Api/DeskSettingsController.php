@@ -6,6 +6,7 @@ use App\Helpers\Mailer;
 use App\Helpers\MessageChannel;
 use App\Helpers\ReplyDraft;
 use App\Models\DeliveryQueue;
+use App\Models\InboxChannels;
 use App\Models\DeskSession;
 use App\Models\Setting;
 use Core\Request;
@@ -156,7 +157,17 @@ final class DeskSettingsController
             $row = db()->fetchOne("SELECT created_at,status FROM $table ORDER BY id DESC LIMIT 1");
             if ($row) $activity[$channel] = MessageChannel::label($row['status']).' · '.$row['created_at'];
         }
-        return $this->reply(DeliveryQueue::overview()+compact('channels','activity')+['enabled'=>DeliveryQueue::enabled()]);
+        return $this->reply(DeliveryQueue::overview()+compact('channels','activity')+['delivery'=>InboxChannels::health()]+['enabled'=>DeliveryQueue::enabled()]);
+    }
+
+    public function control(Request $request,string $channel): Response
+    {
+        if (!has_role('super_admin') || env('DEMO_MODE',false)) return $this->forbidden();
+        try {
+            return $this->reply(['message'=>InboxChannels::change($channel,$request->all())]);
+        } catch (\DomainException $e) {
+            return $this->reply(['error'=>$e->getMessage()],$e->getCode()?:422);
+        }
     }
 
     public function resume(Request $request,string $id): Response

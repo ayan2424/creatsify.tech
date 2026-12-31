@@ -354,7 +354,9 @@ Meta templates aur waqt ki had, Twilio aur local SMS, GSM-7 aur Unicode segments
 
 **Jaanch** — Duplicates, dair se receipt aur blocked numbers azmayein.
 
-### P4.5 [planned] Integration ki settings
+### P4.5 [done] Integration ki settings
+
+**Tabdeeli** — Sirf Super Admin inbox modes, sandbox, TLS check, kharch, had aur provider ka faisla control kar sakta hai. Access, secrets, holds aur aath screen sizes check kiye. Live provider login aur worker ki tasdeeq baqi hai.
 
 Har integration ka switch, guide, chupay credentials, connection test, sandbox, aakhri kamyabi, errors, retries, quota, worker aur webhook health, pause, resume aur audit dein.
 

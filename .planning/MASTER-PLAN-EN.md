@@ -354,7 +354,9 @@ Support Meta templates and windows, Twilio and regional SMS, GSM-7 and Unicode s
 
 **Acceptance** — Simulate duplicates, delayed receipts and blocked recipients.
 
-### P4.5 [planned] Integration settings
+### P4.5 [done] Integration settings
+
+**Release** — Owner-only controls cover inbox modes, local sandbox checks, TLS probes, usage, limits and reconciliation. Tested role denial, redaction, holds and mode changes at eight widths. Live provider authentication and worker health still need operator verification.
 
 Give each integration an enable switch, setup guide, masked credentials, connection test, sandbox, last success, failures, retries, quotas, worker and webhook health, pause, resume and audit.
 
