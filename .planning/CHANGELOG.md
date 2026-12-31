@@ -1,5 +1,11 @@
 # Release history
 
+## P5.1 · creatsify-p5.1 · done
+
+Local by default. Super Admin controls the OpenAI model and shared daily call cap. Tested disabled mode, redaction, exhausted quota, timeout and eight screen widths with simulated responses. No paid provider requests.
+
+Baseline `879ba42`. Run `git revert creatsify-p5.1` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P4.6 · creatsify-p4.6 · done
 
 Tested tagged A/B drafts, consent history, opt-out and resubscription after approval, signed feedback, suppression and verified retries. Mobile checks also covered SMS composer visibility and read state. Production delivery, worker and conversion feeds require separate verification.

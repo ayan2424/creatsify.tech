@@ -7,6 +7,7 @@ use App\Helpers\MessageChannel;
 use App\Helpers\ReplyDraft;
 use App\Models\DeliveryQueue;
 use App\Models\InboxChannels;
+use App\Models\AiPolicy;
 use App\Models\DeskSession;
 use App\Models\Setting;
 use Core\Request;
@@ -157,7 +158,16 @@ final class DeskSettingsController
             $row = db()->fetchOne("SELECT created_at,status FROM $table ORDER BY id DESC LIMIT 1");
             if ($row) $activity[$channel] = MessageChannel::label($row['status']).' · '.$row['created_at'];
         }
-        return $this->reply(DeliveryQueue::overview()+compact('channels','activity')+['delivery'=>InboxChannels::health()]+['enabled'=>DeliveryQueue::enabled()]);
+        return $this->reply(DeliveryQueue::overview()+compact('channels','activity')+['delivery'=>InboxChannels::health(),'ai'=>AiPolicy::read()]+['enabled'=>DeliveryQueue::enabled()]);
+    }
+
+    public function ai(Request $request): Response
+    {
+        if (!has_role('super_admin') || env('DEMO_MODE',false)) return $this->forbidden();
+        try {
+            AiPolicy::save($request->all());
+            return $this->reply(['success'=>true]);
+        } catch (\DomainException $e) {return $this->reply(['error'=>$e->getMessage()],422);}
     }
 
     public function control(Request $request,string $channel): Response

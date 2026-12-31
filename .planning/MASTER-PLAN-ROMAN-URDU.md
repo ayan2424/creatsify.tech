@@ -372,7 +372,9 @@ Do martaba razamandi, tags, segments, templates, preview, test, schedule aur app
 
 ## P5 — AI aur automation
 
-### P5.1 [planned] AI ka control
+### P5.1 [done] AI ka control
+
+**Tabdeeli** — Default local guide hai. Super Admin OpenAI model aur rozana calls ki had tay karta hai. Band service, private data, budget, timeout aur aath screen sizes test kiye. Paid request nahi bheji.
 
 Models aur providers optional hon. Budget, istemal, private data chupana, manzoor maloomat aur timeout par local jawab dein.
 

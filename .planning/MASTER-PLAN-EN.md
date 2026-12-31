@@ -372,7 +372,9 @@ Use double opt-in, tags, segments, templates, preview, test, scheduling and appr
 
 ## P5 — AI and automation
 
-### P5.1 [planned] AI controls
+### P5.1 [done] AI controls
+
+**Release** — Local by default. Super Admin controls the OpenAI model and shared daily call cap. Tested disabled mode, redaction, exhausted quota, timeout and eight screen widths with simulated responses. No paid provider requests.
 
 Make models and providers optional. Set budgets, track usage, redact sensitive inputs, restrict knowledge and use a local fallback on timeout.
 

@@ -1,4 +1,5 @@
 'use client';
+import { AiControls, type AiState } from './AiControls';
 import { ChannelControls, type DeliveryHealth } from './ChannelControls';
 import { PaymentSettings } from './Payments';
 
@@ -32,6 +33,7 @@ type Status = {
   channels: Record<string, [string, string, string | null]>;
   activity: Fields;
   accepted: Fields;
+  ai: AiState;
   delivery: Record<string, DeliveryHealth>;
   jobs: Job[];
 };
@@ -385,6 +387,13 @@ function IntegrationHealth() {
               )}
             </div>
             <p>{status}</p>
+            {key === 'ai' && info.ai && (
+              <AiControls
+                key={info.ai.provider + info.ai.model + info.ai.daily}
+                data={info.ai}
+                refresh={refresh}
+              />
+            )}
             {info.activity[key] && <small>Latest message · {info.activity[key]}</small>}
             {info.delivery?.[key] && (
               <ChannelControls

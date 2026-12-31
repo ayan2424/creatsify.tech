@@ -15,7 +15,7 @@ The regional option requires SMS_PK_ENDPOINT and a matching HTTPS provider accep
 
 Take a chat before responding. Release returns it to the team. A super admin can release a chat when the agent is unavailable. Resolving locks the conversation and permits one private score. The visitor can then start again.
 
-Suggestions use published services and prices. To enable the optional staff rewrite button, set CHAT_DRAFT_PROVIDER=openai, CHAT_DRAFT_KEY and CHAT_DRAFT_MODEL in the PHP .env and enable PHP cURL. A click can incur provider charges. Only public service copy is used for the rewrite. Quotes and general briefing questions stay local. All suggestions require review and manual sending.
+Suggestions use published services and prices. For optional staff rewrites follow the [AI policy guide](ai-automation.md). A click can incur provider charges. Only public service copy is used for the rewrite. Quotes and general briefing questions stay local. All suggestions require review and manual sending.
 
 ## Optional staff worker on aaPanel
 
