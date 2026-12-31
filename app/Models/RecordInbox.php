@@ -87,7 +87,7 @@ final class RecordInbox
         return ['messages'=>array_reverse($messages),'meta'=>$row,'more'=>$more];
     }
 
-    public static function send(string $channel,int $id,string $message,?array $upload=null): void
+    public static function send(string $channel,int $id,string $message,?array $upload=null,?string $expected=null): void
     {
         $row=self::record($channel,$id);
         if (!$message || mb_strlen($message)>3000) throw new \DomainException('Enter up to 3,000 characters.');
@@ -107,7 +107,7 @@ final class RecordInbox
                 CrmTicket::addReply(['ticket_id'=>$id,'user_id'=>auth_id(),'author_type'=>'staff','author_name'=>mb_substr(auth()['name'],0,100),'message'=>$message,'is_internal_note'=>0]);
             });
         } else {
-            if (!self::ready('email') || !filter_var($row['contact'],FILTER_VALIDATE_EMAIL)) throw new \DomainException('Verify SMTP and recipient settings first.',409);
+            if ($expected!==$row['contact'] || !self::ready('email') || !filter_var($row['contact'],FILTER_VALIDATE_EMAIL)) throw new \DomainException('Verify SMTP and recipient settings first.',409);
             $key=db()->insert('inbox_email',['inquiry_id'=>$id,'sender'=>'admin','message'=>$message,'status'=>'uncertain']);
             $ok=(new Mailer())->send($row['contact'],"Creatsify inquiry #$id",nl2br(htmlspecialchars($message,ENT_QUOTES,'UTF-8')),$message);
             if (!$ok) throw new \DomainException('Email submission uncertain. Check your provider before retrying.',502);

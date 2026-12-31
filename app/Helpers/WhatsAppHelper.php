@@ -26,7 +26,7 @@ class WhatsAppHelper
     /**
      * Send outbound WhatsApp text message via Meta Cloud API
      */
-    public function sendMessage(string $recipientPhone, string $message): array
+    public function sendMessage(string $recipientPhone, string $message, string $template = ''): array
     {
         $to = clean_phone_number($recipientPhone, false);
 
@@ -50,6 +50,18 @@ class WhatsAppHelper
             ]
         ];
 
+        $policy=WhatsAppEvents::policy($to);
+        if ($policy['blocked']) return ['success'=>false,'http_code'=>403];
+        if ($template==='' && !$policy['windowOpen']) return ['success'=>false,'http_code'=>422];
+        if ($template!=='') {
+            if (!in_array($template,WhatsAppEvents::templates(),true)) return ['success'=>false,'http_code'=>422];
+            [$name,$language]=explode(':',$template);
+            unset($payload['text']);
+            $payload['type']='template';
+            $payload['template']=['name'=>$name,'language'=>['code'=>$language]];
+            $message='[Template] '.$template;
+        }
+
         $ch = curl_init($this->endpoint);
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
@@ -70,18 +82,18 @@ class WhatsAppHelper
 
         $resData = json_decode((string)$response, true);
         $messageId = $resData['messages'][0]['id'] ?? null;
-        $status = ($messageId && $httpCode >= 200 && $httpCode < 300) ? 'sent' : 'failed';
+        $status = ($messageId && $httpCode >= 200 && $httpCode < 300) ? 'submitted' : ($httpCode>=400 && $httpCode<500 && $httpCode!==408?'failed':'unknown');
 
         $this->logMessage('outbound', $this->phoneNumberId, $to, $message, $status, $messageId);
 
-        if ($messageId && $status === 'sent') {
+        if ($messageId && $status === 'submitted') {
             try {
                 WhatsAppEvents::reconcile($messageId);
             } catch (\Throwable $error) {
                 error_log('WhatsApp receipt reconciliation unavailable');
             }
         }
-        if ($status === 'sent') {
+        if ($status === 'submitted') {
             return [
                 'success' => true,
                 'message_id' => $messageId,

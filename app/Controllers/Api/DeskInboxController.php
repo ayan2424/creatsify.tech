@@ -4,7 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Controllers\Admin\ChatController;
 use App\Helpers\{DeskAccess, MessageChannel, ReplyDraft, SmsHelper, WhatsAppHelper};
-use App\Models\{ChatSession,SmsMessage,RecordInbox,InboxWork};
+use App\Models\{ChatSession,SmsMessage,RecordInbox,InboxWork,InboxDispatch,WhatsAppEvents};
 use Core\{Request,Response};
 
 final class DeskInboxController
@@ -100,7 +100,8 @@ final class DeskInboxController
             unset($item['status'],$item['is_human_handoff'],$item['owner_id']);
         }
         $ready = isset(RecordInbox::MODULES[$channel]) ? RecordInbox::ready($channel) : $channel==='chat' || MessageChannel::ready($channel);
-        return Response::json(compact('threads','more','ready'));
+        $templates=$channel==='whatsapp'?WhatsAppEvents::templates():[];
+        return Response::json(compact('threads','more','ready','templates'));
     }
 
     public function messages(Request $request,string $channel): Response
@@ -134,6 +135,7 @@ final class DeskInboxController
             $table=$channel==='whatsapp'?'whatsapp_messages':'sms_messages';
             $where='phone_number IN (?,?)';
             if ($channel==='whatsapp') {
+                $meta=WhatsAppEvents::policy($phone)+$meta;
                 $where="((direction='inbound' AND from_number IN (?,?)) OR (direction='outbound' AND to_number IN (?,?)))";
                 $params=[...$params,...$params];
             }
@@ -192,6 +194,19 @@ final class DeskInboxController
             $permission=RecordInbox::MODULES[$channel].($channel==='portal'?'.edit':'.send');
             if (!$this->visible($channel) || !DeskAccess::can($permission)) return $this->denied();
             try {
+                if ($channel==='email') {
+                    $id=(int)$request->input('session_id');
+                    $text=trim((string)$request->input('message'));
+                    $to=RecordInbox::record('email',$id)['contact'];
+                    if (!$text || mb_strlen($text)>3000 || !RecordInbox::ready('email') || !filter_var($to,FILTER_VALIDATE_EMAIL)) {
+                        throw new \DomainException('Check message, SMTP setup and recipient.');
+                    }
+                    InboxDispatch::run('email',$to,$text,(string)$request->input('request_id'),static function() use($id,$text,$to) {
+                        RecordInbox::send('email',$id,$text,null,$to);
+                        return ['success'=>true];
+                    });
+                    return Response::json(['success'=>true]);
+                }
                 RecordInbox::send($channel,(int)$request->input('session_id'),trim((string)$request->input('message')),$request->file('upload'));
                 return Response::json(['success'=>true]);
             } catch (\DomainException $e) {
@@ -202,13 +217,26 @@ final class DeskInboxController
         if ($channel==='chat') return (new ChatController())->reply($request);
         $to=clean_phone_number((string)$request->input('phone'));
         $text=trim((string)$request->input('message'));
+        $template=$channel==='whatsapp'?(string)$request->input('template',''):'';
+        if ($channel==='whatsapp' && preg_match('/^[1-9]\d{6,14}$/D',$to)) {
+            $policy=WhatsAppEvents::policy($to);
+            if ($policy['blocked']) return Response::json(['error'=>'Recipient opted out.'],409);
+            if ($template!=='' || !$policy['windowOpen']) {
+                if (!in_array($template,WhatsAppEvents::templates(),true)) return Response::json(['error'=>'Choose an approved Meta template.'],409);
+                $text='[Template] '.$template;
+            }
+        }
         if (!preg_match('/^[1-9]\d{6,14}$/D',$to) || $text==='' || mb_strlen($text)>($channel==='sms'?1600:4096)) {
             return Response::json(['error'=>'Check the phone number and message length.'],422);
         }
         if (!MessageChannel::ready($channel)) return Response::json(['error'=>'Complete sender setup first.'],409);
         if ($channel==='sms' && SmsMessage::blocked('+'.$to)) return Response::json(['error'=>'Recipient opted out.'],409);
-        $result=$channel==='sms' ? (new SmsHelper())->sendSms('+'.$to,$text) : (new WhatsAppHelper())->sendMessage($to,$text);
-        if (!$result['success']) return Response::json(['error'=>'Submission not confirmed. Check provider status before retrying.'],502);
+        try {
+            InboxDispatch::run($channel,$to,$text,(string)$request->input('request_id'),
+                static fn()=>$channel==='sms' ? (new SmsHelper())->sendSms('+'.$to,$text) : (new WhatsAppHelper())->sendMessage($to,$text,$template));
+        } catch (\DomainException $e) {
+            return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422);
+        }
         return Response::json(['success'=>true]);
     }
 }

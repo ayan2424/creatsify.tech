@@ -346,7 +346,9 @@ Guftagu lena, chhorna, transfer aur assign karna dein. Availability, internal no
 
 **Jaanch** — Aik waqt ke do claims aur private notes check karein.
 
-### P4.4 [planned] Channels ka rabta
+### P4.4 [done] Channels ka rabta
+
+**Tabdeeli** — WhatsApp window aur opt-out, SMS units, der se aane wali receipts, signed events, duplicate aur ghair yaqeeni sends check kiye. Static Meta templates, provider keys aur USD estimates ki setup baqi hai. Live message nahi bheja.
 
 Meta templates aur waqt ki had, Twilio aur local SMS, GSM-7 aur Unicode segments, SMTP, optional inbound, receipts, opt-out, rok, istemal aur kharch sambhalein. Mashkook send dobara bhejne se pehle check karein.
 

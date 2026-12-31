@@ -346,7 +346,9 @@ Claim, release, transfer and assign conversations. Track availability, internal 
 
 **Acceptance** — Resolve concurrent claims and protect notes.
 
-### P4.4 [planned] Channel adapters
+### P4.4 [done] Channel adapters
+
+**Release** — Tested WhatsApp reply windows and opt-out, SMS units, delayed receipts, signed relay events, duplicate submissions and uncertain-send holds. Static Meta templates, provider keys and USD estimates require operator setup. No live sends.
 
 Support Meta templates and windows, Twilio and regional SMS, GSM-7 and Unicode segments, SMTP, optional inbound events, receipts, opt-out, suppression, usage and cost. Reconcile uncertain sends before retry.
 

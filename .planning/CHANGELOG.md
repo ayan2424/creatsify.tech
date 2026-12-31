@@ -1,5 +1,11 @@
 # Release history
 
+## P4.4 · creatsify-p4.4 · done
+
+Tested WhatsApp reply windows and opt-out, SMS units, delayed receipts, signed relay events, duplicate submissions and uncertain-send holds. Static Meta templates, provider keys and USD estimates require operator setup. No live sends.
+
+Baseline `a704358`. Run `git revert creatsify-p4.4` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P4.3 · creatsify-p4.3 · done
 
 Revision checks reject competing claims. Tested transfer, release, staff-only notes, tags, availability, archive, response targets and responsive layouts. Inbox ownership does not grant CRM access.

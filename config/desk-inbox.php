@@ -12,3 +12,5 @@ $router->group(['prefix'=>'/api/v1/admin/inbox','middleware'=>['auth','csrf','de
     $r->post('/chat/action',[DeskInboxController::class,'action']);
     $r->post('/{channel}/send',[DeskInboxController::class,'send']);
 });
+
+$router->post('/api/webhooks/inbox',[\App\Controllers\Api\InboxRelayController::class,'receive']);

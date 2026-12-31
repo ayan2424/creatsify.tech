@@ -22,6 +22,25 @@ final class WhatsAppEvents
         }
     }
 
+    public static function templates(): array
+    {
+        return array_values(array_filter(array_unique(array_map('trim',explode(',',(string)env('WA_TEMPLATES','')))),
+            static fn($name)=>preg_match('/^[a-z0-9_]{1,100}:[a-z]{2,3}(?:_[A-Z]{2})?$/D',$name)));
+    }
+
+    public static function policy(string $phone): array
+    {
+        self::ensureSchema();
+        $source=" FROM whatsapp_messages m JOIN whatsapp_events e ON e.message_id=BINARY m.message_id
+            WHERE m.direction='inbound' AND e.event_type='received' AND m.from_number IN (?,?)";
+        $args=[$phone,'+'.$phone];
+        $latest=db()->fetchValue("SELECT MAX(e.occurred_at) $source",$args);
+        $choice=db()->fetchValue("SELECT UPPER(TRIM(m.message)) $source AND UPPER(TRIM(m.message)) IN ('STOP','UNSUBSCRIBE','START')
+            ORDER BY e.occurred_at DESC, m.id DESC LIMIT 1",$args);
+        $age=time()-strtotime($latest?:'1970-01-01');
+        return ['windowOpen'=>$age>=0 && $age<86400,'blocked'=>in_array($choice,['STOP','UNSUBSCRIBE'],true)];
+    }
+
     public static function reconcile(string $id): void
     {
         self::ensureSchema();

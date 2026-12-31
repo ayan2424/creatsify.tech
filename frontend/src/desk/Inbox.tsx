@@ -53,9 +53,10 @@ type Meta = {
   agents?: { id: number; name: string }[];
   ai?: boolean;
   blocked?: boolean;
+  windowOpen?: boolean;
 };
 type Feed = { messages: Message[]; meta: Meta; more: boolean };
-type Threads = { threads: Thread[]; more: boolean; ready: boolean };
+type Threads = { threads: Thread[]; more: boolean; ready: boolean; templates?: string[] };
 const channelName: Record<string, string> = {
   chat: 'Live chat',
   whatsapp: 'WhatsApp',
@@ -341,10 +342,11 @@ function InboxView({ section }: { section: string }) {
           </div>
         ) : (
           <Conversation
-            key={(selected || 'new') + String(closed)}
+            key={section + (selected || 'new') + String(closed)}
             thread={selected || ''}
             channel={section}
             ready={result.ready}
+            templates={result.templates || []}
             hidden={list}
             prefill={params.get('msg') || ''}
             reload={() => refresh((v) => v + 1)}
@@ -360,12 +362,22 @@ type ConversationProps = {
   thread: string;
   channel: string;
   ready: boolean;
+  templates: string[];
   hidden: boolean;
   prefill: string;
   reload: () => void;
   open: (id: string | null) => void;
 };
-function Conversation({ thread, channel, ready, hidden, prefill, reload, open }: ConversationProps) {
+function Conversation({
+  thread,
+  channel,
+  templates,
+  ready,
+  hidden,
+  prefill,
+  reload,
+  open,
+}: ConversationProps) {
   const { user, can, confirm, toast } = useDesk();
   const base = '/inbox/' + channel;
   const chat = channel === 'chat',
@@ -402,6 +414,13 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
   const length = modules[channel] ? 3000 : chat ? 2000 : wa ? 4096 : 1600;
   const meta = feed?.meta,
     mine = meta?.ownerId === user.id;
+  const [template, setTemplate] = useState('');
+  const needsTemplate = wa && !meta?.windowOpen;
+  const valid =
+    ready &&
+    (!needsTemplate || template) &&
+    (template || (text.trim() && text.length <= length)) &&
+    (thread || phone.trim());
   const canReply =
     can((modules[channel] || channel) + (channel === 'portal' ? '.edit' : '.send')) &&
     (!chat || (mine && meta?.state !== 'closed')) &&
@@ -411,8 +430,8 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
   const sms = smsEstimate(text.trim());
   function write(value: string) {
     setText(value);
+    requestId.current = newRequestId();
     if (thread) {
-      requestId.current = newRequestId();
       try {
         if (value)
           sessionStorage.setItem(draftKey, JSON.stringify({ message: value, request_id: requestId.current }));
@@ -541,9 +560,9 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
     setError('');
     try {
       const sending = action === 'send';
-      if (sending && chat && !requestId.current) requestId.current = newRequestId();
+      if (sending && !requestId.current) requestId.current = newRequestId();
       const body = sending
-        ? { message: text, phone: thread || phone, request_id: requestId.current }
+        ? { message: template ? '' : text, template, phone: thread || phone, request_id: requestId.current }
         : { action, last_id: latest, ...extra };
       const payload = { ...body, session_id: thread };
       let upload: FormData | undefined;
@@ -559,7 +578,11 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
         return;
       }
       if (sending) {
-        write('');
+        if (!template) write('');
+        else {
+          setTemplate('');
+          requestId.current = '';
+        }
         attach(undefined);
         if (picker.current) picker.current.value = '';
         stick.current = true;
@@ -771,9 +794,16 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
             noValidate
             onSubmit={(e) => {
               e.preventDefault();
-              perform('send');
+              if (valid) perform('send');
             }}
           >
+            {wa && (
+              <small>
+                {needsTemplate
+                  ? 'Approved template required outside the 24-hour window.'
+                  : '24-hour reply window open.'}
+              </small>
+            )}
             <div className="row">
               {!chat && !thread && (
                 <input
@@ -802,6 +832,30 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
                     </button>
                   )}
                 </>
+              ) : wa ? (
+                <select
+                  className="field"
+                  aria-label="Meta template"
+                  value={template}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setTemplate(e.target.value);
+                    requestId.current = newRequestId();
+                  }}
+                >
+                  <option value="">
+                    {needsTemplate
+                      ? templates.length
+                        ? 'Select approved template'
+                        : 'No approved templates configured'
+                      : 'Free text'}
+                  </option>
+                  {templates.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
               ) : (
                 <select
                   className="field"
@@ -821,7 +875,7 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
                   ))}
                 </select>
               )}
-              <SavedReplies text={text} insert={write} max={length} />
+              {!needsTemplate && !template && <SavedReplies text={text} insert={write} max={length} />}
               {meta?.upload && (
                 <>
                   <input
@@ -885,8 +939,7 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
                     e.key === 'Enter' &&
                     !e.nativeEvent.isComposing &&
                     (e.ctrlKey || e.metaKey) &&
-                    text.trim() &&
-                    ready &&
+                    valid &&
                     !busy &&
                     (thread || phone.trim())
                   ) {
@@ -900,18 +953,16 @@ function Conversation({ thread, channel, ready, hidden, prefill, reload, open }:
                 placeholder="Write a message…"
                 rows={1}
                 dir="auto"
-                value={text}
+                value={template || text}
                 maxLength={length}
-                readOnly={busy}
+                readOnly={busy || !!template}
                 onChange={(e) => write(e.target.value)}
               />
               <button
                 type="submit"
                 className="btn primary"
                 aria-label={'Send ' + (chat ? 'reply' : channelName[channel])}
-                disabled={
-                  busy || !text.trim() || !ready || text.length > length || (!thread && !phone.trim())
-                }
+                disabled={busy || !valid}
               >
                 <Send size={17} />
                 <span>Send</span>

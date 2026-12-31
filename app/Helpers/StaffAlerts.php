@@ -58,7 +58,11 @@ final class StaffAlerts
         if (!function_exists('curl_init')) return 'paused';
         if ($channel==='whatsapp') {
             if (!setting('wa_phone_number_id') || !setting('wa_access_token')) return 'paused';
-            return self::classify((new WhatsAppHelper())->sendMessage($to,$text));
+            $policy=\App\Models\WhatsAppEvents::policy(clean_phone_number($to,false));
+            if ($policy['blocked']) return 'skipped';
+            $template=$policy['windowOpen']?'':(string)env('WA_STAFF_TEMPLATE','');
+            if (!$policy['windowOpen'] && !$template) return 'paused';
+            return self::classify((new WhatsAppHelper())->sendMessage($to,$text,$template));
         }
         if (SmsMessage::blocked(clean_phone_number($to,true))) return 'skipped';
         $result = (new SmsHelper())->sendSms($to,$text);
