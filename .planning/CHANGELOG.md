@@ -1,5 +1,11 @@
 # Release history
 
+## P1.5 · creatsify-p1.5-ledger · done
+
+Activated P2-ledger business performance and revenue intelligence on `/api/v1/admin/business` and `/admin`. Added per-currency net cash receipts (invoices minus refunds plus verified Gumroad sales), outstanding and overdue receivables, recurring billing revenue and active schedules, order averages, expenses, delivery labor costs, conditional gross margins (hidden when labor entries are unpriced or restricted), verified proposal wins/losses/win rate and averages, client/service/source breakdowns, project profitability and permission-gated CSV export. Passed 21 isolated SQL/role tests, build, types and eight-width dark/light Chromium verification. Unrecorded ad-spend ROI stays hidden.
+
+Baseline `c11adad`. Run `git revert creatsify-p1.5-ledger` for code rollback, rebuild, check both remotes and live routes. Keep private backups and additive tables intact.
+
 ## P1.3 · creatsify-p1.3-outcomes · active
 
 Aligned `traffic_context` and `traffic_sessions` to `utf8mb4_unicode_ci` with self-healing migration on MariaDB/MySQL and wired permission-scoped server-verified outcomes (`first_staff_reply`, `purchase_verified`, `project_won`) into `/api/v1/admin/traffic?detail=1` and `/admin/analytics`, kept strictly separate from visitor session attribution. All 45 assertions in `tests/traffic.php`, frontend typecheck/build and Chromium dark/light checks passed. Host GeoIP, approved campaign slugs and 90-day pruning remain operator setup.

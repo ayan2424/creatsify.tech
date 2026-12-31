@@ -148,9 +148,9 @@ Share filters, comparisons and live views across area, line, bar, donut, pie and
 
 **Acceptance** — Reconcile exports, charts and tables. Distinguish missing dates from zero.
 
-### P1.5 [blocked] Business performance
+### P1.5 [done] Business performance
 
-**Release** — Released six weekly or monthly activity periods for inquiries, CRM transfers, new projects, deliveries and first staff replies. Local SQL, role checks and desktop/mobile Chromium passed, including the year boundary. Financial and win/loss reporting still requires P2 transaction and outcome records. No deal values are presented as payments.
+**Release** — Activated P2-ledger revenue intelligence on `/api/v1/admin/business` and `/admin` alongside six weekly or monthly activity periods. Reports net received cash (invoices minus refunds plus verified Gumroad sales), outstanding and overdue receivables, recurring revenue and active schedules, order averages, direct expenses, priced delivery labor, gross margin (hidden whenever labor entries remain unpriced or restricted), verified proposal wins/losses/win rate and per-currency averages, breakdowns by client, service and source, project profitability and permission-gated CSV export. Unrecorded ad-spend ROI stays hidden and currencies never mix. Passed 21 isolated SQL/role checks, build, types and eight-width Chromium dark/light verification.
 
 Report revenue by client, service and campaign, wins, losses, order averages, outstanding balances, recurring revenue, costs, margins, ROI and weekly or monthly summaries. Gate financial data on P2 ledgers.
 

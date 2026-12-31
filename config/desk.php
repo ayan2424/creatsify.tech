@@ -67,7 +67,14 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
         if (!in_array($period,['week','month'],true)) return Response::json(['error'=>'Invalid period.'],422);
         Inquiry::ensureColumnsExist();
         AgencyProject::ensureSchema();
-        return ['periods'=>\App\Models\BusinessReport::periods($period)];
+        if ($request->get('format')==='csv') {
+            if (!DeskAccess::can('analytics.export') && !DeskAccess::can('billing.export')) {
+                return Response::json(['error'=>'Export access required.'],403);
+            }
+            $export=\App\Models\BusinessReport::exportRows($period);
+            return new CsvResponse('business-'.$period.'-'.date('Y-m-d').'.csv',$export['columns'],$export['rows']);
+        }
+        return \App\Models\BusinessReport::performance($period);
     },[$overview]);
     $r->get('/overview',static function(Request $request){
         Inquiry::ensureColumnsExist();

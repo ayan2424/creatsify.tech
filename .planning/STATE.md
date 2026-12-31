@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.4 · P7 · Latest release P7.6**
+**Version 1.4 · P1/P7 · Latest release P1.5**
 
-P7 code releases complete (P7.2–P7.6 done; P7.1 physical mobile & field p75 and P0 external checks remain open for owner review).
+All 63 planned code items across M00–P7 are implemented (0 blocked; P1.5 done). Remaining open items are P7.1 speed/field checks plus external host/provider operator verifications (P0.2, P0.5, P0.6, P0.8, P1.3 host setup).
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P7 checklist](phases/P7.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -130,7 +130,7 @@ P2.2A verified at c63922e. P3 authorized. No automatic charges or emails were en
 P2 started after the owner requested continuation. P1.1, P1.2, P1.4 and P1.6 passed local acceptance checks. Browser coverage was Chromium, including 320 to 1920 px on the overview. WebKit, Firefox and signed-in production were not exercised.
 
 - P1.3 collation alignment (`traffic_context` / `traffic_sessions` `utf8mb4_unicode_ci`) and permission-scoped verified server outcomes (`first_staff_reply`, `purchase_verified`, `project_won`, kept separate from visitor attribution) are shipped and tested. Trusted host GeoIP, approved campaign slugs and optional 90-day expiration in INSTALL_GUIDE remain operator setup.
-- P1.5 needs actual won/lost decisions and P2 ledgers. Weekly and monthly CRM transfers are lead events. Keep revenue, margins, receivables and ROI hidden until reconciliation is possible.
+- P1.5 is now done on P2 ledgers: per-currency cash receipts (invoices minus refunds plus verified Gumroad sales), outstanding/overdue receivables, recurring billing, expenses, delivery labor, conditional gross margins, verified proposal win/loss ratios, client/service/source breakdowns, project profitability and permission-gated CSV export passed 21 isolated tests and eight-width Chromium checks. Unrecorded ad-spend ROI stays hidden.
 - During deployment one release probe returned 502 and a Next.js chunk returned 400 twice. Follow-up revision and public smoke checks passed after the build. Investigate staging builds separately from the running Next directory and retaining prior hashed chunks before switching releases. Do not infer zero downtime from successful post-deploy checks.
 
 ## P0 review
