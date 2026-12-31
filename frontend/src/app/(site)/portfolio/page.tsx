@@ -19,7 +19,7 @@ export default async function PortfolioPage({
   searchParams: Promise<{ cat?: string }>;
 }) {
   const sp = await searchParams;
-  const requestedCat = sp.cat && sp.cat !== 'all' ? sp.cat : 'web-dev';
+  const requestedCat = sp.cat || 'all';
   const data = await getProjectsData();
 
   return (
@@ -30,7 +30,7 @@ export default async function PortfolioPage({
         initialCategory={requestedCat}
         showViewAllButton={false}
         heading="Our work"
-        subcopy="Filter by service and open a project to see the details."
+        subcopy="Scroll through the work or choose a service."
       />
     </div>
   );

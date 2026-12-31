@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.2 · P6 · Latest release P6.5**
+**Version 1.3 · P6 · Latest release P6.3A**
 
 Next P6 step — P6.6. Keep the P0 external checks below open.
 
@@ -19,6 +19,8 @@ Next P6 step — P6.6. Keep the P0 external checks below open.
 - P6.4 — Added page-specific next steps, sign-in guidance and error boundaries. Checked direct entry, quick back navigation, responsive layout and offline retry. No production outage was induced. Baseline `3ac18a6`.
 
 - P6.5 — Tested draft isolation, scheduled publication, cancellation, rollback, hidden work, opt-in profiles and eight editor widths. Added menu, logo and credit controls, image optimization and alt text. Production worker timing remains unverified. Baseline `32c2f7a`.
+
+- P6.3A — Owner change in version 1.3. Removed preview dialogs, added a full collection and responsive 3D scrolling on both routes. Checked CTA, touch, back, filters and reduced motion. Fixed blank menu defaults. Baseline `9820786`.
 
 ## P5 progress
 

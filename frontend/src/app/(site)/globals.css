@@ -437,14 +437,11 @@ main .om-sec-sub { margin-bottom:0; }
 .work-select { display:none; }
 .project-list { margin-top:34px; }
 .work-editorial-card { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:clamp(30px,5vw,80px); align-items:center; }
-.work-editorial-card + .work-editorial-card { margin-top:64px; }
-.project-shot { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:1.6; overflow:hidden; border-radius:20px; cursor:zoom-in; background:var(--surface); }
+.project-shot { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:1.6; overflow:hidden; border-radius:20px; cursor:pointer; background:var(--surface); }
 .project-shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .55s; }
 .project-shot:hover img { transform:scale(1.04); }
-.project-shot span { position:absolute; display:flex; align-items:center; gap:9px; right:18px; bottom:18px; padding:10px 16px; color:white; border-radius:99px; background:#060e1bcd; border:1px solid #ffffff42; font-size:13px; font-weight:650; backdrop-filter:blur(14px); }
 .project-story h3,.private-work h3 { font:650 clamp(26px,2.7vw,40px)/1.16 Sora,sans-serif; letter-spacing:-.045em; margin:16px 0; }
 .project-story p,.private-work p { color:var(--muted); font-size:16px; line-height:1.7; }
-.project-tools { margin-top:23px; font-size:13px; font-weight:650; white-space:pre-wrap; }
 .project-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; border-top:1px solid var(--line); margin-top:26px; padding-top:24px; }
 .private-work { border-block:1px solid var(--line); padding:40px 0; }
 .private-work .text-link { margin-top:18px; }
@@ -493,7 +490,6 @@ footer .om-ft-cta-box { box-shadow:none; border:0; }
   .project-story p { font-size:15px; }
   .project-story h3 { margin:10px 0; }
   .project-tools,.project-actions { margin-top:16px; }
-  .project-shot span { bottom:12px; right:12px; }
   #services .svc-track-row { min-height:62px; padding-block:15px; }
   #services .svc-track-row .font-display { font-size:18px; }
   #how .ag-workflow-4grid { gap:12px; }

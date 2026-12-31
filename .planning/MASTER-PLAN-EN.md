@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.2
+Version 1.3
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -429,6 +429,14 @@ Introduce services and value immediately with clear actions. Use light-specific 
 Use high-quality mockups, demos, scroll parallax, touch and hover equivalents, before and after views, verified case stories and accessible previews.
 
 **Acceptance** — Check modal focus trapping, Escape, focus return and reduced motion.
+
+### P6.3A [done] Scroll through projects
+
+**Release** — Owner change in version 1.3. Removed preview dialogs, added a full collection and responsive 3D scrolling on both routes. Checked CTA, touch, back, filters and reduced motion. Fixed blank menu defaults.
+
+Supersedes the P6.3 popup. Show one project per viewport on home and portfolio. Place concise context beside the image, stack it on phones and open full details from a direct CTA. Keep optional demos and the comparison on the detail page.
+
+**Acceptance** — Check scroll-driven perspective, category changes, keyboard and touch navigation, back, reduced motion and the absence of preview dialogs.
 
 ### P6.4 [done] Inner journeys
 

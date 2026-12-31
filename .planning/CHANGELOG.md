@@ -1,5 +1,11 @@
 # Release history
 
+## P6.3A · creatsify-p6.3a · done
+
+Owner change in version 1.3. Removed preview dialogs, added a full collection and responsive 3D scrolling on both routes. Checked CTA, touch, back, filters and reduced motion. Fixed blank menu defaults.
+
+Baseline `9820786`. Run `git revert creatsify-p6.3a` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.5 · creatsify-p6.5 · done
 
 Tested draft isolation, scheduled publication, cancellation, rollback, hidden work, opt-in profiles and eight editor widths. Added menu, logo and credit controls, image optimization and alt text. Production worker timing remains unverified.

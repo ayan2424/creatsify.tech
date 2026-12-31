@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.2
+Version 1.3
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -429,6 +429,14 @@ Pehli nazar mein services, faida aur agla qadam samajh aaye. Light theme ki apni
 Achi mockups, demos, scroll parallax, touch aur hover, pehle aur baad ka farq, verified case studies aur accessible previews dein.
 
 **Jaanch** — Modal mein focus, Escape, focus ki wapsi aur kam motion check karein.
+
+### P6.3A [done] Scroll par projects
+
+**Tabdeeli** — Version 1.3 mein malik ki hidayat par preview popup hata diya. Dono pages par har screen mein aik project, chhoti detail aur case ka link hai. Touch, wapsi, filters, kam motion aur default menu check kiye.
+
+P6.3 ka popup hata diya jaye. Home aur portfolio par har screen mein aik project ho. Chhoti detail tasveer ke saath aur phone par neeche aaye. Button se poora case khule. Demo aur muqabla detail page par rahein.
+
+**Jaanch** — 3D scroll, category, keyboard, touch, wapsi aur kam motion check karein. Preview popup na khule.
 
 ### P6.4 [done] Andar ke pages
 

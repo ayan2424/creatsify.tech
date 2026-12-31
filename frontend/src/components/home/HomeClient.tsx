@@ -17,7 +17,7 @@ import { ContactSection } from './ContactSection';
 
 export function HomeClient({ data }: { data: HomePayload }) {
   const [service, setService] = useState('web');
-  const [category, setCategory] = useState('web-dev');
+  const [category, setCategory] = useState('all');
   const [preview, setPreview] = useState<HomeBlock[] | null>(null);
   const layout = preview ?? data.layout ?? null;
   useEffect(() => {

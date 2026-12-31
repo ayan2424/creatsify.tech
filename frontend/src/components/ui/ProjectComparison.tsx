@@ -7,11 +7,11 @@ import styles from './ProjectComparison.module.css';
 type Props = { src: string; alt?: string; title: string; sizes: string; compact?: boolean };
 
 // A labelled layout study, never a claim about a client's previous site.
-export function ProjectComparison({ src, alt, title, sizes, compact }: Props) {
+export function ProjectComparison({ src, alt, title, sizes }: Props) {
   const [layout, setLayout] = useState(false);
   const art = isProjectArt(src);
   return (
-    <figure className={compact ? undefined : 'case-figure'}>
+    <figure className="case-figure">
       <div className={styles.stage}>
         <ProjectImage src={src} alt={alt || title} sizes={sizes} aria-hidden={layout} />
         {layout && <div className={styles.sketch} role="img" aria-label={'Illustrative wireframe for ' + title}>

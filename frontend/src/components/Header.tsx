@@ -18,7 +18,7 @@ const NAV_ITEMS = [
 ];
 
 export function Header({ site }: { site: import('@/types/creatsify').SiteConfig }) {
-  const chosen = Array.from(new Set(site.menu?.split(',').map(key => key.trim())))
+  const chosen = Array.from(new Set(site.menu?.split(',').map(key => key.trim()).filter(Boolean)))
     .flatMap(key => NAV_ITEMS.filter(item => item.href === (key === 'home' ? '/' : '/' + key)));
   const menu = chosen.length ? chosen : NAV_ITEMS;
   const pathname = usePathname() || '/';

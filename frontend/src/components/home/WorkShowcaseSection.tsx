@@ -9,9 +9,8 @@ import { PageFluffy } from '@/components/ui/PageFluffy';
 import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, Maximize2, Monitor, ShoppingBag } from 'lucide-react';
+import { ArrowRight, ExternalLink, Monitor, ShoppingBag } from 'lucide-react';
 import type { ProjectItem } from '@/types/creatsify';
-import { PortfolioLightbox } from '@/components/PortfolioLightbox';
 import { hasValidLiveUrl } from '@/lib/utils';
 
 
@@ -29,7 +28,7 @@ interface WorkShowcaseSectionProps {
 export function WorkShowcaseSection({
   projects,
   categories,
-  initialCategory = 'web-dev',
+  initialCategory = 'all',
   category,
   onCategory,
   showViewAllButton = true,
@@ -38,17 +37,14 @@ export function WorkShowcaseSection({
 }: WorkShowcaseSectionProps) {
   const copy = useHomeBlock('work');
   const Heading = showViewAllButton ? 'h2' : 'h1';
-  const categoryEntries = Object.entries(categories);
-  const firstKey = categoryEntries[0]?.[0] || 'web-dev';
-  const [localCategory, setLocalCategory] = useState<string>(
-    categories[initialCategory] ? initialCategory : firstKey
-  );
-  const activeCat = category && categories[category] ? category : localCategory;
-  const [preview, setPreview] = useState<ProjectItem | null>(null);
+  const filters = { all: 'All work', ...categories } as Record<string,string>;
+  const [localCategory, setLocalCategory] = useState(initialCategory);
+  const choice = category ?? localCategory;
+  const activeCat = Object.hasOwn(filters, choice) ? choice : 'all';
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const shots = list.current!.querySelectorAll<HTMLElement>('.project-shot');
+    const shots = list.current!.querySelectorAll<HTMLElement>('.work-editorial-card');
     const visible = new Set<HTMLElement>();
     const nearby = new IntersectionObserver(entries => {
       entries.forEach(({target, isIntersecting}) => {
@@ -72,7 +68,9 @@ export function WorkShowcaseSection({
     };
     const queue = () => {
       if (motion.matches) {
-        visible.forEach(shot => shot.style.removeProperty('--position'));
+        cancelAnimationFrame(frame);
+        frame = 0;
+        shots.forEach(shot => shot.style.removeProperty('--position'));
         return;
       }
       if (!frame && visible.size) frame = requestAnimationFrame(update);
@@ -92,7 +90,7 @@ export function WorkShowcaseSection({
       motion.removeEventListener('change',queue);
     };
   }, [activeCat, projects]);
-  const filtered = projects.filter(project => project.category === activeCat);
+  const filtered = activeCat === 'all' ? projects : projects.filter(project => project.category === activeCat);
 
   return (
     <section id="work" aria-labelledby="work-heading">
@@ -103,27 +101,29 @@ export function WorkShowcaseSection({
             <p className="om-sec-sub">{copy?.subtitle || subcopy}</p>
           </div>
           {!showViewAllButton && <PageFluffy scene="portfolio" />}
-          {showViewAllButton && <Link className="text-link" href={'/portfolio?cat=' + activeCat}>All projects <ArrowRight size={17} /></Link>}
+          {showViewAllButton && <Link className="text-link" href={'/portfolio?cat=' + activeCat}>Portfolio <ArrowRight size={17} /></Link>}
         </div>
-        <ServiceFilter scope="work" label="Choose a service" options={categoryEntries}
+        <ServiceFilter scope="work" label="Choose a service" options={Object.entries(filters)}
         value={activeCat} onChange={onCategory ?? setLocalCategory} />
-      <span role="status" className="sr-only">{filtered.length} projects for {categories[activeCat]}</span>
+      <span role="status" className="sr-only">{filtered.length} projects for {filters[activeCat]}</span>
         <div className="project-list" ref={list} key={activeCat}>
           {filtered.map((project, index) => (
-            <article className="work-editorial-card" key={project.slug}>
-              <button className="project-shot" type="button" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({preventScroll:true}); track('work'); setPreview(project); }} aria-label={'Preview ' + project.title}>
+            <article className="work-editorial-card" key={project.slug} aria-labelledby={'work-' + project.slug}>
+              <Link className="project-shot" href={'/portfolio/' + project.slug} prefetch={false}
+                aria-label={'View ' + project.title} onClick={() => track('work')}>
                 {project.image_resolved
                   ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.image_alt || project.title} loading={!showViewAllButton && index === 0 ? 'eager' : 'lazy'} />
                   : <Monitor size={48} />}
-                <span><Maximize2 size={15} /> Preview</span>
-              </button>
+              </Link>
               <div className="project-story">
-                <small>{project.subcategory || project.category_label}</small>
-                <h3>{project.title}</h3>
+                <div className="work-index">
+                  <span>{String(index + 1).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}</span>
+                  <small>{project.subcategory || project.category_label}</small>
+                </div>
+                <h3 id={'work-' + project.slug}>{project.title}</h3>
                 <p>{project.summary}</p>
-                {!!project.tech_list?.length && <div className="project-tools">{project.tech_list.join('   /   ')}</div>}
                 <div className="project-actions">
-                  <Link className="btn-brand" href={'/portfolio/' + project.slug}>View project <ArrowRight size={17} /></Link>
+                  <Link className="btn-brand" onClick={() => track('work')} href={'/portfolio/' + project.slug}>View case study <ArrowRight size={17} /></Link>
                   {hasValidLiveUrl(project.live_url) && <a className="text-link" target="_blank" rel="noopener noreferrer" href={project.live_url!}>Live site <ExternalLink size={15} /></a>}
                   {project.available !== false && project.is_software && project.gumroad_url && <a className="text-link" href={project.gumroad_url} target="_blank" rel="noopener noreferrer"><ShoppingBag size={15} /> Buy {project.price}</a>}
                 </div>
@@ -131,13 +131,12 @@ export function WorkShowcaseSection({
             </article>
           ))}
           {!filtered.length && <div className="private-work">
-            <h3>{categories[activeCat]}</h3>
+            <h3>{filters[activeCat]}</h3>
             <p>Ask us for a private walkthrough of projects in this category.</p>
-            <Link className="text-link" href={'/contact?offering=' + encodeURIComponent(categories[activeCat])}>Request examples <ArrowRight size={16} /></Link>
+            <Link className="text-link" href={'/contact?offering=' + encodeURIComponent(filters[activeCat])}>Request examples <ArrowRight size={16} /></Link>
           </div>}
         </div>
       </div>
-      <PortfolioLightbox project={preview} onClose={() => setPreview(null)} />
     </section>
   );
 }
