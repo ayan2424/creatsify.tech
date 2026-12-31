@@ -388,7 +388,9 @@ Services aur packages batayein, zarooriyat lein, editable brief, approved estima
 
 **Jaanch** — Ghayab maloomat, badli qeemat aur handoff ki tafseel dekhein.
 
-### P5.3 [planned] Staff ki madad
+### P5.3 [done] Staff ki madad
+
+**Tabdeeli** — CRM, support, delivery, traffic aur content ke liye 11 local drafts hain. Record access, mana kiye gaye actions, editing aur aath widths check kiye. Staff asal workflow mein matn check aur approve karega.
 
 Jawab, khulasa, lead ki priority, proposal, zarooriyat, tasks, meeting notes, analytics, SEO, blog aur agla qadam draft karein. Send, publish ya maali kaam se pehle authorized approval ho.
 

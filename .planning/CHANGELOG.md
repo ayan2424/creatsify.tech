@@ -1,5 +1,11 @@
 # Release history
 
+## P5.3 · creatsify-p5.3 · done
+
+Eleven local draft types support CRM, support, delivery, traffic and content. Tested access isolation, forbidden actions, editing and eight widths. Staff must verify text and use the original approval flow.
+
+Baseline `4b3a090`. Run `git revert creatsify-p5.3` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P5.2 · creatsify-p5.2 · done
 
 Added a bilingual brief builder, current package estimates and support guidance. Tested missing knowledge, price changes, handoff context and consent banner clearance at eight widths. Handoff was simulated without sending alerts.

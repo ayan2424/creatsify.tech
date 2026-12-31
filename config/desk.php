@@ -17,6 +17,8 @@ require __DIR__.'/desk-inbox.php';
 require __DIR__.'/desk-settings.php';
 
 $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']], function(Router $r) {
+    $r->get('/assistant',[\App\Controllers\Api\StaffAssistantController::class,'handle']);
+    $r->post('/assistant',[\App\Controllers\Api\StaffAssistantController::class,'handle']);
     $r->get('/traffic',static function(Request $request){
         if (!DeskAccess::can('analytics.view')) return Response::json(['error'=>'Analytics access required.'],403);
         $from = (string)$request->get('from','');

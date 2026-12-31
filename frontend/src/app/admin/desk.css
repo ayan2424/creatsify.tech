@@ -175,3 +175,4 @@ textarea.field{min-height:102px}
 .command-list svg{width:17px;height:17px}
 .command-list svg:last-child{color:var(--muted)}
 .btn[aria-pressed=true]{background:var(--hover);color:var(--accent);border-color:var(--accent)}
+@media(max-width:410px){.desk-bar>b{display:none}}

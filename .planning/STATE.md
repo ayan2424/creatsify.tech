@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.2 · P5 · Latest release P5.2**
+**Version 1.2 · P5 · Latest release P5.3**
 
-Next P5 step — P5.3. Keep the P0 external checks below open.
+Next P5 step — P5.4. Keep the P0 external checks below open.
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P5 checklist](phases/P5.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -13,6 +13,8 @@ Next P5 step — P5.3. Keep the P0 external checks below open.
 - P5.1 — Local by default. Super Admin controls the OpenAI model and shared daily call cap. Tested disabled mode, redaction, exhausted quota, timeout and eight screen widths with simulated responses. No paid provider requests. Baseline `879ba42`.
 
 - P5.2 — Added a bilingual brief builder, current package estimates and support guidance. Tested missing knowledge, price changes, handoff context and consent banner clearance at eight widths. Handoff was simulated without sending alerts. Baseline `fdf0aa6`.
+
+- P5.3 — Eleven local draft types support CRM, support, delivery, traffic and content. Tested access isolation, forbidden actions, editing and eight widths. Staff must verify text and use the original approval flow. Baseline `4b3a090`.
 
 ## P4 progress
 

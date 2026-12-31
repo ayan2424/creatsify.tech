@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   type LucideIcon,
+  FilePenLine,
   LayoutGrid,
   ChartSpline,
   Inbox as InboxIcon,
@@ -54,6 +55,7 @@ const Security = dynamic(() => import('./Security'), { loading: () => <Skeleton 
 const Table = dynamic(() => import('./DataTable'), { loading: () => <Skeleton /> });
 const Growth = dynamic(() => import('./Growth'), { loading: () => <Skeleton /> });
 import Dashboard from './Dashboard';
+import { StaffAssistant } from './StaffAssistant';
 import { WorkspaceSearch } from './WorkspaceSearch';
 
 type Item = [string, string, LucideIcon];
@@ -454,6 +456,18 @@ export default function Desk({ route }: { route: string[] }) {
               <span>Search workspace</span>
               <kbd>Ctrl K</kbd>
             </button>
+            {['inquiries', 'tickets', 'agency-projects', 'notes', 'posts', 'analytics', 'clients'].some(
+              (key) => can(key + '.view'),
+            ) && (
+              <button
+                className="icon-btn"
+                data-tip
+                aria-label="Staff assistant"
+                onClick={() => pop('assistant')}
+              >
+                <FilePenLine />
+              </button>
+            )}
             <button className="icon-btn" data-tip aria-label="Switch theme" onClick={toggleTheme}>
               {theme === 'dark' ? <Sun /> : <Moon />}
             </button>
@@ -506,6 +520,7 @@ export default function Desk({ route }: { route: string[] }) {
             </div>
           </Modal>
         )}
+        {popup === 'assistant' && <StaffAssistant close={() => pop('')} />}
         {popup === 'search' && (
           <WorkspaceSearch
             pages={items.map(([id, label, Icon]) => ({ label, Icon, href: href(id) }))}

@@ -388,7 +388,9 @@ Recommend services and packages, collect requirements and prepare editable brief
 
 **Acceptance** — Check missing knowledge, revised prices and handoff context.
 
-### P5.3 [planned] Staff assistance
+### P5.3 [done] Staff assistance
+
+**Release** — Eleven local draft types support CRM, support, delivery, traffic and content. Tested access isolation, forbidden actions, editing and eight widths. Staff must verify text and use the original approval flow.
 
 Draft replies, summaries, lead triage, proposals, requirements, task breakdowns, meeting notes, analytics, SEO, blog and next actions. Require authorized approval before sending, publishing or financial action.
 
