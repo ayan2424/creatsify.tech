@@ -236,7 +236,7 @@ function InboxView({ section }: { section: string }) {
   }, [q, page, closed, version, section, chat, archived]);
   return (
     <div className="stack">
-      <div className="row">
+      <div className={'row ' + styles.threadActions}>
         <button
           className="btn"
           aria-pressed={archived}

@@ -5,6 +5,7 @@ namespace App\Controllers\Api;
 use App\Helpers\DeskAccess;
 use App\Models\BackupVault;
 use App\Models\StudioJobs;
+use App\Models\Newsletter;
 use Core\Request;
 use Core\Response;
 
@@ -54,10 +55,8 @@ final class StudioJobsController
                 'ready'=>StudioJobs::ready(),
                 'segments'=>self::SEGMENTS,
                 'counts'=>db()->fetchAll("SELECT state,COUNT(*) total FROM studio_subscribers GROUP BY state"),
-                'campaign'=>db()->fetchOne("SELECT c.*,
-                    (SELECT COUNT(*) FROM studio_jobs j WHERE j.kind='campaign' AND j.source_id=c.id) recipients,
-                    (SELECT COUNT(*) FROM studio_jobs j WHERE j.kind='campaign' AND j.source_id=c.id AND j.state='submitted') sent
-                    FROM studio_campaigns c WHERE c.id=?",[(int)$req->get('campaign')]),
+                'campaign'=>Newsletter::report((int)$req->get('campaign')),
+                'profile'=>$req->get('subscriber')?Newsletter::profile((int)$req->get('subscriber')):null,
             ],
             'automations'=>[
                 'events'=>array_map(static fn($row)=>$row[0],StudioJobs::EVENTS),
@@ -76,7 +75,7 @@ final class StudioJobsController
     {
         $action = (string)$req->input('action');
         $caps = [
-            'newsletter'=>['draft'=>'create','approve'=>'send','cancel'=>'send','suppress'=>'edit','test'=>'send'],
+            'newsletter'=>['draft'=>'create','approve'=>'send','cancel'=>'send','suppress'=>'edit','test'=>'send','tags'=>'edit','resolve'=>'send'],
             'automations'=>['add'=>'create','toggle'=>'publish','preview'=>'view','delete'=>'delete'],
             'backups'=>['schedule'=>'edit','backup'=>'create'],
             'jobs'=>['retry'=>'edit'],
@@ -106,9 +105,14 @@ final class StudioJobsController
                     || !in_array($segment,['',...self::SEGMENTS],true)) throw new \DomainException('Check the subject, message and audience.');
                 if ($scheduled!=='' && (strtotime($scheduled)===false || !preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/D',$scheduled)))
                     throw new \DomainException('Choose a valid send time.');
-                db()->insert('studio_campaigns',['subject'=>$subject,'body'=>$body,'segment'=>$segment,
-                    'scheduled'=>$scheduled?gmdate('Y-m-d H:i:s',strtotime($scheduled)):null]);
+                Newsletter::draft(['subject'=>$subject,'body'=>$body,'segment'=>$segment,
+                    'scheduled'=>$scheduled?gmdate('Y-m-d H:i:s',strtotime($scheduled)):null],(string)$req->input('alternate'),(string)$req->input('tag'));
                 return 'Draft saved for review.';
+            case 'tags':
+                Newsletter::setTags($id,(string)$req->input('tags'));
+                return 'Subscriber tags updated.';
+            case 'resolve':
+                return Newsletter::reconcile($id,(string)$req->input('decision'));
             case 'approve':
                 if (!StudioJobs::ready()) throw new \DomainException('Enable newsletter delivery before approval.');
                 return StudioJobs::approve($id).' recipients scheduled.';
@@ -120,10 +124,14 @@ final class StudioJobsController
                 if (!StudioJobs::ready() || !StudioJobs::rate('test:'.auth_id(),10)) throw new \DomainException('Check delivery settings or try again later.');
                 $c = db()->fetchOne('SELECT subject,body FROM studio_campaigns WHERE id=?',[$id]);
                 if (!$c) throw new \DomainException('Draft not found.');
+                if ($req->input('variant')==='B') {
+                    $c['subject']=db()->fetchValue("SELECT alternate FROM studio_variants WHERE campaign=?",[$id]);
+                    if (!$c['subject']) throw new \DomainException('Variant unavailable.');
+                }
                 $accepted = (new \App\Helpers\Mailer())->send(auth()['email'],'[Preview] '.$c['subject'],nl2br(htmlspecialchars($c['body'])));
                 return $accepted?'Preview submitted to your account email.':'SMTP acceptance unconfirmed.';
             case 'suppress':
-                db()->query("UPDATE studio_subscribers SET state='suppressed',unsubscribed=UTC_TIMESTAMP() WHERE id=?",[$id]);
+                Newsletter::suppress($id,'suppressed');
                 return 'Address suppressed.';
             case 'add':
                 $label = trim((string)$req->input('label'));

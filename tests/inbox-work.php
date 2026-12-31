@@ -28,6 +28,7 @@ check(!str_contains(json_encode(RecordInbox::feed('tickets',123,0)),'Private con
 check(change('archive',3)['resolution']['done'],'Archive stops resolution clock');
 check(!change('restore',4)['resolution']['done'],'Restoring restarts monitoring');
 check(!change('release',5,12)['owner'],'Release to pool');
+check(!change('read',6)['flag'] && change('unread',7)['flag'],'Explicit read and unread share the database clock');
 $role='editor';
 try {InboxWork::detail('tickets','123');throw new RuntimeException('Notes leaked');}
 catch(DomainException $e){check($e->getCode()===403,'Other modules cannot see private history');}

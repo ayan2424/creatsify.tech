@@ -362,7 +362,9 @@ Give each integration an enable switch, setup guide, masked credentials, connect
 
 **Acceptance** — Verify permission checks and secret redaction.
 
-### P4.6 [planned] Newsletter
+### P4.6 [done] Newsletter
+
+**Release** — Tested tagged A/B drafts, consent history, opt-out and resubscription after approval, signed feedback, suppression and verified retries. Mobile checks also covered SMS composer visibility and read state. Production delivery, worker and conversion feeds require separate verification.
 
 Use double opt-in, tags, segments, templates, preview, test, scheduling and approvals. Handle unsubscribe, suppression, bounce, complaint, consent records, campaign metrics, conversion, A/B tests and failed jobs.
 

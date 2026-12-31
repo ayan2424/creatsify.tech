@@ -17,7 +17,8 @@ final class StudioJobs
 
     public static function ensure(bool $temporary=false): void
     {
-        $schemas = [
+        $schemas = Newsletter::SCHEMA + [
+            'inbox_suppression'=>InboxDispatch::SUPPRESSION,
             'studio_subscribers'=>"id BIGINT AUTO_INCREMENT PRIMARY KEY,email VARCHAR(254) UNIQUE NOT NULL,
                 state VARCHAR(20) DEFAULT 'pending',segment VARCHAR(50) DEFAULT 'Studio updates',requested DATETIME,
                 confirmed DATETIME,unsubscribed DATETIME,nonce CHAR(32),INDEX(state,id)",
@@ -63,6 +64,7 @@ final class StudioJobs
 
     public static function request(string $email,string $segment): void
     {
+        if (db()->fetchValue('SELECT 1 FROM inbox_suppression WHERE address=?',[InboxDispatch::address($email)])) return;
         db()->beginTransaction();
         try {
             db()->query('INSERT INTO studio_subscribers(email) VALUES(?) ON DUPLICATE KEY UPDATE id=id',[$email]);
@@ -72,6 +74,7 @@ final class StudioJobs
                 db()->query("UPDATE studio_subscribers SET requested=UTC_TIMESTAMP(),nonce=?,segment=?,state='pending' WHERE id=?",
                     [$nonce,$segment,$s['id']]);
                 db()->query("UPDATE studio_jobs SET state='skipped' WHERE kind='confirm' AND recipient=? AND state='queued'",[$s['id']]);
+                Newsletter::consent((int)$s['id'],'requested');
                 self::queue('confirm','confirm:'.$nonce,0,(int)$s['id']);
             }
             db()->commit();
@@ -96,7 +99,11 @@ final class StudioJobs
         $sql = $action==='confirm'
             ? "SET state='active',confirmed=UTC_TIMESTAMP() WHERE id=? AND nonce=? AND state='pending' AND requested>=UTC_TIMESTAMP()-INTERVAL 1 DAY"
             : "SET state='unsubscribed',unsubscribed=UTC_TIMESTAMP() WHERE id=? AND nonce=? AND state='active'";
-        return db()->query('UPDATE studio_subscribers '.$sql,[$row['id'],$row['nonce']])->rowCount()===1;
+        return \App\Portal\Identity::transaction(function() use($sql,$row,$action) {
+            if (!db()->query('UPDATE studio_subscribers '.$sql,[$row['id'],$row['nonce']])->rowCount()) return false;
+            Newsletter::consent((int)$row['id'],$action==='confirm'?'confirmed':'unsubscribed');
+            return true;
+        });
     }
 
     public static function approve(int $id): int
@@ -105,9 +112,14 @@ final class StudioJobs
         try {
             $campaign = db()->fetchOne("SELECT * FROM studio_campaigns WHERE id=? AND state='draft' FOR UPDATE",[$id]);
             if (!$campaign) throw new \DomainException('Only a saved draft can be scheduled.');
-            $count = db()->query("INSERT INTO studio_jobs(kind,dedupe,source_id,recipient,due)
-                SELECT 'campaign',CONCAT('campaign:',?,':',id),?,id,COALESCE(?,UTC_TIMESTAMP()) FROM studio_subscribers
-                WHERE state='active' AND (?='' OR segment=?)",[$id,$id,$campaign['scheduled'],$campaign['segment'],$campaign['segment']])->rowCount();
+            $count=db()->query("INSERT INTO studio_jobs(kind,dedupe,source_id,recipient,due)
+                SELECT 'campaign',CONCAT('campaign:',?,':',s.id,':',s.nonce,':',
+                    IF(v.alternate<>'' AND MOD(CRC32(CONCAT(s.id,':',v.campaign)),2)=1,'B','A')),
+                    ?,s.id,COALESCE(?,UTC_TIMESTAMP())
+                FROM studio_subscribers s LEFT JOIN studio_variants v ON v.campaign=?
+                WHERE s.state='active' AND s.nonce IS NOT NULL AND (?='' OR s.segment=?)
+                AND (COALESCE(v.tag,'')='' OR EXISTS(SELECT 1 FROM studio_tags t WHERE t.subscriber=s.id AND t.tag=v.tag))",
+                [$id,$id,$campaign['scheduled'],$id,$campaign['segment'],$campaign['segment']])->rowCount();
             if (!$count) throw new \DomainException('There are no confirmed subscribers in this audience.');
             db()->query("UPDATE studio_campaigns SET state='approved' WHERE id=?",[$id]);
             db()->commit();
@@ -147,7 +159,7 @@ final class StudioJobs
     public static function delivery(array $job,string $key,callable $send): string
     {
         $s = db()->fetchOne('SELECT * FROM studio_subscribers WHERE id=?',[$job['recipient']]);
-        if (!$s) return 'skipped';
+        if (!$s || db()->fetchValue('SELECT 1 FROM inbox_suppression WHERE address=?',[InboxDispatch::address($s['email'])])) return 'skipped';
         $confirm = $job['kind']==='confirm';
         $action = $confirm?'confirm':'unsubscribe';
         $href = rtrim((string)env('APP_URL'),'/').'/#newsletter-'.$action.'-'.self::token($s,$action,$key);
@@ -159,7 +171,16 @@ final class StudioJobs
         } else {
             $c = db()->fetchOne("SELECT * FROM studio_campaigns WHERE id=? AND state='approved'",[$job['source_id']]);
             if (!$c || $s['state']!=='active' || ($c['segment'] && $c['segment']!==$s['segment'])) return 'skipped';
-            $subject = $c['subject'];
+            $variant=db()->fetchOne('SELECT alternate,tag FROM studio_variants WHERE campaign=?',[$c['id']]);
+            $tag=$variant['tag']??'';
+            if ($tag!=='' && !db()->fetchValue('SELECT 1 FROM studio_tags WHERE subscriber=? AND tag=?',[$s['id'],$tag])) return 'skipped';
+            $prefix='campaign:'.$c['id'].':'.$s['id'];
+            $binding=$prefix.':'.$s['nonce'].':';
+            // Legacy jobs cannot establish consent after a fresh confirmation.
+            if ($job['dedupe']===$prefix) {
+                if (!$s['confirmed'] || $s['unsubscribed']) return 'skipped';
+            } elseif (!in_array($job['dedupe'],[$binding.'A',$binding.'B'],true)) return 'skipped';
+            $subject = $job['dedupe']===$binding.'B'?$variant['alternate']:$c['subject'];
             $body = $c['body'];
             $label = 'Unsubscribe from studio updates';
         }

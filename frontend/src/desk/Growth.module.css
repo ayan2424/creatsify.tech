@@ -10,3 +10,17 @@
 .form textarea{resize:vertical}
 .preview{background:#0f2447;color:#fff;padding:clamp(16px,4vw,32px);border-radius:20px;display:grid;gap:15px}
 .preview p{white-space:pre-wrap;color:#c4c8da;line-height:1.55}
+.result {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.form :is(input,select,textarea) {
+  width: 100%;
+  min-width: 0;
+}
+.preview small {
+  color: #d5e3fa;
+  opacity: 1;
+}

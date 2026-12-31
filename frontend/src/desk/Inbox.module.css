@@ -385,3 +385,8 @@ button.detailsButton,
     padding: 8px;
   }
 }
+@media (max-width: 760px) {
+  .threadActions:has(.threads:not([hidden])) > button:not(.threads) {
+    display: none;
+  }
+}

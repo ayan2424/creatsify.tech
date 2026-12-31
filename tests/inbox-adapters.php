@@ -5,10 +5,11 @@ use App\Controllers\Api\InboxRelayController as Relay;
 use App\Models\{InboxDispatch as Ledger,RecordInbox,WhatsAppEvents,SmsMessage};
 function auth_id(): int {return 14;}
 Ledger::ensure();
+App\Models\StudioJobs::ensure(true);
 RecordInbox::ensure('email');
 SmsMessage::ensure();
 db()->query('CREATE TEMPORARY TABLE whatsapp_events (message_id VARBINARY(150),event_type VARCHAR(12),occurred_at DATETIME,PRIMARY KEY(message_id,event_type))');
-foreach (['inbox_channels','inbox_dispatch','inbox_suppression','inbox_email','sms_preferences','sms_messages','whatsapp_messages'] as $table) {
+foreach (['inbox_channels','inbox_dispatch','inbox_email','sms_preferences','sms_messages','whatsapp_messages'] as $table) {
     db()->query("CREATE TEMPORARY TABLE tmp_$table LIKE $table");
     db()->query("ALTER TABLE tmp_$table RENAME TO $table");
 }

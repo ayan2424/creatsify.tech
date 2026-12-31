@@ -65,7 +65,7 @@ final class InboxWork
             'email'=>["(SELECT created_at,0 sent FROM inquiries WHERE id=? UNION ALL SELECT created_at,sender='admin' AND status='submitted' FROM inbox_email WHERE inquiry_id=?) t",'sent',[$id,$id]],
             'portal'=>['portal_updates WHERE project_id=? AND client_id=(SELECT client_id FROM agency_projects WHERE id=?)','account_id IS NULL',[$id,$id]],
         };
-        return db()->fetchOne("SELECT MIN(created_at) opened, MIN(IF($out,created_at,NULL)) responded,NOW() clock FROM $source",$params);
+        return db()->fetchOne("SELECT MIN(created_at) opened, MAX(created_at) latest, MIN(IF($out,created_at,NULL)) responded,NOW() clock FROM $source",$params);
     }
 
     public static function detail(string $channel,string $id,?array $change=null): array
@@ -88,6 +88,7 @@ final class InboxWork
                 $row=db()->fetchOne('SELECT * FROM inbox_work WHERE channel=? AND thread=? FOR UPDATE',[$channel,$id]);
                 if ((int)$row['revision']!==(int)($change['revision']??-1)) throw new DomainException('Conversation changed. Refresh before editing.',409);
                 $patch=[];
+                $now=db()->fetchValue('SELECT NOW()');
                 if ($assign && in_array($action,['claim','release','transfer'],true)) {
                     $chat=$channel==='chat'?db()->fetchOne('SELECT owner_id,status FROM chat_sessions WHERE id=? FOR UPDATE',[$id]):null;
                     $owner=(int)($chat?$chat['owner_id']:$row['owner']);
@@ -98,13 +99,13 @@ final class InboxWork
                     if ($chat) db()->query("UPDATE chat_sessions SET owner_id=?,status='handoff',is_human_handoff=1,waiting_since=IF(? IS NULL,NOW(),NULL) WHERE id=?",[$next,$next,$id]);
                     $patch['owner']=$next;
                 } elseif ($action==='unread' || $action==='read') {
-                    $patch=['flag'=>(int)($action==='unread'),'read_at'=>date('Y-m-d H:i:s')];
+                    $patch=['flag'=>(int)($action==='unread'),'read_at'=>$now];
                 } elseif ($edit && $action==='note' && trim($value)!=='') {
                     // Notes live only in the staff history.
                 } elseif ($edit && $action==='organize' && in_array($value,['normal','high','urgent'],true) && is_string($change['tags']??null) && mb_strlen($change['tags'])<=150) {
                     $patch=['priority'=>$value,'tags'=>trim($change['tags'])];
                 } elseif ($edit && in_array($action,['archive','restore'],true)) {
-                    $patch['archived']=$action==='archive'?date('Y-m-d H:i:s'):null;
+                    $patch['archived']=$action==='archive'?$now:null;
                 } else throw new DomainException('Action unavailable.',403);
                 db()->update('inbox_work',$patch+['revision'=>$row['revision']+1],'channel=:ch AND thread=:th',['ch'=>$channel,'th'=>$id]);
                 db()->insert('inbox_history',['channel'=>$channel,'thread'=>$id,'actor'=>$actor,'action'=>$action,'body'=>$value]);
@@ -116,6 +117,11 @@ final class InboxWork
         $work['presence']=db()->fetchValue('SELECT state FROM inbox_presence WHERE actor=?',[$actor])?:'';
         $work['history']=db()->fetchAll('SELECT h.action,h.body,h.created_at,u.name FROM inbox_history h LEFT JOIN users u ON u.id=h.actor WHERE h.channel=? AND h.thread=? ORDER BY h.id DESC LIMIT 40',[$channel,$id]);
         $times=self::times($channel,$id);
+        if ($channel!=='chat') {
+            $latest=$channel==='tickets'?db()->fetchValue('SELECT updated_at FROM crm_tickets WHERE id=?',[$id]):$times['latest'];
+            if (($work['read_at']??'')<$latest) $work['flag']=1;
+            if (($work['archived']??'')<$latest) $work['archived']=null;
+        }
         [$first,$resolution]=match($work['priority']){'urgent'=>[15,240],'high'=>[60,720],default=>[240,1440]};
         $resolved=match($channel){
             'chat'=>db()->fetchValue("SELECT last_active_at FROM chat_sessions WHERE id=? AND status='closed'",[$id]),

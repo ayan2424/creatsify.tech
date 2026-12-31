@@ -1,5 +1,11 @@
 # Release history
 
+## P4.6 · creatsify-p4.6 · done
+
+Tested tagged A/B drafts, consent history, opt-out and resubscription after approval, signed feedback, suppression and verified retries. Mobile checks also covered SMS composer visibility and read state. Production delivery, worker and conversion feeds require separate verification.
+
+Baseline `de40177`. Run `git revert creatsify-p4.6` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P4.5 · creatsify-p4.5 · done
 
 Owner-only controls cover inbox modes, local sandbox checks, TLS probes, usage, limits and reconciliation. Tested role denial, redaction, holds and mode changes at eight widths. Live provider authentication and worker health still need operator verification.

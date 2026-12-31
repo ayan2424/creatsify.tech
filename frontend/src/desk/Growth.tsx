@@ -7,7 +7,22 @@ import DataTable from './DataTable';
 import styles from './Growth.module.css';
 
 type Rule = { id: number; event: string; label: string; enabled: number; minutes: number; runs: number };
+type Profile = { tags: string[]; history: { event: string; occurred: string; segment: string }[] };
 type Campaign = {
+  alternate: string;
+  tag: string;
+  results: {
+    variant: string;
+    recipients: number;
+    submitted: number;
+    delivered: number;
+    conversions: number;
+    issues: number;
+    bounces: number;
+    complaints: number;
+    skipped: number;
+  }[];
+  issues: { id: number; recipient: number; state: string; updated: string }[];
   id: number;
   subject: string;
   body: string;
@@ -22,6 +37,7 @@ type Reports = {
   ready: boolean;
   segments: string[];
   campaign: Campaign | null;
+  profile: Profile;
   counts: { state: string; total: number }[];
   rules: Rule[];
   events: Record<string, string>;
@@ -50,6 +66,16 @@ export default function Growth({ section }: { section: string }) {
     [formError, issue] = useState('');
   const [tab, select] = useState('campaigns'),
     [item, choose] = useState<Campaign | null>(null);
+  const [subscriber, view] = useState<(Profile & { id: number }) | null>(null);
+  async function details(id: number) {
+    try {
+      const { profile } = await api<Reports>(path + '?subscriber=' + id);
+      view({ ...profile, id });
+      show('profile');
+    } catch (e) {
+      toast(summary(e));
+    }
+  }
   const path = '/studio/' + section;
   const refresh = () => reload((n) => n + 1);
   useEffect(() => {
@@ -231,20 +257,27 @@ export default function Growth({ section }: { section: string }) {
                 <button className="btn" onClick={() => inspect(row.id)}>
                   Review
                 </button>
-              ) : can('newsletter.edit') && row.state !== 'suppressed' ? (
-                <button
-                  className="btn"
-                  onClick={() =>
-                    perform(
-                      'suppress',
-                      { id: row.id },
-                      'Block newsletter email to this address, including future signups?',
-                    )
-                  }
-                >
-                  Suppress
-                </button>
-              ) : null
+              ) : (
+                <div className="row">
+                  <button className="btn" onClick={() => details(row.id)}>
+                    Tags & consent
+                  </button>
+                  {can('newsletter.edit') && row.state !== 'suppressed' && (
+                    <button
+                      className="btn"
+                      onClick={() =>
+                        perform(
+                          'suppress',
+                          { id: row.id },
+                          'Block newsletter email to this address, including future signups?',
+                        )
+                      }
+                    >
+                      Suppress
+                    </button>
+                  )}
+                </div>
+              )
             }
           />
         </>
@@ -381,6 +414,40 @@ export default function Growth({ section }: { section: string }) {
           </section>
         </>
       )}
+      {panel === 'profile' && subscriber && (
+        <Modal title="Tags & consent" close={close}>
+          <form className={'stack ' + styles.form} noValidate onSubmit={(e) => save('tags', e)}>
+            <input type="hidden" name="id" value={subscriber.id} />
+            <label>
+              Subscriber tags
+              <input
+                name="tags"
+                className="field"
+                placeholder="design, partners"
+                defaultValue={subscriber.tags.join(', ')}
+                disabled={!can('newsletter.edit')}
+              />
+            </label>
+            <small>Separate up to 12 tags with commas. Tags never change consent.</small>
+            {formError && <p role="alert">{formError}</p>}
+            {can('newsletter.edit') && (
+              <button className="btn primary" disabled={sending}>
+                Save tags
+              </button>
+            )}
+            <h3>Consent history</h3>
+            {!subscriber.history.length && <p>No consent events recorded yet.</p>}
+            {subscriber.history.map((entry, index) => (
+              <div key={index} className="row spread">
+                <strong>{entry.event}</strong>
+                <small>
+                  {entry.segment} · {when(entry.occurred)}
+                </small>
+              </div>
+            ))}
+          </form>
+        </Modal>
+      )}
       {panel === 'draft' && (
         <Modal title="Campaign draft" close={close}>
           <form className={'stack ' + styles.form} noValidate onSubmit={(e) => save('draft', e)}>
@@ -389,6 +456,11 @@ export default function Growth({ section }: { section: string }) {
               <input className="field" name="subject" maxLength={160} defaultValue={item?.subject} />
             </label>
             <label>
+              Subject B (optional)
+              <input className="field" name="alternate" maxLength={160} defaultValue={item?.alternate} />
+            </label>
+            <small>Add a second subject to split the audience into two test groups.</small>
+            <label>
               Audience
               <select className="field" name="segment" defaultValue={item?.segment || ''}>
                 <option value="">All confirmed addresses</option>
@@ -396,6 +468,10 @@ export default function Growth({ section }: { section: string }) {
                   <option key={s}>{s}</option>
                 ))}
               </select>
+            </label>
+            <label>
+              Required tag (optional)
+              <input className="field" name="tag" maxLength={40} defaultValue={item?.tag} />
             </label>
             <label>
               Message
@@ -417,12 +493,17 @@ export default function Growth({ section }: { section: string }) {
         <Modal title="Review campaign" close={close}>
           <div className="stack">
             <small>
-              {item.segment || 'All confirmed addresses'} ·{' '}
-              {item.scheduled ? when(item.scheduled) : 'On approval'} · {item.state}
+              {item.segment || 'All confirmed addresses'}
+              {item.tag && ' · ' + item.tag} · {item.scheduled ? when(item.scheduled) : 'On approval'} ·{' '}
+              {item.state}
             </small>
             <div className={styles.preview}>
               <strong>Creatsify</strong>
-              <h3>{item.subject}</h3>
+              <h3>
+                {item.alternate && 'A · '}
+                {item.subject}
+              </h3>
+              {item.alternate && <h3>B · {item.alternate}</h3>}
               <p>{item.body}</p>
               <small>Unsubscribe from studio updates</small>
             </div>
@@ -431,6 +512,60 @@ export default function Growth({ section }: { section: string }) {
                 {item.sent} submitted to SMTP · {item.recipients} scheduled
               </p>
             )}
+            {item.results.map((r) => (
+              <section key={r.variant} className={'stack ' + styles.result}>
+                <strong>
+                  {item.alternate ? 'Subject ' + r.variant : 'Delivery report'} · {r.recipients} scheduled
+                </strong>
+                <p>
+                  {r.submitted} submitted · {r.skipped} skipped · {r.issues} issues
+                </p>
+                <small>
+                  Verified events · {r.delivered} delivered · {r.conversions} conversions · {r.bounces}{' '}
+                  bounced · {r.complaints} complaints
+                </small>
+              </section>
+            ))}
+            {item.results.length > 0 && (
+              <small>
+                Delivery and conversion counts require a signed provider feed. Zero means no event recorded.
+              </small>
+            )}
+            {item.issues.map((job) => (
+              <section key={job.id} className={'stack ' + styles.result}>
+                <strong>
+                  Job #{job.id} · subscriber #{job.recipient} · {job.state}
+                </strong>
+                <small>{job.updated} · Check your SMTP log before changing this result.</small>
+                {can('newsletter.send') && (
+                  <div className="row">
+                    {(job.state === 'uncertain'
+                      ? ['submitted', 'failed']
+                      : item.state === 'cancelled'
+                        ? []
+                        : ['retry']
+                    ).map((decision) => (
+                      <button
+                        key={decision}
+                        disabled={sending}
+                        className="btn"
+                        onClick={() =>
+                          perform(
+                            'resolve',
+                            { id: job.id, decision },
+                            decision === 'retry'
+                              ? 'Requeue this confirmed failure with a new consent check?'
+                              : 'Has your provider verified this outcome as ' + decision + '?',
+                          )
+                        }
+                      >
+                        {decision === 'retry' ? 'Retry failed job' : 'Mark ' + decision}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </section>
+            ))}
             {formError && <p role="status">{formError}</p>}
             <div className="row">
               {can('newsletter.create') && (
@@ -455,6 +590,21 @@ export default function Growth({ section }: { section: string }) {
                   >
                     Send test
                   </button>
+                  {item.alternate && (
+                    <button
+                      className="btn"
+                      disabled={!ready || sending}
+                      onClick={() =>
+                        perform(
+                          'test',
+                          { id: item.id, variant: 'B' },
+                          'Send subject B to your own account email?',
+                        )
+                      }
+                    >
+                      Test subject B
+                    </button>
+                  )}
                   {item.state === 'draft' && (
                     <button
                       className="btn primary"

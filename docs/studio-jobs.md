@@ -29,3 +29,22 @@ php tools/studio-worker.php --restore-to-staging studio-YYYYMMDD-HHMMSS-xxxxxxxx
 ```
 
 The CLI verifies all encrypted frames, creates a safety snapshot and extracts database.sql and uploaded files into a fresh private directory. It never overwrites the active site. Protect this directory as sensitive plaintext. Import the SQL into an **empty isolated database** on the matching database version using the MySQL or MariaDB client. Test with a separate deployment and no outbound email, scheduled jobs or workers. Reconcile newer unsubscribes, sessions, pending messages and queued jobs before restoring service. For an authorized cutover, put the site into maintenance, pause workers, switch the DB and uploads together, revoke restored sessions, verify permissions and uploads, then resume workers. Roll back both DB and uploads together if verification fails. Remove staged plaintext after verification.
+
+### Audience controls and campaign results
+
+In Newsletter → Subscribers, open Tags & consent. Add up to 12 comma-separated tags. Profile history records requests, confirmation, unsubscribe and suppression events from this release onward. Existing subscriber dates are retained. Assigning a tag never opts a person in.
+
+In New campaign, choose the segment, optional required tag, time and optional second subject. A saved campaign can be reused with Use as template. Test each subject separately. Review the audience before approving. The worker snapshots one variant per recipient using a deterministic split. Small groups may be uneven. Consent, suppression, tag and segment are checked again before the worker submits. A new signup cannot reactivate an old scheduled message.
+
+The campaign review separates SMTP submissions from delivery, conversions, bounces and complaints. To record events, configure the [signed relay](messaging.md). Include a verified numeric campaign ID, subscriber email, unique event ID and one of delivered, conversion, bounce or complaint. Examples follow.
+
+```json
+{"type":"delivered","id":"event-24","email":"person@example.invalid","campaign":42}
+{"type":"conversion","id":"order-62","email":"person@example.invalid","campaign":42}
+```
+
+Only relay a conversion after validating the business event and its attribution on the server. Each event type counts once per campaign recipient. The relay requires an existing attempted submission for attribution. Hard bounces and complaints suppress the recipient even without a campaign ID. Event totals remain zero until a trusted feed is connected. No email opens are inferred.
+
+Review uncertain campaign jobs against SMTP logs. Only mark failed when rejection is confirmed. Retry is a separate explicit action, blocked for stopped campaigns and jobs with recorded feedback. Rejections for confirmation emails require a fresh opt-in request.
+
+Before reverting this release, pause the studio worker, stop active campaigns and reconcile outstanding submissions. An older worker does not understand the new tag and consent checks. Preserve the consent and suppression tables.

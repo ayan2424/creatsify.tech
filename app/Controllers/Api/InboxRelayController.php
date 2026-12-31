@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace App\Controllers\Api;
 
-use App\Models\{RecordInbox,SmsMessage,InboxDispatch};
+use App\Models\{RecordInbox,SmsMessage,InboxDispatch,Newsletter,StudioJobs};
 use Core\{Request,Response};
 
 final class InboxRelayController
@@ -40,7 +40,10 @@ final class InboxRelayController
         if (in_array($type,['bounce','complaint'],true)) {
             InboxDispatch::ensure();
             db()->query('INSERT IGNORE INTO inbox_suppression(address,reason) VALUES(?,?)',[InboxDispatch::address($email),$type]);
-            return true;
+        }
+        if (in_array($type,['bounce','complaint','conversion','delivered'],true)) {
+            StudioJobs::ensure();
+            return Newsletter::feedback($email,$type,(int)($event['campaign']??0));
         }
         $thread=$event['inquiry']??0;
         if ($type!=='email' || !is_int($thread) || $thread<1 || !trim($body) || mb_strlen($body)>8000) return false;

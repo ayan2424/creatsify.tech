@@ -362,7 +362,9 @@ Har integration ka switch, guide, chupay credentials, connection test, sandbox, 
 
 **Jaanch** — Permission aur secrets chhupna check karein.
 
-### P4.6 [planned] Newsletter
+### P4.6 [done] Newsletter
+
+**Tabdeeli** — Tags aur A/B drafts, consent history, approval ke baad unsubscribe aur dobara signup, signed feedback, suppression aur verified retry check kiye. Mobile SMS composer aur read state bhi check hue. Live delivery, worker aur conversion feed ki tasdeeq alag se baqi hai.
 
 Do martaba razamandi, tags, segments, templates, preview, test, schedule aur approval dein. Unsubscribe, rok, bounce, complaint, consent record, results, conversion, A/B aur failed jobs sambhalein.
 

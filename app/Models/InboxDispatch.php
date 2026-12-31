@@ -8,6 +8,7 @@ use DomainException;
 /** A durable reservation survives a lost provider response or interrupted HTTP request. */
 final class InboxDispatch
 {
+    public const SUPPRESSION='address CHAR(64) PRIMARY KEY, reason VARCHAR(16),created_at DATETIME DEFAULT CURRENT_TIMESTAMP';
     public const CHANNELS=['email','sms','whatsapp'];
 
     public static function ensure(): void
@@ -25,9 +26,7 @@ final class InboxDispatch
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                 INDEX(channel,address,state), INDEX(channel,created_at)
             ) ENGINE=InnoDB");
-            db()->query("CREATE TABLE IF NOT EXISTS inbox_suppression (
-                address CHAR(64) PRIMARY KEY, reason VARCHAR(16),created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-            ) ENGINE=InnoDB");
+            db()->query('CREATE TABLE IF NOT EXISTS inbox_suppression ('.self::SUPPRESSION.') ENGINE=InnoDB');
         }
     }
 
