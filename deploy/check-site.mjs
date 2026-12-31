@@ -36,7 +36,7 @@ try {
     assert(chunk, 'Next.js scripts missing from homepage');
     await check(chunk, /javascript/i);
   });
-  for (const path of ['/admin', '/admin/login', '/admin/crm/clients']) {
+  for (const path of ['/admin', '/admin/login', '/admin/crm/clients', '/services', '/portfolio', '/contact', '/client']) {
     await check(path, /text\/html/i, async r => {
       assert((await r.text()).includes('/_next/static/'), `${path} must be served by Next.js`);
     });

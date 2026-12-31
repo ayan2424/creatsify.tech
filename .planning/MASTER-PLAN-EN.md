@@ -520,7 +520,9 @@ Encrypt snapshots, separate keys, configure retention and optional off-site S3. 
 
 **Acceptance** — Document a clean restore and corrupt backup rejection.
 
-### P7.5 [planned] Monitoring
+### P7.5 [done] Monitoring
+
+**Release** — Tested route alerts, deduplication, recovery, expiry thresholds and a clean fixture revert. 23 preflight checks passed. Schedule the monitor externally. The local worker was idle and direct TLS expiry is unverified behind the proxy.
 
 Monitor uptime, Node, PHP, queue, errors, disk, database, backups, providers, SSL and links. Document ownership, regression checks, deployment recovery and rollback.
 

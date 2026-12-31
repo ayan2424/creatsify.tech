@@ -520,7 +520,9 @@ Snapshots encrypt karein, keys alag rakhein, retention aur optional off-site S3 
 
 **Jaanch** — Sahi restore aur kharab backup reject hone ka record rakhein.
 
-### P7.5 [planned] Nigrani
+### P7.5 [done] Nigrani
+
+**Tabdeeli** — Route alert, dobara alert rokna, recovery, expiry aur local revert check kiye. 23 preflight checks pass. Monitor ki scheduling server par baqi hai. Local worker idle tha aur proxy ki wajah se certificate expiry check nahi hui.
 
 Uptime, Node, PHP, queue, errors, disk, database, backups, providers, SSL aur links dekhein. Zimmedar shakhs, dobara checks, deployment recovery aur rollback likhein.
 

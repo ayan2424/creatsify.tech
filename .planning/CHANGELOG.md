@@ -1,5 +1,11 @@
 # Release history
 
+## P7.5 · creatsify-p7.5 · done
+
+Tested route alerts, deduplication, recovery, expiry thresholds and a clean fixture revert. 23 preflight checks passed. Schedule the monitor externally. The local worker was idle and direct TLS expiry is unverified behind the proxy.
+
+Baseline `f120727`. Run `git revert creatsify-p7.5` for code rollback, rebuild, check both remotes and live routes. Keep private backups and additive tables intact. Review external settings separately.
+
 ## P7.4 · creatsify-p7.4 · done
 
 Local staging restored 105 tables and 897 rows in 1.12 s. Tested retention, separate keys, uploads, corruption rejection and mocked S3 failures. Real bucket access and production rotation were not used.

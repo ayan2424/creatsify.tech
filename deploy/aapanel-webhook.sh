@@ -93,4 +93,15 @@ if ! node deploy/check-site.mjs "$ORIGIN"; then
     echo 'Public check failed. Inspect the failing URL above, aaPanel rewrite, PHP and CDN.' >&2
     exit 1
 fi
+# Preserve both the latest and previous publicly verified revision for incident review.
+healthy="$STATE/last-healthy"
+prior=$(cat "$healthy" 2>/dev/null || true)
+if [[ "$prior" != "$revision" ]]; then
+    if [[ "$prior" =~ ^[a-f0-9]{40}$ ]]; then
+        printf '%s\n' "$prior" > "$STATE/previous-healthy.tmp"
+        mv -f "$STATE/previous-healthy.tmp" "$STATE/previous-healthy"
+    fi
+    printf '%s\n' "$revision" > "$healthy.tmp"
+    mv -f "$healthy.tmp" "$healthy"
+fi
 echo "=== Deployment verified $(date -Is) ==="

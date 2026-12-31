@@ -56,3 +56,19 @@ echo '{}' >public/site.webmanifest
 git add public/site.webmanifest
 git commit -qm manifest
 run; test "$(builds)" = 6; echo 'PASS rebuild for shared manifest'
+
+state="$HOME/.local/state/creatsify"
+last=$(git rev-parse HEAD)
+test "$(cat "$state/last-healthy")" = "$last"
+touch frontend/regression.ts
+git add frontend/regression.ts
+git commit -qm regression
+if PUBLIC_FAIL=1 run; then exit 1; fi
+test "$(cat "$state/last-healthy")" = "$last"
+echo 'PASS route failure keeps the last healthy marker'
+git revert --no-edit HEAD >/dev/null
+run
+test "$(cat "$state/last-healthy")" = "$(git rev-parse HEAD)"
+test "$(cat "$state/previous-healthy")" = "$last"
+test "$(git -C "$temp/site" rev-parse HEAD:frontend)" = "$(git rev-parse "$last:frontend")"
+echo 'PASS recovery deploy restored the verified frontend tree via git revert'
