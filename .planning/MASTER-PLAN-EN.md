@@ -422,7 +422,9 @@ Introduce services and value immediately with clear actions. Use light-specific 
 
 **Acceptance** — Verify CTA, chip links, repeat visits and slow loads without freezes.
 
-### P6.3 [planned] Work showcase
+### P6.3 [done] Work showcase
+
+**Release** — Tested responsive previews, keyboard containment, Escape, focus return, parallax and reduced motion. Before views are labelled wireframe studies. No historical client screenshots were supplied.
 
 Use high-quality mockups, demos, scroll parallax, touch and hover equivalents, before and after views, verified case stories and accessible previews.
 

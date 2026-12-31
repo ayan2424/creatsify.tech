@@ -1,5 +1,11 @@
 # Release history
 
+## P6.3 · creatsify-p6.3 · done
+
+Tested responsive previews, keyboard containment, Escape, focus return, parallax and reduced motion. Before views are labelled wireframe studies. No historical client screenshots were supplied.
+
+Baseline `85c4171`. Run `git revert creatsify-p6.3` for code rollback, rebuild, verify both branches and check live routes. Preserve private data and reconcile external actions separately.
+
 ## P6.2 · creatsify-p6.2 · done
 
 Default order puts software after work and questions after the form. Preserved published layouts. Tested repeat visits, poster fallback, both paw links and calls to action at eight widths.

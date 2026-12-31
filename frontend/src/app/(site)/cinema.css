@@ -386,3 +386,5 @@ main .scene-header h1 + p { color:color-mix(in srgb,var(--text) 76%,var(--muted)
 .brief-questions .ag-faq-mini { margin:0 }
 .brief-questions .ag-faq-mini :is(button,p) { font-size:15px; line-height:1.6 }
 @media(min-width:900px) { .brief-questions { grid-template-columns: 2fr 3fr } }
+#work .project-shot:is(:focus-visible,:active) span { background:var(--text); color:var(--bg) }
+@media(prefers-reduced-motion:reduce) { #work .project-shot:hover img { transform:none } }

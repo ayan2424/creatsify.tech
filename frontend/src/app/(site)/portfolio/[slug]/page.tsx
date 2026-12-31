@@ -2,7 +2,8 @@ import { pageMetadata } from '@/lib/siteMetadata';
 import { ArticleSchema } from '@/components/ArticleSchema';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import { resolveAvatarUrl } from '@/lib/utils';
-import { ProjectImage, isProjectArt } from '@/components/ui/ProjectImage';
+import { ProjectComparison } from '@/components/ui/ProjectComparison';
+import { ProjectImage } from '@/components/ui/ProjectImage';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -143,13 +144,8 @@ export default async function ProjectDetailPage({
 
         {/* Showcase Frame */}
         {project.image_resolved && (
-          <figure className="case-figure">
-            <ProjectImage sizes="(max-width: 960px) 94vw, 900px"
-              src={project.image_resolved}
-              alt={project.title}
-            />
-            {isProjectArt(project.image_resolved) && <figcaption>Project concept illustration</figcaption>}
-          </figure>
+          <ProjectComparison src={project.image_resolved} title={project.title}
+            sizes="(max-width: 960px) 94vw, 900px" />
         )}
 
         {/* Spec Grid */}
@@ -157,7 +153,7 @@ export default async function ProjectDetailPage({
           <div className="space-y-8 lg:col-span-8">
             <section className="border-t border-[var(--line)] pt-7">
               <h2 className="font-display text-2xl font-bold text-[var(--text)]">
-                Architecture &amp; Delivery Overview
+                What we built
               </h2>
               <div className="mt-4 whitespace-pre-line text-[15px] leading-[1.78] text-[var(--muted)]">
                 {project.description || project.summary}

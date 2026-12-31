@@ -1,0 +1,17 @@
+.stage { position:relative }
+.sketch {
+  position:absolute; inset:0; border-radius:18px; background:#eeeff3; color:#33405a;
+  padding:5%; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:18% 1fr 22%;
+  gap:6%; font-size:clamp(11px,1.2vw,18px); text-align:left;
+}
+.sketch strong { grid-column:1/-1; border-bottom:1px solid #a0aabc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.sketch div { border:1px solid #97a3b6; border-radius:6px; background:#dfe4ec }
+.sketch .visual {
+  grid-column:span 2;
+  background:linear-gradient(to top right,transparent 49.6%,#97a3b6 50%,transparent 50.4%),
+             linear-gradient(to top left,transparent 49.6%,#97a3b6 50%,transparent 50.4%);
+}
+.sketch .copy { background:repeating-linear-gradient(#a0abbd 0 6%,transparent 6% 18%); border:0; border-radius:0 }
+.views { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px }
+.views button { font-weight:600; color:var(--text); padding:0 12px; min-height:44px; cursor:pointer; border-radius:99px }
+.views button[aria-pressed=true] { background:var(--text); color:var(--bg) }

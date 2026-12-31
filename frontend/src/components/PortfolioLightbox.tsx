@@ -1,6 +1,6 @@
 'use client';
 
-import { ProjectImage, isProjectArt } from '@/components/ui/ProjectImage';
+import { ProjectComparison } from '@/components/ui/ProjectComparison';
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, ShoppingBag, X } from 'lucide-react';
@@ -17,11 +17,13 @@ export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) 
   useEffect(() => {
     const el = dialog.current;
     if (!project || !el) return;
+    const trigger = document.activeElement;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     el.showModal();
     return () => {
       el.close();
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll:true });
       document.body.style.overflow = overflow;
     };
   }, [project]);
@@ -45,10 +47,8 @@ export function PortfolioLightbox({ project, onClose }: PortfolioLightboxProps) 
           </header>
           <div className="brief-content">
             {project.image_resolved && (
-              <figure>
-                <ProjectImage src={project.image_resolved} alt={project.title} sizes="(max-width: 740px) 95vw, 540px" />
-                {isProjectArt(project.image_resolved) && <figcaption>Project concept illustration</figcaption>}
-              </figure>
+              <ProjectComparison compact src={project.image_resolved} title={project.title}
+                sizes="(max-width: 740px) 95vw, 540px" />
             )}
             <div className="brief-copy">
               <h2 id="preview-title">{project.title}</h2>

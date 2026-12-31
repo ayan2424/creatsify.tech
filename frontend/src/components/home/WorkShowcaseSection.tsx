@@ -111,7 +111,7 @@ export function WorkShowcaseSection({
         <div className="project-list" ref={list} key={activeCat}>
           {filtered.map((project, index) => (
             <article className="work-editorial-card" key={project.slug}>
-              <button className="project-shot" type="button" onClick={() => { track('work'); setPreview(project); }} aria-label={'Preview ' + project.title}>
+              <button className="project-shot" type="button" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({preventScroll:true}); track('work'); setPreview(project); }} aria-label={'Preview ' + project.title}>
                 {project.image_resolved
                   ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.title} loading={!showViewAllButton && index === 0 ? 'eager' : 'lazy'} />
                   : <Monitor size={48} />}
@@ -125,7 +125,7 @@ export function WorkShowcaseSection({
                 <div className="project-actions">
                   <Link className="btn-brand" href={'/portfolio/' + project.slug}>View project <ArrowRight size={17} /></Link>
                   {hasValidLiveUrl(project.live_url) && <a className="text-link" target="_blank" rel="noopener noreferrer" href={project.live_url!}>Live site <ExternalLink size={15} /></a>}
-                  {project.is_software && project.gumroad_url && <a className="text-link" href={project.gumroad_url} target="_blank" rel="noopener noreferrer"><ShoppingBag size={15} /> Buy {project.price}</a>}
+                  {project.available !== false && project.is_software && project.gumroad_url && <a className="text-link" href={project.gumroad_url} target="_blank" rel="noopener noreferrer"><ShoppingBag size={15} /> Buy {project.price}</a>}
                 </div>
               </div>
             </article>

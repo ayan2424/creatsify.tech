@@ -422,7 +422,9 @@ Pehli nazar mein services, faida aur agla qadam samajh aaye. Light theme ki apni
 
 **Jaanch** — CTA, chips ke links, doosri visit aur slow loading par page ka na rukna dekhein.
 
-### P6.3 [planned] Kaam ki numaish
+### P6.3 [done] Kaam ki numaish
+
+**Tabdeeli** — Preview, keyboard focus, Escape aur kam motion check kiye. Pehle ka layout samjhane ke liye wireframe hai. Client ki purani tasveer nahi mili.
 
 Achi mockups, demos, scroll parallax, touch aur hover, pehle aur baad ka farq, verified case studies aur accessible previews dein.
 
