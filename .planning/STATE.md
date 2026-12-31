@@ -129,7 +129,7 @@ P2.2A verified at c63922e. P3 authorized. No automatic charges or emails were en
 
 P2 started after the owner requested continuation. P1.1, P1.2, P1.4 and P1.6 passed local acceptance checks. Browser coverage was Chromium, including 320 to 1920 px on the overview. WebKit, Firefox and signed-in production were not exercised.
 
-- P1.3 requires trusted geography and campaign configuration. Review the 90-day expiration option in INSTALL_GUIDE before enabling it. Keep project wins and payment attribution gated on P2. P1.5 reports first staff replies separately.
+- P1.3 collation alignment (`traffic_context` / `traffic_sessions` `utf8mb4_unicode_ci`) and permission-scoped verified server outcomes (`first_staff_reply`, `purchase_verified`, `project_won`, kept separate from visitor attribution) are shipped and tested. Trusted host GeoIP, approved campaign slugs and optional 90-day expiration in INSTALL_GUIDE remain operator setup.
 - P1.5 needs actual won/lost decisions and P2 ledgers. Weekly and monthly CRM transfers are lead events. Keep revenue, margins, receivables and ROI hidden until reconciliation is possible.
 - During deployment one release probe returned 502 and a Next.js chunk returned 400 twice. Follow-up revision and public smoke checks passed after the build. Investigate staging builds separately from the running Next directory and retaining prior hashed chunks before switching releases. Do not infer zero downtime from successful post-deploy checks.
 

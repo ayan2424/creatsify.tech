@@ -134,7 +134,7 @@ Pehle title, dates aur filters, phir traffic aur source charts, uske baad rangin
 
 ### P1.3 [active] Privacy ke sath analytics
 
-**Tabdeeli** — Ijazat, uski wapsi, DNT/GPC, bot filters, purane event names, pehla source, pages, browser, dobara visit ka andaza aur service, package, chat, handoff aur checkout ki ginti shamil hai. Local PHP aur Chromium pass huay. Tasdeeq shuda orders aur staff replies visitor se alag hain. Project wins P2 se milengi. GeoIP, campaign list aur 90 din ki safai ke liye server setup baqi hai.
+**Tabdeeli** — Ijazat, uski wapsi, DNT/GPC, bot filters, purane event names, pehla source, pages, browser, dobara visit ka andaza aur service, package, chat, handoff aur checkout ki ginti shamil hai. traffic_context aur traffic_sessions ki collation utf8mb4_unicode_ci par barabar ki gayi aur server se tasdeeq shuda nataij (first_staff_reply, purchase_verified, project_won) permission ke sath visitor attribution se alag jor diye gaye. Local PHP aur Chromium pass huay. GeoIP, campaign list aur 90 din ki safai ke liye server setup baqi hai.
 
 Sessions, views, wapas aane wale browser ka andaza, taqreebi ilaqa ya unknown, device, OS, browser, landing, exit, depth, UTM aur pehla source record karein. Bots aur previews alag hon. Consent, DNT, GPC aur data rakhne ki muddat ka khayal ho. Neeche diye events use karein.
 

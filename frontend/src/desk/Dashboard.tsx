@@ -37,9 +37,16 @@ const trendViews: readonly ChartOption<TrendMode>[] = [
 ];
 type Metric = keyof typeof labels;
 type Point = Record<Metric, number> & { day: string; observed: number };
+type OutcomeKey = 'first_staff_reply' | 'purchase_verified' | 'project_won';
+const outcomeLabels: Record<OutcomeKey, string> = {
+  first_staff_reply: 'First staff replies',
+  purchase_verified: 'Verified purchases',
+  project_won: 'Projects won',
+};
 type Traffic = {
   groups?: Groups;
   intent?: Record<string, number | null>;
+  outcomes?: Partial<Record<OutcomeKey, number>>;
   daysList: Point[];
   totals: Point;
   previous: Point;
@@ -436,16 +443,33 @@ function Analytics({ detail }: { detail: boolean }) {
               </div>
             </div>
           )}
-          {detail && traffic.intent && (
-            <section className="panel stack">
-              <h2>Engaged sessions</h2>
-              <Ranking
-                values={Object.entries(traffic.intent)
-                  .filter(([, value]) => value !== null)
-                  .map(([key, v]) => [key, Number(v)])}
-              />
-              <small>Checkout clicks show intent. Sales are verified separately.</small>
-            </section>
+          {detail && (traffic.intent || (traffic.outcomes && Object.keys(traffic.outcomes).length > 0)) && (
+            <div className={traffic.outcomes && Object.keys(traffic.outcomes).length > 0 ? 'dashboard-pair' : ''}>
+              {traffic.intent && (
+                <section className="panel stack">
+                  <h2>Engaged sessions</h2>
+                  <Ranking
+                    values={Object.entries(traffic.intent)
+                      .filter(([, value]) => value !== null)
+                      .map(([key, v]) => [key, Number(v)])}
+                  />
+                  <small>Checkout clicks show intent. Sales and project wins are verified separately.</small>
+                </section>
+              )}
+              {traffic.outcomes && Object.keys(traffic.outcomes).length > 0 && (
+                <section className="panel stack">
+                  <h2>Verified outcomes</h2>
+                  <Ranking
+                    values={(Object.keys(outcomeLabels) as OutcomeKey[])
+                      .filter((key) => typeof traffic.outcomes?.[key] === 'number')
+                      .map((key) => [outcomeLabels[key], Number(traffic.outcomes?.[key] ?? 0)])}
+                  />
+                  <small>
+                    Server-confirmed records for these dates, kept separate from visitor source or device attribution.
+                  </small>
+                </section>
+              )}
+            </div>
           )}
           {full && (
             <Modal title="Traffic report" wide close={() => expand(false)}>

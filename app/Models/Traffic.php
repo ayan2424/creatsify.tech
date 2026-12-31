@@ -10,6 +10,7 @@ final class Traffic
 
     public static function ensure(): void
     {
+        static $aligned = false;
         try {
             db()->query('SELECT id FROM traffic_sessions LIMIT 0');
         } catch (\Throwable) {
@@ -19,8 +20,18 @@ final class Traffic
                 views INT UNSIGNED NOT NULL DEFAULT 0, stage TINYINT NOT NULL DEFAULT 0,
                 converted TINYINT NOT NULL DEFAULT 0, whatsapp TINYINT NOT NULL DEFAULT 0,
                 INDEX traffic_date(started_at), INDEX traffic_seen(last_seen)
-            ) ENGINE=InnoDB");
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         }
+        if ($aligned) return;
+        $aligned = true;
+        try {
+            $collation = db()->fetchValue(
+                "SELECT TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='traffic_sessions'"
+            );
+            if (is_string($collation) && $collation !== '' && $collation !== 'utf8mb4_unicode_ci') {
+                db()->query('ALTER TABLE traffic_sessions CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
+            }
+        } catch (\Throwable) {}
     }
 
     public static function device(string $agent): string

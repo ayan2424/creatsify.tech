@@ -45,6 +45,7 @@ check($attrs['country']==='Unknown' && $attrs['campaign']==='Unknown' && $attrs[
 check(App\Models\AnalyticsVisit::normalize('/portfolio/private?email=secret')==='/portfolio/detail','No query strings or slugs');
 TrafficContext::ensure();
 $ddl=db()->fetchOne('SHOW CREATE TABLE traffic_context')['Create Table'];
+check(str_contains($ddl,'utf8mb4_unicode_ci'),'Align traffic_context collation with utf8mb4_unicode_ci');
 db()->query(preg_replace('/^CREATE TABLE/', 'CREATE TEMPORARY TABLE',$ddl));
 TrafficContext::save('one','pageview','/work',['source'=>'google']);
 TrafficContext::save('one','pageview','/contact',['source'=>'bing']);
@@ -64,3 +65,52 @@ db()->query("UPDATE traffic_context SET created_at=NOW()-INTERVAL 91 DAY");
 db()->query("UPDATE traffic_sessions SET started_at=NOW()-INTERVAL 91 DAY WHERE id='one'");
 TrafficContext::prune();
 check(!db()->fetchValue('SELECT COUNT(*) FROM traffic_context') && (int)db()->fetchValue('SELECT COUNT(*) FROM traffic_sessions')===2,'Expire stale sessions in isolated tables');
+
+// Verified server outcomes stay separate from visitor attribution and respect role scopes.
+function auth_id(): int { return 11; }
+function auth(): array { return ['id'=>11,'role'=>$GLOBALS['role']]; }
+\App\Controllers\GumroadWebhookController::ensure();
+\App\Models\ClientHistory::ensure();
+\App\Models\Proposal::ensure();
+foreach (['crm_clients','chat_sessions','chat_messages','gumroad_sales','client_purchases','proposal_versions','proposal_reviews'] as $t) {
+    db()->query("CREATE TEMPORARY TABLE test_$t LIKE $t");
+    db()->query("ALTER TABLE test_$t RENAME TO $t");
+}
+db()->query('CREATE TEMPORARY TABLE roles (slug VARCHAR(40),permissions TEXT)');
+db()->insert('roles',['slug'=>'assigned_analyst','permissions'=>json_encode([
+    'permissions'=>['analytics.view','chat.view','billing.view','proposals.view'],
+    'scopes'=>['analytics'=>'all','chat'=>'assigned','billing'=>'assigned','proposals'=>'assigned'],
+])]);
+db()->insert('crm_clients',['id'=>1,'assigned_to'=>11,'name'=>'Mine','email'=>'mine@example.invalid']);
+db()->insert('crm_clients',['id'=>2,'assigned_to'=>22,'name'=>'Other','email'=>'other@example.invalid']);
+db()->insert('chat_sessions',['id'=>1,'session_token'=>'tok1','owner_id'=>11]);
+db()->insert('chat_sessions',['id'=>2,'session_token'=>'tok2','owner_id'=>22]);
+db()->insert('chat_messages',['id'=>1,'session_id'=>1,'sender_type'=>'admin','sender_name'=>'Staff','message'=>'Hi','created_at'=>'2026-04-02 10:00:00']);
+db()->insert('chat_messages',['id'=>2,'session_id'=>1,'sender_type'=>'admin','sender_name'=>'Staff','message'=>'Followup','created_at'=>'2026-04-02 11:00:00']);
+db()->insert('chat_messages',['id'=>3,'session_id'=>2,'sender_type'=>'admin','sender_name'=>'Staff','message'=>'Other','created_at'=>'2026-04-03 10:00:00']);
+db()->insert('gumroad_sales',['sale_id'=>'s1','product_id'=>'p1','project_id'=>1,'amount_minor'=>9900,'currency'=>'USD','revoked'=>0,'created_at'=>'2026-04-02 12:00:00']);
+db()->insert('gumroad_sales',['sale_id'=>'s2','product_id'=>'p1','project_id'=>1,'amount_minor'=>9900,'currency'=>'USD','revoked'=>1,'created_at'=>'2026-04-02 12:00:00']);
+db()->insert('gumroad_sales',['sale_id'=>'s3','product_id'=>'p1','project_id'=>1,'amount_minor'=>4900,'currency'=>'USD','revoked'=>0,'created_at'=>'2026-04-03 12:00:00']);
+db()->insert('client_purchases',['client_id'=>1,'sale_id'=>'s1','staff_id'=>11]);
+db()->insert('client_purchases',['client_id'=>2,'sale_id'=>'s3','staff_id'=>11]);
+db()->insert('proposal_versions',['id'=>1,'client_id'=>1,'series'=>str_repeat('a',32),'revision'=>1,'author_id'=>11,'title'=>'Won Mine','total_minor'=>250000,'currency'=>'USD','snapshot'=>'{}']);
+db()->insert('proposal_versions',['id'=>2,'client_id'=>2,'series'=>str_repeat('b',32),'revision'=>1,'author_id'=>11,'title'=>'Won Other','total_minor'=>150000,'currency'=>'USD','snapshot'=>'{}']);
+db()->insert('proposal_versions',['id'=>3,'client_id'=>1,'series'=>str_repeat('c',32),'revision'=>1,'author_id'=>11,'title'=>'Declined','total_minor'=>100000,'currency'=>'USD','snapshot'=>'{}']);
+$inWindow=(new DateTimeImmutable('2026-04-02 15:00:00'))->getTimestamp();
+$outWindow=(new DateTimeImmutable('2026-03-20 15:00:00'))->getTimestamp();
+db()->insert('proposal_reviews',['version_id'=>1,'staff_id'=>11,'token_digest'=>hash('sha256','t1'),'snapshot_digest'=>hash('sha256','{}'),'email'=>'mine@example.invalid','issued'=>$inWindow-60,'expires'=>$inWindow+3600,'state'=>'accepted','closed'=>$inWindow,'verified'=>$inWindow,'signer'=>'Mine']);
+db()->insert('proposal_reviews',['version_id'=>2,'staff_id'=>11,'token_digest'=>hash('sha256','t2'),'snapshot_digest'=>hash('sha256','{}'),'email'=>'other@example.invalid','issued'=>$inWindow-60,'expires'=>$inWindow+3600,'state'=>'accepted','closed'=>$inWindow,'verified'=>$inWindow,'signer'=>'Other']);
+db()->insert('proposal_reviews',['version_id'=>3,'staff_id'=>11,'token_digest'=>hash('sha256','t3'),'snapshot_digest'=>hash('sha256','{}'),'email'=>'mine@example.invalid','issued'=>$inWindow-60,'expires'=>$inWindow+3600,'state'=>'declined','closed'=>$inWindow,'verified'=>$inWindow,'signer'=>'Mine']);
+db()->insert('proposal_reviews',['version_id'=>1,'staff_id'=>11,'token_digest'=>hash('sha256','t4'),'snapshot_digest'=>hash('sha256','{}'),'email'=>'mine@example.invalid','issued'=>$outWindow-60,'expires'=>$outWindow+3600,'state'=>'accepted','closed'=>$outWindow,'verified'=>$outWindow,'signer'=>'Old']);
+db()->insert('proposal_reviews',['version_id'=>1,'staff_id'=>11,'token_digest'=>hash('sha256','t5'),'snapshot_digest'=>hash('sha256','{}'),'email'=>'mine@example.invalid','issued'=>$inWindow-60,'expires'=>$inWindow+3600,'state'=>'accepted','closed'=>$inWindow,'verified'=>null,'signer'=>'Unverified']);
+
+$fromDate=new DateTimeImmutable('2026-04-01');
+$untilDate=new DateTimeImmutable('2026-04-08');
+$GLOBALS['role']='super_admin';
+$all=TrafficContext::verifiedOutcomes($fromDate,$untilDate);
+check($all===['first_staff_reply'=>2,'purchase_verified'=>2,'project_won'=>2],'Owner receives full verified server outcomes excluding revoked and declined records');
+$GLOBALS['role']='assigned_analyst';
+$scoped=TrafficContext::verifiedOutcomes($fromDate,$untilDate);
+check($scoped===['first_staff_reply'=>1,'purchase_verified'=>1,'project_won'=>1],'Assigned scope restricts verified server outcomes to staff assignments');
+$GLOBALS['role']='editor';
+check(TrafficContext::verifiedOutcomes($fromDate,$untilDate)===[],'Content editor sees no restricted operational or financial outcomes');

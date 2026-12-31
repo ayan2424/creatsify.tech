@@ -51,6 +51,7 @@ final class TrafficContext
 
     public static function ensure(): void
     {
+        static $aligned = false;
         try {
             db()->query('SELECT sid FROM traffic_context LIMIT 0');
         } catch (\PDOException $e) {
@@ -61,8 +62,18 @@ final class TrafficContext
               landing VARCHAR(48), exit_page VARCHAR(48), service_key VARCHAR(12),
               packages TINYINT, checkouts TINYINT, chats TINYINT, handoffs TINYINT,
               created_at DATETIME DEFAULT CURRENT_TIMESTAMP, INDEX context_date(created_at)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         }
+        if ($aligned) return;
+        $aligned = true;
+        try {
+            $collation = db()->fetchValue(
+                "SELECT TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='traffic_context'"
+            );
+            if (is_string($collation) && $collation !== '' && $collation !== 'utf8mb4_unicode_ci') {
+                db()->query('ALTER TABLE traffic_context CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
+            }
+        } catch (\Throwable) {}
     }
 
     public static function save(string $id, string $event, string $path, array $tags): void
@@ -100,6 +111,84 @@ final class TrafficContext
                 COUNT(*) sessions,SUM(converted) inquiries $from GROUP BY label ORDER BY sessions DESC,label",$params);
         }
         return $groups;
+    }
+
+    /**
+     * Confirmed server-side outcomes for the selected date window.
+     * Kept strictly separate from visitor session attribution and gated by staff permissions.
+     */
+    public static function verifiedOutcomes(\DateTimeImmutable $start, \DateTimeImmutable $endExclusive): array
+    {
+        $from = $start->format('Y-m-d 00:00:00');
+        $until = $endExclusive->format('Y-m-d 00:00:00');
+        $uid = (int)auth_id();
+        $outcomes = [];
+
+        if (\App\Helpers\DeskAccess::can('chat.view')) {
+            $scope = \App\Helpers\DeskAccess::scope('chat');
+            if ($scope === 'all') {
+                $outcomes['first_staff_reply'] = (int)db()->fetchValue(
+                    "SELECT COUNT(*) FROM chat_messages m
+                     WHERE m.created_at>=? AND m.created_at<? AND m.sender_type='admin'
+                       AND NOT EXISTS (SELECT 1 FROM chat_messages earlier
+                                       WHERE earlier.session_id=m.session_id AND earlier.sender_type='admin' AND earlier.id<m.id)",
+                    [$from, $until]
+                );
+            } elseif ($scope === 'assigned' && $uid > 0) {
+                $outcomes['first_staff_reply'] = (int)db()->fetchValue(
+                    "SELECT COUNT(*) FROM chat_messages m
+                     JOIN chat_sessions s ON s.id=m.session_id AND s.owner_id=?
+                     WHERE m.created_at>=? AND m.created_at<? AND m.sender_type='admin'
+                       AND NOT EXISTS (SELECT 1 FROM chat_messages earlier
+                                       WHERE earlier.session_id=m.session_id AND earlier.sender_type='admin' AND earlier.id<m.id)",
+                    [$uid, $from, $until]
+                );
+            }
+        }
+
+        if (\App\Helpers\DeskAccess::can('billing.view')) {
+            \App\Controllers\GumroadWebhookController::ensure();
+            $scope = \App\Helpers\DeskAccess::scope('billing');
+            if ($scope === 'all') {
+                $outcomes['purchase_verified'] = (int)db()->fetchValue(
+                    'SELECT COUNT(*) FROM gumroad_sales WHERE revoked=0 AND created_at>=? AND created_at<?',
+                    [$from, $until]
+                );
+            } elseif ($scope === 'assigned' && $uid > 0) {
+                ClientHistory::ensure();
+                $outcomes['purchase_verified'] = (int)db()->fetchValue(
+                    'SELECT COUNT(*) FROM gumroad_sales g
+                     JOIN client_purchases p ON p.sale_id=g.sale_id
+                     JOIN crm_clients c ON c.id=p.client_id AND c.assigned_to=?
+                     WHERE g.revoked=0 AND g.created_at>=? AND g.created_at<?',
+                    [$uid, $from, $until]
+                );
+            }
+        }
+
+        if (\App\Helpers\DeskAccess::can('proposals.view')) {
+            Proposal::ensure();
+            $scope = \App\Helpers\DeskAccess::scope('proposals');
+            $fromTs = $start->setTime(0, 0, 0)->getTimestamp();
+            $untilTs = $endExclusive->setTime(0, 0, 0)->getTimestamp();
+            if ($scope === 'all') {
+                $outcomes['project_won'] = (int)db()->fetchValue(
+                    "SELECT COUNT(*) FROM proposal_reviews r
+                     WHERE r.state='accepted' AND r.verified IS NOT NULL AND r.closed>=? AND r.closed<?",
+                    [$fromTs, $untilTs]
+                );
+            } elseif ($scope === 'assigned' && $uid > 0) {
+                $outcomes['project_won'] = (int)db()->fetchValue(
+                    "SELECT COUNT(*) FROM proposal_reviews r
+                     JOIN proposal_versions v ON v.id=r.version_id
+                     JOIN crm_clients c ON c.id=v.client_id AND c.assigned_to=?
+                     WHERE r.state='accepted' AND r.verified IS NOT NULL AND r.closed>=? AND r.closed<?",
+                    [$uid, $fromTs, $untilTs]
+                );
+            }
+        }
+
+        return $outcomes;
     }
 
     public static function prune(): void

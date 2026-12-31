@@ -134,7 +134,7 @@ Start with title, date and filters, then traffic and source charts before colorf
 
 ### P1.3 [active] Privacy-aware analytics
 
-**Release** — Consent, withdrawal, DNT/GPC, bot filtering, event aliases, first touch, normalized pages and browser families, repeat estimates, service, package, chat, handoff and checkout intent added. Local PHP and Chromium checks passed. Verified orders and staff replies remain separate from visitor attribution. P2 must supply project wins. Host GeoIP, approved campaign slugs and opt-in 90-day pruning need operator setup.
+**Release** — Consent, withdrawal, DNT/GPC, bot filtering, event aliases, first touch, normalized pages and browser families, repeat estimates, service, package, chat, handoff and checkout intent added. Aligned traffic_context and traffic_sessions to utf8mb4_unicode_ci with self-healing migration and added permission-scoped server-verified outcomes (first_staff_reply, purchase_verified, project_won) separate from visitor attribution. Local PHP and Chromium checks passed. Host GeoIP, approved campaign slugs and opt-in 90-day pruning need operator setup.
 
 Track sessions, views, estimated returning browsers, approximate geography with unknown fallback, device, OS, browser, landing, exit, depth, UTM and first touch. Filter bots and previews. Respect consent, DNT, GPC, minimization and retention. Use the event definitions below.
 

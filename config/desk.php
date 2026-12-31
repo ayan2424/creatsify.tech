@@ -51,6 +51,12 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
             return new CsvResponse('traffic-'.date('Y-m-d').'.csv',['day','observed',...array_keys($current['totals'])],$current['daysList']);
         }
         $current['previous']=Traffic::report($days,$source,$device,false,$end->modify("-$days days"))['totals'];
+        if ($request->get('detail')==='1') {
+            $current['outcomes']=\App\Models\TrafficContext::verifiedOutcomes(
+                $end->modify('-'.($days-1).' days'),
+                $end->modify('+1 day')
+            );
+        }
         return $current;
     });
     $overview=static function($req,$next){

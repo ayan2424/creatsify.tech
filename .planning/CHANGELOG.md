@@ -1,5 +1,11 @@
 # Release history
 
+## P1.3 · creatsify-p1.3-outcomes · active
+
+Aligned `traffic_context` and `traffic_sessions` to `utf8mb4_unicode_ci` with self-healing migration on MariaDB/MySQL and wired permission-scoped server-verified outcomes (`first_staff_reply`, `purchase_verified`, `project_won`) into `/api/v1/admin/traffic?detail=1` and `/admin/analytics`, kept strictly separate from visitor session attribution. All 45 assertions in `tests/traffic.php`, frontend typecheck/build and Chromium dark/light checks passed. Host GeoIP, approved campaign slugs and 90-day pruning remain operator setup.
+
+Baseline `630199e`. Run `git revert creatsify-p1.3-outcomes` for code rollback, rebuild, check both remotes and live routes. Keep private backups and additive tables intact.
+
 ## P7.6 · creatsify-p7.6 · done
 
 Owner change in version 1.4. Unified trend and breakdown chart view toggles into one shared compact icon toolbar with vertical separator, arrow-key navigation, persisted breakdown mode, and anchored hint tooltips. Checked eight widths in both themes, keyboard controls, modal expand and local full-stack smoke routes.
