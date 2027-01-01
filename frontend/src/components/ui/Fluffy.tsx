@@ -195,7 +195,7 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
     const params = new URLSearchParams({ embed: '1', mode });
     if (main) params.set('paws', '1');
     if (lite || (mode === 'hero' && placement !== 'about')) params.set('quality', 'lite');
-    el.src = '/fluffy/index.html?v=7.4&' + params;
+    el.src = '/fluffy/index.html?v=7.5&' + params;
     return () => {
       clearTimeout(timer);
       delete el.bodyAsset;

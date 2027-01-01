@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.6
+Version 1.7
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -559,3 +559,11 @@ After the website changes, align both ear cups and their badges in 3D, reduce th
 Keep the open eyes and headset unchanged. Give the white shirt one clean edge and maintain a warm expression during partial and full eye closure. Preserve the prior Drive editions.
 
 **Acceptance** — Compare the front and angled wave, four stages of eyelid closure, Sleep and Giggle. Check the packed artwork, poses, mobile rendering and both new Drive files.
+
+### P7.10 [done] Fluffy motion and camera review
+
+**Release** — Reviewed 198 renders across 27 clips and a full turn at three elevations. Measured skinned bounds over 1,397 samples. Anchored camera scale at the soles, reduced unnecessary zoom changes and added a soft contact shadow that fades in the air. The V7.2 source rig is unchanged.
+
+Review the whole character in motion and preserve the approved face and artwork.
+
+**Acceptance** — Verify shoe contact, jump clearance, full and portrait views, pause and recovery.

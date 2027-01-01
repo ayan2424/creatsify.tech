@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.6 · P7 · Latest release P7.9**
+**Version 1.7 · P7 · Latest release P7.10**
 
 Website and V7 code releases are complete. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
@@ -27,6 +27,8 @@ Website and V7 code releases are complete. Review the external evidence before c
 - P7.8 — Straightened the ear cups from 9.82 degrees to level, reduced span by 7.18 percent and reshaped 55 microphone rings. Verified the two new Drive files by SHA-256, all 27 clips, six web models, five preview poses, animated loops, mobile tap, pause, WebGL recovery and remount. The face was preserved. Baseline `4b5373e`.
 
 - P7.9 — V7.2 smooths the double ridge at the shirt hem, tucks the torso inside and curves the lashes with a gentle cheek lift through the blink. Verified the Blender and GLB edits, both Drive checksums, 27 clips, six web models, greeting loops, five poses and mobile browser emulation including recovery after WebGL context loss. Baseline `952ec7e`.
+
+- P7.10 — Reviewed 198 renders across 27 clips and a full turn at three elevations. Measured skinned bounds over 1,397 samples. Anchored camera scale at the soles, reduced unnecessary zoom changes and added a soft contact shadow that fades in the air. The V7.2 source rig is unchanged. Baseline `619d9f9`.
 
 ## P6 progress
 

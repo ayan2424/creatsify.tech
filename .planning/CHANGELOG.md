@@ -1,5 +1,11 @@
 # Release history
 
+## P7.10 · creatsify-p7.10 · done
+
+Reviewed 198 renders across 27 clips and a full turn at three elevations. Measured skinned bounds over 1,397 samples. Anchored camera scale at the soles, reduced unnecessary zoom changes and added a soft contact shadow that fades in the air. The V7.2 source rig is unchanged.
+
+Baseline `619d9f9`. Roll back with `git revert creatsify-p7.10`, rebuild and verify both remotes and the live pages.
+
 ## P7.9 · creatsify-p7.9 · done
 
 V7.2 smooths the double ridge at the shirt hem, tucks the torso inside and curves the lashes with a gentle cheek lift through the blink. Verified the Blender and GLB edits, both Drive checksums, 27 clips, six web models, greeting loops, five poses and mobile browser emulation including recovery after WebGL context loss.

@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.6
+Version 1.7
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -559,3 +559,11 @@ Website ki tabdeeli ke baad 3D mein dono cups aur badges seedhe aur qareeb karei
 Khuli aankhein aur headset barqarar rakhein. Safed shirt ka kinara saaf ho aur aankhein aadhi ya poori band hone par bhi chehre ki raunaq rahe. Drive ki purani files mehfooz rakhein.
 
 **Jaanch** — Saamne aur tirchhe angle se Wave, palkein band hone ke chaar marahil, Sleep aur Giggle dekhein. Artwork, poses, mobile rendering aur Drive ki dono nayi files check karein.
+
+### P7.10 [done] Fluffy ki harkat aur camera ka jaiza
+
+**Tabdeeli** — 27 clips aur teen bulandiyon se poora chakkar mila kar 198 tasveerein dekhin. 1,397 frames mein jism ki hadain naapin. Camera paon ke hisaab se adjust hota hai aur hawa mein saya halka ho jata hai. V7.2 ka rig barqarar hai.
+
+Poore kirdar ko harkat mein dekh kar chehra aur artwork barqarar rakhein.
+
+**Jaanch** — Paon, chhalang ki jagah, poora jism, chehra, pause aur bahaali check karein.

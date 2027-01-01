@@ -11,3 +11,5 @@
 - **v1.5** — Keep the new ledger and outcome reports. Expand the chart options and use direct short choices. Finish with a separate V7 headset repair and new files in Drive. / Nayi ledger aur outcome reports barqarar rakhein. Charts ke options barhayein aur chhoti lists seedhi dikhayein. Aakhir mein V7 headset theek karke Drive par nayi files dein.
 
 - **v1.6** — Revise the shirt and blink in the editable model and all web variants. Keep V7.1 available. / Shirt aur palkein editable model aur web ki har copy mein theek karein. V7.1 bhi mehfooz rakhein.
+
+- **v1.7** — Review the whole character in motion and preserve the approved face and artwork. / Poore kirdar ko harkat mein dekh kar chehra aur artwork barqarar rakhein.
