@@ -7,6 +7,8 @@ main section#work {
   scroll-margin-top: 0;
   overflow-anchor: none;
 }
+/* The standalone stage already reserves space for the navigation. */
+body:has(main > .studio-page > #work) > header { position:fixed; inset:0 0 auto; }
 .studio-page:has(> #work) { padding-block: 0; }
 #work > .work-stage {
   width: 100%;
@@ -131,7 +133,7 @@ main section#work {
   #work .work-heading p { font-size: 13px; line-height: 1.35; }
   #work .page-fluffy { flex-direction: column; flex-shrink: 0; gap: 0; }
   #work .page-fluffy .fluffy { width: 58px; height: 58px; }
-  #work .page-fluffy button { min-height: 30px; font-size: 12px; padding: 0 4px; }
+  #work .page-fluffy button { min-height: 44px; font-size: 12px; padding: 0 8px; }
   #work .work-editorial-card { grid-template-columns: minmax(0,1fr); gap: 20px; }
   #work .project-shot { max-height: 31svh; aspect-ratio: 1.42; }
   #work .project-story h3 { margin-block: 8px; font-size: clamp(20px,5.4vw,30px); }

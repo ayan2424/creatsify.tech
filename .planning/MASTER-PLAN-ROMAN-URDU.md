@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.12
+Version 1.13
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -607,3 +607,11 @@ Services aur work ka andaaz baqi homepage mein bhi rakhein. Form aur software ke
 Andar ke pages ko homepage jaisa banayein aur quote, review ya support ticket tak pohanchna aasaan rakhein.
 
 **Jaanch** — Build aur typecheck ke saath 320, 390 aur 1366 px ke test mein dono themes dekhein. Aam aur kam motion mein service selection, form focus, review link, package tabs aur estimator check karein. Live form submit na karein.
+
+### P7.16 [done] Portfolio, blog aur parhne ke layouts
+
+**Tabdeeli** — Case studies, blog, articles aur privacy par bhi Fluffy ke interactive scenes lagaye. Demo, license aur project links ko saaf kiya. Stories ki formatting, privacy shortcuts aur 404 artwork behtar kiye. Portfolio ki pehli screen par header ki jagah ab do baar nahin li jaati. Chhupe hue projects ek saath load karne ki jagah case study kholne par load hoti hai.
+
+Homepage wala scroll se chalne wala work deck barkarar rakhein. Public pages mein usi design ki jhalak ho. Pehli screen ke saath mobile menu aur parhne ka tajurba bhi check karein.
+
+**Jaanch** — Build, types, CMS text, article links, project comparison aur privacy menu check karein. Chromium mein 28 local guest routes ko 320, 390, 768 aur 1440 px par dekhein. Badle hue layouts dobara aur deployment ke baad live sitemap mobile par dekhein. Login ya payment na karein.

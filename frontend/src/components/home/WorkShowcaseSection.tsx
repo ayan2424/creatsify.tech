@@ -80,12 +80,13 @@ export function WorkShowcaseSection({
               <article className="work-editorial-card" key={project.slug} aria-labelledby={'work-' + project.slug}
                 data-position={position < index ? 'past' : position > index ? 'next' : 'current'}
                 inert={position !== index}>
-                <Link className="project-shot" href={'/portfolio/' + project.slug} prefetch={false}
+                {/* Use document navigation for the reel. Inactive slides share the same viewport and must not prefetch every case study. */}
+                <a className="project-shot" href={'/portfolio/' + project.slug}
                   aria-label={'View ' + project.title} onClick={() => track('work')}>
                   {project.image_resolved
                     ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.image_alt || project.title} loading={!showViewAllButton && position === 0 ? 'eager' : 'lazy'} />
                     : <Monitor size={48} />}
-                </Link>
+                </a>
                 <div className="project-story">
                   <div className="work-index">
                     <small>{project.subcategory || project.category_label}</small>
@@ -93,7 +94,7 @@ export function WorkShowcaseSection({
                   <h3 id={'work-' + project.slug}>{project.title}</h3>
                   <p>{project.summary}</p>
                   <div className="project-actions">
-                    <Link className="btn-brand" onClick={() => track('work')} href={'/portfolio/' + project.slug}>View case study <ArrowRight size={17} /></Link>
+                    <a className="btn-brand" onClick={() => track('work')} href={'/portfolio/' + project.slug}>View case study <ArrowRight size={17} /></a>
                     {hasValidLiveUrl(project.live_url) && <a className="text-link" target="_blank" rel="noopener noreferrer" href={project.live_url!}>Live site <ExternalLink size={15} /></a>}
                     {project.available !== false && project.is_software && project.gumroad_url && <a className="text-link" href={project.gumroad_url} target="_blank" rel="noopener noreferrer"><ShoppingBag size={15} /> Buy {project.price}</a>}
                   </div>

@@ -1,6 +1,7 @@
+import { StoryText } from '@/components/ui/StoryText';
 import { pageMetadata } from '@/lib/siteMetadata';
 import { ArticleSchema } from '@/components/ArticleSchema';
-import { PageFluffy } from '@/components/ui/PageFluffy';
+import { StudioScene } from '@/components/ui/StudioScene';
 import { resolveAvatarUrl } from '@/lib/utils';
 import { ProjectComparison } from '@/components/ui/ProjectComparison';
 import { ProjectImage } from '@/components/ui/ProjectImage';
@@ -50,13 +51,16 @@ export default async function ProjectDetailPage({
   }
 
   const showLive = hasValidLiveUrl(project.live_url);
+  const briefUrl = '/contact?offering=' + encodeURIComponent(
+    project.is_software ? `Customize ${project.title}` : `Build similar to ${project.title}`
+  );
   const waHref = whatsappLink(
     boot.site.whatsapp_number,
     `Hello! I am interested in licensing or building something similar to ${project.title} with Creatsify.`
   );
 
   return (
-    <article className="pb-16 pt-10 lg:pt-14">
+    <article className="studio-page story-page case-study">
       <ArticleSchema type="CreativeWork" title={project.title} path={`/portfolio/${project.slug}`} description={project.summary} image={project.image_resolved} />
       <div className="studio-width">
         <Link
@@ -67,80 +71,78 @@ export default async function ProjectDetailPage({
           <span>All projects</span>
         </Link>
 
-        <div className="scene-header">
-          <div>
-            <header className="mt-7 max-w-3xl">
-              <div className="case-meta">
+        <StudioScene scene="project">
+          <header className="max-w-3xl">
+            <div className="case-meta">
+              <span>
+                {project.subcategory || project.category_label}
+              </span>
+              {project.outcome_metric && (
                 <span>
-                  {project.subcategory || project.category_label}
+                  {project.outcome_metric}
                 </span>
-                {project.outcome_metric && (
-                  <span>
-                    {project.outcome_metric}
-                  </span>
-                )}
-                {project.is_software && project.price && (
-                  <span>
-                    License {project.price}
-                  </span>
-                )}
-              </div>
-
-              <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-                {project.title}
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-                {project.summary}
-              </p>
-
-              {project.tech_list.length > 0 && (
-                <p className="tools-used">{project.tech_list.join(' · ')}</p>
               )}
+              {project.is_software && project.price && (
+                <span>
+                  License {project.price}
+                </span>
+              )}
+            </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                {showLive && (
-                  <a
-                    href={project.live_url!}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-brand"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    <span>Open Live Demo</span>
-                  </a>
-                )}
+            <h1>{project.title}</h1>
+            <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+              {project.summary}
+            </p>
 
-                {project.is_software && project.available !== false && (
-                  <a
-                    href={
-                      project.gumroad_url ||
-                      `/contact?kind=software_presale&offering=${encodeURIComponent(project.slug)}`
-                    }
-                    target={project.gumroad_url ? '_blank' : undefined}
-                    rel={project.gumroad_url ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-display text-sm font-bold text-[#041021] transition-transform hover:brightness-110 active:scale-95"
-                  >
-                    <ShoppingBag className="h-4 w-4" />
-                    <span>
-                      {project.gumroad_url ? 'Buy license' : 'Request license'}{project.price ? ` (${project.price})` : ''}
-                    </span>
-                  </a>
-                )}
+            {project.tech_list.length > 0 && (
+              <p className="tools-used">{project.tech_list.join(' · ')}</p>
+            )}
 
-                {waHref && <a
-                  href={waHref}
+            <div className="case-actions">
+              {!showLive && (!project.is_software || project.available === false) && (
+                <Link href={briefUrl} className="btn-brand">Start a similar project <ArrowRight size={16} /></Link>
+              )}
+              {showLive && (
+                <a
+                  href={project.live_url!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost"
+                  className={project.is_software && project.available !== false ? 'btn-ghost' : 'btn-brand'}
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-500" />
-                  <span>Chat on WhatsApp</span>
-                </a>}
-              </div>
-            </header>
-          </div>
-          <PageFluffy scene="project" />
-        </div>
+                  <ExternalLink className="h-4 w-4" />
+                  <span>Open Live Demo</span>
+                </a>
+              )}
+
+              {project.is_software && project.available !== false && (
+                <a
+                  href={
+                    project.gumroad_url ||
+                    `/contact?kind=software_presale&offering=${encodeURIComponent(project.slug)}`
+                  }
+                  target={project.gumroad_url ? '_blank' : undefined}
+                  rel={project.gumroad_url ? 'noopener noreferrer' : undefined}
+                  className="btn-brand"
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                  <span>
+                    {project.gumroad_url ? 'Buy license' : 'Request license'}{project.price ? ` (${project.price})` : ''}
+                  </span>
+                </a>
+              )}
+
+              {waHref && <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+              >
+                <MessageCircle className="h-4 w-4 text-emerald-500" />
+                <span>Chat on WhatsApp</span>
+              </a>}
+            </div>
+          </header>
+        </StudioScene>
 
         {/* Showcase Frame */}
         {project.image_resolved && (
@@ -149,18 +151,18 @@ export default async function ProjectDetailPage({
         )}
 
         {/* Spec Grid */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
+        <div className="case-details mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-8">
             <section className="border-t border-[var(--line)] pt-7">
               <h2 className="font-display text-2xl font-bold text-[var(--text)]">
                 What we built
               </h2>
-              <div className="mt-4 whitespace-pre-line text-[15px] leading-[1.78] text-[var(--muted)]">
-                {project.description || project.summary}
+              <div className="mt-4">
+                <StoryText content={project.description || project.summary} />
               </div>
 
               {project.is_software && (
-                <div className="mt-7 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-5">
+                <div className="license-notes mt-7">
                   <h3 className="font-display text-base font-bold text-[var(--text)]">
                     License options and terms
                   </h3>
@@ -195,9 +197,9 @@ export default async function ProjectDetailPage({
                 </p>
                 <div className="mt-4 text-sm font-semibold text-[var(--muted)]">
                   <img src={review.photo_path || resolveAvatarUrl(review.id)} width="56" height="56" className="float-left mr-3 rounded-full" alt="" loading="lazy" />
-                  {review.client_name} {review.client_role} {!review.photo_path && <small> · Illustrated avatar</small>}
+                  {review.client_name} {review.client_role}
                   {review.company_name ? ` (${review.company_name})` : ''}
-                  <small className="block mt-1">AI-illustrated avatar</small>
+                  {!review.photo_path && <small className="block mt-1">AI-illustrated avatar</small>}
                 </div>
               </section>
             )}
@@ -206,7 +208,7 @@ export default async function ProjectDetailPage({
           <aside className="space-y-6 lg:col-span-4">
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
               <h3 className="font-display text-base font-bold text-[var(--text)]">
-                Project Metadata
+                Project details
               </h3>
               <dl className="mt-4 divide-y divide-[var(--line)] text-sm">
                 <div className="flex justify-between py-2.5">
@@ -228,9 +230,7 @@ export default async function ProjectDetailPage({
               </dl>
 
               <Link
-                href={`/contact?offering=${encodeURIComponent(
-                  project.is_software ? `Customize ${project.title}` : `Build similar to ${project.title}`
-                )}`}
+                href={briefUrl}
                 className="btn-brand mt-5 w-full"
               >
                 <span>Build something similar</span>
@@ -253,9 +253,9 @@ export default async function ProjectDetailPage({
         {related.length > 0 && (
           <section className="mt-16 border-t border-[var(--line)] pt-12">
             <h2 className="font-display text-2xl font-bold text-[var(--text)]">
-              More shipped work
+              More projects
             </h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="related-stories mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <Link
                   key={item.slug}
@@ -268,7 +268,7 @@ export default async function ProjectDetailPage({
                         src={item.image_resolved}
                         alt={item.title}
                         loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top motion-safe:transition-transform duration-500 motion-safe:group-hover:scale-105"
                       />
                     </div>
                   )}

@@ -1,5 +1,11 @@
 # Release history
 
+## P7.16 · creatsify-p7.16 · done
+
+Give case studies, the journal, articles and privacy the same interactive scenes. Add clearer demo, licensing and brief actions, safe formatting for published stories, privacy shortcuts and a responsive lost-page illustration. Fit the standalone work stage below navigation without counting its height twice. Load case studies on demand instead of prefetching every hidden project.
+
+Baseline `97aec29`. Roll back with `git revert creatsify-p7.16`, rebuild and verify both remotes and the live pages.
+
 ## P7.15 · creatsify-p7.15 · done
 
 Services, About, Software, Packages, Reviews, Support and Contact share responsive lighting and their own Fluffy reactions. Service navigation follows the visible section. Support forms fit narrow screens and the example scrolls independently.

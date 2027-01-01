@@ -1,6 +1,7 @@
+import { StoryText } from '@/components/ui/StoryText';
 import { pageMetadata } from '@/lib/siteMetadata';
 import { ArticleSchema } from '@/components/ArticleSchema';
-import { PageFluffy } from '@/components/ui/PageFluffy';
+import { StudioScene } from '@/components/ui/StudioScene';
 import { journalCover } from '@/lib/journalCover';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -32,46 +33,41 @@ export default async function BlogDetailPage({
   if (!post) notFound();
 
   return (
-    <article className="mx-auto max-w-[780px] px-5 py-14 sm:px-6 lg:py-20">
+    <article className="studio-width studio-page story-page">
       <ArticleSchema type="BlogPosting" title={post.title} path={`/blog/${post.slug}`} description={post.excerpt} date={post.published_at} author={post.author_name} image={post.featured_image} />
       <Link
         href="/blog"
         className="text-link min-h-11"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        <span>Back to Blog</span>
+        <span>Studio notes</span>
       </Link>
 
-      <div className="scene-header">
-        <div>
-          <header className="mt-7">
+      <StudioScene scene="article">
+        <header>
+          <h1>{post.title}</h1>
+          <div className="article-info">
             {post.category && (
-              <span className="text-sm font-semibold text-[var(--accent)]">
-                {post.category}
-              </span>
+              <span className="text-sm font-semibold text-[var(--accent)]">{post.category}</span>
             )}
-            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-              {post.title}
-            </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
+            <div className="flex flex-wrap gap-3 text-xs text-[var(--muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <User className="h-3.5 w-3.5" />
+                <User className="size-4 shrink-0" />
                 {post.author_name || 'Creatsify Engineering Team'}
               </span>
               {post.published_at && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5" />
-                  {new Date(post.published_at).toLocaleDateString()}
+                  <Calendar className="size-4 shrink-0" />
+                  {new Date(post.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                 </span>
               )}
             </div>
-          </header>
-        </div>
-        <PageFluffy scene="article" />
-      </div>
+          </div>
+        </header>
+      </StudioScene>
 
       {journalCover(post) && (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--line)]">
+        <div className="article-cover">
           <img
             src={journalCover(post)}
             alt={post.title}
@@ -80,8 +76,12 @@ export default async function BlogDetailPage({
         </div>
       )}
 
-      <div className="mt-8 space-y-5 text-[15.5px] leading-[1.8] text-[var(--text)] whitespace-pre-line">
-        {post.content || post.excerpt}
+      <div className="reading-column">
+        <StoryText content={post.content || post.excerpt} />
+        <nav className="reading-links" aria-label="After the article">
+          <Link href="/blog" className="text-link"><ArrowLeft size={16} /> All notes</Link>
+          <Link href="/portfolio" className="btn-brand">Explore our work</Link>
+        </nav>
       </div>
     </article>
   );

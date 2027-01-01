@@ -1,0 +1,23 @@
+.lost-page {
+  min-height:100svh;
+  isolation:isolate;
+  position:relative;
+  background:radial-gradient(ellipse at 50% 40%,#228bff22,transparent 64%);
+}
+.lost-mascot { width:clamp(168px,26vw,276px); aspect-ratio:1; margin-bottom:16px; }
+.lost-art {
+  position:absolute;
+  z-index:-1;
+  translate:0 -52%;
+  font:800 min(39vw,360px)/1 Sora,sans-serif;
+  letter-spacing:-.08em;
+  padding-right:.08em;
+  color:transparent;
+  -webkit-text-stroke:1px color-mix(in srgb,var(--accent) 50%,transparent);
+  background:linear-gradient(168deg,#2599ff40,transparent 65%) text;
+  user-select:none;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .lost-art { animation:lost-entrance .8s ease-out; }
+}
+@keyframes lost-entrance { from { scale:.85;opacity:0; } }

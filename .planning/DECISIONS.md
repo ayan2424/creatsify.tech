@@ -23,3 +23,5 @@
 - **v1.11** — Carry the service and work layout through the remaining homepage sections. Keep the form and real product links functional. / Services aur work ka andaaz baqi homepage mein bhi rakhein. Form aur software ke asli links chalte rahein.
 
 - **v1.12** — Bring the homepage styling to inner pages while keeping the path to a quote, review or support ticket clear. / Andar ke pages ko homepage jaisa banayein aur quote, review ya support ticket tak pohanchna aasaan rakhein.
+
+- **v1.13** — Keep the homepage's scroll-driven work deck and use its visual language throughout the public site. Test mobile navigation and reading as well as the first screen. / Homepage wala scroll se chalne wala work deck barkarar rakhein. Public pages mein usi design ki jhalak ho. Pehli screen ke saath mobile menu aur parhne ka tajurba bhi check karein.

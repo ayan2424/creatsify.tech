@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.12
+Version 1.13
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -607,3 +607,11 @@ Carry the service and work layout through the remaining homepage sections. Keep 
 Bring the homepage styling to inner pages while keeping the path to a quote, review or support ticket clear.
 
 **Acceptance** — Build and typecheck. Check both themes at 320, 390 and 1366 px across the test set. Verify service selection, form focus, review jump, package tabs and estimator with normal and reduced motion. No live submissions.
+
+### P7.16 [done] Portfolio, studio notes and reading layouts
+
+**Release** — Give case studies, the journal, articles and privacy the same interactive scenes. Add clearer demo, licensing and brief actions, safe formatting for published stories, privacy shortcuts and a responsive lost-page illustration. Fit the standalone work stage below navigation without counting its height twice. Load case studies on demand instead of prefetching every hidden project.
+
+Keep the homepage's scroll-driven work deck and use its visual language throughout the public site. Test mobile navigation and reading as well as the first screen.
+
+**Acceptance** — Production build, types, CMS text tests, published article links, project comparison and privacy navigation. Audit 28 local guest routes at 320, 390, 768 and 1440 px in Chromium, recheck changed layouts, then verify the deployed sitemap on mobile. Keep account and payment actions untouched.
