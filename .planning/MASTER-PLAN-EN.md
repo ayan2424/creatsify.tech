@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.9
+Version 1.10
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -583,3 +583,11 @@ Keep the large white footer logo quiet at rest and reveal its original colors lo
 Show one project per view. Keep the document scrollable in both directions without trapping touch, wheel or keyboard input.
 
 **Acceptance** — Check all projects, service filters, private work requests, keyboard controls, reduced motion, mobile and exit into the next section.
+
+### P7.13 [done] Consistent dropdown insets
+
+**Release** — All Next.js routes inherit a single select treatment. The indicator sits inside the field with dedicated text space and mirrors for right-to-left content. Multiple selection, listboxes and forced colors retain browser affordances.
+
+Use the shared inset for future dropdowns across public, staff and client screens.
+
+**Acceptance** — Check desktop, mobile, native keyboard selection, RTL, forced colors and dynamic controls.

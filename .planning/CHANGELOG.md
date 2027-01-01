@@ -1,5 +1,11 @@
 # Release history
 
+## P7.13 · creatsify-p7.13 · done
+
+All Next.js routes inherit a single select treatment. The indicator sits inside the field with dedicated text space and mirrors for right-to-left content. Multiple selection, listboxes and forced colors retain browser affordances.
+
+Baseline `052af8d`. Roll back with `git revert creatsify-p7.13`, rebuild and verify both remotes and the live pages.
+
 ## P7.12 · creatsify-p7.12 · done
 
 A shared sticky stage replaces stacked cards on the homepage and portfolio. Native scrolling changes the project in depth. Left and right rails select services and projects, with direct case study links.

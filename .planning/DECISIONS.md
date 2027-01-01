@@ -17,3 +17,5 @@
 - **v1.8** — Keep the large white footer logo quiet at rest and reveal its original colors locally. / Footer ka bara logo aam haalat mein halka safed rakhein aur pointer ke neeche asli rang dikhayein.
 
 - **v1.9** — Show one project per view. Keep the document scrollable in both directions without trapping touch, wheel or keyboard input. / Ek waqt mein ek kaam dikhayein aur touch, wheel aur keyboard se dono taraf scroll khula rakhein.
+
+- **v1.10** — Use the shared inset for future dropdowns across public, staff and client screens. / Website, staff aur client screens par naye dropdowns mein bhi yahi faasla rakhein.

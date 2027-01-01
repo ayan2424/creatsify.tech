@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.9
+Version 1.10
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -583,3 +583,11 @@ Footer ka bara logo aam haalat mein halka safed rakhein aur pointer ke neeche as
 Ek waqt mein ek kaam dikhayein aur touch, wheel aur keyboard se dono taraf scroll khula rakhein.
 
 **Jaanch** — Tamam projects, service filters, private kaam ki darkhwast, keyboard, kam harkat, mobile aur agle section tak scroll check karein.
+
+### P7.13 [done] Dropdown ke teer ka faasla
+
+**Tabdeeli** — Next.js ke har hissay mein dropdown ka teer kinare se andar hai aur matn ki jagah alag hai. Daayen se baayen likhai mein teer doosri taraf chala jata hai. Multiple selection, listboxes aur forced colors ka asal andaaz barqarar hai.
+
+Website, staff aur client screens par naye dropdowns mein bhi yahi faasla rakhein.
+
+**Jaanch** — Desktop, mobile, keyboard se intikhab, ulat simt, forced colors aur naye controls check karein.

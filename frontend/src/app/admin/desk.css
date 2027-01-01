@@ -27,7 +27,7 @@ small{font-size:12px}
 .panel{min-width:0;padding:clamp(16px,1.6vw,29px);border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(130deg,#ffffff04,transparent 72%),var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(18px);overflow-wrap:anywhere}
 .btn,.icon-btn,.field,.desk-search,.login-input{display:inline-flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--line);border-radius:99px;min-height:var(--target);max-width:100%;padding:9px 16px;gap:8px;font-weight:650;font-size:13px}
 .field,.login-input{background:var(--veil);border-radius:var(--control-radius);font-weight:500}
-select.field{padding-right:9px;cursor:pointer}
+select.field{cursor:pointer}
 textarea.field{min-height:102px}
 .icon-btn,.desk-search{width:var(--target);height:var(--target);min-height:0;padding:0;flex-shrink:0;position:relative}
 .icon-btn svg,.desk-search svg,.desk-group a svg,.login-input svg{width:18px;height:18px;flex-shrink:0}
