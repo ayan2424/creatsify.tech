@@ -179,19 +179,21 @@ textarea.field{min-height:102px}
 
 .plot .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .trend-table:focus-visible { outline-offset:-3px }
-.chart-switcher{display:inline-flex;align-items:center;gap:2px;padding:3px;max-width:100%;border-radius:99px;border:1px solid var(--line);background:var(--veil);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.chart-switcher{display:inline-flex;align-items:center;gap:2px;padding:3px;max-width:100%;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 4%,var(--surface));overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
 .chart-switcher::-webkit-scrollbar{display:none}
-.chart-switcher-group{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}
-.chart-switcher-btn{display:inline-flex;align-items:center;justify-content:center;min-inline-size:32px;min-block-size:32px;padding:0;border-radius:99px;border:1px solid transparent;color:var(--muted);flex-shrink:0;scroll-snap-align:center}
+.chart-switcher-group{display:inline-flex;align-items:center;gap:2px;min-width:0}
+.chart-switcher-btn{display:inline-flex;align-items:center;justify-content:center;min-inline-size:24px;inline-size:34px;aspect-ratio:1;padding:0;border-radius:99px;border:1px solid transparent;color:var(--muted);flex-shrink:1;scroll-snap-align:center}
 .chart-switcher-btn svg{width:15px;height:15px;flex-shrink:0}
-.chart-switcher-btn[aria-pressed=true]{color:var(--ink);background:var(--accent);border-color:transparent;box-shadow:0 4px 12px -6px var(--accent)}
+.chart-switcher-btn[aria-pressed=true]{color:var(--surface);background:var(--text);border-color:transparent;box-shadow:0 3px 8px #0003}
 .chart-switcher-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .chart-switcher-sep{display:block;align-self:stretch;margin:5px 2px;border-inline-start:1px solid var(--line);flex-shrink:0}
+.chart-switcher > .chart-switcher-btn{flex-shrink:0}
+@media(max-width:374px){.chart-switcher,.chart-switcher-group{gap:0}.chart-switcher > .chart-switcher-btn{inline-size:28px}}
 @media(hover:hover) and (pointer:fine){
   .chart-switcher-btn:not([aria-pressed=true]):hover{color:var(--text);background:var(--hover)}
 }
 @media(pointer:coarse),(max-width:680px){
-  .chart-switcher-btn{min-inline-size:38px;min-block-size:38px}
+  .chart-switcher-btn{inline-size:38px}
 }
 @media(prefers-reduced-motion:no-preference){
   .chart-switcher-btn{transition:background .16s ease,color .16s ease,border-color .16s ease}

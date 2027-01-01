@@ -5,19 +5,18 @@ import {
   Activity,
   ArrowDownToLine,
   ArrowUpRight,
-  ChartColumn,
-  ChartSpline,
-  ChartLine,
+  SlidersHorizontal,
   CheckSquare,
   Folder,
   Inbox,
   MessagesSquare,
-  Table2,
   Ticket,
   Users,
 } from 'lucide-react';
+import { ChartSwitch, Choices, miniViews, trendViews, useChartView, type ChartMode } from './ChartControls';
+import { Distribution, Ranking } from './Distribution';
+import css from './ChartControls.module.css';
 import { BusinessSummary } from './BusinessSummary';
-import { ChartSwitcher, type ChartOption } from './ChartSwitcher';
 import { TrafficBreakdown, type Groups } from './TrafficBreakdown';
 import { api, useDesk } from './client';
 import { Modal, Failure, Skeleton, Empty } from './Controls';
@@ -28,13 +27,6 @@ const labels = {
   inquiries: 'Inquiries',
   whatsapp: 'WhatsApp clicks',
 };
-type TrendMode = 'area' | 'line' | 'bars' | 'table';
-const trendViews: readonly ChartOption<TrendMode>[] = [
-  { value: 'area', label: 'Show area chart', short: 'Area', icon: ChartSpline },
-  { value: 'line', label: 'Show line chart', short: 'Line', icon: ChartLine },
-  { value: 'bars', label: 'Show bar chart', short: 'Bars', icon: ChartColumn },
-  { value: 'table', label: 'Show data table', short: 'Table', icon: Table2 },
-];
 type Metric = keyof typeof labels;
 type Point = Record<Metric, number> & { day: string; observed: number };
 type OutcomeKey = 'first_staff_reply' | 'purchase_verified' | 'project_won';
@@ -44,9 +36,9 @@ const outcomeLabels: Record<OutcomeKey, string> = {
   project_won: 'Projects won',
 };
 type Traffic = {
+  outcomes?: Partial<Record<OutcomeKey, number>>;
   groups?: Groups;
   intent?: Record<string, number | null>;
-  outcomes?: Partial<Record<OutcomeKey, number>>;
   daysList: Point[];
   totals: Point;
   previous: Point;
@@ -66,6 +58,7 @@ const when = (day: string) =>
   new Date(day + 'T12:00:00').toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
 const num = (x: number) => Number(x).toLocaleString('en-US');
 function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: string }) {
+  const gradient = useId();
   const [at, pick] = useState<number | null>(null);
   const max = Math.max(4, ...data.map((r) => r[metric]));
   const step = Math.ceil(max / 4);
@@ -81,10 +74,36 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
     }
     const segment = segments[segments.length - 1];
     const mid = (x(i) + x(i - 1)) / 2;
-    segment.path += ' C' + [mid, y(i - 1), mid, y(i), x(i), y(i)].join(' ');
+    segment.path +=
+      mode === 'step' ? ' H' + x(i) + ' V' + y(i) : ' C' + [mid, y(i - 1), mid, y(i), x(i), y(i)].join(' ');
     segment.end = i;
   });
   const active = at !== null && data[at] ? at : null;
+  if (mode === 'horizontal' || mode === 'pie') {
+    const observed = data.filter((p) => p.observed);
+    if (mode === 'horizontal')
+      return (
+        <Distribution
+          label={labels[metric]}
+          rows={observed.map((p) => ({
+            label: when(p.day),
+            value: Number(p[metric]),
+          }))}
+          share={false}
+          mode="horizontal"
+        />
+      );
+    const byDay = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label) => ({ label, value: 0 }));
+    observed.forEach((p) => {
+      byDay[(new Date(p.day + 'T12:00:00').getDay() + 6) % 7].value += Number(p[metric]);
+    });
+    return (
+      <>
+        <small>{labels[metric]} by weekday · recorded days only</small>
+        <Distribution label={labels[metric]} rows={byDay} mode="pie" />
+      </>
+    );
+  }
   if (mode === 'table')
     return (
       <div className="trend-table" role="region" tabIndex={0} aria-label={labels[metric] + ' by date'}>
@@ -108,7 +127,8 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
     );
   return (
     <div
-      className="plot" role="group"
+      className="plot"
+      role="group"
       tabIndex={0}
       aria-label={labels[metric] + '. Use arrow keys for daily totals.'}
       onPointerMove={(e) => {
@@ -140,57 +160,62 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
       ))}
       <svg viewBox="0 0 700 220" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="fill-traffic" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
             <stop stopColor="currentColor" stopOpacity=".42" />
             <stop offset="1" stopColor="currentColor" stopOpacity="0" />
           </linearGradient>
         </defs>
         {mode === 'bars' ? (
-          data.map((p, i) => (
-            <rect
-              key={p.day}
-              x={x(i) - 210 / data.length}
-              y={y(i)}
-              width={420 / data.length}
-              height={210 - y(i)}
-              rx={4}
-              fill="currentColor"
-            />
-          ))
+          data.map(
+            (p, i) =>
+              !!p.observed && (
+                <rect
+                  key={p.day}
+                  x={x(i) - 210 / data.length}
+                  y={y(i)}
+                  width={420 / data.length}
+                  height={210 - y(i)}
+                  rx={4}
+                  fill="currentColor"
+                />
+              ),
+          )
         ) : (
           <>
-            {segments.map(({ start, end, path }) => (
-              <g key={start}>
-                {mode === 'area' && (
-                  <path d={path + ' L' + x(end) + ' 210 L' + x(start) + ' 210 Z'} fill="url(#fill-traffic)" />
-                )}
-                <path
-                  d={path}
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  fill="none"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </g>
-            ))}
-            {data.map(
-              (p, i) =>
-                p.observed &&
-                (data.length < 16 || !data[i - 1]?.observed || !data[i + 1]?.observed) && (
-                  <circle
-                    key={p.day}
-                    cx={x(i)}
-                    cy={y(i)}
-                    r="4.5"
-                    fill="var(--surface)"
+            {mode !== 'dots' &&
+              segments.map(({ start, end, path }) => (
+                <g key={start}>
+                  {mode === 'area' && (
+                    <path
+                      d={path + ' L' + x(end) + ' 210 L' + x(start) + ' 210 Z'}
+                      fill={'url(#' + gradient + ')'}
+                    />
+                  )}
+                  <path
+                    d={path}
                     stroke="currentColor"
-                    strokeWidth="2.5"
+                    strokeWidth="3"
+                    fill="none"
+                    vectorEffect="non-scaling-stroke"
                   />
-                ),
-            )}
+                </g>
+              ))}
           </>
         )}
       </svg>
+      {mode !== 'bars' &&
+        data.map(
+          (p, i) =>
+            !!p.observed &&
+            (mode === 'dots' || data.length < 16 || !data[i - 1]?.observed || !data[i + 1]?.observed) && (
+              <span
+                aria-hidden="true"
+                className={css.point}
+                key={p.day}
+                style={{ left: x(i) / 7 + '%', top: y(i) / 2.2 + '%' }}
+              />
+            ),
+        )}
       {data.map(
         (p, i) =>
           i % Math.ceil(data.length / 5) === 0 && (
@@ -200,7 +225,10 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
           ),
       )}
       <span className="sr-only" role="status" aria-atomic="true">
-        {active !== null && (when(data[active].day) + ', ' + (data[active].observed ? num(data[active][metric]) : 'No observations'))}
+        {active !== null &&
+          when(data[active].day) +
+            ', ' +
+            (data[active].observed ? num(data[active][metric]) : 'No observations')}
       </span>
       {active !== null && (
         <b
@@ -217,15 +245,16 @@ function Trend({ data, metric, mode }: { data: Point[]; metric: Metric; mode: st
 
 function Analytics({ detail }: { detail: boolean }) {
   const { can, user } = useDesk();
-  const key = 'desk-traffic-' + user.id;
   const trendId = useId();
+  const key = 'desk-traffic-' + user.id;
   const [ready, setReady] = useState(false);
   const [days, setDays] = useState('7'),
     [source, setSource] = useState(''),
     [device, setDevice] = useState('');
   const [dates, setDates] = useState({ from: '', to: '' });
+  const [filters, showFilters] = useState(false);
   const [metric, setMetric] = useState<Metric>('sessions'),
-    [mode, setMode] = useState<TrendMode>('area'),
+    [mode, setMode] = useState<ChartMode>('area'),
     [full, expand] = useState(false);
   const [traffic, load] = useState<Traffic>(),
     [error, fail] = useState(''),
@@ -235,7 +264,7 @@ function Analytics({ detail }: { detail: boolean }) {
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
       if (['7', '14', '30'].includes(saved.days)) setDays(saved.days);
       if (Object.hasOwn(labels, saved.metric)) setMetric(saved.metric);
-      if (['area', 'bars', 'table', 'line'].includes(saved.mode)) setMode(saved.mode as TrendMode);
+      if (trendViews.includes(saved.mode)) setMode(saved.mode);
     } catch {}
     setReady(true);
   }, [key]);
@@ -286,26 +315,14 @@ function Analytics({ detail }: { detail: boolean }) {
   const chart = traffic && (
     <>
       <div className="row spread">
-        <select
-          className="field"
-          aria-label="Chart metric"
-          value={metric}
-          onChange={(e) => setMetric(e.target.value as Metric)}
-        >
-          {Object.entries(labels).map(([k, l]) => (
-            <option value={k} key={k}>
-              {l}
-            </option>
-          ))}
-        </select>
-        <ChartSwitcher
-          label="Trend chart options"
+        <Choices label="Chart metric" options={labels} value={metric} onChange={setMetric} tabs />
+        <ChartSwitch
+          label="Traffic"
           controlsId={trendId}
-          options={trendViews}
-          value={mode}
+          mode={mode}
+          choices={trendViews}
           onChange={setMode}
-          onExpand={!full ? () => expand(true) : undefined}
-          expandLabel="Expand chart"
+          onExpand={full ? undefined : () => expand(true)}
         />
       </div>
       <div className="row">
@@ -315,7 +332,7 @@ function Analytics({ detail }: { detail: boolean }) {
         </small>
         <small>{change === null ? 'in previous period' : 'vs previous period'}</small>
       </div>
-      <div id={trendId}>
+      <div id={trendId} className={css.transition} key={metric + mode}>
         <Trend data={traffic.daysList} metric={metric} mode={mode} />
       </div>
       {traffic.daysList.some((day) => !day.observed) && (
@@ -337,47 +354,70 @@ function Analytics({ detail }: { detail: boolean }) {
               : 'Website activity'}
           </p>
         </div>
-        <div className="row traffic-filters">
-          <select
-            aria-label="Source"
-            className="field"
-            value={source}
-            onChange={(e) => setSource(e.target.value)}
-          >
-            <option value="">All sources</option>
-            {['direct', 'search', 'social', 'referral', 'campaign'].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-          <select
-            aria-label="Device"
-            className="field"
-            value={device}
-            onChange={(e) => setDevice(e.target.value)}
-          >
-            <option value="">All devices</option>
-            {['desktop', 'tablet', 'mobile'].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-          <select
-            aria-label="Date range"
-            className="field"
+        <div className="row">
+          <Choices
+            label="Date range"
             value={days}
-            onChange={(e) => setDays(e.target.value)}
+            onChange={setDays}
+            options={{ '7': '7 days', '14': '14 days', '30': '30 days', custom: 'Custom' }}
+          />
+          <button
+            type="button"
+            className="btn"
+            aria-expanded={filters}
+            aria-controls="traffic-options"
+            onClick={() => showFilters(!filters)}
           >
-            {['7', '14', '30'].map((n) => (
-              <option key={n} value={n}>
-                Last {n} days
-              </option>
-            ))}
-            <option value="custom">Custom dates</option>
-          </select>
+            <SlidersHorizontal size={16} />
+            {[source, device].filter(Boolean).join(' · ') || 'Filters'}
+          </button>
           {can('analytics.export') && traffic && !incomplete && (
             <a className="btn" href={'/api/v1/admin/traffic?' + query + '&format=csv'}>
               <ArrowDownToLine size={16} />
               Export CSV
             </a>
+          )}
+        </div>
+      </div>
+      <div id="traffic-options" hidden={!filters}>
+        <div className={css.filterPanel}>
+          <div>
+            <small>Source</small>
+            <Choices
+              label="Source"
+              value={source}
+              onChange={setSource}
+              tabs
+              options={{
+                '': 'All',
+                direct: 'Direct',
+                search: 'Search',
+                social: 'Social',
+                referral: 'Referral',
+                campaign: 'Campaign',
+              }}
+            />
+          </div>
+          <div>
+            <small>Device</small>
+            <Choices
+              label="Device"
+              value={device}
+              onChange={setDevice}
+              tabs
+              options={{ '': 'All', desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' }}
+            />
+          </div>
+          {(source || device) && (
+            <button
+              className="btn"
+              onClick={() => {
+                setDevice('');
+                setSource('');
+              }}
+            >
+              Reset filters
+            </button>
           )}
         </div>
       </div>
@@ -416,7 +456,7 @@ function Analytics({ detail }: { detail: boolean }) {
                 <small>Active in the last 5 minutes</small>
               </div>
               <h3>Traffic sources</h3>
-              <Ranking values={traffic.sources.map((s) => [s.source, +s.sessions])} />
+              <Ranking label="Traffic sources" values={traffic.sources.map((s) => [s.source, +s.sessions])} />
               {!detail && (
                 <Link className="row accent" href="/admin/analytics">
                   View analytics <ArrowUpRight size={16} />
@@ -429,12 +469,14 @@ function Analytics({ detail }: { detail: boolean }) {
             <div className="dashboard-pair">
               <div className="panel stack">
                 <h2>Devices</h2>
-                <Ranking values={traffic.devices.map((d) => [d.device, +d.sessions])} />
+                <Ranking label="Devices" values={traffic.devices.map((d) => [d.device, +d.sessions])} />
               </div>
               <div className="panel stack">
                 <h2>Ordered inquiry funnel</h2>
                 <small>Only sessions completing each step in order count here.</small>
                 <Ranking
+                  label="Inquiry funnel"
+                  overlap
                   values={['service', 'work', 'brief', 'completed'].map((s) => [
                     s,
                     +(traffic.totals as any)[s],
@@ -444,11 +486,15 @@ function Analytics({ detail }: { detail: boolean }) {
             </div>
           )}
           {detail && (traffic.intent || (traffic.outcomes && Object.keys(traffic.outcomes).length > 0)) && (
-            <div className={traffic.outcomes && Object.keys(traffic.outcomes).length > 0 ? 'dashboard-pair' : ''}>
+            <div
+              className={traffic.outcomes && Object.keys(traffic.outcomes).length > 0 ? 'dashboard-pair' : ''}
+            >
               {traffic.intent && (
                 <section className="panel stack">
                   <h2>Engaged sessions</h2>
                   <Ranking
+                    label="Engaged sessions"
+                    overlap
                     values={Object.entries(traffic.intent)
                       .filter(([, value]) => value !== null)
                       .map(([key, v]) => [key, Number(v)])}
@@ -460,12 +506,15 @@ function Analytics({ detail }: { detail: boolean }) {
                 <section className="panel stack">
                   <h2>Verified outcomes</h2>
                   <Ranking
+                    label="Verified outcomes"
+                    overlap
                     values={(Object.keys(outcomeLabels) as OutcomeKey[])
                       .filter((key) => typeof traffic.outcomes?.[key] === 'number')
                       .map((key) => [outcomeLabels[key], Number(traffic.outcomes?.[key] ?? 0)])}
                   />
                   <small>
-                    Server-confirmed records for these dates, kept separate from visitor source or device attribution.
+                    Server-confirmed records for these dates, kept separate from visitor source or device
+                    attribution.
                   </small>
                 </section>
               )}
@@ -481,25 +530,8 @@ function Analytics({ detail }: { detail: boolean }) {
     </>
   );
 }
-function Ranking({ values }: { values: [string, number][] }) {
-  const max = Math.max(1, ...values.map((v) => v[1]));
-  return (
-    <div className="rankings">
-      {!values.length && <Empty>No records in this period.</Empty>}
-      {values.map(([label, v]) => (
-        <div key={label}>
-          <div className="row spread">
-            <span>{label.replaceAll('_', ' ')}</span>
-            <b>{num(v)}</b>
-          </div>
-          <i style={{ width: (100 * v) / max + '%' }} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function Dashboard({ detail }: { detail: boolean }) {
+  const [spark, changeSpark] = useChartView('workload', miniViews);
   const [data, set] = useState<any>(),
     [error, fail] = useState(''),
     [version, retry] = useState(0),
@@ -532,7 +564,7 @@ export default function Dashboard({ detail }: { detail: boolean }) {
           <>
             <div className="row spread">
               <h2>Studio workload</h2>
-              <small>Current totals · Lines show new records over 7 days</small>
+              <ChartSwitch label="Workload" choices={miniViews} mode={spark} onChange={changeSpark} />
             </div>
             <section className="stat-grid">
               {cards.map(([key, title, href, Icon]) => {
@@ -549,16 +581,40 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                       <small>{num(points.reduce((sum, value) => sum + Number(value), 0))} new in 7d</small>
                     )}
                     {!!points.length && (
-                      <svg viewBox="0 0 120 34" aria-label="New records in the last seven days">
-                        <polyline
-                          fill="none"
-                          strokeWidth="2.5"
-                          stroke="white"
-                          strokeLinejoin="round"
-                          points={points
-                            .map((v, i) => i * 20 + ',' + (31 - (27 * v) / Math.max(...points, 1)))
-                            .join(' ')}
-                        />
+                      <svg
+                        viewBox="0 0 120 34"
+                        role="img"
+                        aria-label={'Daily new records: ' + points.join(', ')}
+                      >
+                        {points.map((v, i) => {
+                          const x = 4 + (i * 112) / Math.max(points.length - 1, 1),
+                            h = (27 * v) / Math.max(...points, 1);
+                          if (spark === 'bars')
+                            return (
+                              <rect key={i} x={x - 4} y={31 - h} width={8} height={h} rx={2} fill="white" />
+                            );
+                          if (spark === 'dots')
+                            return <circle key={i} cx={x} cy={31 - h} r={2.7} fill="white" />;
+                          if (!i) return null;
+                          const prev = 31 - (27 * points[i - 1]) / Math.max(...points, 1);
+                          return (
+                            <path
+                              key={i}
+                              d={
+                                'M' +
+                                (x - 112 / (points.length - 1)) +
+                                ' ' +
+                                prev +
+                                (spark === 'step' ? ' H' + x + ' V' : ' L' + x + ' ') +
+                                (31 - h)
+                              }
+                              stroke="white"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                              fill="none"
+                            />
+                          );
+                        })}
                       </svg>
                     )}
                   </Link>
@@ -574,19 +630,15 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                   </small>
                   <small> · {data.priorities.todayCount} due today</small>
                 </div>
-                <select
-                  aria-label="Filter priorities"
-                  className="field"
+                <Choices
+                  label="Filter priorities"
+                  options={{ all: 'All due', late: 'Overdue', today: 'Today' }}
                   value={due}
-                  onChange={(e) => {
-                    filter(e.target.value);
+                  onChange={(next) => {
+                    filter(next);
                     move(1);
                   }}
-                >
-                  <option value="all">All due</option>
-                  <option value="late">Overdue</option>
-                  <option value="today">Today</option>
-                </select>
+                />
               </div>
               {data.priorities.items.map((i: any) => (
                 <Link className="row spread" key={i.kind + i.id} href={i.path}>
@@ -618,6 +670,7 @@ export default function Dashboard({ detail }: { detail: boolean }) {
                 <section key={k} className="panel stack">
                   <h2>{k === 'projects' ? 'Project status' : 'Client pipeline'}</h2>
                   <Ranking
+                    label={k === 'projects' ? 'Project status' : 'Client pipeline'}
                     values={Object.entries(data[k] as Record<string, number>).filter(
                       ([key]) => key !== 'all',
                     )}

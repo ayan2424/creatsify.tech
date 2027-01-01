@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
+import { Choices, ChartSwitch, comparisonViews, useChartView } from './ChartControls';
+import { Distribution } from './Distribution';
 import { api } from './client';
 import { Failure, Skeleton } from './Controls';
 import styles from './BusinessSummary.module.css';
@@ -106,6 +108,8 @@ function formatMoney(currency: string, decimal: string): string {
 }
 
 export function BusinessSummary() {
+  const [mode, changeMode] = useChartView('activity', comparisonViews, 'table');
+  const [metric, setMetric] = useState<keyof typeof baseColumns>('leads');
   const [period, select] = useState('week');
   const [currency, setCurrency] = useState('');
   const [tab, setTab] = useState<TabKey>('by_client');
@@ -122,7 +126,7 @@ export function BusinessSummary() {
         if (!active) return;
         setReport(result);
         const list = result.finance?.currencies ?? [];
-        setCurrency((prev) => (prev && list.includes(prev) ? prev : list[0] ?? ''));
+        setCurrency((prev) => (prev && list.includes(prev) ? prev : (list[0] ?? '')));
       })
       .catch((err) => {
         if (active) fail(err.message);
@@ -135,7 +139,7 @@ export function BusinessSummary() {
   const finance = report?.finance ?? null;
   const proposals = report?.proposals ?? null;
   const currencies = finance?.currencies ?? [];
-  const activeCurrency = currency && currencies.includes(currency) ? currency : currencies[0] ?? '';
+  const activeCurrency = currency && currencies.includes(currency) ? currency : (currencies[0] ?? '');
   const ledgerRow = finance?.summary.find((item) => item.currency === activeCurrency) ?? null;
 
   const proposalPeriodMap = new Map((proposals?.periods ?? []).map((p) => [p.from, p]));
@@ -158,7 +162,7 @@ export function BusinessSummary() {
     { key: 'projects' as const, label: 'Project margin', count: projectRows.length },
   ].filter((item) => item.count > 0);
 
-  const activeTab = tabs.some((t) => t.key === tab) ? tab : tabs[0]?.key ?? 'by_client';
+  const activeTab = tabs.some((t) => t.key === tab) ? tab : (tabs[0]?.key ?? 'by_client');
   const breakdownRows: BreakdownRow[] =
     activeTab === 'by_client'
       ? clientRows
@@ -181,7 +185,15 @@ export function BusinessSummary() {
           )}
         </div>
         <div className="row">
-          {currencies.length > 1 && (
+          {currencies.length > 1 && currencies.length <= 4 && (
+            <Choices
+              label="Ledger currency"
+              options={Object.fromEntries(currencies.map((c) => [c, c]))}
+              value={activeCurrency}
+              onChange={setCurrency}
+            />
+          )}
+          {currencies.length > 4 && (
             <select
               className="field"
               aria-label="Ledger currency"
@@ -195,15 +207,12 @@ export function BusinessSummary() {
               ))}
             </select>
           )}
-          <select
-            className="field"
-            aria-label="Activity period"
+          <Choices
+            label="Activity period"
             value={period}
-            onChange={(e) => select(e.target.value)}
-          >
-            <option value="week">Weekly</option>
-            <option value="month">Monthly</option>
-          </select>
+            onChange={select}
+            options={{ week: 'Weekly', month: 'Monthly' }}
+          />
           {report?.can_export && (
             <a className="btn" href={`/api/v1/admin/business?period=${period}&format=csv`}>
               <Download size={15} /> Export CSV
@@ -219,7 +228,11 @@ export function BusinessSummary() {
       ) : (
         <>
           {ledgerRow && (
-            <div className={styles.metrics} role="region" aria-label={`Ledger summary in ${ledgerRow.currency}`}>
+            <div
+              className={styles.metrics}
+              role="region"
+              aria-label={`Ledger summary in ${ledgerRow.currency}`}
+            >
               <div className={styles.card}>
                 <span>Net received</span>
                 <strong>{formatMoney(ledgerRow.currency, ledgerRow.received)}</strong>
@@ -272,7 +285,9 @@ export function BusinessSummary() {
                   </strong>
                   <small>
                     Expenses {formatMoney(ledgerRow.currency, ledgerRow.expenses)}
-                    {ledgerRow.labor_cost !== null ? ` · Labor ${formatMoney(ledgerRow.currency, ledgerRow.labor_cost)}` : ''}
+                    {ledgerRow.labor_cost !== null
+                      ? ` · Labor ${formatMoney(ledgerRow.currency, ledgerRow.labor_cost)}`
+                      : ''}
                   </small>
                 </div>
               )}
@@ -284,7 +299,9 @@ export function BusinessSummary() {
                     {formatMoney(ledgerRow.currency, ledgerRow.gross_margin)}
                   </strong>
                   <small>
-                    {ledgerRow.margin_rate !== null ? `${ledgerRow.margin_rate}% of net receipts` : 'After recorded costs'}
+                    {ledgerRow.margin_rate !== null
+                      ? `${ledgerRow.margin_rate}% of net receipts`
+                      : 'After recorded costs'}
                   </small>
                 </div>
               )}
@@ -346,7 +363,10 @@ export function BusinessSummary() {
               </div>
               <div className={styles.wrap} role="region" tabIndex={0} aria-label="Revenue breakdown table">
                 {activeTab === 'projects' ? (
-                  <table className={`${styles.summary} ${styles.breakdown}`} aria-label="Project profitability">
+                  <table
+                    className={`${styles.summary} ${styles.breakdown}`}
+                    aria-label="Project profitability"
+                  >
                     <thead>
                       <tr>
                         <th scope="col">Project</th>
@@ -365,7 +385,9 @@ export function BusinessSummary() {
                           <td data-label="Labor">{formatMoney(row.currency, row.labor_cost)}</td>
                           <td
                             data-label="Margin"
-                            className={row.margin_minor !== null && row.margin_minor < 0 ? 'negative' : undefined}
+                            className={
+                              row.margin_minor !== null && row.margin_minor < 0 ? 'negative' : undefined
+                            }
                           >
                             {row.margin !== null
                               ? `${formatMoney(row.currency, row.margin)}${row.margin_rate !== null ? ` (${row.margin_rate}%)` : ''}`
@@ -399,55 +421,83 @@ export function BusinessSummary() {
             </div>
           )}
 
-          <div className={styles.wrap} role="region" tabIndex={0} aria-label="Agency activity">
-            <table className={styles.summary} aria-label="Agency activity">
-              <thead>
-                <tr>
-                  <th scope="col">Period</th>
-                  {baseKeys.map((key) => (
-                    <th scope="col" key={key}>
-                      {baseColumns[key]}
-                    </th>
-                  ))}
-                  {proposals && (
-                    <>
-                      <th scope="col">Won</th>
-                      <th scope="col">Lost</th>
-                    </>
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {report.periods.map((row) => {
-                  const decision = proposalPeriodMap.get(row.from);
-                  return (
-                    <tr key={row.from}>
-                      <th scope="row">
-                        {shortDate(row.from)} – {shortDate(row.to)}
-                      </th>
-                      {baseKeys.map((key) => (
-                        <td key={key} data-label={baseColumns[key]}>
-                          {row[key].toLocaleString()}
-                        </td>
-                      ))}
-                      {proposals && (
-                        <>
-                          <td data-label="Won">{(decision?.won ?? 0).toLocaleString()}</td>
-                          <td data-label="Lost">{(decision?.lost ?? 0).toLocaleString()}</td>
-                        </>
-                      )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          <div className="row spread">
+            <h3>Agency activity</h3>
+            <ChartSwitch
+              label="Agency activity"
+              mode={mode}
+              choices={comparisonViews}
+              onChange={changeMode}
+            />
           </div>
+          {mode !== 'table' ? (
+            <>
+              <Choices
+                label="Activity metric"
+                value={metric}
+                options={baseColumns}
+                onChange={setMetric}
+                tabs
+              />
+              <Distribution
+                label={baseColumns[metric]}
+                rows={report.periods.map((row) => ({ label: shortDate(row.from), value: row[metric] }))}
+                mode={mode}
+                share={false}
+              />
+            </>
+          ) : (
+            <div className={styles.wrap} role="region" tabIndex={0} aria-label="Agency activity">
+              <table className={styles.summary} aria-label="Agency activity">
+                <thead>
+                  <tr>
+                    <th scope="col">Period</th>
+                    {baseKeys.map((key) => (
+                      <th scope="col" key={key}>
+                        {baseColumns[key]}
+                      </th>
+                    ))}
+                    {proposals && (
+                      <>
+                        <th scope="col">Won</th>
+                        <th scope="col">Lost</th>
+                      </>
+                    )}
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.periods.map((row) => {
+                    const decision = proposalPeriodMap.get(row.from);
+                    return (
+                      <tr key={row.from}>
+                        <th scope="row">
+                          {shortDate(row.from)} – {shortDate(row.to)}
+                        </th>
+                        {baseKeys.map((key) => (
+                          <td key={key} data-label={baseColumns[key]}>
+                            {row[key].toLocaleString()}
+                          </td>
+                        ))}
+                        {proposals && (
+                          <>
+                            <td data-label="Won">{(decision?.won ?? 0).toLocaleString()}</td>
+                            <td data-label="Lost">{(decision?.lost ?? 0).toLocaleString()}</td>
+                          </>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </>
       )}
 
       <small>
-        Current period through today. Inquiries exclude archived records. Financial totals use confirmed P2 ledger
-        entries and verified sales separated by currency; deal estimates and unrecorded ad-spend ROI are excluded.
+        Current period through today. Inquiries exclude archived records. Financial totals use confirmed P2
+        ledger entries and verified sales separated by currency; deal estimates and unrecorded ad-spend ROI
+        are excluded.
       </small>
     </section>
   );

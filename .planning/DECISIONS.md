@@ -7,3 +7,5 @@
 - **Payments** — Official Gumroad remains the default direct software channel. Manual custom project payments remain available. Online options must be independently configurable in admin. No live purchases, messages, credential rotation or destructive migrations during tests.
 - **Visual direction** — Analytics above KPI cards, consistent rounded glass panels and accessible custom controls, a service-led hero, services before work, corrected Fluffy V7 and the official wordmark. Keep real evidence distinct from illustrative content.
 - **Rollout** — Additive migrations, capability checks and off switches protect existing traffic. Restore from a verified backup only under an approved recovery procedure. Code reverts cannot undo financial or messaging side effects.
+
+- **v1.5** — Keep the new ledger and outcome reports. Expand the chart options and use direct short choices. Finish with a separate V7 headset repair and new files in Drive. / Nayi ledger aur outcome reports barqarar rakhein. Charts ke options barhayein aur chhoti lists seedhi dikhayein. Aakhir mein V7 headset theek karke Drive par nayi files dein.

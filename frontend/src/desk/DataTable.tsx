@@ -17,6 +17,7 @@ import {
 import { api, useDesk } from './client';
 import { Empty, Failure, Modal, Skeleton } from './Controls';
 import styles from './DataTable.module.css';
+import { Choices } from './ChartControls';
 
 type Row = Record<string, any>;
 type Props = {
@@ -131,20 +132,12 @@ function ColumnSettings({
     <Modal title="Table settings" close={close} wide>
       <div className="stack">
         <div className="row">
-          <label>
-            Density{' '}
-            <select
-              className="field"
-              value={draft.density}
-              onChange={(e) => set({ ...draft, density: e.target.value })}
-            >
-              {['compact', 'normal', 'spacious'].map((d) => (
-                <option key={d} value={d}>
-                  {label(d)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Choices
+            label="Table density"
+            value={draft.density}
+            options={{ compact: 'Compact', normal: 'Normal', spacious: 'Spacious' }}
+            onChange={(density) => set({ ...draft, density })}
+          />
           <button className="btn" onClick={() => set({ ...defaults(columns), views: prefs.views })}>
             Reset defaults
           </button>
@@ -202,16 +195,12 @@ function ColumnSettings({
                 >
                   <ArrowDown size={15} />
                 </button>
-                <select
-                  className="field"
-                  aria-label={'Pin ' + label(key)}
+                <Choices
+                  label={'Pin ' + label(key)}
+                  options={{ '': 'Unpinned', left: 'Left', right: 'Right' }}
                   value={draft.pins[key] || ''}
-                  onChange={(e) => set({ ...draft, pins: { ...draft.pins, [key]: e.target.value } })}
-                >
-                  <option value="">Unpinned</option>
-                  <option value="left">Left</option>
-                  <option value="right">Right</option>
-                </select>
+                  onChange={(side) => set({ ...draft, pins: { ...draft.pins, [key]: side } })}
+                />
               </div>
             );
           })}
@@ -319,26 +308,22 @@ function Exports({
     <Modal title="Export records" close={close}>
       <div className="stack">
         <div className="row">
-          <select
-            className="field"
-            aria-label="Format"
+          <Choices
+            label="Format"
+            options={{ xlsx: 'Excel (.xlsx)', csv: 'CSV', pdf: 'PDF' }}
             value={format}
-            onChange={(e) => setFormat(e.target.value)}
-          >
-            <option value="xlsx">Excel (.xlsx)</option>
-            <option value="csv">CSV</option>
-            <option value="pdf">PDF</option>
-          </select>
-          <select
-            className="field"
-            aria-label="Records"
+            onChange={setFormat}
+          />
+          <Choices
+            label="Records"
+            options={{
+              all: 'All filtered records',
+              page: 'Current page',
+              ...(checked.length ? { selected: checked.length + ' selected' } : {}),
+            }}
             value={range}
-            onChange={(e) => setRange(e.target.value)}
-          >
-            <option value="all">All filtered records</option>
-            <option value="page">Current page</option>
-            {checked.length > 0 && <option value="selected">{checked.length} selected</option>}
-          </select>
+            onChange={setRange}
+          />
         </div>
         <details>
           <summary>Choose columns ({fields.length})</summary>
@@ -523,19 +508,31 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
           />
         </div>
         <div className="row">
-          <select
-            className="field"
-            aria-label={'Filter by ' + label(result.facet)}
-            value={filters.facet}
-            onChange={(e) => change({ facet: e.target.value })}
-          >
-            <option value="">{label(result.facet)} · All</option>
-            {result.options.map((opt) => (
-              <option value={opt} key={opt}>
-                {format(result.facet, opt)}
-              </option>
-            ))}
-          </select>
+          {result.options.length <= 4 ? (
+            <Choices
+              label={'Filter by ' + label(result.facet)}
+              value={filters.facet}
+              onChange={(facet) => change({ facet })}
+              options={{
+                '': label(result.facet) + ' · All',
+                ...Object.fromEntries(result.options.map((opt) => [opt, format(result.facet, opt)])),
+              }}
+            />
+          ) : (
+            <select
+              className="field"
+              aria-label={'Filter by ' + label(result.facet)}
+              value={filters.facet}
+              onChange={(e) => change({ facet: e.target.value })}
+            >
+              <option value="">{label(result.facet)} · All</option>
+              {result.options.map((opt) => (
+                <option value={opt} key={opt}>
+                  {format(result.facet, opt)}
+                </option>
+              ))}
+            </select>
+          )}
           {section === 'inquiries' && (
             <label>
               <input
@@ -587,7 +584,8 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
                 </th>
               )}
               {visible.map((key, i) => (
-                <th scope="col"
+                <th
+                  scope="col"
                   key={key}
                   style={{ width: width(key), ...pinned(key, i) }}
                   aria-sort={
@@ -633,7 +631,11 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
                   />
                 </th>
               ))}
-              {actions && <th scope="col" style={{ width: 170 }}>Actions</th>}
+              {actions && (
+                <th scope="col" style={{ width: 170 }}>
+                  Actions
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -682,22 +684,19 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
         )}
       </div>
       <div className={'row spread ' + styles.footer}>
-        <label>
-          Rows per page{' '}
-          <select
-            className="field"
-            value={size}
-            onChange={(e) => {
-              const size = Number(e.target.value);
+        <div className="row">
+          <small>Rows per page</small>
+          <Choices
+            label="Rows per page"
+            value={String(size)}
+            options={Object.fromEntries(pageSizes.map((n) => [n, String(n)]))}
+            onChange={(value) => {
+              const size = Number(value);
               write({ ...prefs, size });
               change({ size });
             }}
-          >
-            {pageSizes.map((n) => (
-              <option key={n}>{n}</option>
-            ))}
-          </select>
-        </label>
+          />
+        </div>
         <span aria-live="polite">
           {total ? (page - 1) * size + 1 : 0}–{Math.min(page * size, total)} of {total.toLocaleString()}
         </span>

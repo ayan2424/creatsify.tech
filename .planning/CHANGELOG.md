@@ -1,5 +1,11 @@
 # Release history
 
+## P7.7 · creatsify-p7.7 · done
+
+Integrated the latest ledger and outcomes changes. Tested 11 chart groups across the overview and analytics, direct filters and export controls, keyboard and saved views, and payment and backup form values. Checked eight widths in both themes with sample traffic.
+
+Baseline `f3b7ddd`. Roll back with `git revert creatsify-p7.7`, rebuild and verify both remotes and live routes. Original model files remain separate.
+
 ## P1.5 · creatsify-p1.5-ledger · done
 
 Activated P2-ledger business performance and revenue intelligence on `/api/v1/admin/business` and `/admin`. Added per-currency net cash receipts (invoices minus refunds plus verified Gumroad sales), outstanding and overdue receivables, recurring billing revenue and active schedules, order averages, expenses, delivery labor costs, conditional gross margins (hidden when labor entries are unpriced or restricted), verified proposal wins/losses/win rate and averages, client/service/source breakdowns, project profitability and permission-gated CSV export. Passed 21 isolated SQL/role tests, build, types and eight-width dark/light Chromium verification. Unrecorded ad-spend ROI stays hidden.

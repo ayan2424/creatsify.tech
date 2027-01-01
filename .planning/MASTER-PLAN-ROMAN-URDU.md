@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.4
+Version 1.5
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -535,3 +535,17 @@ Uptime, Node, PHP, queue, errors, disk, database, backups, providers, SSL aur li
 Overview aur analytics charts par alag gol buttons ki jagah aik compact icon switcher dein jismein accessible labels, keyboard navigation, theme contrast aur fullscreen expand mehfooz hon.
 
 **Jaanch** — Dark aur light themes, 320px se aath widths, keyboard navigation, saved mode aur fullscreen dialog check karein.
+
+### P7.7 [done] Charts ke mazeed andaaz aur kam dropdowns
+
+**Tabdeeli** — Nayi ledger aur outcomes ki tabdeeliyan rakhein. Overview aur analytics ke 11 chart groups, seedhe filters aur export controls, keyboard, saved views aur payment aur backup form values check kiye. Dono themes mein sample data se aath widths check kiye.
+
+Mushtarka switcher aur tasdeeq shuda revenue reports barqarar rakhein. Chhoti lists aur forms mein seedhe options dein. Aapas mein milte groups ka sirf muqabla dikhayein aur sirf alag groups ke liye pie aur donut dein.
+
+**Jaanch** — Dono themes mein aath widths, har chart, keyboard, yaad rehne wali selection, form values, table exports aur expand check karein.
+
+### P7.8 [planned] Fluffy ke headphones aur mic
+
+Website ki tabdeeli ke baad 3D mein dono cups aur badges seedhe aur qareeb karein, mic ki dandi ka mor narm karein. Chehra, branding aur animation mehfooz rakhein. Drive ke handover folder mein alag editable aur runtime files dein.
+
+**Jaanch** — Saamne, side aur peechhe ka view, dono hatheliyan, mun band hona, animations, chhay web models, posters aur Drive ki nayi copies check karein.

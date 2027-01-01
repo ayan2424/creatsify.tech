@@ -1,3 +1,4 @@
+import { ChoiceField } from './ChartControls';
 import { useState, useEffect } from 'react';
 import { api, useDesk } from './client';
 type Target = { target: number; elapsed: number; done: boolean };
@@ -149,14 +150,12 @@ export function Handoff({
               save('organize', String(f.get('priority')), String(f.get('tags')));
             }}
           >
-            <label>
-              Priority
-              <select className="field" name="priority" defaultValue={d.priority}>
-                {['normal', 'high', 'urgent'].map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
-            </label>
+            <ChoiceField
+              label="Priority"
+              name="priority"
+              initial={d.priority}
+              options={{ normal: 'Normal', high: 'High', urgent: 'Urgent' }}
+            />
             <label>
               Tags
               <input className="field" name="tags" maxLength={150} defaultValue={d.tags} />

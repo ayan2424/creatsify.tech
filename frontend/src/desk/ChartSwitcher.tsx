@@ -139,6 +139,7 @@ export function ChartSwitcher<T extends string>({
             key={key}
             type="button"
             className="chart-switcher-btn"
+            data-view={key}
             aria-label={ariaLabel}
             aria-pressed={value === key}
             title={short}

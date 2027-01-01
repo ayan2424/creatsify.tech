@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.4
+Version 1.5
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -535,3 +535,17 @@ Monitor uptime, Node, PHP, queue, errors, disk, database, backups, providers, SS
 Replace loose circular chart buttons on overview and analytics with a shared compact segmented icon switcher, preserving accessible labels, keyboard navigation, theme contrast and fullscreen expand.
 
 **Acceptance** — Check dark and light themes, eight responsive widths from 320px, keyboard navigation, mode persistence and fullscreen dialog.
+
+### P7.7 [done] More chart views and fewer dropdowns
+
+**Release** — Integrated the latest ledger and outcomes changes. Tested 11 chart groups across the overview and analytics, direct filters and export controls, keyboard and saved views, and payment and backup form values. Checked eight widths in both themes with sample traffic.
+
+Keep the shared switcher and verified revenue reports. Add direct choices to short filters and forms. Use comparable views for overlapping groups and part-to-whole views only for distinct categories.
+
+**Acceptance** — Verify both themes at eight widths, all chart modes, keyboard, persistence, form values, table exports and expansion.
+
+### P7.8 [planned] Fluffy headset and microphone
+
+After the website changes, align both ear cups and their badges in 3D, reduce their apparent spread and smooth the microphone boom. Preserve the face, artwork and animation. Deliver separate editable and runtime files in the owner's Drive handover folder.
+
+**Acceptance** — Check front, side and rear views, both palms, mouth closure, animations, all six compressed models, posters and new Drive copies.

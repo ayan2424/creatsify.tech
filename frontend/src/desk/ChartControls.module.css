@@ -1,0 +1,241 @@
+.choices,
+.tabs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  width: fit-content;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.choices button,
+.tabs button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  border-radius: 20px;
+  color: inherit;
+  padding: 4px 12px;
+  line-height: 1.25;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    box-shadow 0.18s;
+}
+
+.choices button:hover,
+.tabs button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.choices button[aria-pressed='true'] {
+  color: var(--surface);
+  background: var(--text);
+  box-shadow: 0 3px 8px #0002;
+}
+.choices button:focus-visible,
+.tabs button:focus-visible {
+  outline-offset: 1px;
+}
+.tabs {
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  gap: 4px;
+}
+.tabs button {
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+.tabs button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--hover);
+}
+.filterPanel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 30px;
+  align-items: center;
+}
+.filterPanel > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.filterPanel small {
+  font-weight: 700;
+}
+.transition {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .transition {
+    animation: chart-in 0.22s ease-out;
+  }
+  @keyframes chart-in {
+    from {
+      opacity: 0.65;
+      transform: translateY(3px);
+    }
+  }
+}
+@media (max-width: 700px) {
+  .choices button,
+  .tabs button {
+    padding-inline: 9px;
+    min-height: 36px;
+  }
+}
+@media (forced-colors: active) {
+  .choices button[aria-pressed='true'],
+  .tabs button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}
+.legend {
+  font-size: 13px;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.legend b {
+  overflow-wrap: anywhere;
+}
+.legend b:first-letter {
+  text-transform: uppercase;
+}
+.legend > div > div:first-child {
+  gap: 6px;
+}
+.legend > div > div:nth-child(2) b {
+  color: var(--text);
+}
+.legend > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+}
+.legend small {
+  font-size: 12px;
+}
+.track {
+  grid-column: 1/-1;
+  background: var(--line);
+  border-radius: 8px;
+  height: 4px;
+  margin: 0 5px;
+}
+.track i {
+  display: block;
+  position: relative;
+  height: 100%;
+  background: linear-gradient(90deg, #677efa, var(--accent));
+  border-radius: 8px;
+}
+.track i[data-dots='true']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.columns {
+  display: flex;
+  align-items: stretch;
+  height: 190px;
+  overflow: auto;
+  gap: 8px;
+  padding: 22px 0 6px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.columns div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 0 44px;
+  gap: 3px;
+  font-size: 12px;
+}
+.columns i {
+  display: block;
+  width: min(38px, 75%);
+  background: linear-gradient(var(--accent), #5b6ceb);
+  border-radius: 6px 6px 0 0;
+  flex-shrink: 0;
+}
+.columns span {
+  color: var(--muted);
+}
+.radar {
+  display: block;
+  width: min(100%, 262px);
+  margin: auto;
+}
+.field {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.field legend {
+  font-size: 13px;
+  font-weight: 650;
+  padding: 0 0 6px;
+}
+.field .choices label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+}
+.field .choices input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  margin: 0;
+}
+.field .choices span {
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+.field .choices input:checked + span {
+  background: var(--text);
+  color: var(--surface);
+}
+.field .choices input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.point {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--surface);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .point {
+    width: 7px;
+    height: 7px;
+  }
+}

@@ -1,4 +1,5 @@
 'use client';
+import { ChoiceField } from './ChartControls';
 import { useState, useEffect } from 'react';
 import { Copy, CreditCard, RefreshCw } from 'lucide-react';
 import { api, useDesk } from './client';
@@ -123,14 +124,12 @@ export function PaymentSettings() {
             toast('Payment settings saved.');
         }}
       >
-        <label>
-          Custom projects
-          <select name="policy" className="field" defaultValue={data.policy}>
-            <option value="inquiry">Inquiry only · no payment links</option>
-            <option value="manual">Manual invoices and transfers</option>
-            <option value="online">Allow configured online providers</option>
-          </select>
-        </label>
+        <ChoiceField
+          label="Custom projects"
+          name="policy"
+          initial={data.policy}
+          options={{ inquiry: 'Inquiry only', manual: 'Manual invoices', online: 'Online providers' }}
+        />
         <label>
           Bank transfer instructions
           <textarea
@@ -144,14 +143,12 @@ export function PaymentSettings() {
         <small>Leave empty to disable transfer links. Never enter a password or private key.</small>
         {data.providers.map((p) => (
           <section className={styles.group} key={p.name}>
-            <label>
-              {p.label}
-              <select name={p.name} className="field" defaultValue={data.channels[p.name] ?? 'off'}>
-                <option value="off">Off</option>
-                <option value="sandbox">Sandbox</option>
-                <option value="live">Live</option>
-              </select>
-            </label>
+            <ChoiceField
+              label={p.label}
+              name={p.name}
+              initial={data.channels[p.name] ?? 'off'}
+              options={{ off: 'Off', sandbox: 'Sandbox', live: 'Live' }}
+            />
             <details>
               <summary>Server credentials</summary>
               {(['sandbox', 'live'] as const).map((mode) => (
@@ -372,21 +369,18 @@ function PaymentDialog({ invoice, close }: { invoice: Invoice; close: () => void
                       );
                     }}
                   >
-                    <label>
-                      Agreement
-                      <select className="field" name="kind">
-                        <option value="subscription">Subscription</option>
-                        <option value="maintenance">Maintenance retainer</option>
-                      </select>
-                    </label>
-                    <label>
-                      Interval
-                      <select className="field" name="months">
-                        <option value="1">Monthly</option>
-                        <option value="3">Quarterly</option>
-                        <option value="12">Yearly</option>
-                      </select>
-                    </label>
+                    <ChoiceField
+                      label="Agreement"
+                      name="kind"
+                      initial="subscription"
+                      options={{ subscription: 'Subscription', maintenance: 'Maintenance retainer' }}
+                    />
+                    <ChoiceField
+                      label="Interval"
+                      name="months"
+                      initial="1"
+                      options={{ '1': 'Monthly', '3': 'Quarterly', '12': 'Yearly' }}
+                    />
                     <div>
                       <button disabled={busy} className="btn">
                         Start schedule

@@ -1,4 +1,5 @@
 'use client';
+import { ChoiceField } from './ChartControls';
 import { PortalAccess } from './PortalAccess';
 import { useState, useEffect, type FormEvent } from 'react';
 import Link from 'next/link';
@@ -444,14 +445,12 @@ export function ClientWorkspace({
                 <small>
                   For staff with access to this client’s notes. No invitation or email will be sent.
                 </small>
-                <label>
-                  Activity type
-                  <select className="field" name="type">
-                    <option value="meeting">Meeting</option>
-                    <option value="call_log">Call</option>
-                    <option value="note">Note</option>
-                  </select>
-                </label>
+                <ChoiceField
+                  label="Activity type"
+                  name="type"
+                  initial={'meeting'}
+                  options={{ meeting: 'Meeting', call_log: 'Call', note: 'Note' }}
+                />
                 <label>
                   Title
                   <input className="field" name="title" maxLength={150} data-initial-focus />

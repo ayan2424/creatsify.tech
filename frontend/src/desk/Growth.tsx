@@ -1,4 +1,5 @@
 'use client';
+import { ChoiceField } from './ChartControls';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Clock, DatabaseBackup, Download, Mail, Plus, RefreshCw, ShieldCheck, Workflow } from 'lucide-react';
 import { api, useDesk } from './client';
@@ -350,16 +351,12 @@ export default function Growth({ section }: { section: string }) {
           <form className="panel stack" noValidate onSubmit={(e) => save('schedule', e)}>
             <h2>Schedule & retention</h2>
             <div className={styles.fields}>
-              <label>
-                Frequency
-                <select className="field" name="cadence" defaultValue={worker.cadence}>
-                  {['off', 'daily', 'weekly', 'monthly'].map((k) => (
-                    <option key={k} value={k}>
-                      {k[0].toUpperCase() + k.slice(1)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <ChoiceField
+                label="Frequency"
+                name="cadence"
+                initial={worker.cadence || 'off'}
+                options={{ off: 'Off', daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly' }}
+              />
               <label>
                 Snapshots to keep
                 <input

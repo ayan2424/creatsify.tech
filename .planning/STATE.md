@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.4 · P1/P7 · Latest release P1.5**
+**Version 1.5 · P7 · Latest release P7.7**
 
-All 63 planned code items across M00–P7 are implemented (0 blocked; P1.5 done). Remaining open items are P7.1 speed/field checks plus external host/provider operator verifications (P0.2, P0.5, P0.6, P0.8, P1.3 host setup).
+P7.8 is next. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P7 checklist](phases/P7.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -21,6 +21,8 @@ All 63 planned code items across M00–P7 are implemented (0 blocked; P1.5 done)
 - P7.5 — Tested route alerts, deduplication, recovery, expiry thresholds and a clean fixture revert. 23 preflight checks passed. Schedule the monitor externally. The local worker was idle and direct TLS expiry is unverified behind the proxy. Baseline `f120727`.
 
 - P7.6 — Owner change in version 1.4. Unified trend and breakdown chart view toggles into one shared compact icon toolbar with vertical separator, arrow-key navigation, persisted breakdown mode, and anchored hint tooltips. Checked eight widths in both themes, keyboard controls, modal expand and local full-stack smoke routes. Baseline `29974e8`.
+
+- P7.7 — Integrated the latest ledger and outcomes changes. Tested 11 chart groups across the overview and analytics, direct filters and export controls, keyboard and saved views, and payment and backup form values. Checked eight widths in both themes with sample traffic. Baseline `f3b7ddd`.
 
 ## P6 progress
 

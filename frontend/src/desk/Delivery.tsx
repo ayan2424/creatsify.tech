@@ -1,4 +1,5 @@
 'use client';
+import { ChoiceField } from './ChartControls';
 import { ProjectSharing } from './ProjectSharing';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, Clock3, Download, Link2, MessageCircle, Plus, RefreshCw, Unlink, Upload } from 'lucide-react';
@@ -307,16 +308,12 @@ function EntryForm({
         )}
         {action === 'review' && (
           <>
-            <label>
-              Internal review
-              <select name="decision" className="field" defaultValue="">
-                <option value="" disabled>
-                  Choose a decision
-                </option>
-                <option value="approved">Approve revision</option>
-                <option value="changes">Request changes</option>
-              </select>
-            </label>
+            <ChoiceField
+              label="Internal review"
+              name="decision"
+              initial={''}
+              options={{ approved: 'Approve revision', changes: 'Request changes' }}
+            />
             <label>
               Feedback (required for changes)
               <textarea className="field" name="feedback" maxLength={2000} />
