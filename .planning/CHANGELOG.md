@@ -1,5 +1,11 @@
 # Release history
 
+## P7.14 · creatsify-p7.14 · done
+
+Added an interactive four-step process illustration, aligned software and pricing headings, improved project guide choices and connected a brief checklist to the contact form. Tested both themes at five widths, pricing changes, field focus and the guide handoff.
+
+Baseline `fc4b26a`. Roll back with `git revert creatsify-p7.14`, rebuild and verify both remotes and the live pages.
+
 ## P7.13 · creatsify-p7.13 · done
 
 All Next.js routes inherit a single select treatment. The indicator sits inside the field with dedicated text space and mirrors for right-to-left content. Multiple selection, listboxes and forced colors retain browser affordances.

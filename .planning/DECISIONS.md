@@ -19,3 +19,5 @@
 - **v1.9** — Show one project per view. Keep the document scrollable in both directions without trapping touch, wheel or keyboard input. / Ek waqt mein ek kaam dikhayein aur touch, wheel aur keyboard se dono taraf scroll khula rakhein.
 
 - **v1.10** — Use the shared inset for future dropdowns across public, staff and client screens. / Website, staff aur client screens par naye dropdowns mein bhi yahi faasla rakhein.
+
+- **v1.11** — Carry the service and work layout through the remaining homepage sections. Keep the form and real product links functional. / Services aur work ka andaaz baqi homepage mein bhi rakhein. Form aur software ke asli links chalte rahein.

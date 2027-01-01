@@ -2,6 +2,7 @@
 
 import { useHomeBlock } from './LayoutContext';
 
+import { BriefChecklist } from './BriefChecklist';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -198,6 +199,8 @@ export function ContactSection({
             {standalone && <PageFluffy scene="contact" feedback={status?.type} />}
           </div>
 
+          {!standalone && <BriefChecklist contact={!!(name.trim() && email.trim())}
+            service={!!projectType} details={!!message.trim()} />}
           {standalone && <p className="my-5 text-sm leading-7">
             Already bought software? <a href="/support" className="underline">Open a support ticket</a>
           </p>}
@@ -216,7 +219,7 @@ export function ContactSection({
                 <span>Message us on WhatsApp</span>
               </span>
             </a>
-          </div> : <a className="btn-ghost" href="#form">Send a project brief</a>}
+          </div> : standalone && <a className="btn-ghost" href="#form">Send a project brief</a>}
 
         </div>
 

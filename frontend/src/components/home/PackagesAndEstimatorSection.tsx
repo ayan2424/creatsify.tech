@@ -2,6 +2,7 @@
 
 import { useHomeBlock } from './LayoutContext';
 
+import { Check, Clock3, CodeXml, PenTool, TrendingUp } from 'lucide-react';
 import { PageFluffy } from '@/components/ui/PageFluffy';
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -22,9 +23,9 @@ interface PackagesAndEstimatorProps {
 }
 
 const TRACK_TABS = [
-  { key: 'dev', label: 'Web, app & SaaS' },
-  { key: 'design', label: 'Brand & redesign' },
-  { key: 'growth', label: 'SEO & paid ads' },
+  { key: 'dev', icon: CodeXml, label: 'Web, app & SaaS' },
+  { key: 'design', icon: PenTool, label: 'Brand & redesign' },
+  { key: 'growth', icon: TrendingUp, label: 'SEO & paid ads' },
 ];
 
 const BUNDLE_OPTIONS = [
@@ -117,7 +118,7 @@ export function PackagesAndEstimatorSection({
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent)]"
                     />
                   )}
-                  <span className="relative z-10">{tab.label}</span>
+                  <tab.icon size={17} aria-hidden /><span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}
@@ -159,18 +160,7 @@ export function PackagesAndEstimatorSection({
                         <span className="ag-pkg-tier-cat">{TRACK_TABS.find(track => track.key === activeTrack)?.label}</span>
                         {pkg.delivery_time && (
                           <span className="ag-pkg-delivery-pill">
-                            <svg
-                              width="11"
-                              height="11"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.5"
-                              style={{ marginRight: '4px', verticalAlign: '-1px', display: 'inline-block' }}
-                            >
-                              <circle cx="12" cy="12" r="10" />
-                              <polyline points="12 6 12 12 16 14" />
-                            </svg>
+                            <Clock3 size={14} aria-hidden />
                             {pkg.delivery_time}
                           </span>
                         )}
@@ -185,7 +175,7 @@ export function PackagesAndEstimatorSection({
 
                     <ul className="ag-pkg-list">
                       {pkg.features_list.map((fItem) => (
-                        <li key={fItem}>&#10003; {fItem}</li>
+                        <li key={fItem}><Check size={16} aria-hidden />{fItem}</li>
                       ))}
                     </ul>
 

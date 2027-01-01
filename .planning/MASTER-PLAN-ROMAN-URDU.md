@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.10
+Version 1.11
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -591,3 +591,11 @@ Ek waqt mein ek kaam dikhayein aur touch, wheel aur keyboard se dono taraf scrol
 Website, staff aur client screens par naye dropdowns mein bhi yahi faasla rakhein.
 
 **Jaanch** — Desktop, mobile, keyboard se intikhab, ulat simt, forced colors aur naye controls check karein.
+
+### P7.14 [done] Homepage ka tareeqa, software aur project brief
+
+**Tabdeeli** — Chaar marahil ki interactive tasveer banayi, software aur pricing ki headings milayi, guide ke options behtar kiye aur checklist ko contact form se jora. Dono themes mein paanch widths, pricing, form focus aur guide se brief ki muntaqili check ki.
+
+Services aur work ka andaaz baqi homepage mein bhi rakhein. Form aur software ke asli links chalte rahein.
+
+**Jaanch** — Chaar marahil ke natayij, mobile layout, pricing tabs, brief aur keyboard check karein. Live inquiry na bhejein.

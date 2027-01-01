@@ -442,12 +442,8 @@ main .om-sec-sub { margin-bottom:0; }
 .private-work .text-link { margin-top:18px; }
 #services .spotlight-card { padding:clamp(22px,3vw,42px); }
 #services .svc-track-row { min-height:80px; }
-#how .om-how-card::before { display:none; }
-#how .om-how-card p,.ag-pkg-list li { font-size:15px; line-height:1.6; }
+.ag-pkg-list li { font-size:15px; line-height:1.6; }
 #how { background:var(--bg-subtle); }
-#how .om-how-card { border:none; padding:14px 0; border-top:1px solid var(--line-strong); background:none; border-radius:0; box-shadow:none; }
-#how .ag-workflow-4grid { gap:32px; }
-#how .om-how-step-num { color:var(--accent); background:none; border:0; font:600 15px Sora,sans-serif; width:auto; height:auto; }
 #packages .ag-pkg-card { box-shadow:none; }
 #packages .ag-pkg-tier-cat { letter-spacing:.04em; }
 #scopeEstimator { scroll-margin-top:16px; }
@@ -485,7 +481,6 @@ footer .om-ft-cta-box { box-shadow:none; border:0; }
   .project-tools,.project-actions { margin-top:16px; }
   #services .svc-track-row { min-height:62px; padding-block:15px; }
   #services .svc-track-row .font-display { font-size:18px; }
-  #how .ag-workflow-4grid { gap:12px; }
   .om-ft-bottom-bar { padding-right:0; padding-bottom:88px; }
   #contact :is(input,textarea,select) { font-size:16px; }
 }

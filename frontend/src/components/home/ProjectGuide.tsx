@@ -4,7 +4,7 @@ import { track } from '@/lib/traffic';
 import { useHomeBlock, useHomeLink } from './LayoutContext';
 
 import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, RotateCcw } from 'lucide-react';
+import { AppWindow, ShoppingBag, Smartphone, PenTool, Search, Megaphone, ArrowLeft, ArrowRight, ArrowUpRight, Check, RotateCcw } from 'lucide-react';
 import { Fluffy } from '@/components/ui/Fluffy';
 
 const goals = [
@@ -15,6 +15,7 @@ const goals = [
   { name: 'Improve search traffic', service: 'Search Engine Optimization (SEO)', ideas: ['Audit my site', 'Reach local customers', 'Improve search rankings'], action: 'Nod' },
   { name: 'Run paid campaigns', service: 'Social Media Marketing & Paid Ads', ideas: ['Reach a new audience', 'Generate leads', 'Increase online sales'], action: 'Surprise' },
 ];
+const goalIcons = [AppWindow, ShoppingBag, Smartphone, PenTool, Search, Megaphone];
 const timelines = ['Within a month', 'In 1–3 months', 'In 3–6 months', 'Flexible'];
 const questions = ['What would you like to do?', 'What’s your main priority?', 'When would you like to launch?', 'Your project brief'];
 const steps = ['Project', 'Priority', 'Timeline', 'Review'];
@@ -58,14 +59,17 @@ export function ProjectGuide({ onApply }: { onApply: (service: string, message: 
           <h3 tabIndex={-1} ref={question}>{questions[step]}</h3>
           {options ? (
             <div className="guide-options">
-              {options.map((label,index) => (
-                <button key={label} type="button" onClick={() => {
-                  if (step === 0) track('brief');
-                  move([...answers, label], step === 0 ? goals[index].action : step === 1 ? 'Think' : 'Celebrate');
-                }}>
-                  {label} <ArrowUpRight size={17} />
-                </button>
-              ))}
+              {options.map((label,index) => {
+                const Icon = step === 0 ? goalIcons[index] : null;
+                return (
+                  <button key={label} type="button" onClick={() => {
+                    if (step === 0) track('brief');
+                    move([...answers, label], step === 0 ? goals[index].action : step === 1 ? 'Think' : 'Celebrate');
+                  }}>
+                    {Icon && <Icon size={19} aria-hidden />}<span>{label}</span> <ArrowUpRight size={17} aria-hidden />
+                  </button>
+                );
+              })}
             </div>
           ) : (
             <div className="guide-summary">

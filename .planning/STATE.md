@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.10 · P7 · Latest release P7.13**
+**Version 1.11 · P7 · Latest release P7.14**
 
 Website and V7 code releases are complete. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
@@ -35,6 +35,8 @@ Website and V7 code releases are complete. Review the external evidence before c
 - P7.12 — A shared sticky stage replaces stacked cards on the homepage and portfolio. Native scrolling changes the project in depth. Left and right rails select services and projects, with direct case study links. Baseline `4ac7572`.
 
 - P7.13 — All Next.js routes inherit a single select treatment. The indicator sits inside the field with dedicated text space and mirrors for right-to-left content. Multiple selection, listboxes and forced colors retain browser affordances. Baseline `052af8d`.
+
+- P7.14 — Added an interactive four-step process illustration, aligned software and pricing headings, improved project guide choices and connected a brief checklist to the contact form. Tested both themes at five widths, pricing changes, field focus and the guide handoff. Baseline `fc4b26a`.
 
 ## P6 progress
 

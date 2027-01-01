@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.10
+Version 1.11
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -591,3 +591,11 @@ Show one project per view. Keep the document scrollable in both directions witho
 Use the shared inset for future dropdowns across public, staff and client screens.
 
 **Acceptance** — Check desktop, mobile, native keyboard selection, RTL, forced colors and dynamic controls.
+
+### P7.14 [done] Homepage process, catalogue and project brief
+
+**Release** — Added an interactive four-step process illustration, aligned software and pricing headings, improved project guide choices and connected a brief checklist to the contact form. Tested both themes at five widths, pricing changes, field focus and the guide handoff.
+
+Carry the service and work layout through the remaining homepage sections. Keep the form and real product links functional.
+
+**Acceptance** — Verify the four deliverables, mobile layout, pricing tabs, brief transfer and keyboard navigation without sending a live inquiry.

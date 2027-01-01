@@ -1,0 +1,123 @@
+/* Keep the catalogue, process and price headings on the same baseline as Work. */
+main > #products .om-showcase-header,
+main > #packages .om-sec-center,
+#how .process-intro { text-align: start; align-items: start; max-width: none; }
+main > #products .om-showcase-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 24px;
+  margin: 0 0 38px;
+}
+#products .om-showcase-header .text-link {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  color: #87e9ff;
+  align-self: center;
+}
+#products .om-showcase-header p { grid-column: 1; }
+main > :is(#products,#how,#packages,#contact) :is(.om-sec-sub,.om-sec-heading) {
+  text-align: start;
+  margin-inline: 0;
+}
+#products .om-prod-rights, #packages .ag-pkg-delivery-pill {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+#products .om-prod-rights svg { color: #72e7f6; }
+#products .om-prod-card .om-prod-media-frame { margin: 0; border-radius: 24px 24px 0 0; }
+#products .om-prod-card .om-prod-body { padding: clamp(18px,2vw,28px); }
+#products .om-prod-actions { margin-top: auto; align-items: center; }
+#products .om-prod-actions :is(a,button) { min-height: 42px; }
+#products .om-prod-actions .om-btn-glass { background: none; color: #e1edff; border-color: #cce3ff38; }
+#products .om-prod-actions .om-btn-glass:hover { background: #cce3ff16; }
+
+#how { background: radial-gradient(ellipse 36% 63% at 25% 58%, #257cff18, transparent), var(--bg-subtle); }
+.process-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px,7vw,114px);
+}
+.process-art { display: block; width: min(100%,490px); margin: 30px auto 0; color: var(--accent); }
+.process-steps { margin: 0; padding: 0; list-style: none; }
+.process-steps li { border-top: 1px solid var(--line-strong); }
+.process-steps li:last-child { border-bottom: 1px solid var(--line-strong); }
+.process-steps h3 { margin: 0; }
+.process-steps button {
+  display: grid;
+  grid-template-columns: 34px 25px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding-block: clamp(21px,2vw,32px);
+  background: none;
+  border: 0;
+  color: var(--muted);
+  text-align: start;
+  font: 600 clamp(22px,2.1vw,32px)/1.25 Sora,sans-serif;
+  letter-spacing: -.04em;
+  cursor: pointer;
+}
+.process-steps button span { font: 600 13px Sora,sans-serif; letter-spacing: .04em; }
+.process-steps button:is(:hover,[aria-expanded=true]) { color: var(--text); }
+.process-steps button[aria-expanded=true] { cursor: default; }
+.process-steps button[aria-expanded=true] :is(svg,span) { color: var(--accent); }
+.process-steps button[aria-expanded=true] svg:last-child { transform: rotate(90deg); }
+.process-steps li > div { padding: 0 26px 25px 50px; }
+.process-steps p { color: var(--muted); font-size: 16px; line-height: 1.65; margin-bottom: 16px; }
+.process-steps strong { color: var(--text); font-size: 15px; font-weight: 600; }
+.process-steps strong::before { content: ''; display:inline-block; width: 24px; height: 2px; vertical-align: middle; background: var(--accent); margin-right: 12px; }
+#packages .ag-pkg-tabs button { gap: 9px; }
+#packages .ag-pkg-tabs svg, #packages .ag-pkg-list svg { flex: none; color: var(--accent); }
+#packages .ag-pkg-list li { display:flex; align-items: baseline; gap: 9px; }
+#packages .ag-pkg-list svg { align-self: flex-start; margin-top: .25em; }
+main > #packages .ag-pkg-tabs { margin-inline: 0; justify-content: start; }
+#packages .ag-pkg-card.popular { box-shadow: inset 0 1px 0 #87eaff36, 0 24px 64px -45px #328bfc88; }
+
+#plan { background: radial-gradient(ellipse at 24% 60%, #267eff17, transparent 47%), var(--bg-subtle); }
+.guide-options button span { flex: 1; text-align: start; }
+.guide-options button svg:first-child { color: var(--accent); }
+#plan .guide-options button { border-radius: 19px; min-height: 66px; }
+#plan .guide-options button:hover { background: color-mix(in srgb,var(--accent) 8%,var(--surface)); }
+.brief-checklist { margin-block: 34px; max-width: 440px; border-top: 1px solid var(--line); }
+.brief-checklist button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 24px 1fr 22px;
+  align-items: center;
+  gap: 16px;
+  padding: 21px 0;
+  background: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 16px;
+  text-align: start;
+  font-weight: 600;
+  cursor: pointer;
+}
+.brief-checklist button svg:first-child, .brief-checklist button:hover,
+.brief-checklist button[data-filled=true] svg { color: var(--accent); }
+.brief-checklist button svg:last-of-type { color: var(--muted); }
+#contact .om-contact-form { border-radius: 28px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .process-layer { transition: transform .6s var(--lift); }
+  .process-steps button svg, .brief-checklist svg { transition: transform .2s var(--lift); }
+  .process-steps li > div:not([hidden]) { animation: step-in .24s var(--lift); }
+  .brief-checklist button:hover svg:last-of-type { transform: translate(2px,-2px); }
+  .guide-options button:hover svg:last-child { transform: translate(2px,-2px); }
+}
+@keyframes step-in { from { opacity: .5; transform: translateY(8px); } }
+@media (max-width: 820px) {
+  .process-layout { grid-template-columns: 1fr; gap: 20px; }
+  .process-art { width: min(80%,300px); margin-top: 18px; }
+  .process-steps button { grid-template-columns: 25px 24px 1fr auto; gap: 10px; padding-block: 17px; }
+  .process-steps li > div { padding: 0 8px 21px 35px; }
+  .process-steps p { font-size: 15px; }
+  main > #products .om-showcase-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  #products .om-showcase-header .text-link { align-self: start; min-height: 44px; }
+  #packages .ag-pkg-tabs button { flex-direction: column; gap: 6px; }
+  .brief-checklist { margin-block: 18px; max-width: none; }
+  .brief-checklist button { padding-block: 14px; font-size: 15px; }
+}

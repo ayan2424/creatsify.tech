@@ -2,6 +2,7 @@
 
 import { useHomeBlock } from './LayoutContext';
 
+import { ArrowUpRight, Check } from 'lucide-react';
 import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useRef } from 'react';
 import Link from 'next/link';
@@ -38,6 +39,7 @@ export function ReadyMadeSoftwareSection({
         {showBrowseAll && <div className="om-showcase-header">
           <h2 className="om-sec-heading light">{copy?.title || 'Ready-made software'}</h2>
           <p className="om-sec-sub light">{copy?.subtitle || 'Buy source code on Gumroad or ask us to customize it.'}</p>
+          <Link className="text-link" href="/software">All software <ArrowUpRight size={17} /></Link>
         </div>}
 
         <div className="om-prod-grid">
@@ -82,7 +84,7 @@ export function ReadyMadeSoftwareSection({
                       <span className="om-prod-pill">
                         {pr.subcategory || 'Commercial Script'}
                       </span>
-                      <span className="om-prod-rights">&#10003; Full source code</span>
+                      <span className="om-prod-rights"><Check size={14} aria-hidden /> Full source code</span>
                     </div>
 
                     <h3 className="om-prod-title">{pr.title}</h3>
@@ -179,20 +181,6 @@ export function ReadyMadeSoftwareSection({
           })}
         </div>
 
-        {showBrowseAll && (
-          <div style={{ textAlign: 'center', marginTop: '40px' }}>
-            <Link
-              href="/software"
-              className="om-btn-glass light"
-              style={{ display: 'inline-flex', padding: '12px 28px' }}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-              </svg>
-              <span>Browse all platforms</span>
-            </Link>
-          </div>
-        )}
       </div>
     </section>
   );
