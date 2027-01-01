@@ -1,5 +1,11 @@
 # Release history
 
+## P7.8 · creatsify-p7.8 · done
+
+Straightened the ear cups from 9.82 degrees to level, reduced span by 7.18 percent and reshaped 55 microphone rings. Verified the two new Drive files by SHA-256, all 27 clips, six web models, five preview poses, animated loops, mobile tap, pause, WebGL recovery and remount. The face was preserved.
+
+Baseline `4b5373e`. Roll back with `git revert creatsify-p7.8`, rebuild and verify both remotes and live routes. Original model files remain separate.
+
 ## P7.7 · creatsify-p7.7 · done
 
 Integrated the latest ledger and outcomes changes. Tested 11 chart groups across the overview and analytics, direct filters and export controls, keyboard and saved views, and payment and backup form values. Checked eight widths in both themes with sample traffic.

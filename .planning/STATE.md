@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.5 · P7 · Latest release P7.7**
+**Version 1.5 · P7 · Latest release P7.8**
 
-P7.8 is next. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
+Website and V7 code releases are complete. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
 1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P7 checklist](phases/P7.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
@@ -23,6 +23,8 @@ P7.8 is next. Six acceptance checks remain open for external evidence (P0.2, P0.
 - P7.6 — Owner change in version 1.4. Unified trend and breakdown chart view toggles into one shared compact icon toolbar with vertical separator, arrow-key navigation, persisted breakdown mode, and anchored hint tooltips. Checked eight widths in both themes, keyboard controls, modal expand and local full-stack smoke routes. Baseline `29974e8`.
 
 - P7.7 — Integrated the latest ledger and outcomes changes. Tested 11 chart groups across the overview and analytics, direct filters and export controls, keyboard and saved views, and payment and backup form values. Checked eight widths in both themes with sample traffic. Baseline `f3b7ddd`.
+
+- P7.8 — Straightened the ear cups from 9.82 degrees to level, reduced span by 7.18 percent and reshaped 55 microphone rings. Verified the two new Drive files by SHA-256, all 27 clips, six web models, five preview poses, animated loops, mobile tap, pause, WebGL recovery and remount. The face was preserved. Baseline `4b5373e`.
 
 ## P6 progress
 
@@ -134,6 +136,10 @@ P2 started after the owner requested continuation. P1.1, P1.2, P1.4 and P1.6 pas
 - P1.3 collation alignment (`traffic_context` / `traffic_sessions` `utf8mb4_unicode_ci`) and permission-scoped verified server outcomes (`first_staff_reply`, `purchase_verified`, `project_won`, kept separate from visitor attribution) are shipped and tested. Trusted host GeoIP, approved campaign slugs and optional 90-day expiration in INSTALL_GUIDE remain operator setup.
 - P1.5 is now done on P2 ledgers: per-currency cash receipts (invoices minus refunds plus verified Gumroad sales), outstanding/overdue receivables, recurring billing, expenses, delivery labor, conditional gross margins, verified proposal win/loss ratios, client/service/source breakdowns, project profitability and permission-gated CSV export passed 21 isolated tests and eight-width Chromium checks. Unrecorded ad-spend ROI stays hidden.
 - During deployment one release probe returned 502 and a Next.js chunk returned 400 twice. Follow-up revision and public smoke checks passed after the build. Investigate staging builds separately from the running Next directory and retaining prior hashed chunks before switching releases. Do not infer zero downtime from successful post-deploy checks.
+
+## P7 review of earlier gates
+
+All 23 public sitemap pages returned 200 with matching canonical, title and social image metadata. The current manifest and worker had the expected headers. The legacy /site.webmanifest alias still returned application/octet-stream. Use only its matching location block in deploy/aapanel-nginx-hybrid.conf in the existing aaPanel URL rewrite include. All five software products still lacked public checkout links. Mobile and desktop contact and guest admin entry passed. No production credentials, orders, messaging or operator settings were changed.
 
 ## P0 review
 

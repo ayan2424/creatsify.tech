@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const sources = JSON.parse(readFileSync(new URL('./fluffy-v7.json', import.meta.url)));
 for (const [file, digest] of Object.entries(sources.web)) {
@@ -40,5 +41,33 @@ for (const [file, digest] of Object.entries(sources.web)) {
       assert.equal(data.toString('latin1', pos, pos + 4), image.mimeType === 'image/png' ? '\x89PNG' : 'RIFF');
     }
     assert.equal(createHash('sha256').update(data).digest('hex'), digest, 'Recheck poses before replacing V7');
+  });
+}
+
+test('V7.1 posters match the corresponding animated player poses', () => {
+  const asset = file => readFileSync(new URL('../frontend/public/fluffy/' + file, import.meta.url));
+  for (const pose of ['Wave', 'Think', 'Back']) {
+    const poster = asset('poster-' + pose.toLowerCase() + '.webp');
+    assert.ok(poster.equals(asset(pose + '.webp')), pose + ' preview needs updating');
+  }
+  for (const file of ['welcome.webp', 'welcome-hd.webp']) {
+    const loop = asset(file);
+    assert.equal(loop.toString('ascii', 8, 12), 'WEBP');
+    let frames = 0;
+    for (let offset = 12; offset + 8 <= loop.length;) {
+      const size = loop.readUInt32LE(offset + 4);
+      if (loop.toString('ascii', offset, offset + 4) === 'ANMF') frames++;
+      offset += 8 + size + (size % 2);
+    }
+    assert.equal(frames, 64);
+  }
+});
+
+if (process.env.FLUFFY_SOURCE_DIR) {
+  test('V7.1 private editable and runtime files match the verified Drive copies', () => {
+    for (const [file, digest] of Object.entries(sources.headset)) {
+      const bytes = readFileSync(join(process.env.FLUFFY_SOURCE_DIR, file));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), digest, file);
+    }
   });
 }

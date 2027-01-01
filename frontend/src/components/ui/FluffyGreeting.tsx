@@ -12,7 +12,7 @@ export function FluffyGreeting({ thinking = false, className }: { thinking?: boo
     if (allow('greet', performance.now())) toggle(value => !value);
   }
   return <img className={className} alt="Fluffy" width={112} height={112}
-    src={'/fluffy/poster-' + pose + '.webp'} data-pose={pose}
+    src={'/fluffy/poster-' + pose + '.webp?v=7.3'} data-pose={pose}
     role="button" tabIndex={0} aria-label="Change Fluffy’s pose" style={{cursor:'pointer'}}
     onClick={greet} onKeyDown={event => {
       if (event.key === 'Enter' || event.key === ' ') {

@@ -259,7 +259,7 @@ export function ContactSection({
               }}
             >
               {!standalone && <img className="mr-2 inline-block" width={44} height={44} alt=""
-                src={'/fluffy/poster-' + (status.type === 'success' ? 'wave' : 'think') + '.webp'} />}
+                src={'/fluffy/poster-' + (status.type === 'success' ? 'wave' : 'think') + '.webp?v=7.3'} />}
               {status.text}
             </motion.div>
           )}

@@ -544,7 +544,9 @@ Keep the shared switcher and verified revenue reports. Add direct choices to sho
 
 **Acceptance** — Verify both themes at eight widths, all chart modes, keyboard, persistence, form values, table exports and expansion.
 
-### P7.8 [planned] Fluffy headset and microphone
+### P7.8 [done] Fluffy headset and microphone
+
+**Release** — Straightened the ear cups from 9.82 degrees to level, reduced span by 7.18 percent and reshaped 55 microphone rings. Verified the two new Drive files by SHA-256, all 27 clips, six web models, five preview poses, animated loops, mobile tap, pause, WebGL recovery and remount. The face was preserved.
 
 After the website changes, align both ear cups and their badges in 3D, reduce their apparent spread and smooth the microphone boom. Preserve the face, artwork and animation. Deliver separate editable and runtime files in the owner's Drive handover folder.
 

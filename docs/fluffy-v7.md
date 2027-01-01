@@ -1,10 +1,16 @@
 # Fluffy V7 release reference
 
-Keep the owner's original V7 Blender and GLB files and the corrected pair outside the public document root. File fingerprints are in [the V7 manifest](../tests/fluffy-v7.json). The corrected GLB matches the export used for the six website variants. The current web files retain their original geometry and artwork.
+Keep the owner's original V7 Blender and GLB files and the corrected pair outside the public document root. File fingerprints are in [the V7 manifest](../tests/fluffy-v7.json). Use the `headset` pair for the current web release. The `original` and `corrected` pairs identify earlier versions.
+
+## V7.1 headset revision
+
+Both cups, hinges and badges share a level axis. With the head at rest, the neutral outer ring plane normal has 0° vertical tilt on either side (previously 9.82°). The overall headset span is 7.18% narrower. The microphone uses the original 55 cross-sections aligned to a single cubic curve between the capsule and its socket. The maximum direction change between consecutive segments fell from 7.84° to 2.16°. Compare the front, rear, side and waving poses. Check that both audio badges remain flush, the headband meets the hinges, and the boom remains attached at each end.
+
+The source GLB and reloaded Blender file agree on the 49,292 headset vertices and both 728-vertex badges. All unrelated mesh accessors, animation data and 22 embedded images matched the previous GLB. The six web variants, posters, 64-frame loops and review video were regenerated. Cache revision 7.3 updates the player and its media together. Check an existing browser profile after deployment. To verify the private pair, set `FLUFFY_SOURCE_DIR` to its directory when running the test below.
 
 Run `node --test tests/fluffy-v7.test.mjs` before replacing any file. Compare front, profile, rear, closed mouth and raised palm to the approved render before updating the fingerprints. Use the full model for the primary interactive experience. Head-only and shorter gesture sets intentionally omit parts and tracks.
 
-For this release Blender reported 27 rig tracks and 27 facial tracks. The Close shape key followed 0, 1, 0, 1, 0 at frames 1, 37, 76, 123, 145. The camera-facing palm component exceeded 0.97 in both high fives, Wave, Cheer and Celebrate. The packed artwork matches the approved chest and rear exports. The profile and back views show the hood, hem, crown, headset and shoe silhouette. The V7 files did not need another geometry edit.
+For this release Blender reported 27 rig tracks and 27 facial tracks. The Close shape key followed 0, 1, 0, 1, 0 at frames 1, 37, 76, 123, 145. The camera-facing palm component exceeded 0.97 in both high fives, Wave, Cheer and Celebrate. The packed artwork matches the approved chest and rear exports. The profile and back views show the hood, hem, crown, headset and shoe silhouette.
 
 Keep both the PNG and WebP textures. Lite reduces large texture dimensions and uses the same gestures as its corresponding full variant. Compare image formats and byte budgets as well as mesh and clip counts on each update.
 
@@ -17,6 +23,8 @@ Project selection, form failure or acceptance, and human handoff update the near
 ## Adaptive loading
 
 Each body player reads the same compressed bytes for its quality level. The page retains at most one lite and one full body blob. Each frame parses its own buffer, then owns its scene, gestures and renderer. Head-only chat uses separate assets. A failed download clears the matching cache entry so a retry can fetch a fresh copy.
+
+Current body sizes are 10,436,144 bytes for lite and 13,581,256 for full. These earlier P6 measurements are the comparison baseline.
 
 | Body | File bytes | Embedded PNG and WebP bytes | Median frame interval | JS heap |
 | --- | ---: | ---: | ---: | ---: |

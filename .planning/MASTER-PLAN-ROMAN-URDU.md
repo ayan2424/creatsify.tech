@@ -544,7 +544,9 @@ Mushtarka switcher aur tasdeeq shuda revenue reports barqarar rakhein. Chhoti li
 
 **Jaanch** — Dono themes mein aath widths, har chart, keyboard, yaad rehne wali selection, form values, table exports aur expand check karein.
 
-### P7.8 [planned] Fluffy ke headphones aur mic
+### P7.8 [done] Fluffy ke headphones aur mic
+
+**Tabdeeli** — Dono cups ka 9.82 degree jhukao khatam kiya, chaudai 7.18 feesad kam ki aur mic ke 55 rings ko naya mor diya. Drive ki dono nayi files ke SHA-256, 27 clips, chhay web models, paanch poses, animation, mobile tap, pause, WebGL recovery aur dobara load check kiye. Chehra barqarar hai.
 
 Website ki tabdeeli ke baad 3D mein dono cups aur badges seedhe aur qareeb karein, mic ki dandi ka mor narm karein. Chehra, branding aur animation mehfooz rakhein. Drive ke handover folder mein alag editable aur runtime files dein.
 

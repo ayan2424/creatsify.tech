@@ -234,7 +234,7 @@ function loadFluffyAsset(loader, file, ready, fail) {
   }
   const host = window.frameElement
   if (!host?.bodyAsset || !/^(web|hero)(-lite)?\.glb$/.test(file)) {
-    return loader.load('./' + file + '?v=7.1', ready, undefined, unavailable)
+    return loader.load('./' + file + '?v=7.3', ready, undefined, unavailable)
   }
   // GLTFLoader checks instanceof ArrayBuffer in this iframe, not the parent window.
   host.bodyAsset(file.endsWith('-lite.glb')).then(blob => new Blob([blob]).arrayBuffer()).then(data => {
