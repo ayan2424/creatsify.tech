@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.8
+Version 1.9
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -575,3 +575,11 @@ Review the whole character in motion and preserve the approved face and artwork.
 Keep the large white footer logo quiet at rest and reveal its original colors locally.
 
 **Acceptance** — Check different pointer positions, exit, keyboard focus, touch and reduced motion in both themes.
+
+### P7.12 [done] Full-screen work reel
+
+**Release** — A shared sticky stage replaces stacked cards on the homepage and portfolio. Native scrolling changes the project in depth. Left and right rails select services and projects, with direct case study links.
+
+Show one project per view. Keep the document scrollable in both directions without trapping touch, wheel or keyboard input.
+
+**Acceptance** — Check all projects, service filters, private work requests, keyboard controls, reduced motion, mobile and exit into the next section.

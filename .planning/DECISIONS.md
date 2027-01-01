@@ -15,3 +15,5 @@
 - **v1.7** — Review the whole character in motion and preserve the approved face and artwork. / Poore kirdar ko harkat mein dekh kar chehra aur artwork barqarar rakhein.
 
 - **v1.8** — Keep the large white footer logo quiet at rest and reveal its original colors locally. / Footer ka bara logo aam haalat mein halka safed rakhein aur pointer ke neeche asli rang dikhayein.
+
+- **v1.9** — Show one project per view. Keep the document scrollable in both directions without trapping touch, wheel or keyboard input. / Ek waqt mein ek kaam dikhayein aur touch, wheel aur keyboard se dono taraf scroll khula rakhein.

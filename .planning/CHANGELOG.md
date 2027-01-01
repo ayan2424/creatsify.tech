@@ -1,5 +1,11 @@
 # Release history
 
+## P7.12 · creatsify-p7.12 · done
+
+A shared sticky stage replaces stacked cards on the homepage and portfolio. Native scrolling changes the project in depth. Left and right rails select services and projects, with direct case study links.
+
+Baseline `4ac7572`. Roll back with `git revert creatsify-p7.12`, rebuild and verify both remotes and the live pages.
+
 ## P7.11 · creatsify-p7.11 · done
 
 The faded signature reveals the original artwork under the pointer or touch. Keyboard focus reveals the full logo. Motion preferences and the home link remain intact.

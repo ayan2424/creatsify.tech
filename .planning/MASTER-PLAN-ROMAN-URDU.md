@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.8
+Version 1.9
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -575,3 +575,11 @@ Poore kirdar ko harkat mein dekh kar chehra aur artwork barqarar rakhein.
 Footer ka bara logo aam haalat mein halka safed rakhein aur pointer ke neeche asli rang dikhayein.
 
 **Jaanch** — Dono themes mein pointer ki jagah, bahar nikalna, keyboard focus, touch aur kam harkat check karein.
+
+### P7.12 [done] Poori screen par projects
+
+**Tabdeeli** — Homepage aur portfolio par ab ek waqt mein ek project nazar aata hai. Scroll par 3D andaaz mein agla project aata hai. Baayen taraf service aur daayen taraf project chunein aur seedha case study kholein.
+
+Ek waqt mein ek kaam dikhayein aur touch, wheel aur keyboard se dono taraf scroll khula rakhein.
+
+**Jaanch** — Tamam projects, service filters, private kaam ki darkhwast, keyboard, kam harkat, mobile aur agle section tak scroll check karein.

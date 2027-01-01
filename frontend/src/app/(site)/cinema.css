@@ -177,7 +177,6 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
   #hero .guide-link, .guide-nav button, .story-controls button, .mobile-link { min-height:44px; }
   .hero-details { row-gap:0; }
   .hero-grid { gap:6px; }
-  #work .work-select { min-height:48px; }
   .om-ft-main-grid { row-gap:28px; }
   .studio-page :is(input,select,textarea) { font-size:16px; }
   .om-prod-actions :is(a,button) { min-height:46px; }
@@ -389,39 +388,6 @@ main .scene-header h1 + p { color:color-mix(in srgb,var(--text) 76%,var(--muted)
 .brief-questions .ag-faq-mini :is(button,p) { font-size:15px; line-height:1.6 }
 @media(min-width:900px) { .brief-questions { grid-template-columns: 2fr 3fr } }
 @media(prefers-reduced-motion:reduce) { #work .project-shot:hover img { transform:none } }
-
-/* Each project travels through the viewport under native scrolling. */
-#work .work-editorial-card {
-  min-height:calc(100svh - 64px); padding-block:clamp(36px,6svh,90px);
-  align-content:center; scroll-margin-block-start:64px; overflow-wrap:anywhere;
-}
-#work .work-editorial-card + .work-editorial-card { border-top:1px solid var(--line); border-radius:0 }
-.work-index { display:flex; align-items:center; gap:14px; font-size:14px; color:var(--muted); flex-wrap:wrap }
-.work-index span { color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums }
-.work-index small { font-size:inherit }
-.work-index small::before { display:inline-block; content:""; width:26px; height:1px; background:currentColor; vertical-align:middle; margin-right:14px }
-#work .project-story p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
-#work .project-actions { padding-top:0; border:0 }
-#work .project-shot { aspect-ratio:1.45; max-height:66svh; isolation:isolate }
-#work .project-shot:focus-visible { outline:3px solid var(--accent); outline-offset:5px }
-@media(min-width:761px) {
-  #work .work-editorial-card { grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr) }
-  #work .project-story h3 { font-size:clamp(28px,3.2vw,52px); text-wrap:balance }
-}
-@media(max-width:760px) {
-  #work .project-shot { max-height:39svh; aspect-ratio:1.5 }
-  #work .work-editorial-card { gap:22px }
-  #work .project-actions { gap:8px 16px }
-}
-@media(prefers-reduced-motion:no-preference) {
-  #work .work-editorial-card { --turn:calc(var(--position,0) * 1deg) }
-  #work .project-shot {
-    transform:perspective(1150px) rotateY(calc(var(--turn) * 14)) rotateX(calc(var(--turn) * -9))
-      translateZ(calc(var(--position,0) * var(--position,0) * -145px));
-  }
-  #work .project-shot img { translate:0 calc(var(--position,0) * 6%); scale:1.13 }
-  #work .project-story { translate:0 calc(var(--position,0) * -6svh) }
-}
 
 .studio-footer .om-ft-bottom-bar { flex-wrap:wrap; color:#c0cce0; overflow-wrap:anywhere }
 .studio-footer .om-ft-bottom-bar a { display:inline-flex; align-items:center; min-height:44px; color:#e4eefc; white-space:nowrap }

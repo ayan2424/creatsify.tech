@@ -26,18 +26,17 @@ main .studio-page form :is(input,select,textarea):focus-visible,
 :where(dialog,main,.chat-sheet) :is(a,button,summary,select):focus-visible {
   outline:2px solid var(--accent); outline-offset:3px;
 }
-#work .work-filters, #packages .ag-pkg-tabs, .review-filters {
+#packages .ag-pkg-tabs, .review-filters {
   gap:4px clamp(16px,2vw,30px); border-bottom:1px solid var(--line); padding:0;
 }
-#work .work-filters button, #packages .ag-pkg-tabs .om-filter-pill, .review-filters button {
+#packages .ag-pkg-tabs .om-filter-pill, .review-filters button {
   display:inline-flex; align-items:center; justify-content:center; font-size:14px;
   min-height:46px; padding:8px 0; font-weight:650; cursor:pointer; border:0; border-radius:0;
   background:none; color:var(--muted); box-shadow:none; transition:color .2s;
 }
-#work .work-filters button:is(:hover,[aria-pressed=true]),
 #packages .ag-pkg-tabs .om-filter-pill:is(:hover,.active),
 .review-filters button:is(:hover,[aria-pressed=true]) { color:var(--text); }
-#work .work-filters button[aria-pressed=true], .review-filters button[aria-pressed=true] {
+.review-filters button[aria-pressed=true] {
   box-shadow:inset 0 -2px var(--accent);
 }
 main .scene-header p, main > article p, .review-byline, .tools-used { overflow-wrap:anywhere; }
@@ -128,7 +127,7 @@ main > article > .scene-header + div > section { padding-top:24px; border-top:1p
 }
 
 /* Shared curves for the studio's action and input families. */
-main :is(.work-select,.review-select,.paw-link), .mobile-drawer-close-btn,
+main :is(.review-select,.paw-link), .mobile-drawer-close-btn,
 .chat-sheet input, .chat-sheet button[aria-label="Close live chat"] { border-radius:999px; }
 main :is(.studio-page,#form) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { border-radius:18px; }
 main :is(.project-shot, .journal-cover), .chat-sheet { border-radius:24px; }

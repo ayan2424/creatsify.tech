@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.8 · P7 · Latest release P7.11**
+**Version 1.9 · P7 · Latest release P7.12**
 
 Website and V7 code releases are complete. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
@@ -31,6 +31,8 @@ Website and V7 code releases are complete. Review the external evidence before c
 - P7.10 — Reviewed 198 renders across 27 clips and a full turn at three elevations. Measured skinned bounds over 1,397 samples. Anchored camera scale at the soles, reduced unnecessary zoom changes and added a soft contact shadow that fades in the air. The V7.2 source rig is unchanged. Baseline `619d9f9`.
 
 - P7.11 — The faded signature reveals the original artwork under the pointer or touch. Keyboard focus reveals the full logo. Motion preferences and the home link remain intact. Baseline `f43b473`.
+
+- P7.12 — A shared sticky stage replaces stacked cards on the homepage and portfolio. Native scrolling changes the project in depth. Left and right rails select services and projects, with direct case study links. Baseline `4ac7572`.
 
 ## P6 progress
 
