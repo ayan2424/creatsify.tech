@@ -619,8 +619,12 @@ export default function Operations({ section }: { section: string }) {
             )
             .map(([k, v]) => (
               <div key={k} className={String(v).length > 90 ? 'full' : ''}>
-                <dt>{pretty(k)}</dt>
-                <dd>{String(v)}</dd>
+                <dt>{pretty(k).replace(/\b[Ii]d$/, 'ID')}</dt>
+                <dd>
+                  {['status', 'stage', 'priority', 'project_type'].includes(k)
+                    ? pretty(String(v))
+                    : k === 'is_follow_up_done' ? (Number(v) ? 'Yes' : 'No') : String(v)}
+                </dd>
               </div>
             ))}
         </dl>

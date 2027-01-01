@@ -313,7 +313,7 @@ button.detailsButton,
     padding: 8px 12px;
   }
   .desk {
-    height: clamp(500px, calc(100dvh - 270px), 900px);
+    height: clamp(490px, calc(100dvh - 332px), 900px);
   }
 }
 .log article small {
@@ -389,4 +389,15 @@ button.detailsButton,
   .threadActions:has(.threads:not([hidden])) > button:not(.threads) {
     display: none;
   }
+}
+
+.channels a {min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.pane .log {background:linear-gradient(160deg,#537ef011,transparent 64%),var(--canvas)}
+.pane article small {overflow-wrap:anywhere;flex-wrap:wrap}
+@media(max-width:760px) {
+  .channels {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .channels a {padding:6px 2px;font-size:12px}
+  .desk .pane:global(.panel) {padding-inline:0}
+  .log article {max-width:92%}
+  .pane form :is(input,textarea,select) {font-size:16px}
 }

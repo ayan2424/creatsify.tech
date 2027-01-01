@@ -1,5 +1,11 @@
 # Release history
 
+## P7.17 · creatsify-p7.17 · done
+
+Refine navigation, analytics, login, inbox, security, CRM details and shared surfaces across the 30 staff modules. Mobile tables present records with a dedicated sorting dialog, labelled selection and conditional pagination. Keep desktop column sizing and pinning.
+
+Baseline `25b2a79`. Roll back with `git revert creatsify-p7.17`, rebuild and verify both remotes and the live pages.
+
 ## P7.16 · creatsify-p7.16 · done
 
 Give case studies, the journal, articles and privacy the same interactive scenes. Add clearer demo, licensing and brief actions, safe formatting for published stories, privacy shortcuts and a responsive lost-page illustration. Fit the standalone work stage below navigation without counting its height twice. Load case studies on demand instead of prefetching every hidden project.

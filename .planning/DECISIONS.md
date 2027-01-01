@@ -25,3 +25,5 @@
 - **v1.12** — Bring the homepage styling to inner pages while keeping the path to a quote, review or support ticket clear. / Andar ke pages ko homepage jaisa banayein aur quote, review ya support ticket tak pohanchna aasaan rakhein.
 
 - **v1.13** — Keep the homepage's scroll-driven work deck and use its visual language throughout the public site. Test mobile navigation and reading as well as the first screen. / Homepage wala scroll se chalne wala work deck barkarar rakhein. Public pages mein usi design ki jhalak ho. Pehli screen ke saath mobile menu aur parhne ka tajurba bhi check karein.
+
+- **v1.14** — Keep the analytics-first dashboard and rounded glass surfaces. Give staff predictable access to actions on mobile and check local authenticated screens separately from live guest health. / Dashboard par analytics pehle aur rounded glass design rakhein. Mobile par staff ke actions aasaan hon. Local login ke baad screens aur live guest checks ko alag jaanchein.

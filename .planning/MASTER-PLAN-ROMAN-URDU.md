@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.13
+Version 1.14
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -615,3 +615,11 @@ Andar ke pages ko homepage jaisa banayein aur quote, review ya support ticket ta
 Homepage wala scroll se chalne wala work deck barkarar rakhein. Public pages mein usi design ki jhalak ho. Pehli screen ke saath mobile menu aur parhne ka tajurba bhi check karein.
 
 **Jaanch** — Build, types, CMS text, article links, project comparison aur privacy menu check karein. Chromium mein 28 local guest routes ko 320, 390, 768 aur 1440 px par dekhein. Badle hue layouts dobara aur deployment ke baad live sitemap mobile par dekhein. Login ya payment na karein.
+
+### P7.17 [done] Staff dashboard aur mobile controls
+
+**Tabdeeli** — Staff ke 30 modules mein navigation, analytics, login, inbox, security, CRM details aur mushtarka design behtar kiya. Mobile tables mein sort karne ki alag window, selection aur zaroorat par pagination hai. Desktop par columns resize aur pin kar sakte hain.
+
+Dashboard par analytics pehle aur rounded glass design rakhein. Mobile par staff ke actions aasaan hon. Local login ke baad screens aur live guest checks ko alag jaanchein.
+
+**Jaanch** — Build aur typecheck ke baad staff login aur 30 modules ko 320, 390, 768 aur 1366 px par dekhein. CRM, CMS, settings aur channels ke mazeed views 320 aur 390 px par dekhein. Sort, columns, saved views, page size, menu, theme, analytics filters aur search check karein.

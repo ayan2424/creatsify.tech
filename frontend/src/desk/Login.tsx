@@ -1,4 +1,5 @@
 'use client';
+import { WorkspaceArt } from '@/components/ui/WorkspaceArt';
 import { FluffyGreeting } from '@/components/ui/FluffyGreeting';
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
@@ -39,6 +40,7 @@ export default function Login({
     <main className="desk-login">
       <div className="login-pair panel">
         <aside>
+          <WorkspaceArt />
           <a href="/">
             <img width="148" src="/assets/brand/creatsify-logo-dark.svg" alt="Creatsify" />
           </a>

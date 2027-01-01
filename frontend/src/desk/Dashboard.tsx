@@ -1,4 +1,5 @@
 'use client';
+import { WorkspaceArt } from '@/components/ui/WorkspaceArt';
 import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 import {
@@ -314,7 +315,7 @@ function Analytics({ detail }: { detail: boolean }) {
   const change = prev > 0 ? Math.round((100 * (total - prev)) / prev) : null;
   const chart = traffic && (
     <>
-      <div className="row spread">
+      <div className="row spread report-tools">
         <Choices label="Chart metric" options={labels} value={metric} onChange={setMetric} tabs />
         <ChartSwitch
           label="Traffic"
@@ -342,7 +343,8 @@ function Analytics({ detail }: { detail: boolean }) {
   );
   return (
     <>
-      <div className="row spread">
+      <div className="row spread workspace-banner report-banner">
+        <WorkspaceArt />
         <div>
           <h1>{detail ? 'Visitor analytics' : 'Studio overview'}</h1>
           <p>
@@ -445,7 +447,7 @@ function Analytics({ detail }: { detail: boolean }) {
       ) : (
         <>
           <div className="traffic-grid">
-            <section className="panel stack">{!full && chart}</section>
+            <section className="panel stack traffic-plot">{!full && chart}</section>
             <section className="panel stack live-panel">
               <div className="row spread">
                 <h2>Live traffic</h2>

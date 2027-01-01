@@ -13,6 +13,7 @@ import {
   Download,
   GripVertical,
   Search,
+  Bookmark,
 } from 'lucide-react';
 import { api, useDesk } from './client';
 import { Empty, Failure, Modal, Skeleton } from './Controls';
@@ -547,7 +548,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
             <Columns3 size={16} /> Columns
           </button>
           <button className="btn" onClick={() => setModal('views')}>
-            Views
+            <Bookmark size={16} /> Views
           </button>
           {exportable && (
             <button className="btn" onClick={() => setModal('exports')}>
@@ -557,6 +558,21 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
         </div>
       </div>
       {checked.length > 0 && bulk?.(rows.filter((row) => checked.includes(row.id)))}
+      {rows.length > 0 && (
+        <div className={styles.mobileTools}>
+          {selectable && (
+            <label>
+              <input type="checkbox" checked={checked.length === rows.length}
+                onChange={(e) => select(e.target.checked ? rows.map((r) => r.id) : [])} />
+              Select page
+            </label>
+          )}
+          <button type="button" className="btn" onClick={() => setModal('sort')}>
+            {filters.sort ? (filters.dir === 'asc' ? <ArrowUp size={16} /> : <ArrowDown size={16} />) : <ArrowUpDown size={16} />}
+            Sort{filters.sort && visible.includes(filters.sort) ? ' · ' + label(filters.sort) : ''}
+          </button>
+        </div>
+      )}
       <div
         className={styles.scroller}
         data-density={prefs.density}
@@ -700,7 +716,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
         <span aria-live="polite">
           {total ? (page - 1) * size + 1 : 0}–{Math.min(page * size, total)} of {total.toLocaleString()}
         </span>
-        <nav aria-label="Table pages">
+        {pages > 1 && <nav aria-label="Table pages">
           <button aria-label="First page" disabled={page === 1} onClick={() => change({ page: 1 })}>
             <ChevronsLeft size={16} />
           </button>
@@ -722,7 +738,7 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
           <button aria-label="Last page" disabled={page === pages} onClick={() => change({ page: pages })}>
             <ChevronsRight size={16} />
           </button>
-        </nav>
+        </nav>}
         {pages > 5 && (
           <form
             noValidate
@@ -747,6 +763,25 @@ function Table({ section, onOpen, actions, version, bulk }: Props) {
           </form>
         )}
       </div>
+      {modal === 'sort' && (
+        <Modal title="Sort records" close={() => setModal('')}>
+          <div className={styles.sortChoices}>
+            {visible.map((key) => (
+              <div key={key}>
+                <b>{label(key)}</b>
+                {(['asc', 'desc'] as const).map((dir) => (
+                  <button type="button" key={dir} className="icon-btn"
+                    aria-label={label(key) + (dir === 'asc' ? ' ascending' : ' descending')}
+                    aria-pressed={filters.sort === key && filters.dir === dir}
+                    onClick={() => { change({ sort: key, dir }); setModal(''); }}>
+                    {dir === 'asc' ? <ArrowUp /> : <ArrowDown />}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </Modal>
+      )}
       {modal === 'columns' && (
         <ColumnSettings
           close={() => setModal('')}

@@ -172,11 +172,11 @@ function InboxView({ section }: { section: string }) {
   useEffect(() => {
     const desktop = window.matchMedia('(min-width:761px)');
     const reset = () => {
-      if (desktop.matches) showList(false);
+      showList(!desktop.matches && !new URLSearchParams(location.search).has(key));
     };
     desktop.addEventListener('change', reset);
     return () => desktop.removeEventListener('change', reset);
-  }, []);
+  }, [key]);
   const [version, refresh] = useState(0);
   function open(id: string | null, history = closed) {
     const url = new URL(location.href);

@@ -1,6 +1,7 @@
 import { InstallApp } from '@/components/InstallApp';
 import Desk from '@/desk/Desk';
 import '../desk.css';
+import '@/components/ui/workspace.css';
 
 export const metadata = {
   title: 'Creatsify Studio',

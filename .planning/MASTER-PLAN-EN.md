@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.13
+Version 1.14
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -615,3 +615,11 @@ Bring the homepage styling to inner pages while keeping the path to a quote, rev
 Keep the homepage's scroll-driven work deck and use its visual language throughout the public site. Test mobile navigation and reading as well as the first screen.
 
 **Acceptance** — Production build, types, CMS text tests, published article links, project comparison and privacy navigation. Audit 28 local guest routes at 320, 390, 768 and 1440 px in Chromium, recheck changed layouts, then verify the deployed sitemap on mobile. Keep account and payment actions untouched.
+
+### P7.17 [done] Responsive staff desk
+
+**Release** — Refine navigation, analytics, login, inbox, security, CRM details and shared surfaces across the 30 staff modules. Mobile tables present records with a dedicated sorting dialog, labelled selection and conditional pagination. Keep desktop column sizing and pinning.
+
+Keep the analytics-first dashboard and rounded glass surfaces. Give staff predictable access to actions on mobile and check local authenticated screens separately from live guest health.
+
+**Acceptance** — Production build and typecheck. Check staff login and 30 modules at 320, 390, 768 and 1366 px. Check additional CRM, CMS, settings and channel paths at 320 and 390 px. Exercise sorting, column settings, saved views, page size, navigation, theme, analytics filters and search.

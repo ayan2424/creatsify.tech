@@ -193,6 +193,7 @@ export default function Desk({ route }: { route: string[] }) {
   const section = (route[0] === 'crm' ? route[1] : route[0]) || 'overview';
   const active = items.find((i) => i[0] === section);
   const Page = modules[section];
+  const groupName = groups.find(([, links]) => links.some(([id]) => id === section))?.[0];
   const nav = useRef<HTMLElement>(null);
   const [compact, setCompact] = useState(false);
   useEffect(() => {
@@ -202,6 +203,16 @@ export default function Desk({ route }: { route: string[] }) {
     viewport.addEventListener('change', resize);
     return () => viewport.removeEventListener('change', resize);
   }, []);
+  useEffect(() => {
+    if (!user || (compact && !mobile)) return;
+    const link = nav.current?.querySelector<HTMLElement>('a[aria-current="page"]');
+    const list = link?.closest('nav');
+    if (!link || !list) return;
+    const bounds = list.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    if (item.bottom > bounds.bottom || item.top < bounds.top)
+      list.scrollTop += item.top - bounds.top - list.clientHeight / 2;
+  }, [section, compact, mobile, user, mini]);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!mobile || !user) return;
@@ -359,10 +370,14 @@ export default function Desk({ route }: { route: string[] }) {
         >
           <div className="brand-row">
             <Link href={href(first)}>
-              <img
-                alt="Creatsify"
-                src={'/assets/brand/creatsify-' + (mini && !mobile ? 'icon' : 'logo-' + theme) + '.svg'}
-              />
+              {mini && !compact ? (
+                <img alt="Creatsify" src="/assets/brand/creatsify-icon.svg" />
+              ) : (
+                <>
+                  <img className="brand-night" alt="Creatsify" src="/assets/brand/creatsify-logo-dark.svg" />
+                  <img className="brand-day" alt="Creatsify" src="/assets/brand/creatsify-logo-light.svg" />
+                </>
+              )}
             </Link>
             <button className="icon-btn on-small" aria-label="Close menu" onClick={() => open(false)}>
               <X />
@@ -450,7 +465,13 @@ export default function Desk({ route }: { route: string[] }) {
             >
               <PanelLeft />
             </button>
-            <b>Studio desk</b>
+            <Link className="mobile-home" href={href(first)} aria-label="Workspace home">
+              <img width="26" height="26" alt="" src="/assets/brand/creatsify-icon.svg" />
+            </Link>
+            <div className="desk-location">
+              <span>{groupName}</span>
+              <b>{active?.[1] || 'Studio desk'}</b>
+            </div>
             <button className="desk-search" aria-label="Search workspace" onClick={() => pop('search')}>
               <Search />
               <span>Search workspace</span>
@@ -486,7 +507,10 @@ export default function Desk({ route }: { route: string[] }) {
               View site <ArrowUpRight size={16} />
             </a>
           </header>
-          <main key={section} className="admin-main">
+          <main key={section} className="admin-main" data-module={section}>
+            {active && ['inbox', 'sms', 'chat', 'whatsapp', 'roles', 'users', 'security'].includes(section) && (
+              <h1 className="module-title">{active[1]}</h1>
+            )}
             <WorkspaceBoundary>
               {section === 'login' ? (
                 <Skeleton />
