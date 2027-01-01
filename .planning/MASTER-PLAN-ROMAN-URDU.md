@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.5
+Version 1.6
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -551,3 +551,11 @@ Mushtarka switcher aur tasdeeq shuda revenue reports barqarar rakhein. Chhoti li
 Website ki tabdeeli ke baad 3D mein dono cups aur badges seedhe aur qareeb karein, mic ki dandi ka mor narm karein. Chehra, branding aur animation mehfooz rakhein. Drive ke handover folder mein alag editable aur runtime files dein.
 
 **Jaanch** — Saamne, side aur peechhe ka view, dono hatheliyan, mun band hona, animations, chhay web models, posters aur Drive ki nayi copies check karein.
+
+### P7.9 [done] Fluffy ki shirt ka kinara aur palkein
+
+**Tabdeeli** — V7.2 mein shirt ki do ubhri lakeeron ko ek saaf kinara diya aur jism ko shirt ke andar rakha. Palkein jhapakte waqt halki si murti hain aur gaal uthte hain. Blender aur GLB ki tabdeeliyan, Drive ki dono files ke checksums, 27 clips, chhay web models, greeting loops, paanch poses aur mobile browser emulation mein WebGL ki bahaali check ki.
+
+Khuli aankhein aur headset barqarar rakhein. Safed shirt ka kinara saaf ho aur aankhein aadhi ya poori band hone par bhi chehre ki raunaq rahe. Drive ki purani files mehfooz rakhein.
+
+**Jaanch** — Saamne aur tirchhe angle se Wave, palkein band hone ke chaar marahil, Sleep aur Giggle dekhein. Artwork, poses, mobile rendering aur Drive ki dono nayi files check karein.

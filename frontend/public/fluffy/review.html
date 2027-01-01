@@ -14,8 +14,8 @@ video{object-fit:contain;background:#bfc7de}nav{display:flex;flex-wrap:wrap;gap:
 <small>MASCOT PREVIEW</small><h1>Fluffy<b>.</b></h1><p>Watch Fluffy wave and settle into a smile. Pick a pose for a closer look, or try the interactive version with WebGL 2.</p>
 <a href="index.html">Play with Fluffy <span aria-hidden="true">↗</span></a>
 <nav aria-label="Preview"><button aria-pressed="true">Motion</button><button>Think</button><button>Wave</button><button>Front</button><button>Side</button><button>Back</button></nav></section>
-<figure><video autoplay loop muted playsinline controls poster="Front.webp?v=7.3" src="motion.mp4?v=7.3" aria-label="Fluffy waving and smiling"></video><img hidden alt="Fluffy"></figure>
+<figure><video autoplay loop muted playsinline controls poster="Front.webp?v=7.4" src="motion.mp4?v=7.4" aria-label="Fluffy waving and smiling"></video><img hidden alt="Fluffy"></figure>
 </main><script>
 const v=document.querySelector('video'), img=document.querySelector('figure img'), tabs=[...document.querySelectorAll('button')];
-for(const b of tabs)b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));v.hidden=b!==tabs[0];img.hidden=!v.hidden;if(v.hidden){v.pause();img.src=b.textContent+'.webp?v=7.3';img.alt='Fluffy · '+b.textContent}else v.play()}
+for(const b of tabs)b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));v.hidden=b!==tabs[0];img.hidden=!v.hidden;if(v.hidden){v.pause();img.src=b.textContent+'.webp?v=7.4';img.alt='Fluffy · '+b.textContent}else v.play()}
 </script></body></html>

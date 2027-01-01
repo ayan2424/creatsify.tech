@@ -1,6 +1,12 @@
 # Fluffy V7 release reference
 
-Keep the owner's original V7 Blender and GLB files and the corrected pair outside the public document root. File fingerprints are in [the V7 manifest](../tests/fluffy-v7.json). Use the `headset` pair for the current web release. The `original` and `corrected` pairs identify earlier versions.
+Keep the owner's original V7 Blender and GLB files and the corrected pair outside the public document root. File fingerprints are in [the V7 manifest](../tests/fluffy-v7.json). Use the `hemBlink` pair for the current web release. The `original`, `corrected` and `headset` pairs identify earlier versions.
+
+## V7.2 shirt and eyelids
+
+The white panel has a single lower edge. The torso sits inside it as the character moves. Inspect the front and a three-quarter wave for extra horizontal ridges or fur poking through. The open eyes keep their original shape. At half closure, the lid fold and lash follow the iris. At full closure, the lashes curve up with the cheeks and a slight smile. Compare 0%, 50%, 80% and 100% closure, then check Sleep and Giggle. Check both sides in profile for detached lashes.
+
+The reloaded Blender vertex positions and edited shape keys match the source GLB within 0.0000011 model units. All 27 clips and the headset are preserved. Cache revision 7.4 covers the six web models, player, poses and greeting loops. Run `FLUFFY_SOURCE_DIR=/path/to/private/files node --test tests/fluffy-v7.test.mjs` to include both Drive originals for this revision.
 
 ## V7.1 headset revision
 

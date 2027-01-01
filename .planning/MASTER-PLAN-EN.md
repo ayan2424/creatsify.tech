@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.5
+Version 1.6
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -551,3 +551,11 @@ Keep the shared switcher and verified revenue reports. Add direct choices to sho
 After the website changes, align both ear cups and their badges in 3D, reduce their apparent spread and smooth the microphone boom. Preserve the face, artwork and animation. Deliver separate editable and runtime files in the owner's Drive handover folder.
 
 **Acceptance** — Check front, side and rear views, both palms, mouth closure, animations, all six compressed models, posters and new Drive copies.
+
+### P7.9 [done] Fluffy shirt hem and blink
+
+**Release** — V7.2 smooths the double ridge at the shirt hem, tucks the torso inside and curves the lashes with a gentle cheek lift through the blink. Verified the Blender and GLB edits, both Drive checksums, 27 clips, six web models, greeting loops, five poses and mobile browser emulation including recovery after WebGL context loss.
+
+Keep the open eyes and headset unchanged. Give the white shirt one clean edge and maintain a warm expression during partial and full eye closure. Preserve the prior Drive editions.
+
+**Acceptance** — Compare the front and angled wave, four stages of eyelid closure, Sleep and Giggle. Check the packed artwork, poses, mobile rendering and both new Drive files.

@@ -14,4 +14,4 @@ Each milestone ends with an owner review. Each line in its checklist is a separa
 | [P4](phases/P4.md) | Communications and growth | Rabtay aur marketing | 6/6 |
 | [P5](phases/P5.md) | AI and automation | AI aur automation | 4/4 |
 | [P6](phases/P6.md) | Portfolio, CMS and Fluffy | Website, CMS aur Fluffy | 10/10 |
-| [P7](phases/P7.md) | Release quality and resilience | Release ka mayaar aur hifazat | 7/8 |
+| [P7](phases/P7.md) | Release quality and resilience | Release ka mayaar aur hifazat | 8/9 |

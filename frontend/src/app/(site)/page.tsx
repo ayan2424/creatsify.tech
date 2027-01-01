@@ -40,7 +40,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <link rel="preload" as="image" href="/fluffy/poster-wave.webp?v=7.3" fetchPriority="high" />
+      <link rel="preload" as="image" href="/fluffy/poster-wave.webp?v=7.4" fetchPriority="high" />
       <FirstVisit/>
       <script
         type="application/ld+json"

@@ -8,15 +8,19 @@
     "Fluffy-v7-Fixed.glb": "a8a797603a72c22c8fe391ae1c6a9c3313129915634fef22be29f2b5415d153a"
   },
   "web": {
-    "head-lite.glb": "3b81568d2de30359adb9c4540d9c25a6975f1fa4284ef83f46f30c1b5f917715",
-    "head.glb": "304b6ef7f2c6bc7fc63d86eab9d5c5760695b41c694cade2a231f5fc68cecaff",
-    "hero-lite.glb": "10323d3b21d831cfd90e80074d5cfc20ba867559b13ed6b4fc6987ed37d35597",
-    "hero.glb": "97040737a5366c959e6203b4e6afd30ab9e6c8b959f9835e8b7ba0f9ba986641",
-    "web-lite.glb": "3baf494b6df28480b103d3dc42cb38bcaf1b9513d5a7d9ac748701dca0b52024",
-    "web.glb": "9c453c91cfdc7e7a029dd11dabf0c6a4fa46eb638879590e4013126c198f560a"
+    "head-lite.glb": "0834bb88666962f3ab9568cfe8d2506262d713af45c5b4f133920fefdd78b23b",
+    "head.glb": "93eaaaa744ba1b513aaf753dd51c76ead947b9887f8bd5f797d4f5e8a57f73d4",
+    "hero-lite.glb": "cd9f32598c0cce7070fba0ff821a1cb92257002437c8a182edef80698266e2db",
+    "hero.glb": "e2a3c52f53242b84f370a0af18e990d028175281d78e3c2920e5a00a5faedfed",
+    "web-lite.glb": "37fe594472f5580b07bfaab45b4a1e01c647cce3947064573609131af7ef6207",
+    "web.glb": "9dd16cc32f2aa6f28c6fc2cd8de672301d11d41b13e0fc5fdbbada9cd5f305c3"
   },
   "headset": {
     "Fluffy-v7.1-Headset-Fixed.blend": "01e7de628c6f5069948fb8de069a221327c223d9b9603c26cbfc3b87fe8ff3d1",
     "Fluffy-v7.1-Headset-Fixed.glb": "a8df57ac175b0d29b9d4e4c6defafdd0ad4b30a1db104444525666b32fdf0c6f"
+  },
+  "hemBlink": {
+    "Fluffy-v7.2-Hem-Blink.blend": "c051e516b3d458597c76340855936b36848c9ba88710cdb5c109c5b58ee41c16",
+    "Fluffy-v7.2-Hem-Blink.glb": "a0245338fce0e56242a4c8c77537e667fcfa7bba6b41b804e4535f31d61ea45d"
   }
 }

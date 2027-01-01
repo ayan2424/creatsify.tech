@@ -23,7 +23,20 @@ for (const [file, digest] of Object.entries(sources.web)) {
       assert.ok(clips.has('HighFiveR'));
     }
     const face = gltf.meshes.find(m => m.name === 'Fluffy');
-    assert.ok(face.extras.targetNames.includes('Close') && face.extras.targetNames.includes('Talk'));
+    for (const [mesh, keys] of [
+      [face, ['Close', 'Talk', 'Blink', 'LidFold', 'Smile']],
+      ...['Lids.L', 'Lids.R'].map(name => [gltf.meshes.find(m => m.name === name), ['HalfBlink', 'Shut']]),
+    ]) {
+      for (const key of keys) {
+        const index = mesh.extras.targetNames.indexOf(key);
+        assert.ok(index >= 0, mesh.name + ' missing ' + key);
+        assert.ok(mesh.primitives.some(p => {
+          const delta = gltf.accessors[p.targets[index].POSITION];
+          return delta.count === gltf.accessors[p.attributes.POSITION].count &&
+            [...delta.min, ...delta.max].some(value => Math.abs(value) > 0.0001);
+        }), mesh.name + ' has no movement for ' + key);
+      }
+    }
     assert.ok(gltf.extensionsUsed.includes('EXT_meshopt_compression'));
     const count = mime => gltf.images.filter(i => i.mimeType === mime).length;
     assert.equal(count('image/webp'), head ? 4 : 11);
@@ -44,7 +57,7 @@ for (const [file, digest] of Object.entries(sources.web)) {
   });
 }
 
-test('V7.1 posters match the corresponding animated player poses', () => {
+test('V7.2 posters match the corresponding animated player poses', () => {
   const asset = file => readFileSync(new URL('../frontend/public/fluffy/' + file, import.meta.url));
   for (const pose of ['Wave', 'Think', 'Back']) {
     const poster = asset('poster-' + pose.toLowerCase() + '.webp');
@@ -64,8 +77,8 @@ test('V7.1 posters match the corresponding animated player poses', () => {
 });
 
 if (process.env.FLUFFY_SOURCE_DIR) {
-  test('V7.1 private editable and runtime files match the verified Drive copies', () => {
-    for (const [file, digest] of Object.entries(sources.headset)) {
+  test('V7.2 private editable and runtime files match the verified Drive copies', () => {
+    for (const [file, digest] of Object.entries(sources.hemBlink)) {
       const bytes = readFileSync(join(process.env.FLUFFY_SOURCE_DIR, file));
       assert.equal(createHash('sha256').update(bytes).digest('hex'), digest, file);
     }

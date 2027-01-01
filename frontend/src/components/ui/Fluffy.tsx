@@ -19,7 +19,7 @@ const bodies = new Map<boolean, Promise<Blob>>();
 function loadBody(lite: boolean) {
   const cached = bodies.get(lite);
   if (cached) return cached;
-  const request = fetch('/fluffy/web' + (lite ? '-lite' : '') + '.glb?v=7.3').then(response => {
+  const request = fetch('/fluffy/web' + (lite ? '-lite' : '') + '.glb?v=7.4').then(response => {
     if (!response.ok) throw new Error('Fluffy model unavailable');
     return response.blob();
   }).catch(error => {
@@ -195,7 +195,7 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
     const params = new URLSearchParams({ embed: '1', mode });
     if (main) params.set('paws', '1');
     if (lite || (mode === 'hero' && placement !== 'about')) params.set('quality', 'lite');
-    el.src = '/fluffy/index.html?v=7.3&' + params;
+    el.src = '/fluffy/index.html?v=7.4&' + params;
     return () => {
       clearTimeout(timer);
       delete el.bodyAsset;
@@ -277,8 +277,8 @@ export function Fluffy({ placement, cue, gesture, feedback, busy, reply, classNa
   return (
     <span ref={host} data-fluffy={placement} data-ready={ready} data-response={feedback} className={'fluffy ' + className}
       onPointerEnter={event => { if (placement === 'launcher' && event.pointerType === 'mouse' && !reduced && renderingMode() === 'accelerated') { setFailed(false); setRequested(true); } }}>
-      {!ready && <img className="fluffy-poster" src={loop ? '/fluffy/welcome.webp?v=7.3' : '/fluffy/poster-' + poster + '.webp?v=7.3'}
-        srcSet={hdLoop ? '/fluffy/welcome.webp?v=7.3 520w, /fluffy/welcome-hd.webp?v=7.3 896w' : undefined}
+      {!ready && <img className="fluffy-poster" src={loop ? '/fluffy/welcome.webp?v=7.4' : '/fluffy/poster-' + poster + '.webp?v=7.4'}
+        srcSet={hdLoop ? '/fluffy/welcome.webp?v=7.4 520w, /fluffy/welcome-hd.webp?v=7.4 896w' : undefined}
         sizes={hdLoop ? '(max-width: 760px) 84vw, (max-width: 1120px) 45vw, 590px' : undefined}
         alt={chat ? '' : 'Fluffy, the Creatsify kitten'} decoding="async" loading={main || chat ? 'eager' : 'lazy'} fetchPriority={main ? 'high' : 'auto'} />}
       {mount && <iframe ref={frame} title={chat ? 'Fluffy, chat assistant' : 'Fluffy — drag to turn, tap to play, Enter to wave'}

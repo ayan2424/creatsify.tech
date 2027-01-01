@@ -1,5 +1,11 @@
 # Release history
 
+## P7.9 · creatsify-p7.9 · done
+
+V7.2 smooths the double ridge at the shirt hem, tucks the torso inside and curves the lashes with a gentle cheek lift through the blink. Verified the Blender and GLB edits, both Drive checksums, 27 clips, six web models, greeting loops, five poses and mobile browser emulation including recovery after WebGL context loss.
+
+Baseline `952ec7e`. Roll back with `git revert creatsify-p7.9`, rebuild and verify the model and poster URLs. The V7.1 pair remains in Drive.
+
 ## P7.8 · creatsify-p7.8 · done
 
 Straightened the ear cups from 9.82 degrees to level, reduced span by 7.18 percent and reshaped 55 microphone rings. Verified the two new Drive files by SHA-256, all 27 clips, six web models, five preview poses, animated loops, mobile tap, pause, WebGL recovery and remount. The face was preserved.
