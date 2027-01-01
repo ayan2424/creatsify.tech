@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.14
+Version 1.15
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -623,3 +623,11 @@ Homepage wala scroll se chalne wala work deck barkarar rakhein. Public pages mei
 Dashboard par analytics pehle aur rounded glass design rakhein. Mobile par staff ke actions aasaan hon. Local login ke baad screens aur live guest checks ko alag jaanchein.
 
 **Jaanch** — Build aur typecheck ke baad staff login aur 30 modules ko 320, 390, 768 aur 1366 px par dekhein. CRM, CMS, settings aur channels ke mazeed views 320 aur 390 px par dekhein. Sort, columns, saved views, page size, menu, theme, analytics filters aur search check karein.
+
+### P7.18 [done] Mobile aur desktop par client portal
+
+**Tabdeeli** — Login aur chhe client views mein aik jaisa design, rounded cards, light aur dark theme, password dikhane ka control aur zaroori kaamon ke seedhe links diye. Phone ke menu mein teen teen links ki do barabar rows hain.
+
+Refresh aur Back ya Forward par sahi tab khule. Dawat ka token parhte hi address bar se hat jaye. Payments, software aur projects ki access mojooda PHP endpoints hi sambhalein.
+
+**Jaanch** — Build aur typecheck ke baad login aur chhe views 320 se 1366 px tak saat sizes par dekhein. Local test mein account access, projects aur support ke links, tickets, history, theme aur sign out jaanchein. 320 aur 390 px par invoice, software aur files ka sample data bhi dekhein.

@@ -1,5 +1,11 @@
 # Release history
 
+## P7.18 · creatsify-p7.18 · done
+
+Give sign-in and all six client views shared artwork, rounded cards, light and dark themes, password visibility controls and direct links between related tasks. Use a three-column phone menu with two balanced rows.
+
+Baseline `2d7a905`. Roll back with `git revert creatsify-p7.18`, rebuild and verify both remotes and the live pages.
+
 ## P7.17 · creatsify-p7.17 · done
 
 Refine navigation, analytics, login, inbox, security, CRM details and shared surfaces across the 30 staff modules. Mobile tables present records with a dedicated sorting dialog, labelled selection and conditional pagination. Keep desktop column sizing and pinning.

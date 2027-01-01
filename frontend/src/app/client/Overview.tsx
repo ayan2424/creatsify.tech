@@ -47,7 +47,7 @@ export function Overview({ user, refresh }: { user: User; refresh: () => void })
               </Action>
             </section>
           )}
-          <div className="grid">
+          <div className="grid overview-cards">
             <section className="card stack">
               <FolderOpen />
               <h2>Project progress</h2>
@@ -71,6 +71,7 @@ export function Overview({ user, refresh }: { user: User; refresh: () => void })
                   {p.target_date && <small>Target · {p.target_date}</small>}
                 </article>
               ))}
+              <a href="#projects">Open projects</a>
             </section>
             <section className="card stack">
               <CalendarDays />
@@ -87,6 +88,7 @@ export function Overview({ user, refresh }: { user: User; refresh: () => void })
                 <p key={m.starts}>Studio meeting · {new Date(m.starts * 1000).toLocaleString()}</p>
               ))}
               {!d.milestones.length && !d.meetings.length && <p>No upcoming milestones or meetings.</p>}
+              <a href="#support">Plan a meeting</a>
             </section>
             <section className="card stack">
               <Wallet />
@@ -98,6 +100,7 @@ export function Overview({ user, refresh }: { user: User; refresh: () => void })
                 </article>
               ))}
               {!d.balances.length && <p>No payments due.</p>}
+              <a href="#billing">View billing</a>
             </section>
             <section className="card stack">
               <ClipboardCheck />
@@ -119,6 +122,7 @@ export function Overview({ user, refresh }: { user: User; refresh: () => void })
                 </p>
               ))}
               {!d.files.length && <p>No files shared yet.</p>}
+              <a href="#projects">View project files</a>
             </section>
             <section className="card stack">
               <Headphones />
@@ -130,7 +134,7 @@ export function Overview({ user, refresh }: { user: User; refresh: () => void })
                 </article>
               ))}
               {!d.tickets.length && <p>No support requests yet.</p>}
-              <a href="/support">Contact the studio</a>
+              <a href="#support">Open support</a>
             </section>
             {d.messages.length > 0 && (
               <section className="card stack">

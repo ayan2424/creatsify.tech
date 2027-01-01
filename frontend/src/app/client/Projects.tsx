@@ -123,7 +123,7 @@ export function Projects() {
       {({ projects }) =>
         projects.length ? (
           <div className="stack">
-            <label>
+            <label className="project-picker">
               Project
               <select value={id ?? projects[0].id} onChange={(e) => select(Number(e.target.value))}>
                 {projects.map((p) => (
@@ -136,7 +136,7 @@ export function Projects() {
             <Timeline key={id} id={id ?? projects[0].id} />
           </div>
         ) : (
-          <p>No active projects yet.</p>
+          <section className="card stack"><h2>No active projects</h2><a href="#support">Contact the studio</a></section>
         )
       }
     </Feed>

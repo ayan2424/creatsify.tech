@@ -23,7 +23,7 @@ export function Software() {
                 No verified purchases linked yet. Contact the studio with your Gumroad receipt to link an
                 order.
               </p>
-              <a href="/support">Get purchase support</a>
+              <a href="#support">Get purchase support</a>
             </section>
           )}
           {orders.map((o) => (
@@ -80,7 +80,7 @@ export function Software() {
                   )}
                 </article>
               ))}
-              <a href="/support">Ask about upgrades or installation</a>
+              <a href="#support">Ask about upgrades or installation</a>
             </section>
           ))}
         </div>

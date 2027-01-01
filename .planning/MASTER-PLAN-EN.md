@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.14
+Version 1.15
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -623,3 +623,11 @@ Keep the homepage's scroll-driven work deck and use its visual language througho
 Keep the analytics-first dashboard and rounded glass surfaces. Give staff predictable access to actions on mobile and check local authenticated screens separately from live guest health.
 
 **Acceptance** — Production build and typecheck. Check staff login and 30 modules at 320, 390, 768 and 1366 px. Check additional CRM, CMS, settings and channel paths at 320 and 390 px. Exercise sorting, column settings, saved views, page size, navigation, theme, analytics filters and search.
+
+### P7.18 [done] Client workspace on mobile and desktop
+
+**Release** — Give sign-in and all six client views shared artwork, rounded cards, light and dark themes, password visibility controls and direct links between related tasks. Use a three-column phone menu with two balanced rows.
+
+Preserve the selected view on refresh and browser navigation. Remove the invitation token from the address bar after reading it. Keep payment, software and project access on the existing PHP endpoints.
+
+**Acceptance** — Run production build and typecheck. Check login and six views from 320 to 1366 px at seven widths. Exercise account access screens, project and support shortcuts, tickets, history, theme and sign-out locally. Check populated invoices, releases and shared files with synthetic responses at 320 and 390 px.

@@ -6,9 +6,79 @@ import { Billing } from './Billing';
 import { Projects } from './Projects';
 import { Overview } from './Overview';
 import { useEffect, useState, type FormEvent } from 'react';
-import { ShieldCheck, LogOut, ArrowRight, Monitor } from 'lucide-react';
 import { request, type Session, type User } from './session';
+import {
+  ShieldCheck,
+  LogOut,
+  ArrowRight,
+  Monitor,
+  Eye,
+  EyeOff,
+  Moon,
+  Sun,
+  LayoutDashboard,
+  FolderOpen,
+  Wallet,
+  Boxes,
+  Headphones,
+} from 'lucide-react';
+import { WorkspaceArt } from '@/components/ui/WorkspaceArt';
 import './portal.css';
+import '@/components/ui/workspace.css';
+
+const pages = [
+  ['Overview', LayoutDashboard, 'Overview'],
+  ['Projects', FolderOpen, 'Project workspace'],
+  ['Billing', Wallet, 'Billing & documents'],
+  ['Software', Boxes, 'Your software'],
+  ['Support', Headphones, 'Tickets & meetings'],
+  ['Security', ShieldCheck, 'Account security'],
+] as const;
+
+function currentPage() {
+  return pages.find(([name]) => name.toLowerCase() === location.hash.slice(1)) ?? pages[0];
+}
+
+function WorkspaceHeader({ signedIn }: { signedIn: boolean }) {
+  const [light, setLight] = useState(false);
+  useEffect(() => {
+    setLight(document.documentElement.dataset.theme === 'light');
+  }, []);
+  function toggle() {
+    const theme = light ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    setLight(!light);
+    try {
+      localStorage.setItem('creatsify-theme', theme);
+    } catch {}
+  }
+  return (
+    <header>
+      <a href="/" className="portal-logo">
+        <img
+          width="142"
+          className="brand-night"
+          alt="Creatsify"
+          src="/assets/brand/creatsify-logo-dark.svg"
+        />
+        <img
+          width="142"
+          className="brand-day"
+          alt="Creatsify"
+          src="/assets/brand/creatsify-logo-light.svg"
+        />
+      </a>
+      <button type="button" className="theme-control" aria-label="Switch theme" onClick={toggle}>
+        {light ? <Moon size={18} /> : <Sun size={18} />}
+      </button>
+      {signedIn && (
+        <button onClick={() => request('logout', {}).finally(() => location.replace('/client'))}>
+          <LogOut size={16} /> Sign out
+        </button>
+      )}
+    </header>
+  );
+}
 
 function Auth({
   registration,
@@ -19,6 +89,7 @@ function Auth({
   proof: string;
   refresh: () => Promise<void>;
 }) {
+  const [visible, reveal] = useState(false);
   const [mode, set] = useState(proof ? 'password' : 'login'),
     [note, show] = useState(''),
     [busy, wait] = useState(false);
@@ -29,6 +100,7 @@ function Auth({
     const data = new FormData(e.currentTarget);
     if (mode === 'password') data.set('token', proof);
     try {
+      reveal(false);
       await request(mode, data);
       if (mode === 'login') await refresh();
       else {
@@ -48,9 +120,9 @@ function Auth({
   return (
     <section className="gate card">
       <div className="portrait">
+        <WorkspaceArt />
         <FluffyGreeting thinking={busy || mode !== 'login'} />
         <div>
-          <small>CREATSIFY STUDIO</small>
           <h1>Your client workspace</h1>
           <p>Follow projects, review files and keep track of invoices.</p>
         </div>
@@ -79,17 +151,28 @@ function Auth({
           </label>
         )}
         {(mode === 'login' || mode === 'password') && (
-          <label>
-            {mode === 'password' ? 'New password · at least 12 characters' : 'Password'}
+          <div className="secret-field">
+            <label htmlFor="client-password">
+              {mode === 'password' ? 'New password · at least 12 characters' : 'Password'}
+            </label>
             <input
-              type="password"
+              id="client-password"
+              type={visible ? 'text' : 'password'}
               name="password"
               required
               minLength={12}
               maxLength={72}
               autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
             />
-          </label>
+            <button
+              type="button"
+              className="reveal"
+              onClick={() => reveal(!visible)}
+              aria-label={visible ? 'Hide password' : 'Show password'}
+            >
+              {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
         )}
         {mode === 'login' && (
           <details>
@@ -112,6 +195,7 @@ function Auth({
           type="button"
           onClick={() => {
             show('');
+            reveal(false);
             set(mode === 'login' ? 'forgot' : 'login');
           }}
         >
@@ -125,7 +209,9 @@ function Auth({
           ) : registration === 'approval' ? (
             <a href="/support">Request access from the studio</a>
           ) : (
-            <small>New here? Use the invitation in your email. <a href="/support">Get help</a></small>
+            <small>
+              New here? Use the invitation in your email. <a href="/support">Get help</a>
+            </small>
           ))}
       </form>
     </section>
@@ -233,39 +319,44 @@ export default function Portal() {
   const [session, set] = useState<Session>(),
     [issue, fail] = useState(''),
     [proof, remember] = useState(''),
-    [tab, go] = useState('Overview');
+    [page, go] = useState<(typeof pages)[number]>(pages[0]);
+  const [tab, , title] = page;
   async function refresh() {
     set(await request<Session>('session'));
     fail('');
   }
   useEffect(() => {
-    const value = new URLSearchParams(location.hash.slice(1)).get('access');
-    if (value) {
-      remember(value);
-      history.replaceState(null, '', '/client');
+    function syncPage() {
+      const value = new URLSearchParams(location.hash.slice(1)).get('access');
+      if (value) {
+        remember(value);
+        history.replaceState(history.state, '', '/client');
+      }
+      go(currentPage());
     }
+    syncPage();
+    window.addEventListener('hashchange', syncPage);
     refresh().catch(() => fail('Unable to open the workspace.'));
     function restore(e: PageTransitionEvent) {
       if (e.persisted) location.reload();
     }
     window.addEventListener('pageshow', restore);
-    return () => window.removeEventListener('pageshow', restore);
+    return () => {
+      window.removeEventListener('pageshow', restore);
+      window.removeEventListener('hashchange', syncPage);
+    };
   }, []);
   const user = session?.user;
+  useEffect(() => {
+    if (user) document.title = tab + ' · Client workspace · Creatsify';
+  }, [tab, user]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [tab]);
   return (
     <main className="portal">
       <div className="wrap">
-        <header>
-          <a href="/">
-            <img width="142" alt="Creatsify" src="/assets/brand/creatsify-logo-dark.svg" />
-          </a>
-          {user && (
-            <button onClick={() => request('logout', {}).finally(() => location.replace('/client'))}>
-              <LogOut size={16} />
-              Sign out
-            </button>
-          )}
-        </header>
+        <WorkspaceHeader signedIn={!!user} />
         {issue ? (
           <button onClick={() => location.reload()}>{issue} Retry</button>
         ) : !session ? (
@@ -273,16 +364,29 @@ export default function Portal() {
             Opening your workspace…
           </div>
         ) : !user ? (
-          <Auth registration={session.registration} proof={proof} refresh={refresh} />
+          <Auth key={proof} registration={session.registration} proof={proof} refresh={refresh} />
         ) : (
           <>
-            <small>{user.company || 'Client workspace'}</small>
-            <h1>{user.name}</h1>
+            <section className="workspace-banner client-banner" aria-labelledby="workspace-title">
+              <WorkspaceArt />
+              <h1 id="workspace-title" aria-live="polite">
+                {title}
+              </h1>
+              <p>
+                {user.name}
+                {user.company && ' · ' + user.company}
+              </p>
+            </section>
             <nav aria-label="Workspace">
-              {['Overview', 'Projects', 'Billing', 'Software', 'Support', 'Security'].map((item) => (
-                <button key={item} aria-current={tab === item ? 'page' : undefined} onClick={() => go(item)}>
+              {pages.map(([item, Icon]) => (
+                <a
+                  key={item}
+                  aria-current={tab === item ? 'page' : undefined}
+                  href={'#' + item.toLowerCase()}
+                >
+                  <Icon size={18} aria-hidden />
                   {item}
-                </button>
+                </a>
               ))}
             </nav>
             {tab === 'Overview' && <Overview user={user} refresh={refresh} />}

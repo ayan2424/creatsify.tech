@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.14 · P7 · Latest release P7.17**
+**Version 1.15 · P7 · Latest release P7.18**
 
 Website and V7 code releases are complete. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
@@ -43,6 +43,8 @@ Website and V7 code releases are complete. Review the external evidence before c
 - P7.16 — Give case studies, the journal, articles and privacy the same interactive scenes. Add clearer demo, licensing and brief actions, safe formatting for published stories, privacy shortcuts and a responsive lost-page illustration. Fit the standalone work stage below navigation without counting its height twice. Load case studies on demand instead of prefetching every hidden project. Baseline `97aec29`.
 
 - P7.17 — Refine navigation, analytics, login, inbox, security, CRM details and shared surfaces across the 30 staff modules. Mobile tables present records with a dedicated sorting dialog, labelled selection and conditional pagination. Keep desktop column sizing and pinning. Baseline `25b2a79`.
+
+- P7.18 — Give sign-in and all six client views shared artwork, rounded cards, light and dark themes, password visibility controls and direct links between related tasks. Use a three-column phone menu with two balanced rows. Baseline `2d7a905`.
 
 ## P6 progress
 
