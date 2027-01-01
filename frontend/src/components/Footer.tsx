@@ -1,5 +1,6 @@
 'use client';
 
+import { FooterWordmark } from './ui/FooterWordmark';
 import Newsletter from './Newsletter';
 import React, { useState } from 'react';
 import { Fluffy } from '@/components/ui/Fluffy';
@@ -154,9 +155,7 @@ export function Footer({ contact, footerProducts }: FooterProps) {
         </nav>
 
         <Newsletter/>
-        <Link className="footer-wordmark" href="/" aria-label="Creatsify home">
-          <img src="/assets/brand/creatsify-logo-dark.svg" width="4935" height="1645" loading="lazy" alt="Creatsify" />
-        </Link>
+        <FooterWordmark />
         <div className="om-ft-bottom-bar">
           <span>&copy; {year} {contact.credit || contact.name}</span>
           <Link href="/privacy">Privacy &amp; terms</Link>

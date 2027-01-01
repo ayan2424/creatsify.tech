@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.7
+Version 1.8
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -567,3 +567,11 @@ Khuli aankhein aur headset barqarar rakhein. Safed shirt ka kinara saaf ho aur a
 Poore kirdar ko harkat mein dekh kar chehra aur artwork barqarar rakhein.
 
 **Jaanch** — Paon, chhalang ki jagah, poora jism, chehra, pause aur bahaali check karein.
+
+### P7.11 [done] Footer mein logo ke asli rang
+
+**Tabdeeli** — Halka safed logo pointer ya touch ke neeche apne asli rang dikhata hai. Keyboard focus par poora logo rang mein aata hai. Home link aur kam harkat ki setting barqarar hain.
+
+Footer ka bara logo aam haalat mein halka safed rakhein aur pointer ke neeche asli rang dikhayein.
+
+**Jaanch** — Dono themes mein pointer ki jagah, bahar nikalna, keyboard focus, touch aur kam harkat check karein.

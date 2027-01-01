@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.7
+Version 1.8
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -567,3 +567,11 @@ Keep the open eyes and headset unchanged. Give the white shirt one clean edge an
 Review the whole character in motion and preserve the approved face and artwork.
 
 **Acceptance** — Verify shoe contact, jump clearance, full and portrait views, pause and recovery.
+
+### P7.11 [done] Footer wordmark color reveal
+
+**Release** — The faded signature reveals the original artwork under the pointer or touch. Keyboard focus reveals the full logo. Motion preferences and the home link remain intact.
+
+Keep the large white footer logo quiet at rest and reveal its original colors locally.
+
+**Acceptance** — Check different pointer positions, exit, keyboard focus, touch and reduced motion in both themes.

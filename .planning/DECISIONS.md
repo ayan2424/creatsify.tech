@@ -13,3 +13,5 @@
 - **v1.6** — Revise the shirt and blink in the editable model and all web variants. Keep V7.1 available. / Shirt aur palkein editable model aur web ki har copy mein theek karein. V7.1 bhi mehfooz rakhein.
 
 - **v1.7** — Review the whole character in motion and preserve the approved face and artwork. / Poore kirdar ko harkat mein dekh kar chehra aur artwork barqarar rakhein.
+
+- **v1.8** — Keep the large white footer logo quiet at rest and reveal its original colors locally. / Footer ka bara logo aam haalat mein halka safed rakhein aur pointer ke neeche asli rang dikhayein.

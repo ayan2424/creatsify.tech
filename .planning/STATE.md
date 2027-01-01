@@ -1,6 +1,6 @@
 # Where to resume
 
-**Version 1.7 · P7 · Latest release P7.10**
+**Version 1.8 · P7 · Latest release P7.11**
 
 Website and V7 code releases are complete. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
@@ -29,6 +29,8 @@ Website and V7 code releases are complete. Review the external evidence before c
 - P7.9 — V7.2 smooths the double ridge at the shirt hem, tucks the torso inside and curves the lashes with a gentle cheek lift through the blink. Verified the Blender and GLB edits, both Drive checksums, 27 clips, six web models, greeting loops, five poses and mobile browser emulation including recovery after WebGL context loss. Baseline `952ec7e`.
 
 - P7.10 — Reviewed 198 renders across 27 clips and a full turn at three elevations. Measured skinned bounds over 1,397 samples. Anchored camera scale at the soles, reduced unnecessary zoom changes and added a soft contact shadow that fades in the air. The V7.2 source rig is unchanged. Baseline `619d9f9`.
+
+- P7.11 — The faded signature reveals the original artwork under the pointer or touch. Keyboard focus reveals the full logo. Motion preferences and the home link remain intact. Baseline `f43b473`.
 
 ## P6 progress
 
