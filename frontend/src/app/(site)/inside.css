@@ -1,0 +1,129 @@
+/* Full-width light behind the mascot, with the text column kept clear. */
+.studio-scene {
+  --beam: #2d8cff;
+  --glint: #5cdff8;
+  isolation: isolate;
+  width: 100%;
+  padding-block: clamp(12px,2.6vw,48px);
+  grid-template-columns: minmax(0, 1fr) min(37%, 430px);
+}
+.studio-scene:is([data-story=blog],[data-story=article],[data-story=reviews]) { --beam:#655aff; --glint:#a1abff; }
+.studio-scene:is([data-story=about],[data-story=contact],[data-story=support]) { --beam:#008fad; --glint:#4ee8e8; }
+.studio-scene .scene-light {
+  pointer-events:none;
+  z-index:-1;
+  position:absolute;
+  width: min(88vw,1000px);
+  right: min(-10vw,-60px);
+  inset-block:-16%;
+  color:var(--glint);
+  background: radial-gradient(ellipse at 60% 56%,color-mix(in srgb,var(--beam) 31%,transparent),transparent 63%);
+  mask-image: linear-gradient(90deg,transparent 2%,#0005 31%,#000 54%);
+}
+[data-theme=light] .scene-light { color:var(--beam); opacity:.72; }
+.scene-light svg { width:100%; height:100%; overflow:visible; }
+.studio-scene .scene-copy { position:relative; text-align:left; }
+main .studio-page .studio-scene h1 {
+  font:650 clamp(42px,5.5vw,82px)/1.08 Sora,sans-serif;
+  letter-spacing:-.06em;
+  color:var(--text);
+  margin:0;
+}
+main .studio-scene .scene-copy h1 + p { font-size:clamp(16px,1.35vw,20px); line-height:1.6; max-width:47ch; }
+main .studio-scene .page-fluffy > button {
+  padding-inline:14px;
+  background:color-mix(in srgb,var(--bg) 54%,transparent);
+  border:1px solid var(--line-strong);
+  min-height:44px;
+  width:auto;
+}
+main .studio-scene .page-fluffy > button:is(:hover,:focus-visible) { border-color:var(--accent); }
+.studio-scene .page-fluffy .fluffy { height:clamp(208px,21vw,322px); }
+.studio-scene.small-scene .scene-light { width:110%; right:-18%; }
+.studio-scene.small-scene .page-fluffy .fluffy { height:162px; }
+main .studio-page .studio-scene.small-scene h1 { font-size:clamp(34px,4vw,60px); }
+.studio-page #packages .om-sec-center { width:100%; }
+.studio-page #packages .ag-pkg-tabs { margin-inline:0; }
+.studio-page #scopeEstimator { scroll-margin-top:100px; }
+.studio-page #contact .brief-checklist { margin-bottom:24px; }
+
+.studio-practices, .capabilities { display:grid; gap:20px; }
+.studio-practices { margin-top:clamp(32px,5vw,80px);grid-template-columns:repeat(2,minmax(0,1fr)); }
+.practice,.capability-card,.support-layout > form,.support-layout > aside > div,#submit-review {
+  background:linear-gradient(145deg,color-mix(in srgb,var(--glass) 94%,#458dff),var(--surface) 78%);
+  border:1px solid var(--line);
+  border-radius:clamp(20px,2vw,32px);
+  padding:clamp(22px,3vw,42px);
+  box-shadow:0 22px 48px -42px #03163370;
+  min-width:0;
+}
+.practice { display:grid;grid-template-columns:auto 1fr; align-items:baseline;gap:20px; }
+.practice h2 { font:600 clamp(21px,2.1vw,32px)/1.25 Sora,sans-serif; letter-spacing:-.04em; }
+.service-directory { display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,68px); }
+.service-index-nav { display:none; }
+.capability-card { position:relative; isolation:isolate; grid-template-columns:minmax(0,1fr); gap:22px; scroll-margin-top:100px; }
+.capability-card .contour { pointer-events:none; z-index:-1; opacity:.27; border-radius:inherit; mask-image:linear-gradient(90deg,transparent 32%,#000); }
+.capability-card:target { border-color:var(--accent); }
+.capability-card p { max-width:70ch; line-height:1.7; }
+.capability-card ul { display:grid; gap:12px 20px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.capability-card li { margin:0; }
+.capability-card .service-links { display:flex; align-items:center;flex-wrap:wrap;gap:6px 20px; border-top:1px solid var(--line); padding-top:18px; }
+.capability-card .service-links a:first-child { border-radius:999px; padding:0 20px; color:var(--on-accent);background:var(--accent); }
+.capability-card .service-links a:hover { text-decoration:none; }
+@media(min-width:960px) and (min-height:630px) {
+  .service-directory { grid-template-columns:minmax(255px,30%) 1fr; }
+  .service-index-nav { display:grid; align-self:start; position:sticky; top:100px;max-height:calc(100svh - 118px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent; }
+  .service-index-nav a { display:grid;grid-template-columns:24px 1fr 18px;gap:10px;align-items:center;padding:15px 6px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;font-weight:600;color:var(--muted); }
+  .service-index-nav a:focus-visible { outline-offset:-2px; }
+  .service-index-nav a span { font-size:12px;font-variant-numeric:tabular-nums; }
+  .service-index-nav a svg { opacity:0; }
+  .service-index-nav a:is(:hover,[aria-current]) { color:var(--text); }
+  .service-index-nav a[aria-current] { border-color:var(--accent); }
+  .service-index-nav a[aria-current] :is(span,svg) {color:var(--accent);opacity:1}
+}
+.support-layout { align-items:start; }
+.support-layout :is(form,aside,label,pre), #submit-review :is(form,label) { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.support-layout pre { white-space:pre; scrollbar-width:thin; scrollbar-color:#6b83a2 #080a10; }
+.support-layout input,.support-layout select,#submit-review input:not([type=checkbox]),#submit-review select { min-height:46px; }
+#submit-review { scroll-margin-top:100px; }
+#reviews-grid { gap:24px; }
+#reviews-grid article { padding:clamp(22px,3vw,38px); border:1px solid var(--line); border-radius:24px; background:var(--surface); }
+#reviews-grid blockquote { font-size:clamp(17px,1.35vw,21px); line-height:1.56; }
+@media(max-width:760px) {
+  .scene-header.studio-scene { grid-template-columns:minmax(0,1fr) clamp(98px,30vw,162px); display:grid; gap:12px; padding-block:6px 14px; }
+  .studio-scene .scene-light { right:-24%; width:100%; inset-block:-4%; }
+  main .studio-page .scene-header.studio-scene h1 { font-size:clamp(27px,8vw,42px); }
+  main .studio-scene .scene-copy h1 + p { font-size:15px;line-height:1.5; }
+  .studio-scene .page-fluffy .fluffy,.studio-scene.small-scene .page-fluffy .fluffy { height:clamp(112px,34vw,185px); }
+  main .studio-scene .page-fluffy > button { font-size:11px; padding-inline:5px; }
+  .studio-scene:is([data-story=about],[data-story=software]) .scene-copy,
+  .studio-scene:is([data-story=about],[data-story=software]) .scene-copy > div { display:contents; }
+  .studio-scene:is([data-story=about],[data-story=software]) .page-fluffy { grid-column:2; grid-row:1 / 3; display:grid;grid-template-columns:1fr;margin-top:0;gap:0; }
+  .studio-scene:is([data-story=about],[data-story=software]) .scene-copy :is(p + p,div.flex) { grid-column:1/-1; margin-top:8px; }
+  .studio-practices, .capability-card ul { grid-template-columns:1fr; }
+  .practice { gap:12px; }
+  .support-layout { margin-top:20px; }
+  .support-layout :is(select,input,textarea), #submit-review :is(select,input,textarea) { font-size:16px; }
+}
+@media(max-width:470px) {
+  .capability-card .service-links a:first-child { padding-inline:14px; }
+  .capability-card .service-links { gap:8px 12px; }
+  .capability-card h2 { font-size:21px; }
+  .capability-card .service-links a { font-size:13px; }
+  .practice,.capability-card,.support-layout > form,.support-layout > aside > div,#submit-review { padding:18px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .studio-scene .scene-light svg { animation: studio-swell 11s ease-in-out infinite alternate; }
+  .studio-scene:has(.page-fluffy button:hover) .scene-light svg { animation-play-state:paused; }
+  .studio-scene .scene-light { transition:scale .65s var(--lift); }
+  .studio-scene:has(.page-fluffy button:is(:hover,:focus-visible)) .scene-light { scale:1.08; }
+  .practice, #reviews-grid article { transition:transform .23s var(--lift),border-color .23s; }
+  @media(hover:hover) {
+    .practice:hover,#reviews-grid article:hover { transform:translateY(-4px); border-color:var(--line-strong); }
+  }
+  @supports (animation-timeline:view()) {
+    .studio-scene .scene-light { animation:studio-depth linear both;animation-timeline:view();animation-range:exit 0% exit 100%; }
+  }
+}
+@keyframes studio-swell { from { transform:rotate(-3deg) scale(1.04,.86); } to { transform:rotate(4deg) scale(1.04,1.09); } }
+@keyframes studio-depth { to { translate:0 22%;opacity:.12; } }

@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.11
+Version 1.12
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -599,3 +599,11 @@ Use the shared inset for future dropdowns across public, staff and client screen
 Carry the service and work layout through the remaining homepage sections. Keep the form and real product links functional.
 
 **Acceptance** — Verify the four deliverables, mobile layout, pricing tabs, brief transfer and keyboard navigation without sending a live inquiry.
+
+### P7.15 [done] Studio pages and mobile intake
+
+**Release** — Services, About, Software, Packages, Reviews, Support and Contact share responsive lighting and their own Fluffy reactions. Service navigation follows the visible section. Support forms fit narrow screens and the example scrolls independently.
+
+Bring the homepage styling to inner pages while keeping the path to a quote, review or support ticket clear.
+
+**Acceptance** — Build and typecheck. Check both themes at 320, 390 and 1366 px across the test set. Verify service selection, form focus, review jump, package tabs and estimator with normal and reduced motion. No live submissions.

@@ -20,7 +20,9 @@ const tricks = {
   support: ['Think', 'Think'],
 } as const;
 
-export function PageFluffy({ scene, feedback }: { scene: keyof typeof tricks; feedback?: Feedback }) {
+export type Scene = keyof typeof tricks;
+
+export function PageFluffy({ scene, feedback }: { scene: Scene; feedback?: Feedback }) {
   const [cue, setCue] = useState(0);
   const [gesture, label] = tricks[scene];
   return (

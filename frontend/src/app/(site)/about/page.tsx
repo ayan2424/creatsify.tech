@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { getBootstrap, getPublicTeam } from '@/lib/api';
-import { PageFluffy } from '@/components/ui/PageFluffy';
+import { StudioScene } from '@/components/ui/StudioScene';
 
 export const revalidate = 60;
 
@@ -27,7 +27,7 @@ export default async function AboutPage() {
 
   return (
     <div className="studio-width studio-page">
-      <div className="grid items-center gap-5 sm:grid-cols-[1.6fr_1fr]">
+      <StudioScene scene="about">
         <div>
           <h1>About Creatsify</h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
@@ -46,14 +46,10 @@ export default async function AboutPage() {
             )}
           </div>
         </div>
-        <figure className="text-center">
-          <PageFluffy scene="about" />
-          <figcaption className="mt-2 text-sm text-[var(--muted)]">Meet Fluffy, our studio mascot.</figcaption>
-        </figure>
-      </div>
-      <div className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:mt-20">
+      </StudioScene>
+      <div className="studio-practices">
         {practices.map(([title, description], index) => (
-          <section key={title} className="flex gap-5 border-t border-[var(--line)] py-7">
+          <section key={title} className="practice">
             <span className="pt-1 font-mono text-sm text-[var(--accent)]">0{index + 1}</span>
             <div>
               <h2 className="text-xl font-bold">{title}</h2>
@@ -62,7 +58,7 @@ export default async function AboutPage() {
           </section>
         ))}
       </div>
-      {!!team.length && <section className="mt-12">
+      {!!team.length && <section className="studio-team mt-12">
         <h2 className="om-sec-heading">Studio team</h2>
         {team.map((person, index) => (
           <article key={index} className="mt-6 flex flex-wrap items-start gap-6 border-t border-[var(--line)] py-8">

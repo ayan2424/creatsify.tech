@@ -2,8 +2,8 @@
 
 import { useHomeBlock } from './LayoutContext';
 
-import { Check, Clock3, CodeXml, PenTool, TrendingUp } from 'lucide-react';
-import { PageFluffy } from '@/components/ui/PageFluffy';
+import { ArrowDownRight, Check, Clock3, CodeXml, PenTool, TrendingUp } from 'lucide-react';
+import { StudioScene } from '@/components/ui/StudioScene';
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
@@ -82,18 +82,22 @@ export function PackagesAndEstimatorSection({
     }
   };
 
-  const Heading = standalone ? 'h1' : 'h2';
   return (
     <section id="packages" className="ag-packages-sec">
       <div className="wrap">
         <div className="om-sec-center">
-          <div className={standalone ? 'scene-header' : 'scene-contents'}>
-            <div>
-              <Heading className="om-sec-heading">{copy?.title || 'Project pricing'}</Heading>
+          {standalone ? (
+            <StudioScene scene="packages">
+              <h1>{copy?.title || 'Project pricing'}</h1>
+              <p className="om-sec-sub">{copy?.subtitle || 'Compare packages or build an estimate for your project.'}</p>
+              {showEstimator && <a href="#scopeEstimator" className="text-link mt-5">Build an estimate <ArrowDownRight size={17} /></a>}
+            </StudioScene>
+          ) : (
+            <>
+              <h2 className="om-sec-heading">{copy?.title || 'Project pricing'}</h2>
               <p className="om-sec-sub">{copy?.subtitle || 'Pick a package or estimate the cost of combining services.'}</p>
-            </div>
-            {standalone && <PageFluffy scene="packages" />}
-          </div>
+            </>
+          )}
 
           <div
             className="om-filter-bar ag-pkg-tabs"

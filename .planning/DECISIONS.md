@@ -21,3 +21,5 @@
 - **v1.10** — Use the shared inset for future dropdowns across public, staff and client screens. / Website, staff aur client screens par naye dropdowns mein bhi yahi faasla rakhein.
 
 - **v1.11** — Carry the service and work layout through the remaining homepage sections. Keep the form and real product links functional. / Services aur work ka andaaz baqi homepage mein bhi rakhein. Form aur software ke asli links chalte rahein.
+
+- **v1.12** — Bring the homepage styling to inner pages while keeping the path to a quote, review or support ticket clear. / Andar ke pages ko homepage jaisa banayein aur quote, review ya support ticket tak pohanchna aasaan rakhein.

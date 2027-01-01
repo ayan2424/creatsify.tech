@@ -2,7 +2,7 @@
 
 import { ServiceFilter } from '@/components/ui/ServiceFilter';
 
-import { PageFluffy } from '@/components/ui/PageFluffy';
+import { StudioScene } from '@/components/ui/StudioScene';
 import React, { useState } from 'react';
 import { CheckCircle2, Loader2, Send, Star } from 'lucide-react';
 import type { ReviewItem, ReviewStats } from '@/types/creatsify';
@@ -96,38 +96,37 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
 
   return (
     <div className="studio-width studio-page">
-      <div className="scene-header">
-        <div>
-          <h1>Client reviews</h1>
-          <p className="mt-4 sm:text-lg">What changed for clients after launch, in their own words.</p>
-          <div className="review-summary">
-            <a href="#submit-review" className="btn-brand">Write a review</a>
-            {!!stats.total && (
-              <details>
-                <summary>{stats.avg_rating} / 5 from {stats.total} {stats.total === 1 ? 'review' : 'reviews'}</summary>
-                {[5, 4, 3, 2, 1].map(star => {
-                  const dist = stats.distribution?.[star] || { count: 0, percent: 0 };
-                  return (
-                    <div key={star}>
-                      <span>{star} ★</span>
-                      <meter value={dist.percent} max="100" aria-label={`${star} star reviews`} />
-                      <span>{dist.count}</span>
-                    </div>
-                  );
-                })}
-              </details>
-            )}
-          </div>
+      <StudioScene scene="reviews" feedback={feedback?.type}>
+        <h1>Client reviews</h1>
+        <p className="mt-4 sm:text-lg">What changed for clients after launch, in their own words.</p>
+        <div className="review-summary">
+          <a href="#submit-review" className="btn-brand">Write a review</a>
+          {!!stats.total && (
+            <details>
+              <summary>{stats.avg_rating} / 5 from {stats.total} {stats.total === 1 ? 'review' : 'reviews'}</summary>
+              {[5, 4, 3, 2, 1].map(star => {
+                const dist = stats.distribution?.[star] || { count: 0, percent: 0 };
+                return (
+                  <div key={star}>
+                    <span>{star} ★</span>
+                    <meter value={dist.percent} max="100" aria-label={`${star} star reviews`} />
+                    <span>{dist.count}</span>
+                  </div>
+                );
+              })}
+            </details>
+          )}
         </div>
-        <PageFluffy scene="reviews" />
-      </div>
+      </StudioScene>
 
-      <ServiceFilter scope="review" label="Filter reviews by service"
-        options={[['all', 'All services'], ...categories.map((cat): [string, string] => [cat, cat])]}
-        value={activeCat} onChange={setActiveCat} />
-      <p role="status" className="my-5 text-sm text-[var(--muted)]">
-        {visibleReviews.length} {visibleReviews.length === 1 ? 'review' : 'reviews'}
-      </p>
+      {reviews.length > 0 && <>
+        <ServiceFilter scope="review" label="Filter reviews by service"
+          options={[['all', 'All services'], ...categories.map((cat): [string, string] => [cat, cat])]}
+          value={activeCat} onChange={setActiveCat} />
+        <p role="status" className="my-5 text-sm text-[var(--muted)]">
+          {visibleReviews.length} {visibleReviews.length === 1 ? 'review' : 'reviews'}
+        </p>
+      </>}
       <div id="reviews-grid">
         {visibleReviews.map(rev => (
           <article key={rev.id}>
@@ -150,7 +149,7 @@ export function ReviewsClient({ initialReviews, categories, stats }: ReviewsClie
           </article>
         ))}
       </div>
-      {!visibleReviews.length && <p>No reviews yet for this selection.</p>}
+      {reviews.length > 0 && !visibleReviews.length && <p>No reviews yet for this selection.</p>}
 
       {/* Submit Review Form */}
       <section

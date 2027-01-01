@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.11
+Version 1.12
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -599,3 +599,11 @@ Website, staff aur client screens par naye dropdowns mein bhi yahi faasla rakhei
 Services aur work ka andaaz baqi homepage mein bhi rakhein. Form aur software ke asli links chalte rahein.
 
 **Jaanch** — Chaar marahil ke natayij, mobile layout, pricing tabs, brief aur keyboard check karein. Live inquiry na bhejein.
+
+### P7.15 [done] Studio ke pages aur mobile forms
+
+**Tabdeeli** — Services, About, Software, Packages, Reviews, Support aur Contact mein mushtarka roshni aur alag Fluffy reactions hain. Services ka menu scroll ke saath badalta hai. Support form chhoti screen mein fit hai aur misaal alag scroll hoti hai.
+
+Andar ke pages ko homepage jaisa banayein aur quote, review ya support ticket tak pohanchna aasaan rakhein.
+
+**Jaanch** — Build aur typecheck ke saath 320, 390 aur 1366 px ke test mein dono themes dekhein. Aam aur kam motion mein service selection, form focus, review link, package tabs aur estimator check karein. Live form submit na karein.

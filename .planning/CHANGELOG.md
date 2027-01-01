@@ -1,5 +1,11 @@
 # Release history
 
+## P7.15 · creatsify-p7.15 · done
+
+Services, About, Software, Packages, Reviews, Support and Contact share responsive lighting and their own Fluffy reactions. Service navigation follows the visible section. Support forms fit narrow screens and the example scrolls independently.
+
+Baseline `eee2d3d`. Roll back with `git revert creatsify-p7.15`, rebuild and verify both remotes and the live pages.
+
 ## P7.14 · creatsify-p7.14 · done
 
 Added an interactive four-step process illustration, aligned software and pricing headings, improved project guide choices and connected a brief checklist to the contact form. Tested both themes at five widths, pricing changes, field focus and the guide handoff.

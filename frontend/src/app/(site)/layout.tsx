@@ -7,6 +7,7 @@ import './cinema.css';
 import './studio.css';
 import './work.css';
 import './journey.css';
+import './inside.css';
 import { Providers } from '@/components/Providers';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';

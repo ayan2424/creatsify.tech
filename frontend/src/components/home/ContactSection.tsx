@@ -3,7 +3,7 @@
 import { useHomeBlock } from './LayoutContext';
 
 import { BriefChecklist } from './BriefChecklist';
-import { PageFluffy } from '@/components/ui/PageFluffy';
+import { StudioScene } from '@/components/ui/StudioScene';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useReveal } from '@/components/ui/useReveal';
@@ -186,21 +186,23 @@ export function ContactSection({
     }
   };
 
-  const Heading = standalone ? 'h1' : 'h2';
   return (
     <section ref={sectionRef} id="contact" className="om-contact-sec">
       <div className="wrap om-contact-wrap">
         <div className="om-contact-left">
-          <div className={standalone ? 'scene-header small-scene' : 'scene-contents'}>
-            <div>
-              <Heading className="om-sec-heading">{copy?.title || 'Start a project'}</Heading>
+          {standalone ? (
+            <StudioScene scene="contact" compact feedback={status?.type}>
+              <h1>{copy?.title || 'Start a project'}</h1>
               <p className="om-sec-sub">{copy?.subtitle || 'Tell us what you need and when you want to launch.'}</p>
-            </div>
-            {standalone && <PageFluffy scene="contact" feedback={status?.type} />}
-          </div>
-
-          {!standalone && <BriefChecklist contact={!!(name.trim() && email.trim())}
-            service={!!projectType} details={!!message.trim()} />}
+            </StudioScene>
+          ) : (
+            <>
+              <h2 className="om-sec-heading">{copy?.title || 'Start a project'}</h2>
+              <p className="om-sec-sub">{copy?.subtitle || 'Tell us what you need and when you want to launch.'}</p>
+            </>
+          )}
+          <BriefChecklist contact={!!(name.trim() && email.trim())}
+            service={!!projectType} details={!!message.trim()} />
           {standalone && <p className="my-5 text-sm leading-7">
             Already bought software? <a href="/support" className="underline">Open a support ticket</a>
           </p>}
@@ -219,7 +221,7 @@ export function ContactSection({
                 <span>Message us on WhatsApp</span>
               </span>
             </a>
-          </div> : standalone && <a className="btn-ghost" href="#form">Send a project brief</a>}
+          </div> : null}
 
         </div>
 

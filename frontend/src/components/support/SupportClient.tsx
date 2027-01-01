@@ -1,6 +1,6 @@
 'use client';
 
-import { PageFluffy } from '@/components/ui/PageFluffy';
+import { StudioScene } from '@/components/ui/StudioScene';
 import React, { useState } from 'react';
 import { CheckCircle2, LifeBuoy, Loader2, Send, Terminal } from 'lucide-react';
 import type { ProjectItem, ServiceItem } from '@/types/creatsify';
@@ -115,21 +115,18 @@ export function SupportClient({
 
   return (
     <div className="studio-width studio-page">
-      <div className="scene-header">
-        <div>
-          <header className="max-w-3xl">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
-              Client support
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-              Open a ticket for a software purchase or an existing project.
-            </p>
-          </header>
-        </div>
-        <PageFluffy scene="support" feedback={result?.type} />
-      </div>
+      <StudioScene scene="support" feedback={result?.type}>
+        <header className="max-w-3xl">
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl">
+            Client support
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+            Open a ticket for a software purchase or an existing project.
+          </p>
+        </header>
+      </StudioScene>
 
-      <div className="mt-12 grid gap-8 lg:grid-cols-12">
+      <div className="support-layout mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <form
           onSubmit={handleSubmit}
           className="space-y-4 rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-6 sm:p-8 lg:col-span-7"
@@ -147,7 +144,7 @@ export function SupportClient({
           <div className="flex items-center gap-2.5 border-b border-[var(--line)] pb-4">
             <LifeBuoy className="h-5 w-5 text-[var(--accent)]" />
             <strong className="font-display text-lg font-bold text-[var(--text)]">
-              Open a Technical Ticket
+              Open a support ticket
             </strong>
           </div>
 
@@ -340,7 +337,7 @@ export function SupportClient({
             ) : (
               <>
                 <Send className="h-4 w-4" />
-                <span>Create Support Ticket</span>
+                <span>Create ticket</span>
               </>
             )}
           </button>
@@ -352,11 +349,11 @@ export function SupportClient({
             <div className="flex items-center gap-2.5">
               <Terminal className="h-5 w-5 text-[var(--accent)]" />
               <h2 className="font-display text-lg font-bold text-[var(--text)]">
-                Self-Service aaPanel Nginx Rewrite
+                Nginx setup in aaPanel
               </h2>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-              Deploying a Creatsify PHP MVC script on aaPanel? Paste strictly these rules inside your site&apos;s <strong>URL Rewrite</strong> box (never add an outer <code>server</code> or duplicate <code>gzip</code> block):
+              For a PHP-only script, paste these rules into <strong>URL Rewrite</strong>. Keep the existing <code>server</code> and <code>gzip</code> settings.
             </p>
             <pre tabIndex={0} role="region" aria-label="Nginx configuration" className="mt-4 overflow-x-auto rounded-xl border border-[var(--line)] bg-[#080a10] p-4 font-mono text-xs leading-relaxed text-cyan-200">
 {`location / {
