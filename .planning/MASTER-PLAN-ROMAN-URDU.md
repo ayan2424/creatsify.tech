@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.29
+Version 1.30
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -737,7 +737,9 @@ Analytics pehle rahe. Ijazat ke mutabiq overdue invoices, dair wale milestones, 
 
 **Jaanch** — Assignment, working hours, duplicate alerts aur hal shuda items jaanchein. Finance ki pabandi counts aur exports par bhi ho.
 
-### P10.3 [planned] Inquiry se sale tak
+### P10.3 [done] Inquiry se sale tak
+
+**Tabdeeli** — Ijazat par har session mein estimate shuru hona, PDF banna ya estimate brief qabool hona, inquiry aur discovery booking ek ek baar ginte hain. Baad mein booking cancel hone se pehla event nahi mitta. Tasdeeq shuda sales aur project wins alag hain. Chaar widths, opt-out, form ka text mehfooz rehna, adhoore steps, duplicate events aur filters jaanche.
 
 P1.3 par estimate ka aaghaz, mukammal estimate, inquiry, confirm booking aur verified nateeja ginein. Product sale aur agency ka won project alag rakhein.
 

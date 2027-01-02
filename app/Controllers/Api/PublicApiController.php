@@ -340,6 +340,10 @@ class PublicApiController
 
     public function analyticsHit(Request $request): Response
     {
+        if ($request->input('event') === 'withdraw') {
+            session()->remove('traffic');
+            return Response::json(['success'=>true]);
+        }
         if ($request->input('event') === 'vital') {
             if (!auth() && is_string($request->input('name'))) {
                 \App\Models\WebVitals::record($request->input('name'),$request->input('value'),$_SERVER,$_COOKIE);

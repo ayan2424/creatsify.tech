@@ -16,7 +16,15 @@ export function Measurement({ settings = false }: { settings?: boolean }) {
   function save(enabled: boolean) {
     const flags = '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     document.cookie = 'studio_measure=' + (enabled ? 'yes' : 'no') + '; Max-Age=7776000' + flags;
-    if (!enabled) document.cookie = 'studio_seen=; Max-Age=0' + flags;
+    if (!enabled) {
+      document.cookie = 'studio_seen=; Max-Age=0' + flags;
+      if (choice === 'yes') {
+        void fetch('/api/v1/analytics/hit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: 'withdraw' }), keepalive: true,
+        }).catch(() => {});
+      }
+    }
     window.dispatchEvent(new Event('measurement-choice'));
     if (enabled && choice !== 'yes') track('pageview');
   }

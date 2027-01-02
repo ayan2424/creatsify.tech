@@ -120,6 +120,10 @@ final class Traffic
         $result=compact('daysList','totals','recent','sources','devices');
         if ($detail) {
             $result['groups']=TrafficContext::breakdowns($where,$params);
+            $result['journey']=array_map('intval',db()->fetchOne("SELECT
+                SUM(estimate_started) starts,SUM(estimate_completed) completions,
+                SUM(converted) inquiries,SUM(booked) bookings
+                FROM traffic_sessions LEFT JOIN traffic_context ON sid=id $where",$params));
             $result['intent']=db()->fetchOne("SELECT SUM(packages) packages,SUM(checkouts) checkouts,
                 SUM(chats) chats,SUM(handoffs) handoffs FROM traffic_sessions JOIN traffic_context ON sid=id $where",$params);
         }

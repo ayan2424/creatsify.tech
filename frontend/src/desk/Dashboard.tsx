@@ -38,6 +38,7 @@ const outcomeLabels: Record<OutcomeKey, string> = {
   project_won: 'Projects won',
 };
 type Traffic = {
+  journey?: { starts: number; completions: number; inquiries: number; bookings: number };
   outcomes?: Partial<Record<OutcomeKey, number>>;
   groups?: Groups;
   intent?: Record<string, number | null>;
@@ -487,6 +488,29 @@ function Analytics({ detail }: { detail: boolean }) {
                 />
               </div>
             </div>
+          )}
+          {detail && traffic.journey && (
+            <section className="panel stack" aria-label="Conversion stages">
+              <h2>Conversion stages</h2>
+              <small>Each stage counts a session once. Visitors can skip steps or book in a later session.</small>
+              <Ranking
+                label="Conversion stages"
+                overlap
+                values={[
+                  ['Estimates started', traffic.journey.starts],
+                  ['Estimates completed', traffic.journey.completions],
+                  ['Inquiries accepted', traffic.journey.inquiries],
+                  ['Discovery calls booked', traffic.journey.bookings],
+                ]}
+              />
+              <small>
+                {traffic.journey.starts > 0 && (
+                  <strong>{Math.round(100 * traffic.journey.completions / traffic.journey.starts)}% of starts completed. </strong>
+                )}
+                An estimate is complete when a PDF is generated or an estimate brief is accepted.
+                Bookings count confirmed reservations, including later cancellations.
+              </small>
+            </section>
           )}
           {detail && (traffic.intent || (traffic.outcomes && Object.keys(traffic.outcomes).length > 0)) && (
             <div

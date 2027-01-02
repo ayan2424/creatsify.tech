@@ -36,6 +36,7 @@ final class DiscoveryController
             Discovery::ensure();
             $access=$action==='confirm'?Discovery::confirm((string)$r->input('token'),(string)env('DISCOVERY_KEY')):(string)$r->input('access');
             $data=Discovery::calendar($access,$action==='confirm'?'view':$action,$r->all());
+            if ($action==='book') \App\Models\Traffic::record('booked');
             return Response::json($data+['access'=>$access],200,self::HEADERS);
         } catch (DomainException $e) {
             return Response::json(['error'=>$e->getMessage()],$e->getCode()?:422,self::HEADERS);

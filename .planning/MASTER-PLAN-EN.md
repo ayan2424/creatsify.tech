@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.29
+Version 1.30
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -737,7 +737,9 @@ Keep analytics first. Show permitted overdue invoices, delayed milestones, unans
 
 **Acceptance** — Check assignments, working hours, duplicate alerts, resolved items and finance redaction including counts and exports.
 
-### P10.3 [planned] Conversion funnel
+### P10.3 [done] Conversion funnel
+
+**Release** — Added consent-based conversion counts per session. Count the first estimator interaction, successful PDF generation or accepted estimate brief, accepted inquiries and confirmed discovery reservations. Later cancellations do not erase the booking event. Verified sales and project wins stay separate. Browser and SQL checks cover four widths, opt-out, typed text exclusion, skipped steps, repeated events and filters.
 
 Build on P1.3 to count estimate starts, completions, accepted inquiries, confirmed bookings and verified outcomes. Separate product sales from agency wins.
 

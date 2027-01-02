@@ -8,7 +8,7 @@ final class TrafficContext
     private const ALIASES = [
         'page_view'=>'pageview', 'service_selected'=>'service', 'work_opened'=>'work',
         'package_selected'=>'package', 'brief_started'=>'brief', 'whatsapp_clicked'=>'whatsapp',
-        'checkout_started'=>'checkout',
+        'checkout_started'=>'checkout', 'estimate_started'=>'estimate_start',
     ];
 
     public static function publicEvent(string $name): ?string
@@ -64,6 +64,15 @@ final class TrafficContext
               created_at DATETIME DEFAULT CURRENT_TIMESTAMP, INDEX context_date(created_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         }
+        try {
+            db()->query('SELECT estimate_started,estimate_completed,booked FROM traffic_context LIMIT 0');
+        } catch (\PDOException $error) {
+            if ($error->getCode()!=='42S22') throw $error;
+            foreach (['estimate_started','estimate_completed','booked'] as $column) {
+                try { db()->query("ALTER TABLE traffic_context ADD COLUMN $column TINYINT NOT NULL DEFAULT 0"); }
+                catch (\PDOException $race) { if ($race->getCode()!=='42S21') throw $race; }
+            }
+        }
         if ($aligned) return;
         $aligned = true;
         try {
@@ -84,13 +93,19 @@ final class TrafficContext
             ? $tags['service'] : null;
         $page=$event==='pageview' ? $path : null;
         db()->query("INSERT INTO traffic_context
-            (sid,browser,os,country,city,repeat_visit,campaign,medium,channel,landing,exit_page,service_key,packages,checkouts,chats,handoffs)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE
+            (sid,browser,os,country,city,repeat_visit,campaign,medium,channel,landing,exit_page,service_key,packages,checkouts,chats,handoffs,
+             estimate_started,estimate_completed,booked)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE
             landing=COALESCE(landing,VALUES(landing)),exit_page=COALESCE(VALUES(exit_page),exit_page),
             service_key=COALESCE(service_key,VALUES(service_key)),packages=GREATEST(packages,VALUES(packages)),
-            checkouts=GREATEST(checkouts,VALUES(checkouts)),chats=GREATEST(chats,VALUES(chats)),handoffs=GREATEST(handoffs,VALUES(handoffs))",
+            checkouts=GREATEST(checkouts,VALUES(checkouts)),chats=GREATEST(chats,VALUES(chats)),handoffs=GREATEST(handoffs,VALUES(handoffs)),
+            estimate_started=GREATEST(estimate_started,VALUES(estimate_started)),
+            estimate_completed=GREATEST(estimate_completed,VALUES(estimate_completed)),
+            booked=GREATEST(booked,VALUES(booked))",
             [$id,$a['browser'],$a['os'],$a['country'],$a['city'],$a['returning'],$a['campaign'],$a['medium'],$a['channel'],
-             $page,$page,$service,(int)($event==='package'),(int)($event==='checkout'),(int)($event==='chat'),(int)($event==='handoff')]);
+             $page,$page,$service,(int)($event==='package'),(int)($event==='checkout'),(int)($event==='chat'),(int)($event==='handoff'),
+             (int)in_array($event,['estimate_start','estimate_complete'],true),
+             (int)($event==='estimate_complete'),(int)($event==='booked')]);
     }
 
     /** All dimensions use the same first-touch cohort as the daily totals. */

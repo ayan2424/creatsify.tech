@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { measurementChoice, track } from '@/lib/traffic';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Send, ChevronRight } from 'lucide-react';
 import { fetchClientCsrfToken } from '@/lib/api';
 import { useIntakeGuard } from './ui/IntakeGuard';
@@ -29,6 +30,12 @@ async function post(url: string, body: object, signal?: AbortSignal) {
 }
 
 export default function ScopeEstimator({ selection, draft = '', timing = '', compact }: Props) {
+  const started = useRef(false);
+  function start() {
+    if (started.current || measurementChoice() !== 'yes') return;
+    started.current = true;
+    track('estimate_started');
+  }
   const [catalogue, setCatalogue] = useState<Catalogue>();
   const [id, setId] = useState(selection?.id ?? 0);
   const [extras, setExtras] = useState<string[]>(selection || compact ? [] : ['web','brand']);
@@ -93,6 +100,7 @@ export default function ScopeEstimator({ selection, draft = '', timing = '', com
 
   async function finish(form: HTMLFormElement, pdf: boolean) {
     if (!estimate || busy || (!pdf && guard.blocked)) return;
+    start();
     setBusy(pdf ? 'pdf' : 'send');
     setError('');
     const fields = new FormData(form);
@@ -136,7 +144,7 @@ export default function ScopeEstimator({ selection, draft = '', timing = '', com
     <form className={styles.panel} data-compact={compact} aria-label="Project estimate"
       onSubmit={e => { e.preventDefault(); if (contact) finish(e.currentTarget, false); }}>
       <input name="_hp_check" autoComplete="off" hidden tabIndex={-1} />
-      <fieldset disabled={!!busy} className={styles.scope} onChange={() => setSent(false)}>
+      <fieldset disabled={!!busy} className={styles.scope} onChange={() => { start(); setSent(false); }}>
         <h3>Project scope</h3>
         <label className={styles.field}>Starting package
           <select value={id} onChange={e => setId(Number(e.target.value))}>
@@ -189,7 +197,7 @@ export default function ScopeEstimator({ selection, draft = '', timing = '', com
           <Download size={16} />{busy === 'pdf' ? 'Preparing PDF…' : 'Download PDF'}
         </button>}
         {sent ? <p role="status">Brief received. The team will review your estimate. <DiscoveryLink /></p> :
-          !contact ? estimate && <button className={styles.review} type="button" disabled={!!busy} onClick={() => setContact(true)}>
+          !contact ? estimate && <button className={styles.review} type="button" disabled={!!busy} onClick={() => { start(); setContact(true); }}>
             Request a quote <ChevronRight size={16}/>
           </button> : <fieldset disabled={!!busy} className={styles.scope}>
             <label className={styles.field}>Your name

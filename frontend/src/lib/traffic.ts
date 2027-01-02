@@ -1,4 +1,4 @@
-type EventName = 'pageview' | 'service' | 'work' | 'brief' | 'whatsapp' | 'package' | 'checkout';
+type EventName = 'pageview' | 'service' | 'work' | 'brief' | 'whatsapp' | 'package' | 'checkout' | 'estimate_started';
 
 function source() {
   if (/([?&])utm_(campaign|source|medium)=/.test(location.search)) return 'campaign';

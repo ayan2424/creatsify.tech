@@ -147,7 +147,10 @@ class ContactController
             return Response::json(['success'=>false,'error'=>'Your brief could not be saved. Please try again.'],503);
         }
 
-        try { \App\Models\Traffic::record('accepted'); }
+        try {
+            \App\Models\Traffic::record('accepted');
+            if ($snapshot!==null) \App\Models\Traffic::record('estimate_complete');
+        }
         catch (\Throwable) { error_log('Inquiry saved but analytics unavailable'); }
         $inquiryData = [
             'id' => $inquiryId,

@@ -1,5 +1,11 @@
 # Release history
 
+## P10.3 · creatsify-p10.3 · done
+
+Added consent-based conversion counts per session. Count the first estimator interaction, successful PDF generation or accepted estimate brief, accepted inquiries and confirmed discovery reservations. Later cancellations do not erase the booking event. Verified sales and project wins stay separate. Browser and SQL checks cover four widths, opt-out, typed text exclusion, skipped steps, repeated events and filters.
+
+Baseline `ed178ef`. To roll back, run `git revert creatsify-p10.3`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P10.2 · creatsify-p10.2 · done
 
 Analytics stays first. The scoped action queue links to overdue invoices, late milestones, unanswered live chats and active allocations over 100%. It flags escalation for staff review without sending messages. Chat target is 15 working minutes, Mon–Fri 09:00–17:00 app time. Milestones use the largest current allocation as contact. Tested assignment, redaction, weekends, duplicates, resolution and four widths.

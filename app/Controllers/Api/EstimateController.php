@@ -23,7 +23,9 @@ final class EstimateController
             $recent = array_filter(session()->get('estimate_downloads', []), static fn($t)=>$t>time()-60);
             if (count($recent)>=6) throw new \DomainException('Please wait a minute before downloading again.', 429);
             session()->set('estimate_downloads', [...$recent, time()]);
-            return new Response(EstimatePdf::render($estimate), 200, $headers + ['Content-Type'=>'application/pdf',
+            $pdf=EstimatePdf::render($estimate);
+            \App\Models\Traffic::record('estimate_complete');
+            return new Response($pdf, 200, $headers + ['Content-Type'=>'application/pdf',
                 'Content-Disposition'=>'attachment; filename="Creatsify-estimate-'.$estimate['issued'].'.pdf"']);
         } catch (\DomainException $e) {
             return Response::json(['error'=>$e->getMessage()], $e->getCode(), $headers);

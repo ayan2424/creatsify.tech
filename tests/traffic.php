@@ -35,9 +35,11 @@ foreach (['HTTP_DNT'=>'1','HTTP_SEC_GPC'=>'1','HTTP_USER_AGENT'=>'WhatsApp/2.0',
     check(!TrafficContext::allowed([$key=>$value],$consent),"Honor $key");
 }
 check(TrafficContext::publicEvent('page_view')===TrafficContext::publicEvent('pageview'),'Canonical and old page events share one deduplication key');
-foreach (['accepted','inquiry_accepted','purchase_verified','project_won','first_staff_reply','handoff_requested','chat_started'] as $event) {
+foreach (['booked','estimate_complete','accepted','inquiry_accepted','purchase_verified','project_won','first_staff_reply','handoff_requested','chat_started'] as $event) {
     check(TrafficContext::publicEvent($event)===null,"Reject public $event");
 }
+check(!TrafficContext::allowed([],['studio_measure'=>'no']),'Withdrawal stops measurement');
+check(TrafficContext::publicEvent('estimate_started')==='estimate_start','Only estimate starts are public');
 $attrs=TrafficContext::attributes(['HTTP_USER_AGENT'=>'Android Chrome','HTTP_CF_IPCOUNTRY'=>'US'],
     ['campaign'=>'secret','medium'=>'email','source'=>'google'],['studio_seen'=>'1']);
 check($attrs['country']==='Unknown' && $attrs['campaign']==='Unknown' && $attrs['returning']===1
@@ -61,6 +63,16 @@ foreach ($detail['groups'] as $key=>$rows) {
 }
 $filtered=Traffic::report(7,'search','mobile',false,null,true);
 check($filtered['groups']['services'][0]['label']==='web' && count($filtered['groups']['services'])===1,'Service conversion uses filtered first-touch cohort');
+foreach (['estimate_start','estimate_start','estimate_complete','estimate_complete','booked','booked'] as $event) {
+    TrafficContext::save('one',$event,'/estimate',[]);
+}
+TrafficContext::save('three','estimate_start','/estimate',[]);
+TrafficContext::save('three','checkout','/software',[]);
+$journey=Traffic::report(7,'','',false,null,true)['journey'];
+check($journey===['starts'=>2,'completions'=>1,'inquiries'=>2,'bookings'=>1],
+    'Deduplicate by stage while retaining incomplete, direct inquiry and later booking journeys');
+check(Traffic::report(7,'search','desktop',false,null,true)['journey']===
+    ['starts'=>1,'completions'=>0,'inquiries'=>0,'bookings'=>0],'Filter incomplete visits without counting checkout clicks');
 db()->query("UPDATE traffic_context SET created_at=NOW()-INTERVAL 91 DAY");
 db()->query("UPDATE traffic_sessions SET started_at=NOW()-INTERVAL 91 DAY WHERE id='one'");
 TrafficContext::prune();

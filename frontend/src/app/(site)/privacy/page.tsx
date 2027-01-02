@@ -39,7 +39,7 @@ export default function PrivacyPage() {
             <p className="mt-2">
               With your permission we measure page views, referral channels, approved campaign labels, device and
               browser families, approximate location when available, service choices and inquiries. We also count
-              interest in packages, chat, WhatsApp and checkout. A click does not confirm a sale. We group load time, input delay and layout shift measurements by device type for 28 days.
+              estimate starts, generated PDFs, submitted estimates, confirmed discovery bookings and interest in packages, chat, WhatsApp and checkout. Analytics exclude text entered into forms. A click does not confirm a sale. We group load time, input delay and layout shift measurements by device type for 28 days.
               We keep raw IP addresses and full URLs out of these reports. A visit ends after 30 minutes of
               inactivity. A 90-day preference cookie remembers your choice and a separate yes/no cookie estimates repeat visits.
               We respect Do Not Track and Global Privacy Control. You can change your choice here at any time.
