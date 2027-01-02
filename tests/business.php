@@ -186,3 +186,24 @@ $GLOBALS['role']='overview_only';
 $min=BusinessReport::performance('week',$now);
 check($min['proposals']===null && $min['finance']===null && $min['can_export']===false,
     'Overview-only role receives operational periods with financial and proposal sections hidden');
+
+$GLOBALS['role']='super_admin';
+foreach ([2=>12,3=>1,4=>3] as $id=>$months) {
+    db()->insert('payment_cycles',['invoice_id'=>$id,'kind'=>'subscription','months'=>$months,
+        'next_due'=>'2026-01-31','anchor_day'=>31,'enabled'=>1]);
+}
+db()->query('UPDATE billing_invoices SET total_minor=132000,snapshot=? WHERE id=2',[json_encode(['subtotal'=>120000])]);
+$monthly=array_column(BusinessReport::performance('month',$now)['finance']['summary'],null,'currency');
+check($monthly['USD']['mrr']==='1100.00' && $monthly['USD']['recurring_schedules']===2,
+    'Monthly and annual overlap, USD 1200 per year adds 100 before tax and cancellation excluded');
+check($monthly['USD']['recurring']==='800.00' && $monthly['USD']['renewal_forecast']==='1320.00',
+    'Refunds affect cash separately from active agreements and next 30 days');
+check($monthly['PKR']['mrr']==='16666.67','Quarterly agreement rounds once in own currency');
+$csv=BusinessReport::exportRows('week',$now);
+check($csv['rows'][0]['current_mrr_USD']==='1100.00' && $csv['rows'][1]['current_mrr_USD']==='','Point-in-time values exported once');
+db()->query('UPDATE payment_cycles SET enabled=0 WHERE invoice_id=1');
+$GLOBALS['role']='assigned_mgr';
+$assigned=BusinessReport::performance('week',$now)['finance']['summary'];
+check(count($assigned)===1 && $assigned[0]['mrr']==='100.00','Disabled cycles and unassigned agreements excluded');
+$GLOBALS['role']='billing_only';
+check(!in_array('current_mrr_USD',BusinessReport::exportRows('month',$now)['columns'],true),'Revenue export permission enforced');

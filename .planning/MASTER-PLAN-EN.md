@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.27
+Version 1.28
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -659,6 +659,7 @@ Use P0.2 for seller, URL and product verification. Test one edition before enabl
 **Acceptance** — Check duplicate events, wrong edition, refund, revocation and existing buyer re-downloads with test sales. Keep P0.2 open pending external evidence.
 
 After P12, prepare and list Cheetah and Cheetah Lite on the official Gumroad account. No listings existed at owner handoff. Recheck the connector or use the signed-in seller UI. Verify the release files, edition-specific pricing, terms, seller and product IDs, test sales and refunds before switching inquiry links to direct checkout.
+Use the owner’s product details as the basis for listing copy. Check each edition against its demo before publication. [Cheetah](https://cheetah.creatsify.tech) · [Cheetah Lite](https://cheetah-lite.creatsify.tech)
 
 ### P8.4 [done] Scope estimate and PDF
 
@@ -720,7 +721,9 @@ Add expiring announcements and a reversible maintenance preview to existing publ
 
 ## P10 — Business intelligence
 
-### P10.1 [planned] Monthly recurring revenue
+### P10.1 [done] Monthly recurring revenue
+
+**Release** — Separated monthly recurring revenue from net receipts and the next invoices due within 30 days by currency. Enabled schedules use pre-tax subtotal where recorded and legacy totals otherwise. Forecast includes tax. Checked annual USD 1200 as USD 100 monthly, overlapping schedules, cancellations, refunds, scoped exports and four browser widths with local fixtures.
 
 Separate active agreements normalized to a month from recurring cash receipts and forecast by currency. Respect finance access.
 

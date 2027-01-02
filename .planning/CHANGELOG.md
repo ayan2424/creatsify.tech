@@ -1,5 +1,11 @@
 # Release history
 
+## P10.1 · creatsify-p10.1 · done
+
+Separated monthly recurring revenue from net receipts and the next invoices due within 30 days by currency. Enabled schedules use pre-tax subtotal where recorded and legacy totals otherwise. Forecast includes tax. Checked annual USD 1200 as USD 100 monthly, overlapping schedules, cancellations, refunds, scoped exports and four browser widths with local fixtures.
+
+Baseline `e96b502`. To roll back, run `git revert creatsify-p10.1`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P9.3A · creatsify-p9.3a · Image fallback and loading stability
 
 Repeat checks exposed a desktop footer shift of 0.206 during page loading and a WebP error that could precede hydration. Reserved a full viewport for the loading state and detect failed sources on mount. Retested mobile, desktop and early WebP failure twice. The image test now requires layout shift below 0.1.

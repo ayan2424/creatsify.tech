@@ -41,6 +41,8 @@ type CurrencySummary = {
   recurring_minor: number;
   recurring: string;
   recurring_schedules: number;
+  mrr: string;
+  renewal_forecast: string;
   outstanding_minor: number;
   outstanding: string;
   overdue_minor: number;
@@ -255,15 +257,27 @@ export function BusinessSummary() {
                 </small>
               </div>
 
-              {(ledgerRow.recurring_minor > 0 || ledgerRow.recurring_schedules > 0) && (
+              {(ledgerRow.recurring_minor !== 0 || ledgerRow.recurring_schedules > 0) && (
+                <>
                 <div className={styles.card}>
-                  <span>Recurring revenue</span>
-                  <strong>{formatMoney(ledgerRow.currency, ledgerRow.recurring)}</strong>
+                  <span>Monthly recurring revenue</span>
+                  <strong>{formatMoney(ledgerRow.currency, ledgerRow.mrr)}</strong>
                   <small>
                     {ledgerRow.recurring_schedules} active{' '}
                     {ledgerRow.recurring_schedules === 1 ? 'schedule' : 'schedules'}
                   </small>
                 </div>
+                <div className={styles.card}>
+                  <span>Recurring receipts</span>
+                  <strong>{formatMoney(ledgerRow.currency, ledgerRow.recurring)}</strong>
+                  <small>Net of refunds in this report</small>
+                </div>
+                <div className={styles.card}>
+                  <span>Upcoming renewals</span>
+                  <strong>{formatMoney(ledgerRow.currency, ledgerRow.renewal_forecast)}</strong>
+                  <small>Next invoice per schedule due in 30 days · includes tax</small>
+                </div>
+                </>
               )}
 
               {ledgerRow.average_order && (

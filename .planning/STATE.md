@@ -1,12 +1,10 @@
 # Where to resume
 
-**Version 1.27 · Next P10.1 · Latest implementation P9.3A**
+**Version 1.28 · Next P10.2 · Latest implementation P10.1**
 
-Repeat checks exposed a desktop footer shift of 0.206 during page loading and a WebP error that could precede hydration. Reserved a full viewport for the loading state and detect failed sources on mount. Retested mobile, desktop and early WebP failure twice. The image test now requires layout shift below 0.1.
+Separated monthly recurring revenue from net receipts and the next invoices due within 30 days by currency. Enabled schedules use pre-tax subtotal where recorded and legacy totals otherwise. Forecast includes tax. Checked annual USD 1200 as USD 100 monthly, overlapping schedules, cancellations, refunds, scoped exports and four browser widths with local fixtures.
 
-Homepage publishers can schedule one expiring announcement. A Super Admin controls the optional maintenance view for up to 24 hours. Shared preview is private until saved. Tested permissions, stale edits, expiry, dismissal and removal. During local maintenance the admin, client, release, public API and callback handler remained reachable. Checked sharing and structured facts for four local projects. This is a public page view with normal HTTP responses, not an API shutdown. No production maintenance activated. Clear any scheduled window before rollback.
-
-Review [P9](phases/P9.md) before [P10](phases/P10.md). P9.1 needs two approved case studies. P8.3 needs seller verification and test events. The owner has no listings yet. Prepare both Gumroad listings after P12.
+Review [P10](phases/P10.md) before [P11](phases/P11.md). P9.1 needs two approved case studies. P8.3 needs seller verification and test events. The owner has no listings yet. Prepare both Gumroad listings after P12.
 
 P0–P7 website and V7 code releases have shipped. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 

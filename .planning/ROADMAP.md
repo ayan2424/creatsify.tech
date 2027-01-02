@@ -17,6 +17,6 @@ Each milestone ends with an owner review. Each line in its checklist is a separa
 | [P7](phases/P7.md) | Release quality and resilience | Release ka mayaar aur hifazat | 17/18 |
 | [P8](phases/P8.md) | Cheetah catalogue and sales | Cheetah ki products aur sales | 5/6 |
 | [P9](phases/P9.md) | Portfolio and publishing | Portfolio aur publishing | 3/4 |
-| [P10](phases/P10.md) | Business intelligence | Karobar ki reports | 0/4 |
+| [P10](phases/P10.md) | Business intelligence | Karobar ki reports | 1/4 |
 | [P11](phases/P11.md) | Client delivery | Client ke projects | 0/4 |
 | [P12](phases/P12.md) | Reliability and operations | System ki bharosemandi | 0/3 |

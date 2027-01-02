@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.27
+Version 1.28
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -659,6 +659,7 @@ P0.2 mein seller, URL aur product verify karein. Pehle aik edition test karein p
 **Jaanch** — Test sale par duplicate event, ghalat edition, refund, access ki bandish aur purane buyer ka dobara download dekhein. Bahar ki tasdeeq tak P0.2 khula rahe.
 
 P12 ke baad official Gumroad account par Cheetah aur Cheetah Lite ki listings banayein. Owner ne abhi listings nahi banayin. Connector dobara dekhein ya signed-in seller panel use karein. Har edition ki release files, qeemat, shartein, seller aur product IDs, test sale aur refund verify karne ke baad inquiry se direct checkout par jayein.
+Listing ka matn owner ki bheji hui tafseel se tayyar karein. Publish karne se pehle dono editions apne apne demo se milayein. [Cheetah](https://cheetah.creatsify.tech) · [Cheetah Lite](https://cheetah-lite.creatsify.tech)
 
 ### P8.4 [done] Project ka estimate aur PDF
 
@@ -720,7 +721,9 @@ Publishing mein muddat wale announcements aur wapas hatne wala maintenance previ
 
 ## P10 — Karobar ki reports
 
-### P10.1 [planned] Mahwar recurring revenue
+### P10.1 [done] Mahwar recurring revenue
+
+**Tabdeeli** — Har currency mein mahana aamdani, refund ke baad wasooli aur aglay 30 din ke mutawaqqa bills alag hain. Mahana hisaab tax se pehle hai aur purane records mein total se hai. Forecast mein tax shamil hai. Saalana USD 1200 ka mahana USD 100, saath chalne wale schedules, cancellations, refunds, export ki ijazat aur chaar screen sizes local data se jaanche.
 
 Har currency mein active agreements ka mahwar hisaab, asal receipts aur andaza alag rakhein. Finance ki ijazat lazmi ho.
 

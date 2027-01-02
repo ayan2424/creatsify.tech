@@ -126,12 +126,19 @@ final class BusinessReport
             foreach ($currencies as $cur) {
                 $columns[] = 'received_' . $cur;
                 $columns[] = 'expenses_' . $cur;
+                $columns[] = 'current_mrr_' . $cur;
+                $columns[] = 'next_renewals_30d_' . $cur;
             }
+            $snapshot = array_column($report['finance']['summary'],null,'currency');
+            // Only the latest row carries current values. We have no historical schedule snapshots.
             foreach ($rows as &$row) {
                 $bucket = $periodFin[$row['from']] ?? [];
                 foreach ($currencies as $cur) {
                     $row['received_' . $cur] = $bucket[$cur]['received'] ?? '0.00';
                     $row['expenses_' . $cur] = $bucket[$cur]['expenses'] ?? '0.00';
+                    $current = $row['to'] === $report['window']['to'];
+                    $row['current_mrr_' . $cur] = $current ? $snapshot[$cur]['mrr'] : '';
+                    $row['next_renewals_30d_' . $cur] = $current ? $snapshot[$cur]['renewal_forecast'] : '';
                 }
             }
             unset($row);
@@ -277,6 +284,8 @@ final class BusinessReport
                 'received_minor' => 0,
                 'recurring_minor' => 0,
                 'recurring_schedules' => 0,
+                'mrr_minor' => 0,
+                'renewal_forecast_minor' => 0,
                 'outstanding_minor' => 0,
                 'overdue_minor' => 0,
                 'open_invoices' => 0,
@@ -358,16 +367,22 @@ final class BusinessReport
             $ledger[$cur]['recurring_minor'] = (int)$row['recurring_minor'];
         }
         foreach (db()->fetchAll(
-            "SELECT $curExpr AS currency, COUNT(*) AS schedules
+            "SELECT $curExpr AS currency, COUNT(*) AS schedules,
+                    ROUND(SUM((CASE WHEN JSON_VALID(i.snapshot)
+                        THEN COALESCE(CAST(JSON_UNQUOTE(JSON_EXTRACT(i.snapshot,'$.subtotal')) AS DECIMAL(20,0)),i.total_minor)
+                        ELSE i.total_minor END) * (12 DIV pc.months)) / 12) AS monthly,
+                    SUM(CASE WHEN pc.next_due>=? AND pc.next_due<? THEN i.total_minor ELSE 0 END) AS upcoming
              FROM payment_cycles pc
              JOIN billing_invoices i ON i.id=pc.invoice_id $clientJoin
-             WHERE pc.enabled=1 AND i.cancelled=0
+             WHERE pc.enabled=1 AND i.cancelled=0 AND pc.months IN (1,3,12)
              GROUP BY currency",
-            $scopeArgs
+            [$todayDate, $meta['today']->modify('+30 days')->format('Y-m-d'), ...$scopeArgs]
         ) as $row) {
             $cur = $row['currency'];
             $touch($cur);
             $ledger[$cur]['recurring_schedules'] = (int)$row['schedules'];
+            $ledger[$cur]['mrr_minor'] = (int)$row['monthly'];
+            $ledger[$cur]['renewal_forecast_minor'] = (int)$row['upcoming'];
         }
 
         // 4. Current point-in-time outstanding and overdue receivables.
@@ -441,6 +456,8 @@ final class BusinessReport
                 'recurring_minor' => $row['recurring_minor'],
                 'recurring' => self::money($row['recurring_minor']),
                 'recurring_schedules' => $row['recurring_schedules'],
+                'mrr' => self::money($row['mrr_minor']),
+                'renewal_forecast' => self::money($row['renewal_forecast_minor']),
                 'outstanding_minor' => $row['outstanding_minor'],
                 'outstanding' => self::money($row['outstanding_minor']),
                 'overdue_minor' => $row['overdue_minor'],
