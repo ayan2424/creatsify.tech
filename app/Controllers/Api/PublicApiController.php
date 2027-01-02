@@ -418,6 +418,7 @@ class PublicApiController
         $project = Project::offer($project);
         $project['tech_list']      = $techList;
         $project['image_resolved'] = $imageUrl;
+        $project['image_variants'] = \App\Helpers\Picture::variants($imageUrl);
         $project['outcome_metric'] = '';
         $this->publishedCases ??= \App\Models\ProjectCase::published();
         $project['study'] = $this->publishedCases[$project['id'] ?? 0] ?? null;

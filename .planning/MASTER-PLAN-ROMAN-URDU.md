@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.24
+Version 1.25
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -702,7 +702,9 @@ Cheetah ka demo click par alag origin par sample data se khule. Asal credentials
 
 **Jaanch** — Session reset, alag data, bahar message na jane aur mobile fallback ko jaanchein. Pehli visit par demo load na ho.
 
-### P9.3 [planned] Media aur sharing
+### P9.3 [done] Media aur sharing
+
+**Tabdeeli** — CMS ki public original file mehfooz rehti hai. GD se WebP sizes, WebP ka PNG fallback aur social JPEG bante hain. Media mein preview, original download aur dobara banana shamil hain. GD ke baghair, retry aur original ki bahali test hui. Local Cheetah tasveer mobile par 35,760 aur desktop par 72,068 bytes thi. Layout nahi hila. WebP fail hone par JPEG dikha. Metadata mila. Fluffy ki files nahi badlin. Public upload se pehle private metadata hata dein. Server par GD ki tasdeeq baqi hai.
 
 WebP ke saath mukhtalif sizes, fallback formats aur social previews dein. Original files bachayein aur Fluffy ki har nayi copy khud dekhein.
 

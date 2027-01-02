@@ -7,6 +7,7 @@ use App\Models\{ClientReview,GumroadCheckout,HomeLayout,Media,MemberPortfolio,Pr
 use Core\{Request,Response};
 use InvalidArgumentException;
 use App\Models\ProjectCase;
+use App\Helpers\Picture;
 
 final class DeskCmsController
 {
@@ -45,6 +46,7 @@ final class DeskCmsController
         }
         if ($section==='media') {
             $file=db()->fetchOne('SELECT id,path,original_name,mime_type,file_size FROM media WHERE id=?',[$id]);
+            if ($file) $file['social']=Picture::variants($file['path'])['social']??null;
             return $file ? Response::json(['row'=>$file]) : $this->error('File not found.',404);
         }
         if (!isset(CmsDocument::MODELS[$kind]) || $section==='portfolio') return $this->error();
@@ -109,7 +111,7 @@ final class DeskCmsController
             $grant=match($action) {
                 'save'=>$id?'edit':'create',
                 'delete'=>'delete',
-                'upload'=>'create',
+                'upload','variants'=>'create',
                 'verify_checkout','toggle','popular','status','feature'=>'publish',
                 default=>null,
             };
@@ -125,6 +127,13 @@ final class DeskCmsController
             if ($id && !$row) return $this->error('Record not found.',404);
             if ($kind==='portfolio' && (!TeamMember::findById($member) || ($row && (int)$row['member_id']!==$member))) {
                 return $this->error('This project does not belong to that member.',404);
+            }
+            if ($action==='variants' && $kind==='media') {
+                if (!Picture::variants($row['path']) || !Picture::build(app()->getBasePath().'/public'.$row['path'])) {
+                    return $this->error('Original retained. Check GD WebP support, orientation, image size and storage permissions.',422);
+                }
+                audit_log('cms_variants','media',$id);
+                return Response::json(['success'=>true]);
             }
             if ($action==='verify_checkout') {
                 if ($kind!=='projects' || !has_role('super_admin')) return $this->error();
@@ -199,6 +208,7 @@ final class DeskCmsController
             unlink($dest);
             throw $error;
         }
+        if (in_array($mime,['image/jpeg','image/png','image/webp'],true)) Picture::build($dest);
         audit_log('upload_media','media',$id);
         return Response::json(['id'=>$id,'path'=>$path]);
     }

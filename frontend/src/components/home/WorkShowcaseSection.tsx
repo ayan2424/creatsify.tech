@@ -84,7 +84,7 @@ export function WorkShowcaseSection({
                 <a className="project-shot" href={'/portfolio/' + project.slug}
                   aria-label={'View ' + project.title} onClick={() => track('work')}>
                   {project.image_resolved
-                    ? <ProjectImage sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.image_alt || project.title} loading={!showViewAllButton && position === 0 ? 'eager' : 'lazy'} />
+                    ? <ProjectImage variants={project.image_variants} sizes="(max-width: 760px) 90vw, (max-width: 1120px) 45vw, 675px" src={project.image_resolved} alt={project.image_alt || project.title} loading={!showViewAllButton && position === 0 ? 'eager' : 'lazy'} />
                     : <Monitor size={48} />}
                 </a>
                 <div className="project-story">

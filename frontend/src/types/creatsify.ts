@@ -16,6 +16,7 @@ export interface SiteConfig {
 }
 
 export interface ProjectItem {
+  image_variants?: {width:number; height:number; webp:string; fallback:string; social:string|null} | null;
   study?: Record<'industry' | 'problem' | 'solution' | 'evidence' | 'outcome', string> | null;
   image_alt?: string;
   id: number;

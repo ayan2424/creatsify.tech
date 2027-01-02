@@ -24,6 +24,7 @@ class Media
         if ($item) {
             $fullPath = app()->getBasePath() . '/public' . $item['path'];
             if (file_exists($fullPath)) {
+                \App\Helpers\Picture::discard($fullPath);
                 @unlink($fullPath);
             }
             db()->delete('media', '`id` = :id', ['id' => $id]);

@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.24 · Next P9.3 · Latest implementation P9.2**
+**Version 1.25 · Next P9.4 · Latest implementation P9.3**
 
-Both edition pages now load a sample delivery exercise on request inside a unique opaque browser origin. Only Cheetah includes picking. The exercise has no credentials, payments or messaging. It is an interactive walkthrough, not a deployment of the full courier backend. Tested both flows at four widths, text fallback, reset, no iframe before launch and no outgoing frame requests.
+Preserve public CMS originals and generate responsive WebP sizes, PNG fallback for WebP uploads and social JPEGs with GD. Added preview, download and rebuild in Media. Tested missing GD, retry and byte-identical recovery. The local Cheetah comparison transferred 35,760 bytes at 390px and 72,068 at 1440px with no observed layout shift. Forced WebP failure loaded JPEG. Metadata matched. No Fluffy assets changed. Remove sensitive metadata before uploading public assets. Host GD support needs confirmation.
 
 See [P9](phases/P9.md). Check open items separately. Review P9 before P10. Gumroad listings follow P12.
 

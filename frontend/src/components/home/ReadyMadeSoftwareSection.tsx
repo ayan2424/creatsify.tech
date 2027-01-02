@@ -31,7 +31,7 @@ function EditionCard({ product, onSelectOffering, heading: Heading }: {
       <Link href={'/portfolio/' + slug} className="edition-details" aria-label={'View details for ' + title} aria-describedby={slug + '-price'}>
         {image_resolved && (
           <div className="om-prod-media-frame">
-            <ProjectImage
+            <ProjectImage variants={product.image_variants}
               sizes="(max-width: 740px) 90vw, (max-width: 1350px) 45vw, 596px"
               src={image_resolved}
               width={789}

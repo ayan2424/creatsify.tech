@@ -1,5 +1,11 @@
 # Release history
 
+## P9.3 · creatsify-p9.3 · done
+
+Preserve public CMS originals and generate responsive WebP sizes, PNG fallback for WebP uploads and social JPEGs with GD. Added preview, download and rebuild in Media. Tested missing GD, retry and byte-identical recovery. The local Cheetah comparison transferred 35,760 bytes at 390px and 72,068 at 1440px with no observed layout shift. Forced WebP failure loaded JPEG. Metadata matched. No Fluffy assets changed. Remove sensitive metadata before uploading public assets. Host GD support needs confirmation.
+
+Baseline `4d80b04`. To roll back, run `git revert creatsify-p9.3`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P9.2 · creatsify-p9.2 · done
 
 Both edition pages now load a sample delivery exercise on request inside a unique opaque browser origin. Only Cheetah includes picking. The exercise has no credentials, payments or messaging. It is an interactive walkthrough, not a deployment of the full courier backend. Tested both flows at four widths, text fallback, reset, no iframe before launch and no outgoing frame requests.

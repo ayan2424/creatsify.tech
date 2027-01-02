@@ -34,7 +34,7 @@ export async function generateMetadata({
   if (!project) {
     return { title: 'Project Not Found' };
   }
-  return pageMetadata(`/portfolio/${project.slug}`,`${project.title} — Case Study`,project.summary || project.title,project.image_resolved);
+  return pageMetadata(`/portfolio/${project.slug}`,`${project.title} — Case Study`,project.summary || project.title,project.image_variants?.social || project.image_resolved);
 }
 
 export default async function ProjectDetailPage({
@@ -63,7 +63,7 @@ export default async function ProjectDetailPage({
 
   return (
     <article className="studio-page story-page case-study">
-      <ArticleSchema type="CreativeWork" title={project.title} path={`/portfolio/${project.slug}`} description={project.summary} image={project.image_resolved} />
+      <ArticleSchema type="CreativeWork" title={project.title} path={`/portfolio/${project.slug}`} description={project.summary} image={project.image_variants?.social || project.image_resolved} />
       <div className="studio-width">
         <Link
           href="/portfolio"
@@ -150,7 +150,7 @@ export default async function ProjectDetailPage({
 
         {/* Showcase Frame */}
         {project.image_resolved && (
-          <ProjectComparison src={project.image_resolved} alt={project.image_alt} title={project.title}
+          <ProjectComparison variants={project.image_variants} src={project.image_resolved} alt={project.image_alt} title={project.title}
             sizes="(max-width: 960px) 94vw, 900px" />
         )}
 
@@ -269,7 +269,7 @@ export default async function ProjectDetailPage({
                 >
                   {item.image_resolved && (
                     <div className="aspect-[16/10] overflow-hidden bg-[#080a10]">
-                      <ProjectImage sizes="(max-width: 760px) 90vw, 380px"
+                      <ProjectImage variants={item.image_variants} sizes="(max-width: 760px) 90vw, 380px"
                         src={item.image_resolved}
                         alt={item.title}
                         loading="lazy"

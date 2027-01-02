@@ -1,6 +1,9 @@
+'use client';
+import {useState} from 'react';
+import type { ProjectItem } from '@/types/creatsify';
 import type { ImgHTMLAttributes } from 'react';
 
-// Only bundled case studies have both WebP widths. Preserve external and CMS URLs as-is.
+// Bundled previews have two widths. CMS uploads advertise only the sizes present on disk.
 const localPreview = /^\/assets\/images\/(cheetah-showcase|(?:apex|cheetah-lite|cheezify|kinetix|lumina|novagrowth|pulserank|restromaster|viddmate)-preview)\.(?:jpg|webp)$/;
 
 export function isProjectArt(src?: string | null) {
@@ -8,16 +11,32 @@ export function isProjectArt(src?: string | null) {
   return !!name && !/^(kinetix|lumina|apex)-/.test(name);
 }
 
-export function ProjectImage({ src, alt, sizes, ...props }: ImgHTMLAttributes<HTMLImageElement> & { src: string; alt: string; sizes: string }) {
+type Props = ImgHTMLAttributes<HTMLImageElement> & {
+  src:string; alt:string; sizes:string; variants?:ProjectItem['image_variants'];
+};
+
+const heights: Record<string,number> = {
+  'apex-preview':768, 'cheetah-lite-preview':512, 'kinetix-preview':720, 'lumina-preview':696,
+  'novagrowth-preview':486, 'pulserank-preview':502, 'restromaster-preview':512, 'viddmate-preview':502,
+};
+
+export function ProjectImage({src, alt, sizes, variants, ...props}:Props) {
+  const [failed, fail] = useState('');
   const name = localPreview.exec(src)?.[1];
-  if (!name) return <img src={src} alt={alt} decoding="async" {...props} />;
+  const width = name ? isProjectArt(src) ? 789 : name.startsWith('apex-') ? 1376 : 1080 : variants?.width;
+  const height = name ? heights[name] || 476 : variants?.height;
   const file = '/assets/images/' + name;
-  const width = isProjectArt(src) ? 789 : name.startsWith('apex-') ? 1376 : 1080;
   const version = isProjectArt(src) ? '?v=2' : '';
+  const webp = name ? file + '-640.webp' + version + ' 640w, ' + file + '.webp' + version + ' ' + width + 'w' : variants?.webp;
+  const fallback = name ? file + '.jpg' + version : variants?.fallback || src;
   return (
     <picture style={{ display: 'contents' }}>
-      <source type="image/webp" sizes={sizes} srcSet={file + '-640.webp' + version + ' 640w, ' + file + '.webp' + version + ' ' + width + 'w'} />
-      <img src={src + version} alt={alt} decoding="async" {...props} />
+      {webp && failed!==src && <source type="image/webp" sizes={sizes} srcSet={webp} />}
+      <img {...props} width={width || props.width} height={height || props.height}
+        src={fallback} alt={alt} decoding="async" onError={event=>{
+          if (webp && failed!==src) fail(src);
+          else props.onError?.(event);
+        }} />
     </picture>
   );
 }

@@ -76,21 +76,6 @@ type Draft = Record<string, string | number>;
 const accepted = '.jpg,.jpeg,.png,.gif,.webp,.ico,.pdf,.mp4';
 async function upload(file: File) {
   if (file.size > 20 * 1024 * 1024) throw Error('Choose a file up to 20 MB.');
-  if (/^image\/(jpeg|png|webp)$/.test(file.type) && file.size > 500000 && typeof createImageBitmap === 'function') {
-    const image = await createImageBitmap(file);
-    const scale = Math.min(1, 1920 / Math.max(image.width, image.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(image.width * scale);
-    canvas.height = Math.round(image.height * scale);
-    const context = canvas.getContext('2d');
-    context?.drawImage(image, 0, 0, canvas.width, canvas.height);
-    image.close();
-    if (context) {
-      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/webp', .9));
-      if (blob?.type === 'image/webp' && blob.size < file.size)
-        file = new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: blob.type });
-    }
-  }
   const payload = new FormData();
   payload.set('file', file);
   payload.set('action', 'upload');
@@ -349,6 +334,20 @@ function Editor({
                 <img className={styles.asset} src={String(row.path)} alt={String(row.original_name)} />
               )}
               <b>{row.original_name}</b>
+              {['image/png','image/jpeg','image/webp'].includes(String(row.mime_type)) && <>
+                {row.social ? <figure><img className={styles.asset} src={String(row.social)} alt="Social sharing preview" />
+                  <figcaption>Sharing preview · 1200 × 630</figcaption></figure>
+                  : <small>Only the original is available. Rebuild to generate mobile and social sizes.</small>}
+                <div className="row">
+                  <a className="btn" href={String(row.path)} download={String(row.original_name)}>Download original</a>
+                  {can('media.create') && <button className="btn" type="button" disabled={busy} onClick={async()=>{
+                    wait(true);
+                    try { await api(path,{id,action:'variants'}); again(n=>n+1); fail(''); toast('Image sizes rebuilt.'); }
+                    catch (e) { fail(err(e)); }
+                    finally { wait(false); }
+                  }}>Rebuild sizes</button>}
+                </div>
+              </>}
               <small>
                 {row.mime_type} · {(Number(row.file_size) / 1024).toFixed(1)} KB
               </small>
