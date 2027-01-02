@@ -7,7 +7,7 @@ final class ProposalPdf
     public static function render(int $id,array $draft): string
     {
         require_once dirname(__DIR__,2).'/tools/exports/vendor/autoload.php';
-        $pdf=new \Mpdf\Mpdf(['tempDir'=>dirname(__DIR__,2).'/storage/desk-exports/cache','format'=>'A4',
+        $pdf=new \Mpdf\Mpdf(['tempDir'=>ReportCache::directory(),'format'=>'A4',
             'default_font'=>'dejavusans','default_font_size'=>10,'margin_top'=>23,'margin_bottom'=>20]);
         $pdf->SetTitle("Creatsify draft #$id");
         $pdf->SetHTMLHeader('<strong style="color:#17304e">Creatsify &nbsp; / &nbsp; Proposal draft #'.$id.' &nbsp; · &nbsp; Revision '.$draft['revision'].'</strong>');

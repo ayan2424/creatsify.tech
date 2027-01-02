@@ -57,7 +57,7 @@ final class BillingPdf
         $autoload=dirname(__DIR__,2).'/tools/exports/vendor/autoload.php';
         if (!is_file($autoload)) throw new \DomainException('Install the PDF export dependencies first.',503);
         require_once $autoload;
-        $pdf=new \Mpdf\Mpdf(['tempDir'=>dirname(__DIR__,2).'/storage/desk-exports/cache','format'=>'A4',
+        $pdf=new \Mpdf\Mpdf(['tempDir'=>ReportCache::directory(),'format'=>'A4',
             'default_font'=>'dejavusans','default_font_size'=>10,'margin_top'=>24,'margin_bottom'=>20]);
         $pdf->SetTitle('Creatsify · '.$title);
         $pdf->SetHTMLHeader('<strong style="color:#005dd6;font-size:16pt">Creatsify</strong> &nbsp; / &nbsp; Studio billing');

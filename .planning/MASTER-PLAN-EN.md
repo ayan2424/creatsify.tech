@@ -660,7 +660,7 @@ Use P0.2 for seller, URL and product verification. Test one edition before enabl
 
 ### P8.4 [done] Scope estimate and PDF
 
-**Release** — Added scope estimates, a 14-day PDF and structured one-time CRM intake. The 15% bundle discount applies to two or more individual extras, never to package rates. Unsupported currencies go to staff. Build, types, server recalculation, expiry, four viewport sizes and a local mobile PDF download with a simulated failed inquiry retry passed. Live estimates worked but PDF returned 503 without the export libraries. The aaPanel build now attempts an isolated install from the Composer lock. Tested a clean install, repeat build and PDF render locally. Check the deployed download separately.
+**Release** — Added scope estimates, a 14-day PDF and structured one-time CRM intake. The 15% bundle discount applies to two or more individual extras, never to package rates. Unsupported currencies go to staff. Build, types, server recalculation, expiry, four viewport sizes and a local mobile PDF download with a simulated failed inquiry retry passed. Live estimates worked but PDF returned 503 without the export libraries. The aaPanel build now attempts an isolated install from the Composer lock. Tested a clean install, repeat build and PDF render locally. The autoloader was available after deployment but rendering still returned 503. Moved report font caches to application storage with a private per-request fallback. Tested writable and read-only layouts locally, including cleanup.
 
 Extend package selection and Fluffy with scope, add-ons and delivery window. Generate a dated, expiring PDF estimate with exclusions. Attach the structured brief to one CRM inquiry on submission. Keep formal quotes under staff approval.
 

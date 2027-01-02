@@ -63,7 +63,7 @@ final class DeskReport
             } finally { $writer->close(); }
             return;
         }
-        $pdf = new \Mpdf\Mpdf(['tempDir'=>dirname($path).'/cache','format'=>count($headers)>8?'A3-L':'A4-L',
+        $pdf = new \Mpdf\Mpdf(['tempDir'=>ReportCache::directory(),'format'=>count($headers)>8?'A3-L':'A4-L',
             'default_font'=>'dejavusans','default_font_size'=>9,'margin_top'=>21,'margin_bottom'=>18]);
         $pdf->SetTitle('Creatsify · '.$title);
         $pdf->SetHTMLHeader('<strong style="color:#17304e">Creatsify  /  '.$title.'</strong>');

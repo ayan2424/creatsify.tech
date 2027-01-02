@@ -27,7 +27,8 @@ final class EstimateController
                 'Content-Disposition'=>'attachment; filename="Creatsify-estimate-'.$estimate['issued'].'.pdf"']);
         } catch (\DomainException $e) {
             return Response::json(['error'=>$e->getMessage()], $e->getCode(), $headers);
-        } catch (\Throwable) {
+        } catch (\Throwable $error) {
+            error_log(sprintf("Estimate failed %s %s %d", get_class($error), basename($error->getFile()), $error->getLine()));
             return Response::json(['error'=>'Estimate unavailable. Please retry in a moment.'], 503, $headers);
         }
     }

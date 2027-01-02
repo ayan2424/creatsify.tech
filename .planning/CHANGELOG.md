@@ -1,5 +1,9 @@
 # Release history
 
+## P8.4B · creatsify-p8.4b · PDF cache recovery
+
+Use a writable report cache or a private disposable directory. Tested normal generation, a read-only application path and cleanup on exit. Log error type and source location without request contents. Revert this commit to use the former export cache.
+
 ## P8.5 · creatsify-p8.5 · done
 
 Added expiring inquiry-email links, shared appointment slots, rescheduling, cancellation, time-zone display, calendar files and separately expiring project capacity. Passed 39 isolated checks including simultaneous claims, mock mail, CSRF and access expiry. Browser checks used simulated delivery and four widths. Real booking remains off until HTTPS, discovery key, secure SMTP and a healthy worker are configured. Before rollback pause scheduling and preserve slot guards through outstanding appointments.

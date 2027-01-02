@@ -9,7 +9,7 @@ final class EstimatePdf
         $autoload = dirname(__DIR__,2).'/tools/exports/vendor/autoload.php';
         if (!is_file($autoload)) throw new \DomainException('PDF unavailable. You can still send your brief.', 503);
         require_once $autoload;
-        $pdf = new \Mpdf\Mpdf(['tempDir'=>dirname(__DIR__,2).'/storage/desk-exports/cache',
+        $pdf = new \Mpdf\Mpdf(['tempDir'=>ReportCache::directory(),
             'format'=>'A4','default_font'=>'dejavusans','default_font_size'=>10,'margin_top'=>26,'margin_bottom'=>22]);
         $pdf->SetTitle('Creatsify · Project estimate');
         $pdf->SetHTMLHeader('<strong style="font-size:16pt;color:#0369a1">Creatsify</strong> &nbsp; / &nbsp; Project planning');
