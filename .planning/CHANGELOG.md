@@ -1,5 +1,9 @@
 # Release history
 
+## Plan v1.16 · planning only
+
+P8–P12 add 21 planned steps. Start with two Cheetah editions. Six earlier checks remain active. No product, price, database or runtime change in this revision. Baseline a9f6eca. Revert the plan commit to restore v1.15.
+
 ## P7.18 · creatsify-p7.18 · done
 
 Give sign-in and all six client views shared artwork, rounded cards, light and dark themes, password visibility controls and direct links between related tasks. Use a three-column phone menu with two balanced rows.

@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.15
+Version 1.16
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -631,3 +631,139 @@ Keep the analytics-first dashboard and rounded glass surfaces. Give staff predic
 Preserve the selected view on refresh and browser navigation. Remove the invitation token from the address bar after reading it. Keep payment, software and project access on the existing PHP endpoints.
 
 **Acceptance** — Run production build and typecheck. Check login and six views from 320 to 1366 px at seven widths. Exercise account access screens, project and support shortcuts, tickets, history, theme and sign-out locally. Check populated invoices, releases and shared files with synthetic responses at 320 and 390 px.
+
+## P8 — Cheetah catalogue and sales
+
+### P8.1 [planned] Only two public products
+
+Keep Cheetah (cheetah-enterprise) and Cheetah Lite (cheetah-lite). Use a single public catalogue rule in PHP. Retire Cheezify, RestroMaster POS and ViddMate from sales and discovery without deleting project rows, historical orders or files. Keep unrelated work and services intact.
+
+**Acceptance** — Check home, software, portfolio, details, API, Fluffy, inquiry, support, sitemap, search, seeds and caches. Test both software flags, an unexpected sixth product, old buyer support and a revoked download. Roll back the visibility change without restoring a database.
+
+### P8.2 [planned] Compare the editions
+
+Show a balanced pair on home and software, stacked on phones. Use the Cheetah display name and keep the original Enterprise URL and aliases. Compare verified courier, warehouse and picker features. Preserve CMS prices. Show inquiry or checkout per edition.
+
+**Acceptance** — Check both themes, keyboard and touch. Confirm each CTA preselects the right product. Never add a filler card, fictional discount or unverified demo.
+
+### P8.3 [planned] Verify checkout per edition
+
+Use P0.2 for seller, URL and product verification. Test one edition before enabling the other. Keep inquiry mode until each mapping passes. Show seller readiness only to authorized staff.
+
+**Acceptance** — Check duplicate events, wrong edition, refund, revocation and existing buyer re-downloads with test sales. Keep P0.2 open pending external evidence.
+
+### P8.4 [planned] Scope estimate and PDF
+
+Extend package selection and Fluffy with scope, add-ons and delivery window. Generate a dated, expiring PDF estimate with exclusions. Attach the structured brief to one CRM inquiry on submission. Keep formal quotes under staff approval.
+
+**Acceptance** — Recalculate server-side. Test changed rates, duplicate submits, offline retry, mobile download and access isolation. Require no newsletter sign-up.
+
+### P8.5 [planned] Discovery booking and capacity
+
+Extend existing slots to verified prospects after inquiry. Offer local time, cancel, reschedule and calendar files. Maintain project start capacity separately with a staff-set expiry.
+
+**Acceptance** — Race two bookings for one slot. Test time changes, expired confirmation, calendar updates and hidden stale capacity. Check worker and mail readiness under P0.8.
+
+### P8.6 [planned] Fixed service pilot
+
+Pilot one clearly scoped service with optional add-ons, cancellation terms and a deposit via an approved method. Keep custom projects under review and software on Gumroad.
+
+**Acceptance** — Test disabled checkout, duplicate refunds and reconciliation in sandbox. Require verified merchant setup before accepting money.
+
+## P9 — Portfolio and publishing
+
+### P9.1 [planned] Verified case studies
+
+Pilot two approved cases with reusable problem, solution, evidence and outcome blocks. Add industry and stack filters and side-by-side editing preview to the existing CMS.
+
+**Acceptance** — Check consent withdrawal, keyboard comparison, draft isolation and revision rollback. Never mistake a wireframe for a client baseline.
+
+### P9.2 [planned] Isolated product demos
+
+Offer on-demand Cheetah demos on an isolated origin with sample data, disabled paid actions and no production credentials.
+
+**Acceptance** — Verify isolation, session reset, no external sends, mobile fallback and no demo load on initial visit.
+
+### P9.3 [planned] Responsive media and sharing
+
+Extend existing WebP optimization with responsive variants, fallback formats and social previews. Keep original files and review Fluffy variants manually.
+
+**Acceptance** — Measure transferred bytes, layout shifts, metadata, failed retries and original recovery. Check all V7 animations if model assets change.
+
+### P9.4 [planned] Scheduled site controls
+
+Add expiring announcements and a reversible maintenance preview to existing publishing controls. Validate social cards and structured data against published facts.
+
+**Acceptance** — Test expiry and permissions. Keep admin access, callbacks and monitoring available. Revert without redeployment.
+
+## P10 — Business intelligence
+
+### P10.1 [planned] Monthly recurring revenue
+
+Separate active agreements normalized to a month from recurring cash receipts and forecast by currency. Respect finance access.
+
+**Acceptance** — Check annual, monthly, cancelled, overlapping and refunded examples. An active annual USD 1200 contract contributes USD 100 monthly.
+
+### P10.2 [planned] Role-based action list
+
+Keep analytics first. Show permitted overdue invoices, delayed milestones, unanswered conversations and workload risks with owners, deadlines and escalation.
+
+**Acceptance** — Check assignments, working hours, duplicate alerts, resolved items and finance redaction including counts and exports.
+
+### P10.3 [planned] Conversion funnel
+
+Build on P1.3 to count estimate starts, completions, accepted inquiries, confirmed bookings and verified outcomes. Separate product sales from agency wins.
+
+**Acceptance** — Test consent withdrawal, duplicates and incomplete journeys. Never collect typed fields or count checkout clicks as purchases.
+
+### P10.4 [planned] Explainable lead suggestions
+
+Suggest a score from submitted service, budget and timeline. Allow manual override. Pilot one optional checklist and opt-in follow-up using existing newsletter tools.
+
+**Acceptance** — Check missing budget, opt-out, conversion and unsubscribe. No automatic rejection or repeated marketing.
+
+## P11 — Client delivery
+
+### P11.1 [planned] Approval inbox
+
+Add a client queue for pending milestones, file revisions and staging previews. Keep private review links and require fresh verification for consequential approvals.
+
+**Acceptance** — Test wrong account, superseded revision, double approval, rejection and a clear decision history. Never unlock work twice.
+
+### P11.2 [planned] Feedback and drafts
+
+Link tickets to project and file revisions. Distinguish included changes, defects and extra scope. Preserve unsent replies across tabs using session memory and add record links.
+
+**Acceptance** — Test browser history, draft discard, logout cleanup and direct links across accounts. Exclude credentials and attachments from drafts.
+
+### P11.3 [planned] Project files
+
+Group private revisions by deliverable. Add controlled uploads and expiring sharing. Keep access credentials in a dedicated password manager or delegated account.
+
+**Acceptance** — Test upload limits, file validation, revocation, expired links and cross-client isolation.
+
+### P11.4 [planned] Retainer usage
+
+Show approved hours used, remaining time and reset date alongside receipts. Add an extra-work approval and a fresh payment-link request.
+
+**Acceptance** — Match staff records at rollover. Verify pending time is excluded, no internal costs leak and a request never creates a charge.
+
+## P12 — Reliability and operations
+
+### P12.1 [planned] Production evidence and recovery
+
+Begin evidence collection alongside P8.1. Track P0.2 seller, P0.5 background 503, P0.6 installed PWA, P0.8 workers and restore, P1.3 field analytics and P7.1 device performance separately. Verify offsite retention and protected audit copies.
+
+**Acceptance** — Record each dated result or blocker in its original phase. Restore to isolation, verify files and rows, and check actual phone results. A guest health check cannot close these items.
+
+### P12.2 [planned] Publishing cache
+
+Invalidate affected public pages when CMS content changes. Keep timed fallback. Exclude authenticated, billing, token and preview responses.
+
+**Acceptance** — Test publish, unpublish, rollback, invalid signatures, CDN delay and concurrent private sessions.
+
+### P12.3 [planned] Notification delivery
+
+Measure inbox delay and worker load. Improve queue visibility and recovery. Pilot server-sent notifications only if polling misses response targets.
+
+**Acceptance** — Check reconnect, deduplication, permission changes and fallback. Never retry an uncertain external send blindly.

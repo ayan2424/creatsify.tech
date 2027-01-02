@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.15
+Version 1.16
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -631,3 +631,139 @@ Dashboard par analytics pehle aur rounded glass design rakhein. Mobile par staff
 Refresh aur Back ya Forward par sahi tab khule. Dawat ka token parhte hi address bar se hat jaye. Payments, software aur projects ki access mojooda PHP endpoints hi sambhalein.
 
 **Jaanch** — Build aur typecheck ke baad login aur chhe views 320 se 1366 px tak saat sizes par dekhein. Local test mein account access, projects aur support ke links, tickets, history, theme aur sign out jaanchein. 320 aur 390 px par invoice, software aur files ka sample data bhi dekhein.
+
+## P8 — Cheetah ki products aur sales
+
+### P8.1 [planned] Sirf do public products
+
+Cheetah (cheetah-enterprise) aur Cheetah Lite (cheetah-lite) rakhein. PHP mein public catalogue ka aik rule ho. Cheezify, RestroMaster POS aur ViddMate ko sales aur public product list se hata dein. Project records, purane orders, files, doosre kaam aur services mehfooz rahein.
+
+**Jaanch** — Home, software, portfolio, detail, API, Fluffy, inquiry, support, sitemap, search, seeds aur cache dekhein. Dono software flags, chhati product, purane buyer ki support aur band download test karein. Visibility wapas karne ke liye database restore na karna pare.
+
+### P8.2 [planned] Dono editions ka muqabla
+
+Home aur software par do barabar cards hon. Phone par aik ke neeche aik aaye. Naam Cheetah ho aur purana Enterprise URL aur aliases chalte rahein. Courier, warehouse aur picker ka tasdeeq shuda farq dikhayein. CMS ki qeemat aur har edition ka apna inquiry ya checkout button rakhein.
+
+**Jaanch** — Dono themes, keyboard aur touch jaanchein. Har button sahi edition khole. Teesra farzi card, ghalat discount ya baghair tasdeeq demo na lagayein.
+
+### P8.3 [planned] Har edition ka checkout
+
+P0.2 mein seller, URL aur product verify karein. Pehle aik edition test karein phir doosra. Jab tak mapping pass na ho inquiry mode rakhein. Seller ki tayyari sirf ijazat wale staff ko dikhe.
+
+**Jaanch** — Test sale par duplicate event, ghalat edition, refund, access ki bandish aur purane buyer ka dobara download dekhein. Bahar ki tasdeeq tak P0.2 khula rahe.
+
+### P8.4 [planned] Project ka estimate aur PDF
+
+Package aur Fluffy mein scope, extras aur delivery ka waqt shamil karein. PDF par tareekh, muddat aur jo kaam shamil nahi woh likhein. Submit par poori brief aik CRM inquiry ke saath jorein. Final quote staff approve kare.
+
+**Jaanch** — Server par dobara hisaab karein. Badli qeemat, do baar submit, offline retry, mobile download aur access test karein. Newsletter lazmi na ho.
+
+### P8.5 [planned] Discovery call aur availability
+
+Inquiry ke baad tasdeeq shuda leads ko mojooda slots dein. Local waqt, cancel, waqt badalne aur calendar file ki sahulat ho. Project shuru karne ki gunjaish staff alag rakhe aur expiry set kare.
+
+**Jaanch** — Aik slot par do bookings, waqt ki tabdeeli, expired link aur calendar updates test karein. Purani capacity chhup jaye. Worker aur email P0.8 mein jaanchein.
+
+### P8.6 [planned] Aik service ka pilot
+
+Aik service ka kaam, extras, cancellation aur advance saaf likhein. Sirf approved payment method chale. Custom projects review se guzrein aur software Gumroad par rahe.
+
+**Jaanch** — Sandbox mein band checkout, duplicate refund aur ledger ka milan dekhein. Paisa lene se pehle merchant setup verify ho.
+
+## P9 — Portfolio aur publishing
+
+### P9.1 [planned] Tasdeeq shuda case studies
+
+Do approved cases mein masla, hal, saboot aur nateeja reusable sections se dikhayein. Mojooda CMS mein industry aur stack filters aur editor ke saath preview dein.
+
+**Jaanch** — Ijazat wapas lene, keyboard comparison, draft ki privacy aur purani revision ki bahali ko test karein. Wireframe ko asal purana design na kahein.
+
+### P9.2 [planned] Mehfooz product demos
+
+Cheetah ka demo click par alag origin par sample data se khule. Asal credentials aur paid actions band hon.
+
+**Jaanch** — Session reset, alag data, bahar message na jane aur mobile fallback ko jaanchein. Pehli visit par demo load na ho.
+
+### P9.3 [planned] Media aur sharing
+
+WebP ke saath mukhtalif sizes, fallback formats aur social previews dein. Original files bachayein aur Fluffy ki har nayi copy khud dekhein.
+
+**Jaanch** — Download size, layout ki harkat, metadata, retry aur original ki bahali jaanchein. Model badle to V7 ki sab animations dekhein.
+
+### P9.4 [planned] Schedule ke saath site controls
+
+Publishing mein muddat wale announcements aur wapas hatne wala maintenance preview dein. Social cards aur structured data ko published maloomat se milayein.
+
+**Jaanch** — Expiry aur permissions test karein. Admin, callbacks aur monitoring chalte rahein. Dobara deploy kiye baghair mode hat sake.
+
+## P10 — Karobar ki reports
+
+### P10.1 [planned] Mahwar recurring revenue
+
+Har currency mein active agreements ka mahwar hisaab, asal receipts aur andaza alag rakhein. Finance ki ijazat lazmi ho.
+
+**Jaanch** — Salana, mahwar, cancel, overlap aur refund ke cases dekhein. Active USD 1200 salana contract ka mahwar hissa USD 100 ho.
+
+### P10.2 [planned] Role ke mutabiq zaroori kaam
+
+Analytics pehle rahe. Ijazat ke mutabiq overdue invoices, dair wale milestones, jawab ke muntazir messages aur kaam ka bojh dikhayein. Zimmedar shakhs, deadline aur escalation shamil hon.
+
+**Jaanch** — Assignment, working hours, duplicate alerts aur hal shuda items jaanchein. Finance ki pabandi counts aur exports par bhi ho.
+
+### P10.3 [planned] Inquiry se sale tak
+
+P1.3 par estimate ka aaghaz, mukammal estimate, inquiry, confirm booking aur verified nateeja ginein. Product sale aur agency ka won project alag rakhein.
+
+**Jaanch** — Consent wapas lene, duplicate aur adhoore safar jaanchein. Form ki likhai record na karein aur checkout click ko sale na ginein.
+
+### P10.4 [planned] Wajah ke saath lead score
+
+Service, budget aur waqt se score ki wajah batayein. Staff badal sake. Mojooda newsletter se aik optional checklist aur ijazat wala follow-up azmayein.
+
+**Jaanch** — Budget na hone, opt-out, sale aur unsubscribe ko test karein. Khud se lead reject ya baar baar marketing na ho.
+
+## P11 — Client ke projects
+
+### P11.1 [planned] Approval ki list
+
+Pending milestones, file revisions aur staging previews ki client list banayein. Private review links rakhein aur aham approval se pehle dobara tasdeeq karein.
+
+**Jaanch** — Ghalat account, purani revision, double approval, inkar aur history test karein. Agla kaam do baar shuru na ho.
+
+### P11.2 [planned] Feedback aur adhoore replies
+
+Ticket ko project aur file revision se jorein. Shamil tabdeeli, bug aur izafi kaam alag rakhein. Tab badalne par adhoora reply session ki memory mein rahe aur record ka apna link ho.
+
+**Jaanch** — Back aur Forward, draft hatana, logout par safai aur doosre account ke links jaanchein. Draft mein credentials ya files na rakhein.
+
+### P11.3 [planned] Project ki files
+
+Private revisions ko deliverable ke folders mein rakhein. Mehdood uploads aur expiry wale links dein. Password manager ya delegated account se access dein.
+
+**Jaanch** — Upload ki had, file ki jaanch, access hatana, expired links aur clients ke darmiyan privacy test karein.
+
+### P11.4 [planned] Retainer ke ghante
+
+Receipts ke saath manzoor shuda istemal, baqi ghante aur reset date dikhayein. Izafi kaam ki approval aur naya payment link mangwane ki sahulat dein.
+
+**Jaanch** — Nayi muddat par staff records milayein. Pending waqt shamil na ho, andarooni laagat zahir na ho aur request par payment na kate.
+
+## P12 — System ki bharosemandi
+
+### P12.1 [planned] Live saboot aur bahali
+
+P8.1 ke saath saboot jama karein. P0.2 seller, P0.5 background 503, P0.6 installed PWA, P0.8 workers aur restore, P1.3 field analytics aur P7.1 phone performance alag track karein. Offsite retention aur audit copies jaanchein.
+
+**Jaanch** — Har nateeja ya rukawat tareekh ke saath asal phase mein likhein. Alag jagah restore karke files, rows aur asli phones ke nateeje dekhein. Sirf guest check par items band na karein.
+
+### P12.2 [planned] Publish ke baad cache
+
+CMS tabdeeli par sirf mutaliqa public pages ka cache taza karein. Waqt ke mutabiq fallback rakhein. Login, billing, token aur preview responses alag rahein.
+
+**Jaanch** — Publish, unpublish, rollback, ghalat signature, CDN ki dair aur alag private sessions test karein.
+
+### P12.3 [planned] Notifications ki delivery
+
+Inbox ki dair aur worker ka bojh naapein. Queue aur recovery behtar karein. Polling se hadaf poora na ho to server se seedhi notifications ka pilot karein.
+
+**Jaanch** — Dobara connection, duplicate se bachao, ijazat ki tabdeeli aur fallback dekhein. Jis message ki delivery maloom na ho usay baghair jaanch dobara na bhejein.

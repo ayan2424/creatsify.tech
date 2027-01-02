@@ -1,10 +1,12 @@
 # Where to resume
 
-**Version 1.15 · P7 · Latest release P7.18**
+**Version 1.16 · Next P8.1 · Latest implementation P7.18**
 
-Website and V7 code releases are complete. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
+Start with [P8](phases/P8.md). Planning only at v1.16. Baseline a9f6eca has five public software entries, all in inquiry mode. The target is Cheetah and Cheetah Lite. Preserve buyer history. Collect production evidence in parallel with P8 and review each milestone before moving on. P9–P12 extend existing features. The six open acceptance checks retain their original IDs.
 
-1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P7 checklist](phases/P7.md).
+P0–P7 website and V7 code releases have shipped. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
+
+1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P8 checklist](phases/P8.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
 3. Record release evidence here and in history. Keep the next ID, plan statuses, checklist and roadmap counts aligned. Run `node --test tests/plans.test.mjs` and `node tools/check-plans.mjs --staged` from the repository root.
 
