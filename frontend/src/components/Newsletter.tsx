@@ -8,7 +8,7 @@ import styles from './Newsletter.module.css';
 type Action = 'subscribe'|'confirm'|'unsubscribe';
 type Link = { action:Action; token:string };
 
-export function Newsletter(){
+export function Newsletter({ showChecklist = false }: { showChecklist?: boolean }){
   const [link,setLink] = useState<Link>({action:'subscribe',token:''});
   const [feedback,setFeedback] = useState('');
   const [busy,setBusy] = useState(false);
@@ -52,7 +52,8 @@ export function Newsletter(){
       const response = await fetch('/api/v1/newsletter',{
         method:'POST',credentials:'same-origin',
         headers:{'Content-Type':'application/json','X-CSRF-Token':csrf,'X-Requested-With':'XMLHttpRequest'},
-        body:JSON.stringify({action,token,email,segment:form.get('segment'),consent:action==='subscribe',_hp_check:form.get('_hp_check')})
+        body:JSON.stringify({action,token,email,segment:form.get('segment'),
+          checklist:action==='subscribe' && showChecklist && form.has('checklist'),consent:action==='subscribe',_hp_check:form.get('_hp_check')})
       });
       const result = await response.json().catch(()=>null);
       if (!response.ok || !result?.success) throw new Error(result?.error||'Please try again later.');
@@ -77,6 +78,10 @@ export function Newsletter(){
         {action==='subscribe' && <>
           <select name="segment" aria-label="Email topics"><option>Studio updates</option><option>Product news</option></select>
           <input name="email" aria-label="Email address for newsletter" type="email" placeholder="Email address" maxLength={254} autoComplete="email" />
+          {showChecklist && <label className={styles.checklist}>
+            <input type="checkbox" name="checklist" />
+            Include one project checklist email with my new subscription.
+          </label>}
         </>}
         <button disabled={busy} type="submit">
           {action==='subscribe'?'Subscribe':action==='confirm'?'Confirm subscription':'Unsubscribe'}

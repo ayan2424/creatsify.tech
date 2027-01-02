@@ -66,7 +66,15 @@ final class LeadPipeline
     public static function source(): string
     {
         self::ensure();
+        // Completeness only. A budget range carries the same weight at any price.
+        $open="i.status NOT IN ('converted','closed') AND COALESCE(d.stage,'new') NOT IN ('won','active','retained','lost')";
+        $service="LOWER(TRIM(COALESCE(i.project_type,''))) NOT IN ('','other','general','unknown','not sure')";
+        $budget="COALESCE(i.budget,'') REGEXP '[1-9]'";
+        $timeline="LOWER(TRIM(COALESCE(i.timeline,''))) NOT IN ('','unknown','not sure','tbd','n/a')";
         return "(SELECT i.id,i.name,i.company,i.email,i.project_type,i.created_at,i.owner_id,i.revision,i.status,
+            IF($open,IF($service,40,0)+IF($budget,30,0)+IF($timeline,30,0),NULL) brief_score,
+            IF($open,CONCAT(IF($service,'Service +40','Service missing'),
+                IF($budget,' · Budget +30',' · Budget open'),IF($timeline,' · Timeline +30',' · Timeline open')),NULL) brief_summary,
             u.name owner,COALESCE(d.stage,CASE i.status WHEN 'new' THEN 'new' WHEN 'in_discussion' THEN 'discovery' ELSE 'review' END) stage,
             COALESCE(d.source,'Website') source,d.score,d.probability,d.estimated_value,COALESCE(d.currency,'USD') currency,
             d.follow_up,d.loss_reason,COALESCE(d.updated_at,i.created_at) last_change

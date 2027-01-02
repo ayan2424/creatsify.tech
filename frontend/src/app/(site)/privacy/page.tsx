@@ -44,6 +44,12 @@ export default function PrivacyPage() {
               inactivity. A 90-day preference cookie remembers your choice and a separate yes/no cookie estimates repeat visits.
               We respect Do Not Track and Global Privacy Control. You can change your choice here at any time.
             </p>
+            <p className="mt-2">
+              Staff can review a suggested brief completeness score based on the service, budget range and timing
+              you provide. Staff make the final decision. Sending a brief does not subscribe you to email.
+              Newsletter signup requires email confirmation. The optional checklist email is sent once and
+              you can unsubscribe at any time.
+            </p>
             <Measurement settings />
           </section>
 

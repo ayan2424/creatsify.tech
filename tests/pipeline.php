@@ -24,6 +24,11 @@ db()->query("INSERT INTO roles VALUES ('sales',?),('reader',?)",[
 foreach (range(1,15) as $id) Inquiry::create(['id'=>$id,'owner_id'=>$id===1?11:12,'name'=>"Contact $id",'email'=>'same@example.invalid','message'=>'Example']);
 $input=['id'=>1,'revision'=>0,'source'=>'Referral','stage'=>'proposal','estimated_value'=>'650.07','currency'=>'USD','probability'=>70,'score'=>80,'follow_up'=>'2025-10-12'];
 check(count(Leads::board('','',1,false)['leads'])===12 && count(Leads::board('','new',2,false)['leads'])===3,'Paginate each pipeline stage');
+db()->query("UPDATE inquiries SET project_type='Web',timeline='Next month' WHERE id=1");
+$lead=Leads::board('Contact 1','new',1,false)['leads'];
+$lead=array_column($lead,null,'id')[1];
+check((int)$lead['brief_score']===70 && $lead['score']===null && str_contains($lead['brief_summary'],'Budget open'),'Missing budget leaves manual score unset');
+db()->query("UPDATE inquiries SET budget='USD 25' WHERE id=1");
 $role='reader';
 denied(fn()=>Leads::save($input),403,'Reject read-only stage changes');
 $role='sales';
@@ -33,6 +38,12 @@ denied(fn()=>Leads::save(['owner_id'=>0]+$input),403,'Require assignment grant')
 denied(fn()=>Leads::save(['stage'=>'lost']+$input),0,'Lost requires a reason');
 denied(fn()=>Leads::save(['estimated_value'=>'1.001']+$input),0,'Reject excess precision');
 Leads::save($input);
+$lead=Leads::board('','',1,false)['leads'][0];
+check((int)$lead['brief_score']===100 && (int)$lead['score']===80,'Manual score overrides suggested completeness');
+db()->query("UPDATE inquiries SET status='converted' WHERE id=1");
+check(Leads::board('','',1,false)['leads'][0]['brief_score']===null,'Stop suggestions after conversion');
+db()->query("UPDATE inquiries SET status='new' WHERE id=1");
+
 denied(fn()=>Leads::save($input),409,'Reject stale lead revision');
 $rows=(new DeskRows('pipeline',['facet'=>'proposal']))->rows(12);
 check(count($rows)===1 && $rows[0]['estimated_value']==='650.07' && count(Leads::board('','',1,true)['leads'])===1,'Table, board and reminders agree');

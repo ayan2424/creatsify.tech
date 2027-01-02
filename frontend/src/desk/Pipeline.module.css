@@ -124,3 +124,13 @@
   overflow: auto;
   white-space: pre-wrap;
 }
+
+.suggestion {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid var(--line);
+}
+.suggestion button { justify-self: start; }

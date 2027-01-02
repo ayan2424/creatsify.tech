@@ -11,7 +11,7 @@ final class Inquiry
     {
         static $ready = false;
         if ($ready) return;
-        $fields = ['company'=>'VARCHAR(150)','timeline'=>'VARCHAR(80)','inquiry_kind'=>'VARCHAR(60)',
+        $fields = ['company'=>'VARCHAR(150)','budget'=>'VARCHAR(50)','timeline'=>'VARCHAR(80)','inquiry_kind'=>'VARCHAR(60)',
             'estimate_json'=>'MEDIUMTEXT','owner_id'=>'INT','archived_at'=>'DATETIME','revision'=>'INT NOT NULL DEFAULT 0'];
         try {
             db()->query('SELECT '.implode(',',array_keys($fields)).' FROM inquiries LIMIT 0');

@@ -62,7 +62,7 @@ final class StudioJobs
         return db()->fetchValue('SELECT hits FROM studio_limits WHERE bucket=?',[$bucket]) <= $limit;
     }
 
-    public static function request(string $email,string $segment): void
+    public static function request(string $email,string $segment,bool $checklist=false): void
     {
         if (db()->fetchValue('SELECT 1 FROM inbox_suppression WHERE address=?',[InboxDispatch::address($email)])) return;
         db()->beginTransaction();
@@ -74,7 +74,7 @@ final class StudioJobs
                 db()->query("UPDATE studio_subscribers SET requested=UTC_TIMESTAMP(),nonce=?,segment=?,state='pending' WHERE id=?",
                     [$nonce,$segment,$s['id']]);
                 db()->query("UPDATE studio_jobs SET state='skipped' WHERE kind='confirm' AND recipient=? AND state='queued'",[$s['id']]);
-                Newsletter::consent((int)$s['id'],'requested');
+                Newsletter::consent((int)$s['id'],$checklist?'checklist_requested':'requested');
                 self::queue('confirm','confirm:'.$nonce,0,(int)$s['id']);
             }
             db()->commit();
@@ -101,6 +101,13 @@ final class StudioJobs
             : "SET state='unsubscribed',unsubscribed=UTC_TIMESTAMP() WHERE id=? AND nonce=? AND state='active'";
         return \App\Portal\Identity::transaction(function() use($sql,$row,$action) {
             if (!db()->query('UPDATE studio_subscribers '.$sql,[$row['id'],$row['nonce']])->rowCount()) return false;
+            if ($action==='confirm') {
+                $request=db()->fetchOne('SELECT id,event FROM studio_consent WHERE subscriber=? ORDER BY id DESC LIMIT 1',[$row['id']]);
+                if (($request['event']??'')==='checklist_requested') {
+                    // One lifetime send per subscriber, bound to this confirmation.
+                    self::queue('checklist','checklist:'.$row['id'],(int)$request['id'],(int)$row['id']);
+                }
+            }
             Newsletter::consent((int)$row['id'],$action==='confirm'?'confirmed':'unsubscribed');
             return true;
         });
@@ -168,6 +175,18 @@ final class StudioJobs
             $subject = 'Confirm your Creatsify subscription';
             $body = 'Confirm your subscription within 24 hours. Ignore this email if you did not sign up.';
             $label = 'Confirm subscription';
+        } elseif ($job['kind']==='checklist') {
+            if ($s['state']!=='active' || !$s['confirmed']) return 'skipped';
+            $history=db()->fetchAll('SELECT id,event FROM studio_consent WHERE subscriber=? ORDER BY id DESC LIMIT 2',[$s['id']]);
+            if (($history[0]['event']??'')!=='confirmed' || ($history[1]['event']??'')!=='checklist_requested'
+                || (int)$history[1]['id']!==(int)$job['source_id']) return 'skipped';
+            if (db()->fetchValue("SELECT 1 FROM inquiries WHERE email=? AND status='converted' LIMIT 1",[$s['email']])
+                || db()->fetchValue("SELECT 1 FROM crm_clients WHERE email=? LIMIT 1",[$s['email']])) return 'skipped';
+            $subject = 'Your project planning checklist';
+            $body = "Use these four prompts to prepare your brief.\n\n1. Who will use the product and what should they achieve?\n"
+                ."2. Which features must be ready at launch?\n3. What budget range and deadline should we plan around?\n"
+                ."4. Who signs off and how will you measure success?\n\nSend your brief at ".rtrim((string)env('APP_URL'),'/').'/contact';
+            $label = 'Unsubscribe from Creatsify emails';
         } else {
             $c = db()->fetchOne("SELECT * FROM studio_campaigns WHERE id=? AND state='approved'",[$job['source_id']]);
             if (!$c || $s['state']!=='active' || ($c['segment'] && $c['segment']!==$s['segment'])) return 'skipped';
@@ -200,7 +219,7 @@ final class StudioJobs
         $discovery = Discovery::ready();
         $mail = $send || $discovery ? new Mailer() : null;
         $kinds=['backup'];
-        if ($send) array_push($kinds,'campaign','confirm');
+        if ($send) array_push($kinds,'campaign','confirm','checklist');
         if ($discovery) $kinds[]='discovery';
         $placeholders=implode(',',array_fill(0,count($kinds),'?'));
         $processed = 0;

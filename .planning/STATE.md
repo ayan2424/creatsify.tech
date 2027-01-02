@@ -1,14 +1,14 @@
 # Where to resume
 
-**Version 1.30 · Next P10.4 · Latest implementation P10.3**
+**Version 1.31 · Next P11.1 · Latest implementation P10.4**
 
-Added consent-based conversion counts per session. Count the first estimator interaction, successful PDF generation or accepted estimate brief, accepted inquiries and confirmed discovery reservations. Later cancellations do not erase the booking event. Verified sales and project wins stay separate. Browser and SQL checks cover four widths, opt-out, typed text exclusion, skipped steps, repeated events and filters.
+Added an optional planning checklist and brief fields. Suggestions use service 40, budget present 30 and timeline 30 with reasons, manual override and no automatic rejection. Converted leads stop receiving suggestions. A separate unchecked option requests one checklist follow-up for a newly confirmed newsletter signup. Tested conversion, missing budget, consent, unsubscribe, duplicate delivery prevention and four widths. Email used a mock. Live delivery needs an enabled newsletter and worker. P10 ready for review.
 
 Review [P10](phases/P10.md) before [P11](phases/P11.md). P9.1 needs two approved case studies. P8.3 needs seller verification and test events. The owner has no listings yet. Prepare both Gumroad listings after P12.
 
 P0–P7 website and V7 code releases have shipped. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
-1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P9 checklist](phases/P9.md). Resume at the [P10 checklist](phases/P10.md) after review.
+1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P10 checklist](phases/P10.md). Resume at the [P11 checklist](phases/P11.md) after review.
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
 3. Record release evidence here and in history. Keep the next ID, plan statuses, checklist and roadmap counts aligned. Run `node --test tests/plans.test.mjs` and `node tools/check-plans.mjs --staged` from the repository root.
 

@@ -42,7 +42,7 @@ final class StudioJobsController
         if ($action!=='subscribe' || $req->input('consent')!==true || strlen($email)>254 || !filter_var($email,FILTER_VALIDATE_EMAIL)
             || !in_array($segment,self::SEGMENTS,true)) return $this->json(['error'=>'Check your email address and consent.'],422);
         if (!StudioJobs::rate('ip:'.($_SERVER['REMOTE_ADDR'] ?? ''),30)) return $this->json(['error'=>'Please try again later.'],429);
-        if (StudioJobs::rate('email:'.$email,2)) StudioJobs::request($email,$segment);
+        if (StudioJobs::rate('email:'.$email,2)) StudioJobs::request($email,$segment,$req->input('checklist')===true);
         return $this->json(['success'=>true]);
     }
 

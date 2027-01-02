@@ -154,7 +154,7 @@ export function Footer({ contact, footerProducts }: FooterProps) {
           </div>
         </nav>
 
-        <Newsletter/>
+        <Newsletter showChecklist={path === '/contact'} />
         <FooterWordmark />
         <div className="om-ft-bottom-bar">
           <span>&copy; {year} {contact.credit || contact.name}</span>

@@ -22,3 +22,14 @@
 footer .band form { background:transparent; border:0; box-shadow:none; padding:0; margin:0; min-width:0 }
 footer .band form :is(select,input[type=email]) { background:#111a29; color:#fff; border:1px solid #ffffff42; color-scheme:dark }
 footer .band form button { background:#71e9fa; color:#041421 }
+.checklist {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-basis: 100%;
+  min-height: 44px;
+  cursor: pointer;
+  color: #c9d7e6;
+  font-size: .9rem;
+}
+.checklist input { flex: 0 0 18px; height: 18px; accent-color: #71e9fa; }

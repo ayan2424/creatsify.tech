@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.30
+Version 1.31
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -745,7 +745,9 @@ Build on P1.3 to count estimate starts, completions, accepted inquiries, confirm
 
 **Acceptance** — Test consent withdrawal, duplicates and incomplete journeys. Never collect typed fields or count checkout clicks as purchases.
 
-### P10.4 [planned] Explainable lead suggestions
+### P10.4 [done] Explainable lead suggestions
+
+**Release** — Added an optional planning checklist and brief fields. Suggestions use service 40, budget present 30 and timeline 30 with reasons, manual override and no automatic rejection. Converted leads stop receiving suggestions. A separate unchecked option requests one checklist follow-up for a newly confirmed newsletter signup. Tested conversion, missing budget, consent, unsubscribe, duplicate delivery prevention and four widths. Email used a mock. Live delivery needs an enabled newsletter and worker. P10 ready for review.
 
 Suggest a score from submitted service, budget and timeline. Allow manual override. Pilot one optional checklist and opt-in follow-up using existing newsletter tools.
 

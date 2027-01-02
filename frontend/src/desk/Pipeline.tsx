@@ -25,6 +25,8 @@ type Lead = {
   owner: string | null;
   stage: string;
   score: number | null;
+  brief_score: number | null;
+  brief_summary: string | null;
   probability: number | null;
   estimated_value: string | null;
   currency: string;
@@ -62,6 +64,7 @@ function LeadEditor({
 }) {
   const { can } = useDesk();
   const [stage, select] = useState(lead.stage);
+  const [score, setScore] = useState(String(lead.score ?? ''));
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     write('save', { id: lead.id, revision: lead.revision, ...values(e) });
@@ -135,10 +138,20 @@ function LeadEditor({
             <input className="field" maxLength={3} name="currency" defaultValue={lead.currency} />
           </label>
         </div>
+        {lead.brief_score != null && !['won', 'active', 'retained', 'lost'].includes(stage) && (
+          <div className={styles.suggestion} aria-label="Suggested score" role="group">
+            <strong>Brief completeness · {lead.brief_score}/100</strong>
+            <small>{lead.brief_summary}</small>
+            <small>The budget amount has no effect. You decide the final score.</small>
+            <button type="button" className="btn" onClick={() => setScore(String(lead.brief_score))}>
+              Use suggestion
+            </button>
+          </div>
+        )}
         <div className={styles.pair}>
           <label>
             Score / 100
-            <input className="field" name="score" inputMode="numeric" defaultValue={lead.score ?? ''} />
+            <input className="field" name="score" inputMode="numeric" value={score} onChange={(e) => setScore(e.target.value)} />
           </label>
           <label>
             Probability %
@@ -541,7 +554,8 @@ export function Pipeline() {
                     <span className={styles.meta}>
                       <UserRound size={14} />
                       {item.owner || 'Unassigned'}
-                      {item.score !== null && <span>Score {item.score}</span>}
+                      {item.score !== null ? <span>Score {item.score}</span> :
+                        item.brief_score != null && <span>Brief {item.brief_score}%</span>}
                     </span>
                     {(!!item.attention || item.follow_up) && (
                       <span className={item.attention ? 'negative' : ''}>

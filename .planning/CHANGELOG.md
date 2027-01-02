@@ -1,5 +1,11 @@
 # Release history
 
+## P10.4 · creatsify-p10.4 · done
+
+Added an optional planning checklist and brief fields. Suggestions use service 40, budget present 30 and timeline 30 with reasons, manual override and no automatic rejection. Converted leads stop receiving suggestions. A separate unchecked option requests one checklist follow-up for a newly confirmed newsletter signup. Tested conversion, missing budget, consent, unsubscribe, duplicate delivery prevention and four widths. Email used a mock. Live delivery needs an enabled newsletter and worker. P10 ready for review.
+
+Baseline `da76cd9`. To roll back, run `git revert creatsify-p10.4`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P10.3 · creatsify-p10.3 · done
 
 Added consent-based conversion counts per session. Count the first estimator interaction, successful PDF generation or accepted estimate brief, accepted inquiries and confirmed discovery reservations. Later cancellations do not erase the booking event. Verified sales and project wins stay separate. Browser and SQL checks cover four widths, opt-out, typed text exclusion, skipped steps, repeated events and filters.

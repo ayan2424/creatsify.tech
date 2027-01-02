@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+use App\Models\StudioJobs;
+require __DIR__.'/bootstrap.php';
+StudioJobs::ensure(true);
+db()->query('CREATE TEMPORARY TABLE inquiries(email VARCHAR(254),status VARCHAR(18))');
+db()->query('CREATE TEMPORARY TABLE crm_clients(email VARCHAR(254))');
+$key=random_bytes(32);
+$email='planning@example.invalid';
+$signup=function(bool $opt) use($email,$key) {
+    StudioJobs::request($email,'Studio updates',$opt);
+    $row=db()->fetchOne("SELECT * FROM studio_subscribers WHERE email=?",[$email]);
+    $token=StudioJobs::token($row,'confirm',$key);
+    check(StudioJobs::redeem($token,'confirm',$key) && !StudioJobs::redeem($token,'confirm',$key),'Confirm once');
+    return StudioJobs::token($row,'unsubscribe',$key);
+};
+$jobs="SELECT * FROM studio_jobs WHERE kind='checklist'";
+$leave=$signup(false);
+check(!db()->fetchOne($jobs),'Standard newsletter opt-in excludes checklist');
+StudioJobs::redeem($leave,'unsubscribe',$key);
+StudioJobs::request($email,'Studio updates',true);
+check(!db()->fetchOne($jobs),'No checklist before double opt-in');
+$leave=$signup(true);
+$job=db()->fetchOne($jobs);
+$mock=fn($to,$subject,$html,$text)=>$to===$email && str_contains($text,'#newsletter-unsubscribe') && str_contains($text,'budget');
+check(StudioJobs::delivery($job,$key,$mock)==='submitted','Mock delivery includes requested prompts and unsubscribe');
+db()->query("INSERT INTO inquiries VALUES (?,'converted')",[$email]);
+check(StudioJobs::delivery($job,$key,$mock)==='skipped','Skip converted leads');
+db()->query("DELETE FROM inquiries");
+db()->query("INSERT INTO crm_clients VALUES (?)",[$email]);
+check(StudioJobs::delivery($job,$key,$mock)==='skipped','Skip existing clients');
+db()->query("DELETE FROM crm_clients");
+StudioJobs::redeem($leave,'unsubscribe',$key);
+check(StudioJobs::delivery($job,$key,$mock)==='skipped','Honor unsubscribe before delivery');
+$signup(true);
+check(count(db()->fetchAll($jobs))===1 && StudioJobs::delivery($job,$key,$mock)==='skipped','A fresh signup cannot replay or duplicate a prior follow-up');

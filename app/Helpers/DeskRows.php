@@ -9,7 +9,7 @@ use App\Models\Inquiry;
 final class DeskRows
 {
     private const LISTS = [
-        'pipeline'=>['inquiries','name stage owner estimated_value currency follow_up probability score source project_type company email revision owner_id loss_reason last_change status created_at','stage'],
+        'pipeline'=>['inquiries','name stage owner estimated_value currency follow_up probability score brief_score brief_summary source project_type company email revision owner_id loss_reason last_change status created_at','stage'],
         'inquiries'=>['inquiries','name company status project_type owner_id created_at email phone budget timeline inquiry_kind archived_at revision','status'],
         'clients'=>['crm_clients','name company stage email assigned_to created_at phone whatsapp city country source deal_value currency','stage'],
         'tickets'=>['crm_tickets','ticket_number subject client_name status priority due_date assigned_to category client_email created_at','status'],

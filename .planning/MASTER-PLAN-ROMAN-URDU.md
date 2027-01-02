@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.30
+Version 1.31
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -745,7 +745,9 @@ P1.3 par estimate ka aaghaz, mukammal estimate, inquiry, confirm booking aur ver
 
 **Jaanch** — Consent wapas lene, duplicate aur adhoore safar jaanchein. Form ki likhai record na karein aur checkout click ko sale na ginein.
 
-### P10.4 [planned] Wajah ke saath lead score
+### P10.4 [done] Wajah ke saath lead score
+
+**Tabdeeli** — Contact par ikhtiyari checklist aur budget aur timing ke fields hain. Service ke 40, budget maujood hone ke 30 aur timing ke 30 marks hain. Staff wajah dekh kar score badal sakta hai. Koi lead khud reject nahi hoti. Conversion par suggestion band ho jati hai. Newsletter ki nayi tasdeeq shuda signup par alag ijazat se ek checklist email hai. Conversion, budget ke baghair, ijazat, unsubscribe, duplicate rokna aur chaar widths jaanchi hain. Email mock thi. Live delivery ke liye newsletter aur worker chalne chahiye. P10 review ke liye tayyar hai.
 
 Service, budget aur waqt se score ki wajah batayein. Staff badal sake. Mojooda newsletter se aik optional checklist aur ijazat wala follow-up azmayein.
 

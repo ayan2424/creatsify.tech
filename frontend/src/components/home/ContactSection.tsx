@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: 'Can you customize your ready-made platforms for us?',
-    a: 'Yes. You can license a platform directly on Gumroad, or we can rebrand it, add features and connect your local payment and shipping services.',
+    a: 'Yes. Ask us about a Cheetah or Cheetah Lite license. We can rebrand the platform, add features and connect your local payment and shipping services.',
   },
   {
     q: 'How do payments work for custom projects?',
@@ -55,6 +55,8 @@ export function ContactSection({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [budget, setBudget] = useState('');
+  const [timeline, setTimeline] = useState('');
   const licenses = products.filter(p => p.available !== false).map(p => ({
     product: p,
     label: p.title + ' License' + (p.price ? ' (' + p.price + ')' : ''),
@@ -150,6 +152,8 @@ export function ContactSection({
           email,
           phone,
           project_type: projectType,
+          budget,
+          timeline,
           product_id: selected?.id,
           product_price: selected?.price ?? undefined,
           inquiry_kind: projectType.toLowerCase().includes('license')
@@ -168,6 +172,8 @@ export function ContactSection({
         setName('');
         setEmail('');
         setPhone('');
+        setBudget('');
+        setTimeline('');
         setMessage('');
       } else {
         setStatus({
@@ -204,6 +210,18 @@ export function ContactSection({
           {standalone && <ProjectCapacity />}
           <BriefChecklist contact={!!(name.trim() && email.trim())}
             service={!!projectType} details={!!message.trim()} />
+          {standalone && (
+            <details className="my-5 text-sm leading-7">
+              <summary className="cursor-pointer font-semibold">Project planning checklist</summary>
+              <ol className="my-3 list-decimal pl-5">
+                <li>Who will use it and what should they be able to do?</li>
+                <li>Which features must be ready for launch?</li>
+                <li>What budget range and deadline should we plan around?</li>
+                <li>Who approves the work and how will you measure success?</li>
+              </ol>
+              <a className="underline" href="#form">Write your brief</a>
+            </details>
+          )}
           {standalone && <p className="my-5 text-sm leading-7">
             Already bought software? <a href="/support" className="underline">Open a support ticket</a>
           </p>}
@@ -352,6 +370,19 @@ export function ContactSection({
               </optgroup>
             </select>
           </label>
+          <details>
+            <summary className="cursor-pointer py-2 text-sm font-semibold">Budget and timing (optional)</summary>
+            <label>
+              Budget range and currency
+              <input name="budget" value={budget} maxLength={50} placeholder="e.g. USD 2,000–3,000"
+                onChange={(e) => setBudget(e.target.value)} />
+            </label>
+            <label>
+              Target launch
+              <input name="timeline" value={timeline} maxLength={80} placeholder="e.g. In six weeks"
+                onChange={(e) => setTimeline(e.target.value)} />
+            </label>
+          </details>
           <label>
             Project details &amp; goals
             <textarea
