@@ -1,0 +1,6 @@
+.controls summary { cursor:pointer; padding:10px 0; overflow-wrap:anywhere; font-weight:650; }
+.controls label { display:grid; gap:8px; min-width:0; }
+.controls input,.controls textarea { min-width:0; width:100%; }
+.controls :global(.row) { flex-wrap:wrap; }
+.dates { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); }
+.preview > section { min-height:clamp(300px,50vh,620px); }

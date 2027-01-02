@@ -1,5 +1,11 @@
 # Release history
 
+## P9.4 · creatsify-p9.4 · done
+
+Homepage publishers can schedule one expiring announcement. A Super Admin controls the optional maintenance view for up to 24 hours. Shared preview is private until saved. Tested permissions, stale edits, expiry, dismissal and removal. During local maintenance the admin, client, release, public API and callback handler remained reachable. Checked sharing and structured facts for four local projects. This is a public page view with normal HTTP responses, not an API shutdown. No production maintenance activated. Clear any scheduled window before rollback.
+
+Baseline `bee2628`. To roll back, run `git revert creatsify-p9.4`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P9.3 · creatsify-p9.3 · done
 
 Preserve public CMS originals and generate responsive WebP sizes, PNG fallback for WebP uploads and social JPEGs with GD. Added preview, download and rebuild in Media. Tested missing GD, retry and byte-identical recovery. The local Cheetah comparison transferred 35,760 bytes at 390px and 72,068 at 1440px with no observed layout shift. Forced WebP failure loaded JPEG. Metadata matched. No Fluffy assets changed. Remove sensitive metadata before uploading public assets. Host GD support needs confirmation.

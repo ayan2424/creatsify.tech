@@ -77,6 +77,7 @@ class PublicApiController
             'categories'      => Project::categories(),
             'review_stats'    => $reviewStats,
             'footer_products' => $footerProducts,
+            'notice'          => \App\Models\SiteNotice::visible(time()),
         ], 200, ['Cache-Control' => 'no-store, private']);
     }
 

@@ -7,6 +7,7 @@ use App\Models\{ClientReview,GumroadCheckout,HomeLayout,Media,MemberPortfolio,Pr
 use Core\{Request,Response};
 use InvalidArgumentException;
 use App\Models\ProjectCase;
+use App\Models\SiteNotice;
 use App\Helpers\Picture;
 
 final class DeskCmsController
@@ -27,7 +28,7 @@ final class DeskCmsController
             }
             unset($revision['layout_json']);
         }
-        return Response::json(['history'=>$history,'current'=>HomeLayout::current(),'labels'=>HomeLayout::BLOCKS]);
+        return Response::json(['history'=>$history,'notice'=>SiteNotice::current(),'current'=>HomeLayout::current(),'labels'=>HomeLayout::BLOCKS]);
     }
 
     public function read(Request $request,string $section): Response
@@ -86,6 +87,17 @@ final class DeskCmsController
         $kind=$section==='team' && $member ? 'portfolio' : $section;
         try {
             if ($section==='sections') {
+                if ($action==='notice') {
+                    if (!DeskAccess::can('sections.edit') || !DeskAccess::can('sections.publish')) return $this->error();
+                    $input=(array)$request->input('notice');
+                    $before=SiteNotice::current();
+                    if (($before['mode']==='maintenance' && $before['expires']>time() || ($input['mode']??'')==='maintenance')
+                        && !has_role('super_admin')) return $this->error('Maintenance requires Super Admin access.');
+                    if ($before['version']!==(int)$request->input('version',-1)) return $this->error('Notice changed. Reload before saving.',409);
+                    $slot=SiteNotice::save($before['version'],$input,time());
+                    audit_log('site_notice_'.$slot['mode'],'section');
+                    return Response::json(['notice'=>$slot]);
+                }
                 if (!in_array($action,['draft','publish','schedule'],true)) return $this->error('Choose draft, schedule or publish.',422);
                 if (!DeskAccess::can('sections.edit') || ($action!=='draft' && !DeskAccess::can('sections.publish'))) return $this->error();
                 $blocks=$request->input('blocks');

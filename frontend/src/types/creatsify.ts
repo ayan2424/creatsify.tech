@@ -145,6 +145,7 @@ export interface HomePayload {
 }
 
 export interface BootstrapPayload {
+  notice?: import('@/components/SiteNotice').Notice | null;
   success: boolean;
   site: SiteConfig;
   csrf_token: string;

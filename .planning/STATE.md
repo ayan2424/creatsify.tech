@@ -1,10 +1,10 @@
 # Where to resume
 
-**Version 1.25 · Next P9.4 · Latest implementation P9.3**
+**Version 1.26 · Next P10.1 · Latest implementation P9.4**
 
-Preserve public CMS originals and generate responsive WebP sizes, PNG fallback for WebP uploads and social JPEGs with GD. Added preview, download and rebuild in Media. Tested missing GD, retry and byte-identical recovery. The local Cheetah comparison transferred 35,760 bytes at 390px and 72,068 at 1440px with no observed layout shift. Forced WebP failure loaded JPEG. Metadata matched. No Fluffy assets changed. Remove sensitive metadata before uploading public assets. Host GD support needs confirmation.
+Homepage publishers can schedule one expiring announcement. A Super Admin controls the optional maintenance view for up to 24 hours. Shared preview is private until saved. Tested permissions, stale edits, expiry, dismissal and removal. During local maintenance the admin, client, release, public API and callback handler remained reachable. Checked sharing and structured facts for four local projects. This is a public page view with normal HTTP responses, not an API shutdown. No production maintenance activated. Clear any scheduled window before rollback.
 
-See [P9](phases/P9.md). Check open items separately. Review P9 before P10. Gumroad listings follow P12.
+Review [P9](phases/P9.md) before [P10](phases/P10.md). P9.1 needs two approved case studies. P8.3 needs seller verification and test events. The owner has no listings yet. Prepare both Gumroad listings after P12.
 
 P0–P7 website and V7 code releases have shipped. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 

@@ -66,6 +66,11 @@ CREATE TABLE IF NOT EXISTS `sections` (
     INDEX `idx_sections_key` (`section_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS site_notice (
+            id TINYINT PRIMARY KEY, version INT NOT NULL DEFAULT 0, mode VARCHAR(16) NOT NULL DEFAULT 'off',
+            message VARCHAR(180) NOT NULL DEFAULT '', starts BIGINT NOT NULL DEFAULT 0, expires BIGINT NOT NULL DEFAULT 0
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE IF NOT EXISTS project_case_revisions (
             project_id INT NOT NULL, revision INT NOT NULL, action VARCHAR(12) NOT NULL,
             blocks TEXT NOT NULL, source_ref VARCHAR(160) NOT NULL, author_id INT NOT NULL,

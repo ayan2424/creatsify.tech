@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.25
+Version 1.26
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -710,7 +710,9 @@ WebP ke saath mukhtalif sizes, fallback formats aur social previews dein. Origin
 
 **Jaanch** — Download size, layout ki harkat, metadata, retry aur original ki bahali jaanchein. Model badle to V7 ki sab animations dekhein.
 
-### P9.4 [planned] Schedule ke saath site controls
+### P9.4 [done] Schedule ke saath site controls
+
+**Tabdeeli** — Homepage publisher aik announcement ko muddat ke saath laga sakta hai. Sirf Super Admin 24 ghante tak maintenance screen laga sakta hai. Save se pehle preview private hai. Permissions, purani tabdeeli, expiry aur band karna test hua. Local maintenance mein admin, client, release, API aur callback chalte rahe. Chaar projects ki sharing aur structured data check hui. Public screen ka HTTP response mamool ke mutabiq hai. Live maintenance on nahi ki. Rollback se pehle schedule hata dein.
 
 Publishing mein muddat wale announcements aur wapas hatne wala maintenance preview dein. Social cards aur structured data ko published maloomat se milayein.
 

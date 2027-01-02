@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.25
+Version 1.26
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -710,7 +710,9 @@ Extend existing WebP optimization with responsive variants, fallback formats and
 
 **Acceptance** — Measure transferred bytes, layout shifts, metadata, failed retries and original recovery. Check all V7 animations if model assets change.
 
-### P9.4 [planned] Scheduled site controls
+### P9.4 [done] Scheduled site controls
+
+**Release** — Homepage publishers can schedule one expiring announcement. A Super Admin controls the optional maintenance view for up to 24 hours. Shared preview is private until saved. Tested permissions, stale edits, expiry, dismissal and removal. During local maintenance the admin, client, release, public API and callback handler remained reachable. Checked sharing and structured facts for four local projects. This is a public page view with normal HTTP responses, not an API shutdown. No production maintenance activated. Clear any scheduled window before rollback.
 
 Add expiring announcements and a reversible maintenance preview to existing publishing controls. Validate social cards and structured data against published facts.
 

@@ -1,0 +1,18 @@
+.bar,.maintenance {
+  color:#f8fbff; background:#10294a; display:flex; align-items:center; justify-content:center;
+  gap:12px; padding:8px clamp(14px,4vw,60px); overflow-wrap:anywhere; line-height:1.55;
+}
+.bar { font-size:14px; }
+.bar svg { flex-shrink:0; color:#8aebff; }
+.bar button { flex-shrink:0; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; border:0; background:none; }
+.maintenance {
+  min-height:100svh; background:radial-gradient(ellipse at 25% 0%,#133a61,transparent 65%),#070f1a;
+  padding-block:60px;
+}
+.maintenance > div { max-width:720px; min-width:0; }
+.maintenance strong { color:#94eafa; font-weight:650; font-size:16px; }
+.maintenance h1 { color:#fff; margin:24px 0; font:600 clamp(30px,6vw,68px)/1.12 Sora,sans-serif; letter-spacing:-.05em; }
+.maintenance p { font-size:clamp(16px,2.4vw,21px); margin-bottom:20px; color:#dce8fa; }
+.maintenance small { color:#bdd4ea; display:flex; align-items:center; gap:8px; }
+.maintenance a { display:inline-block; margin-top:36px; padding:13px 26px; color:#10294a; background:#94eafa; border-radius:999px; }
+:global(main:has(> .studio-page > #work)) > .bar { margin-top:90px; }

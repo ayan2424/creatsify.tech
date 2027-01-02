@@ -1,3 +1,4 @@
+import { SiteNotice } from '@/components/SiteNotice';
 import { InstallApp } from '@/components/InstallApp';
 import { publicOrigin, searchSettings } from '@/lib/siteMetadata';
 import { PageMotion } from '@/components/ui/PageMotion';
@@ -70,12 +71,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 
 
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const boot = await getBootstrap();
+  if (boot.notice?.mode==='maintenance') {
+    return <main id="top"><SiteNotice key={boot.notice.version} slot={boot.notice} /></main>;
+  }
 
   return (
     <>
@@ -95,6 +100,7 @@ export default async function RootLayout({
           <PageMotion />
           <Header site={boot.site} />
           <main id="top" tabIndex={-1} className="relative">
+            {boot.notice && <SiteNotice key={boot.notice.version} slot={boot.notice} />}
             {children}
           </main>
           <Footer

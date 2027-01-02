@@ -1,4 +1,6 @@
 'use client';
+import { NoticeEditor } from './NoticeEditor';
+import type { Notice } from '@/components/SiteNotice';
 import { useState, useRef, useEffect } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, Monitor, Smartphone } from 'lucide-react';
 import { Modal, Skeleton, Failure } from './Controls';
@@ -7,6 +9,7 @@ import styles from './Cms.module.css';
 
 type Block = { key: string; title: string; subtitle: string; active: boolean };
 type Layout = {
+  notice:Notice;
   history: { blocks: Block[]; kind: string; due?: number; id: number; created_at: string }[];
   current: Block[];
   labels: Record<string, string>;
@@ -167,6 +170,7 @@ export default function SectionEditor() {
           ))}
         </select>
       </div>
+      {edit && can('sections.publish') && data.notice && <NoticeEditor initial={data.notice} />}
       <p>Blank text keeps the original design. Reorder sections using the arrows or drag handle.</p>
       <div className="row">
         <button className="btn" onClick={() => preview(390)}>
