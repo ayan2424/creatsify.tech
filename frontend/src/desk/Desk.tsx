@@ -54,6 +54,7 @@ const Settings = dynamic(() => import('./Settings'), { loading: () => <Skeleton 
 const Security = dynamic(() => import('./Security'), { loading: () => <Skeleton /> });
 const Table = dynamic(() => import('./DataTable'), { loading: () => <Skeleton /> });
 const Growth = dynamic(() => import('./Growth'), { loading: () => <Skeleton /> });
+import { ActionQueue } from './ActionQueue';
 import Dashboard from './Dashboard';
 import { StaffAssistant } from './StaffAssistant';
 import { WorkspaceSearch } from './WorkspaceSearch';
@@ -65,6 +66,7 @@ const groups: [string, Item[]][] = [
     [
       ['overview', 'Overview', LayoutGrid],
       ['analytics', 'Analytics', ChartSpline],
+      ['actions', 'Action queue', Notebook],
     ],
   ],
   [
@@ -157,6 +159,7 @@ const modules: Record<string, ComponentType<{ section: string }>> = {
   automations: Growth,
   backups: Growth,
   jobs: Growth,
+  actions: () => <ActionQueue />,
   overview: () => <Dashboard detail={false} />,
   analytics: () => <Dashboard detail />,
 };
@@ -185,7 +188,9 @@ export default function Desk({ route }: { route: string[] }) {
   const user = session?.user;
   const can = (permission: string) => session?.permissions.includes(permission) ?? false;
   const allowed = (id: string) =>
-    id === 'inbox'
+    id === 'actions'
+      ? !can('overview.view') && (can('chat.view') || can('agency-projects.view') || (can('clients.view') && can('billing.view')))
+      : id === 'inbox'
       ? ['chat', 'sms', 'whatsapp', 'inquiries', 'tickets', 'agency-projects'].some((k) => can(k + '.view'))
       : id === 'security' || can(id + '.view');
   const items = groups.flatMap((g) => g[1]).filter(([id]) => allowed(id));

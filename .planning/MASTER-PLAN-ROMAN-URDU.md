@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.28
+Version 1.29
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -729,7 +729,9 @@ Har currency mein active agreements ka mahwar hisaab, asal receipts aur andaza a
 
 **Jaanch** — Salana, mahwar, cancel, overlap aur refund ke cases dekhein. Active USD 1200 salana contract ka mahwar hissa USD 100 ho.
 
-### P10.2 [planned] Role ke mutabiq zaroori kaam
+### P10.2 [done] Role ke mutabiq zaroori kaam
+
+**Tabdeeli** — Analytics sab se pehle hai. Action queue mein ijazat ke mutabiq overdue bills, late milestones, bejawab live chats aur 100% se zyada allocation dikhte hain. Escalation staff ko nazar aati hai, khud se message nahi jata. Chat ke liye 15 working minute, Mon–Fri 09:00–17:00 app time hain. Milestone ka contact sab se zyada allocation wala shakhs hai. Assignment, privacy, weekend, duplicate, resolution aur chaar widths jaanchi hain.
 
 Analytics pehle rahe. Ijazat ke mutabiq overdue invoices, dair wale milestones, jawab ke muntazir messages aur kaam ka bojh dikhayein. Zimmedar shakhs, deadline aur escalation shamil hon.
 

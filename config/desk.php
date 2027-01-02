@@ -76,6 +76,13 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
         }
         return \App\Models\BusinessReport::performance($period);
     },[$overview]);
+    $r->get('/actions',static function(Request $request){
+        if (!DeskAccess::can('agency-projects.view') && !DeskAccess::can('chat.view')
+            && !(DeskAccess::can('clients.view') && DeskAccess::can('billing.view'))) {
+            return Response::json(['error'=>'Workspace access required.'],403);
+        }
+        return Response::json(\App\Models\StudioActions::queue(new DeskPage($request),new DateTimeImmutable()),200,['Cache-Control'=>'private, no-store']);
+    });
     $r->get('/overview',static function(Request $request){
         Inquiry::ensureColumnsExist();
         $projects=AgencyProject::metrics();

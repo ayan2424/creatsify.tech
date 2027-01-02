@@ -1,5 +1,11 @@
 # Release history
 
+## P10.2 · creatsify-p10.2 · done
+
+Analytics stays first. The scoped action queue links to overdue invoices, late milestones, unanswered live chats and active allocations over 100%. It flags escalation for staff review without sending messages. Chat target is 15 working minutes, Mon–Fri 09:00–17:00 app time. Milestones use the largest current allocation as contact. Tested assignment, redaction, weekends, duplicates, resolution and four widths.
+
+Baseline `38fc411`. To roll back, run `git revert creatsify-p10.2`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P10.1 · creatsify-p10.1 · done
 
 Separated monthly recurring revenue from net receipts and the next invoices due within 30 days by currency. Enabled schedules use pre-tax subtotal where recorded and legacy totals otherwise. Forecast includes tax. Checked annual USD 1200 as USD 100 monthly, overlapping schedules, cancellations, refunds, scoped exports and four browser widths with local fixtures.

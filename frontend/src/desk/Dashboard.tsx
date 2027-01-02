@@ -17,6 +17,7 @@ import {
 import { ChartSwitch, Choices, miniViews, trendViews, useChartView, type ChartMode } from './ChartControls';
 import { Distribution, Ranking } from './Distribution';
 import css from './ChartControls.module.css';
+import { ActionQueue } from './ActionQueue';
 import { BusinessSummary } from './BusinessSummary';
 import { TrafficBreakdown, type Groups } from './TrafficBreakdown';
 import { api, useDesk } from './client';
@@ -557,6 +558,7 @@ export default function Dashboard({ detail }: { detail: boolean }) {
   return (
     <div className="stack">
       <Analytics detail={detail} />
+      {!detail && <ActionQueue />}
       {!detail &&
         (error ? (
           <Failure message={error} retry={() => retry(version + 1)} />

@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.28
+Version 1.29
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -729,7 +729,9 @@ Separate active agreements normalized to a month from recurring cash receipts an
 
 **Acceptance** — Check annual, monthly, cancelled, overlapping and refunded examples. An active annual USD 1200 contract contributes USD 100 monthly.
 
-### P10.2 [planned] Role-based action list
+### P10.2 [done] Role-based action list
+
+**Release** — Analytics stays first. The scoped action queue links to overdue invoices, late milestones, unanswered live chats and active allocations over 100%. It flags escalation for staff review without sending messages. Chat target is 15 working minutes, Mon–Fri 09:00–17:00 app time. Milestones use the largest current allocation as contact. Tested assignment, redaction, weekends, duplicates, resolution and four widths.
 
 Keep analytics first. Show permitted overdue invoices, delayed milestones, unanswered conversations and workload risks with owners, deadlines and escalation.
 

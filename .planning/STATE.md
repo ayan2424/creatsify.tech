@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.28 · Next P10.2 · Latest implementation P10.1**
+**Version 1.29 · Next P10.3 · Latest implementation P10.2**
 
-Separated monthly recurring revenue from net receipts and the next invoices due within 30 days by currency. Enabled schedules use pre-tax subtotal where recorded and legacy totals otherwise. Forecast includes tax. Checked annual USD 1200 as USD 100 monthly, overlapping schedules, cancellations, refunds, scoped exports and four browser widths with local fixtures.
+Analytics stays first. The scoped action queue links to overdue invoices, late milestones, unanswered live chats and active allocations over 100%. It flags escalation for staff review without sending messages. Chat target is 15 working minutes, Mon–Fri 09:00–17:00 app time. Milestones use the largest current allocation as contact. Tested assignment, redaction, weekends, duplicates, resolution and four widths.
 
 Review [P10](phases/P10.md) before [P11](phases/P11.md). P9.1 needs two approved case studies. P8.3 needs seller verification and test events. The owner has no listings yet. Prepare both Gumroad listings after P12.
 
