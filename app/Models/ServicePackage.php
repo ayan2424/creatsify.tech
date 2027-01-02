@@ -264,7 +264,7 @@ class ServicePackage
     /**
      * Normalize a DB row so both legacy and view/admin keys are always populated.
      */
-    private static function normalizeRow(array $row): array
+    public static function normalizeRow(array $row): array
     {
         $track = (string)($row['track'] ?? $row['category_track'] ?? 'dev');
         $price = (string)($row['price_label'] ?? $row['price'] ?? '');

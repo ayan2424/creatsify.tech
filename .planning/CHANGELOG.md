@@ -1,5 +1,11 @@
 # Release history
 
+## P8.4 · creatsify-p8.4 · done
+
+Added scope estimates, a 14-day PDF and structured one-time CRM intake. The 15% bundle discount applies to two or more individual extras, never to package rates. Unsupported currencies go to staff. Build, types, server recalculation, expiry, four viewport sizes and a local mobile PDF download with a simulated failed inquiry retry passed. Production PDF rendering depends on the existing export libraries.
+
+Baseline `5330e6b`. To roll back, run `git revert creatsify-p8.4`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P8.3 · creatsify-p8.3 · active
 
 Added Super Admin seller, URL and product verification per edition. Unverified mappings fall back to inquiry. Local tests covered mismatched seller, edition changes, duplicate sales, refunds, downloads, admin UI at three widths, build and types. P8.3 and P0.2 remain open for real seller and event evidence. No external verification or purchases ran.

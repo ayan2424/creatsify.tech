@@ -4,12 +4,12 @@ import { useHomeBlock } from './LayoutContext';
 
 import { ArrowDownRight, Check, Clock3, CodeXml, PenTool, TrendingUp } from 'lucide-react';
 import { StudioScene } from '@/components/ui/StudioScene';
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import type { PackageItem } from '@/types/creatsify';
-import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
-import { Magnetic } from '@/components/ui/Magnetic';
+import dynamic from 'next/dynamic';
+
 import { Contour } from '@/components/ui/Contour';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
@@ -28,13 +28,7 @@ const TRACK_TABS = [
   { key: 'growth', icon: TrendingUp, label: 'SEO & paid ads' },
 ];
 
-const BUNDLE_OPTIONS = [
-  { id: 'web', value: 'Custom Website / Redesign', label: 'Website build or redesign', price: 350, days: 7, defaultChecked: true },
-  { id: 'mobile', value: 'Flutter Mobile App (iOS & Android)', label: 'Mobile app (Flutter)', price: 750, days: 14, defaultChecked: false },
-  { id: 'brand', value: 'Logo & Complete Brand Identity', label: 'Logo & brand identity', price: 150, days: 3, defaultChecked: true },
-  { id: 'seo', value: 'Technical & On-Page SEO', label: 'SEO setup', price: 220, days: 5, defaultChecked: false },
-  { id: 'ads', value: 'Meta & Google Paid Ads Setup', label: 'Social & paid ads', price: 250, days: 4, defaultChecked: false },
-];
+const ScopeEstimator = dynamic(() => import('../ScopeEstimator'));
 
 export function PackagesAndEstimatorSection({
   standalone = false,
@@ -45,42 +39,8 @@ export function PackagesAndEstimatorSection({
 }: PackagesAndEstimatorProps) {
   const copy = useHomeBlock('packages');
   const [activeTrack, setActiveTrack] = useState<string>('dev');
-  const [selectedIds, setSelectedIds] = useState<string[]>(
-    BUNDLE_OPTIONS.filter((o) => o.defaultChecked).map((o) => o.id)
-  );
-
+  const [selection, select] = useState<{ id:number }>();
   const trackPackages = packagesByTrack[activeTrack] || [];
-
-  const bundleSummary = useMemo(() => {
-    const picked = BUNDLE_OPTIONS.filter((o) => selectedIds.includes(o.id));
-    const rawTotal = picked.reduce((sum, item) => sum + item.price, 0);
-    let maxDays = 5;
-    picked.forEach((item) => {
-      if (item.days > maxDays) maxDays = item.days;
-    });
-    const discountApplied = picked.length > 1;
-    const finalTotal = discountApplied ? Math.round(rawTotal * 0.85) : rawTotal;
-    const totalDays = picked.length > 0 ? maxDays + (discountApplied ? 3 : 0) : 0;
-    return { picked, rawTotal, finalTotal, totalDays, discountApplied };
-  }, [selectedIds]);
-
-  const toggleOption = (id: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  const handleRequestBundle = () => {
-    if (bundleSummary.picked.length === 0) return;
-    const names = bundleSummary.picked.map((p) => p.value);
-    const summaryStr = `Custom Agency Bundle ($${bundleSummary.finalTotal}): ${names.join(' + ')}`;
-    const msg = `I would like to lock in this Custom Multi-Service Bundle (Estimated $${bundleSummary.finalTotal}):\n- ${names.join('\n- ')}`;
-    if (onSelectOffering) {
-      onSelectOffering(summaryStr, msg);
-    } else {
-      window.location.href = `/contact?offering=${encodeURIComponent(summaryStr)}`;
-    }
-  };
 
   return (
     <section id="packages" className="ag-packages-sec">
@@ -183,7 +143,14 @@ export function PackagesAndEstimatorSection({
                       ))}
                     </ul>
 
-                    {onSelectOffering ? (
+                    {showEstimator ? (
+                      <a href="#scopeEstimator" data-package-choice
+                        onClick={() => select({ id:Number(pkg.id) })}
+                        className={isPop ? 'om-btn-gold' : 'om-btn-glass'}
+                        style={{ width:'100%', justifyContent:'center', marginTop:'auto' }}>
+                        <Check size={16} /> {pkg.cta_text || 'Select Package'}
+                      </a>
+                    ) : onSelectOffering ? (
                       <button
                         data-package-choice
                         type="button"
@@ -233,87 +200,8 @@ export function PackagesAndEstimatorSection({
         )}
 
         {showEstimator && (
-          <div className="ag-scope-estimator" id="scopeEstimator">
-            <div className="ag-se-left">
-              <div className="om-sec-tag" style={{ marginBottom: '8px' }}>
-                <span className="om-sec-dot" /> Bundle builder
-              </div>
-              <h3>Need more than one service?</h3>
-              <p>
-                Choose what you need and get an instant estimate, with an automatic{' '}
-                <b>15% bundle discount</b>.
-              </p>
-              <div className="ag-se-options">
-                {BUNDLE_OPTIONS.map((opt) => {
-                  const checked = selectedIds.includes(opt.id);
-                  return (
-                    <label key={opt.id} className="ag-se-check">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleOption(opt.id)}
-                      />
-                      <span className="ag-se-label">
-                        <span>{opt.label}</span> <b className="tabular-nums">+${opt.price}</b>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="ag-se-right">
-              <motion.span
-                key={bundleSummary.discountApplied ? 'discount-on' : 'discount-off'}
-                initial={{ scale: 0.94, opacity: 0.7 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="ag-se-badge"
-              >
-                {bundleSummary.discountApplied
-                  ? '15% bundle saving applied'
-                  : 'Select 2+ for 15% off'}
-              </motion.span>
-              <div className="ag-se-total-label">Estimated investment</div>
-              <div className="ag-se-total-price" id="seTotalPrice" aria-live="polite">
-                {bundleSummary.finalTotal > 0 ? (
-                  <AnimatedCounter
-                    value={bundleSummary.finalTotal}
-                    prefix="$"
-                    mode="reactive"
-                    formatLocale
-                  />
-                ) : (
-                  'Select Services'
-                )}
-              </div>
-              <div className="ag-se-timeline tabular-nums" id="seTimeline">
-                {bundleSummary.picked.length > 0
-                  ? `Est. Kickoff & Delivery: ~${bundleSummary.totalDays} Days`
-                  : 'Check at least one service above'}
-              </div>
-              <Magnetic strength={0.18} className="w-full">
-                <button
-                  type="button"
-                  className="om-btn-gold"
-                  id="seLockBtn"
-                  onClick={handleRequestBundle}
-                  disabled={bundleSummary.picked.length === 0}
-                  style={{
-                    width: '100%',
-                    justifyContent: 'center',
-                    border: 'none',
-                    cursor: 'pointer',
-                    marginTop: '14px',
-                  }}
-                >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </svg>
-                  <span>Request this bundle</span>
-                </button>
-              </Magnetic>
-            </div>
+          <div id="scopeEstimator" className="mt-11" tabIndex={-1}>
+            <ScopeEstimator selection={selection} />
           </div>
         )}
       </div>

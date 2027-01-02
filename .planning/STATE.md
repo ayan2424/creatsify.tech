@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.19 · Next P8.4 · Latest implementation P8.3**
+**Version 1.20 · Next P8.5 · Latest implementation P8.4**
 
-Added Super Admin seller, URL and product verification per edition. Unverified mappings fall back to inquiry. Local tests covered mismatched seller, edition changes, duplicate sales, refunds, downloads, admin UI at three widths, build and types. P8.3 and P0.2 remain open for real seller and event evidence. No external verification or purchases ran.
+Added scope estimates, a 14-day PDF and structured one-time CRM intake. The 15% bundle discount applies to two or more individual extras, never to package rates. Unsupported currencies go to staff. Build, types, server recalculation, expiry, four viewport sizes and a local mobile PDF download with a simulated failed inquiry retry passed. Production PDF rendering depends on the existing export libraries.
 
 See [P8](phases/P8.md). Check active items independently and review each milestone.
 

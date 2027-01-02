@@ -15,7 +15,7 @@ final class ProposalCatalogue
         }
     }
 
-    private static function parse(string $label): ?array
+    public static function parse(string $label): ?array
     {
         if (!preg_match('/^(\$|£|€|[A-Z]{3})\s*([0-9]{1,10}|[0-9]{1,3}(?:,[0-9]{3}){1,3})(?:\.([0-9]{1,2}))?$/Du',trim($label),$match)) return null;
         $currency=['$'=>'USD','£'=>'GBP','€'=>'EUR'][$match[1]]??$match[1];

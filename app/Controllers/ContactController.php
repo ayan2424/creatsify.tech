@@ -5,6 +5,8 @@ namespace App\Controllers;
 use App\Helpers\Intake;
 use App\Helpers\NotificationDispatcher;
 use App\Models\Inquiry;
+use App\Models\ScopeEstimate;
+use App\Models\ServicePackage;
 use App\Models\Project;
 use Core\Request;
 use Core\Response;
@@ -91,16 +93,39 @@ class ContactController
         if (!Intake::verify($request)) {
             return Response::json(['success'=>false,'error'=>'Please complete the verification again.'],422);
         }
-        $key = Intake::key('contact', $request->input('request_id'), [
-            $name, $email, $phone, $company, $projectType, $budget, $timeline, $inquiryKind, $message, $productId,
-        ]);
+        $input = $request->input('estimate');
+        $snapshot = null;
         try {
+            if ($input !== null) {
+                if ($productId) throw new \DomainException('Send software inquiries separately.', 422);
+                ServicePackage::ensureTableExists();
+                // A lost response can be retried even if rates changed after the first commit.
+                $key = Intake::key('estimate', $request->input('request_id'), [
+                    $name, $email, $phone, $company, ScopeEstimate::selection($input), $message, $timeline,
+                ]);
+            } else {
+                $key = Intake::key('contact', $request->input('request_id'), [
+                    $name, $email, $phone, $company, $projectType, $budget, $timeline, $inquiryKind, $message, $productId,
+                ]);
+            }
             Inquiry::ensureColumnsExist();
             if (Intake::begin($key) !== null) {
                 return $isApi ? Response::json(['success'=>true,'message'=>'Your brief was already received.'])
                     : Response::redirect('/contact');
             }
+            if ($input !== null) {
+                $estimate = ScopeEstimate::confirmed($input, $request->input('message'), $request->input('timeline', ''));
+                $snapshot = json_encode($estimate, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+                $inquiryKind = 'custom_service';
+                $projectType = mb_substr('Estimate · '.$estimate['lines'][0]['label'], 0, 100);
+                $budget = $estimate['total'].' USD';
+                $timeline = $timeline ?: mb_substr($estimate['delivery'], 0, 80);
+                $message .= "\n\nPlanning estimate · $budget · expires ".$estimate['expires']." UTC\n"
+                    .implode("\n", array_map(static fn($line)=>$line['label'].' · '.$line['amount'], $estimate['lines']))
+                    ."\n".$estimate['delivery']."\n".$estimate['exclusions'];
+            }
             $inquiryId = Inquiry::create([
+                'estimate_json' => $snapshot,
                 'name' => $name,
                 'email' => $email,
                 'phone' => $phone,
@@ -114,6 +139,9 @@ class ContactController
                 'ip_address' => $request->getIp()
             ]);
             Intake::finish($key, (string)$inquiryId);
+        } catch (\DomainException $error) {
+            db()->rollback();
+            return Response::json(['success'=>false,'error'=>$error->getMessage()], $error->getCode());
         } catch (\Throwable $error) {
             db()->rollback();
             return Response::json(['success'=>false,'error'=>'Your brief could not be saved. Please try again.'],503);

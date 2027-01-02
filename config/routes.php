@@ -33,6 +33,7 @@ $router->get('/api/v1/home', [\App\Controllers\Api\PublicApiController::class, '
 $router->get('/api/v1/projects', [\App\Controllers\Api\PublicApiController::class, 'projects']);
 $router->get('/api/v1/projects/{slug}', [\App\Controllers\Api\PublicApiController::class, 'projectShow']);
 $router->get('/api/v1/services', [\App\Controllers\Api\PublicApiController::class, 'services']);
+$router->post('/api/v1/estimate', [\App\Controllers\Api\EstimateController::class, 'preview'], ['csrf']);
 $router->get('/api/v1/packages', [\App\Controllers\Api\PublicApiController::class, 'packages']);
 $router->get('/api/v1/reviews', [\App\Controllers\Api\PublicApiController::class, 'reviews']);
 $router->post('/api/v1/reviews', [\App\Controllers\ReviewsController::class, 'store'], ['csrf']);

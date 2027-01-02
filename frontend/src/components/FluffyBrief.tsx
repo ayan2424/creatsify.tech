@@ -1,7 +1,9 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Send } from 'lucide-react';
 import styles from './FluffyBrief.module.css';
+import dynamic from 'next/dynamic';
+const ScopeEstimator = dynamic(() => import('./ScopeEstimator'));
 
 type Package = { id: number; title: string; category_track: string; price: string; billing_unit: string };
 const tracks = [
@@ -29,6 +31,8 @@ export function FluffyBrief({ back, send, busy }: Props) {
   const [goal, describe] = useState(''),
     [audience, target] = useState(''),
     [timing, plan] = useState('');
+  const selection = useMemo(() => ({ id:Number(id) }), [id]);
+  const [building, build] = useState(false);
   const [review, edit] = useState('');
   useEffect(() => {
     let here = true;
@@ -90,6 +94,14 @@ export function FluffyBrief({ back, send, busy }: Props) {
       wait(false);
     }
   }
+  if (building) return (
+    <div className="min-h-0 overflow-auto overscroll-contain" data-lenis-prevent>
+      <button className="flex items-center gap-2 px-4 py-3 cursor-pointer" onClick={() => build(false)}>
+        <ArrowLeft size={15}/>{ur ? 'Wapas' : 'Back to brief'}
+      </button>
+      <ScopeEstimator compact selection={selection} draft={review} timing={timing} />
+    </div>
+  );
   return (
     <div className={styles.body} data-lenis-prevent>
       <div className={styles.row}>
@@ -117,6 +129,9 @@ export function FluffyBrief({ back, send, busy }: Props) {
           </label>
           <strong>{line}</strong>
           <small>{ur ? 'Final quote team degi.' : 'The team will confirm scope, price and timing.'}</small>
+          <button type="button" onClick={() => build(true)} disabled={!review.trim()}>
+            {ur ? 'Extras aur PDF estimate' : 'Add services & get a PDF estimate'}
+          </button>
           {notice && <p role="alert">{notice}</p>}
           <button className={styles.primary} disabled={busy || loading || !review.trim()} onClick={submit}>
             <Send size={15} />

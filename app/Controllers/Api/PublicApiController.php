@@ -256,6 +256,7 @@ class PublicApiController
             'tracks'            => ServicePackage::tracks(),
             'packages_by_track' => $hydrated,
             'packages'          => $all,
+            'extras'            => \App\Models\ScopeEstimate::EXTRAS,
         ]);
     }
 

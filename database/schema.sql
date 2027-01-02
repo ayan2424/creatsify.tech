@@ -186,6 +186,7 @@ CREATE TABLE IF NOT EXISTS `inquiries` (
     `budget` VARCHAR(50) NULL,
     `timeline` VARCHAR(80) NULL,
     `inquiry_kind` VARCHAR(60) NULL,
+    `estimate_json` MEDIUMTEXT NULL,
     `message` TEXT NOT NULL,
     `status` ENUM('new', 'in_discussion', 'converted', 'closed') DEFAULT 'new',
     `ip_address` VARCHAR(45) NULL,

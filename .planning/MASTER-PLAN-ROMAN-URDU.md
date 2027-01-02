@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.19
+Version 1.20
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -658,7 +658,9 @@ P0.2 mein seller, URL aur product verify karein. Pehle aik edition test karein p
 
 **Jaanch** — Test sale par duplicate event, ghalat edition, refund, access ki bandish aur purane buyer ka dobara download dekhein. Bahar ki tasdeeq tak P0.2 khula rahe.
 
-### P8.4 [planned] Project ka estimate aur PDF
+### P8.4 [done] Project ka estimate aur PDF
+
+**Tabdeeli** — Scope ka estimate, 14 din ka PDF aur CRM mein aik baar brief save karna shamil kiya. Do ya zyada alag extras par 15% riayat hai. Package ki asal qeemat barqarar hai. Doosri currency ke liye staff se rabta hoga. Build, types, server par hisaab, expiry, chaar screen sizes aur mobile par local PDF aur retry pass hue. Live PDF ke liye export libraries zaroori hain.
 
 Package aur Fluffy mein scope, extras aur delivery ka waqt shamil karein. PDF par tareekh, muddat aur jo kaam shamil nahi woh likhein. Submit par poori brief aik CRM inquiry ke saath jorein. Final quote staff approve kare.
 
