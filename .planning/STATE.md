@@ -1,14 +1,14 @@
 # Where to resume
 
-**Version 1.22 · Next P9.1 · Latest implementation P8.6**
+**Version 1.23 · Next P9.2 · Latest implementation P9.1**
 
-Implemented an optional Logo & Identity Starter deposit. The CMS controls the base pack. The Super Admin confirms the merchant, two add-on rates, deposit percentage and cancellation terms. Staff confirm client approval before invoicing. The pilot defaults to off. Passed 24 isolated checks with simulated provider events, including duplicate refunds and reconciliation, four browser widths, a production build and type checking. Live merchant activation and provider sandbox verification remain outstanding. Before reverting, disable new links and reconcile outstanding payments.
+Added a private case editor with a live preview, evidence and consent checks, version conflicts, withdrawal and draft restoration. Portfolio filters use published industries and project technology. Tested two local fixtures, keyboard switching, mobile and desktop. The first browser check found a navigation overlap and spacing was corrected. Two real cases remain pending approval and sources. The owner deferred Gumroad listing until after P12.
 
-Review [P8](phases/P8.md) before [P9.1](phases/P9.md). P8.3 remains active for seller and event verification. The deployed estimator returned HTTP 200 and a readable $425 PDF after the cache fix. Booking and deposits remain disabled pending operator setup.
+See [P9](phases/P9.md). Check open items separately. Review P9 before P10. Gumroad listings follow P12.
 
 P0–P7 website and V7 code releases have shipped. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 
-1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P8 checklist](phases/P8.md).
+1. Review [history](CHANGELOG.md), [decisions](DECISIONS.md), the [English](MASTER-PLAN-EN.md) and [Roman Urdu](MASTER-PLAN-ROMAN-URDU.md) plans and the [P8 checklist](phases/P8.md). Resume at the [P9 checklist](phases/P9.md).
 2. Use local fixtures for edits, staff access checks and outbound adapters. Live guest checks do not establish authenticated access, aaPanel deployment SHA, backup recoverability, cron execution or provider readiness. Record these separately in P0.7 and P0.8.
 3. Record release evidence here and in history. Keep the next ID, plan statuses, checklist and roadmap counts aligned. Run `node --test tests/plans.test.mjs` and `node tools/check-plans.mjs --staged` from the repository root.
 

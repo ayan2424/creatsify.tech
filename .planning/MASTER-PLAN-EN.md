@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.22
+Version 1.23
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -658,6 +658,8 @@ Use P0.2 for seller, URL and product verification. Test one edition before enabl
 
 **Acceptance** — Check duplicate events, wrong edition, refund, revocation and existing buyer re-downloads with test sales. Keep P0.2 open pending external evidence.
 
+After P12, prepare and list Cheetah and Cheetah Lite on the official Gumroad account. No listings existed at owner handoff. Recheck the connector or use the signed-in seller UI. Verify the release files, edition-specific pricing, terms, seller and product IDs, test sales and refunds before switching inquiry links to direct checkout.
+
 ### P8.4 [done] Scope estimate and PDF
 
 **Release** — Added scope estimates, a 14-day PDF and structured one-time CRM intake. The 15% bundle discount applies to two or more individual extras, never to package rates. Unsupported currencies go to staff. Build, types, server recalculation, expiry, four viewport sizes and a local mobile PDF download with a simulated failed inquiry retry passed. Live estimates worked but PDF returned 503 without the export libraries. The aaPanel build now attempts an isolated install from the Composer lock. Tested a clean install, repeat build and PDF render locally. The autoloader was available after deployment but rendering still returned 503. Moved report font caches to application storage with a private per-request fallback. Tested writable and read-only layouts locally, including cleanup. On the live site an anonymous PDF download returned HTTP 200. Verified the $425 total and the 14-day window without submitting an inquiry.
@@ -684,7 +686,9 @@ Pilot one clearly scoped service with optional add-ons, cancellation terms and a
 
 ## P9 — Portfolio and publishing
 
-### P9.1 [planned] Verified case studies
+### P9.1 [active] Verified case studies
+
+**Release** — Added a private case editor with a live preview, evidence and consent checks, version conflicts, withdrawal and draft restoration. Portfolio filters use published industries and project technology. Tested two local fixtures, keyboard switching, mobile and desktop. The first browser check found a navigation overlap and spacing was corrected. Two real cases remain pending approval and sources. The owner deferred Gumroad listing until after P12.
 
 Pilot two approved cases with reusable problem, solution, evidence and outcome blocks. Add industry and stack filters and side-by-side editing preview to the existing CMS.
 

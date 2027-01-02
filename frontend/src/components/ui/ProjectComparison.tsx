@@ -23,8 +23,8 @@ export function ProjectComparison({ src, alt, title, sizes }: Props) {
       </div>
       <figcaption>
         <div className={styles.views} role="group" aria-label="Compare design stages">
-          <button type="button" aria-pressed={layout} onClick={() => setLayout(true)}>Before · Layout</button>
-          <button type="button" aria-pressed={!layout} onClick={() => setLayout(false)}>After · Design</button>
+          <button type="button" aria-pressed={layout} onClick={() => setLayout(true)}>Layout study</button>
+          <button type="button" aria-pressed={!layout} onClick={() => setLayout(false)}>Design</button>
         </div>
         <span aria-live="polite">{layout ? 'Illustrative wireframe, reconstructed for comparison.' : art ? 'Project concept illustration' : title}</span>
       </figcaption>

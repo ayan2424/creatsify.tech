@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.22
+Version 1.23
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -658,6 +658,8 @@ P0.2 mein seller, URL aur product verify karein. Pehle aik edition test karein p
 
 **Jaanch** — Test sale par duplicate event, ghalat edition, refund, access ki bandish aur purane buyer ka dobara download dekhein. Bahar ki tasdeeq tak P0.2 khula rahe.
 
+P12 ke baad official Gumroad account par Cheetah aur Cheetah Lite ki listings banayein. Owner ne abhi listings nahi banayin. Connector dobara dekhein ya signed-in seller panel use karein. Har edition ki release files, qeemat, shartein, seller aur product IDs, test sale aur refund verify karne ke baad inquiry se direct checkout par jayein.
+
 ### P8.4 [done] Project ka estimate aur PDF
 
 **Tabdeeli** — Scope ka estimate, 14 din ka PDF aur CRM mein aik baar brief save karna shamil kiya. Do ya zyada alag extras par 15% riayat hai. Package ki asal qeemat barqarar hai. Doosri currency ke liye staff se rabta hoga. Build, types, server par hisaab, expiry, chaar screen sizes aur mobile par local PDF aur retry pass hue. Live estimate bana lekin export libraries ke baghair PDF par 503 mila. aaPanel ki build ab Composer lock se alag jagah install karne ki koshish karti hai. Local nayi install, dobara build aur PDF pass hue. Deploy ke baad library mili lekin PDF par phir 503 mila. Font cache ab app ki storage mein hai. Agar wahan likhna mumkin na ho to har request ki alag mehfooz jagah istemal hoti hai. Dono suratain aur safai local test mein pass huin. Live site par PDF login ke baghair download hua. Inquiry bheje baghair $425 total aur 14 din ki muddat check ki.
@@ -684,7 +686,9 @@ Aik service ka kaam, extras, cancellation aur advance saaf likhein. Sirf approve
 
 ## P9 — Portfolio aur publishing
 
-### P9.1 [planned] Tasdeeq shuda case studies
+### P9.1 [active] Tasdeeq shuda case studies
+
+**Tabdeeli** — Case editor mein private draft, preview, saboot aur ijazat ki jaanch, withdrawal aur purani revision ki bahali shamil hain. Portfolio mein industry aur technology filters hain. Do local misaalon, keyboard, mobile aur desktop par jaanch ki. Navigation ke neeche chhupta filter theek kiya. Do asli cases ke liye saboot aur ijazat baqi hain. Owner ke mutabiq Gumroad listing P12 ke baad hogi.
 
 Do approved cases mein masla, hal, saboot aur nateeja reusable sections se dikhayein. Mojooda CMS mein industry aur stack filters aur editor ke saath preview dein.
 

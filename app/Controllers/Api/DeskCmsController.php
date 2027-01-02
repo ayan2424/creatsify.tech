@@ -6,6 +6,7 @@ use App\Helpers\{CmsDocument,DeskAccess};
 use App\Models\{ClientReview,GumroadCheckout,HomeLayout,Media,MemberPortfolio,Project,TeamMember};
 use Core\{Request,Response};
 use InvalidArgumentException;
+use App\Models\ProjectCase;
 
 final class DeskCmsController
 {
@@ -69,7 +70,9 @@ final class DeskCmsController
                 'verified'=>GumroadCheckout::approved($row), 'direct'=>Project::offer($row)['checkout_mode']==='direct'];
         }
         $row=array_intersect_key($row,$fields);
-        return Response::json(['checkout'=>$checkout,'fields'=>$fields,'row'=>$row,'portfolio'=>$portfolio,'live'=>CmsDocument::live($kind,$row)]);
+        return Response::json(['checkout'=>$checkout,
+            'cases'=>$kind==='projects' && $id && DeskAccess::can('projects.edit') ? ProjectCase::history($id) : null,
+            'fields'=>$fields,'row'=>$row,'portfolio'=>$portfolio,'live'=>CmsDocument::live($kind,$row)]);
     }
 
     public function write(Request $request,string $section): Response
@@ -92,6 +95,15 @@ final class DeskCmsController
                 HomeLayout::save($blocks,$action==='publish',$version,$action==='schedule'?(int)$request->input('due',0):null);
                 audit_log('homepage_'.$action,'section');
                 return $this->layout();
+            }
+
+            if ($kind==='projects' && $action==='case') {
+                $mode=$request->input('mode');
+                if (!DeskAccess::can('projects.edit') || ($mode!=='draft' && !DeskAccess::can('projects.publish'))) return $this->error();
+                ProjectCase::save($id,(int)$request->input('version',-1),(string)$mode,(array)$request->input('blocks'),
+                    $request->input('approved')===true,auth_id());
+                audit_log('case_'.$mode,'projects',$id);
+                return Response::json(['cases'=>ProjectCase::history($id)]);
             }
 
             $grant=match($action) {

@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/siteMetadata';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getProjectsData } from '@/lib/api';
-import { WorkShowcaseSection } from '@/components/home/WorkShowcaseSection';
+import { PortfolioFilters } from '@/components/home/PortfolioFilters';
 
 export const revalidate = 60;
 
@@ -24,13 +24,10 @@ export default async function PortfolioPage({
 
   return (
     <div className="studio-page">
-      <WorkShowcaseSection
+      <PortfolioFilters
         projects={data.projects}
         categories={data.categories}
         initialCategory={requestedCat}
-        showViewAllButton={false}
-        heading="Our work"
-        subcopy="Scroll through the work or choose a service."
       />
     </div>
   );

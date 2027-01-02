@@ -1,5 +1,11 @@
 # Release history
 
+## P9.1 · creatsify-p9.1 · active
+
+Added a private case editor with a live preview, evidence and consent checks, version conflicts, withdrawal and draft restoration. Portfolio filters use published industries and project technology. Tested two local fixtures, keyboard switching, mobile and desktop. The first browser check found a navigation overlap and spacing was corrected. Two real cases remain pending approval and sources. The owner deferred Gumroad listing until after P12.
+
+Baseline `99ba1f0`. To roll back, run `git revert creatsify-p9.1`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P8.6 · creatsify-p8.6 · done
 
 Implemented an optional Logo & Identity Starter deposit. The CMS controls the base pack. The Super Admin confirms the merchant, two add-on rates, deposit percentage and cancellation terms. Staff confirm client approval before invoicing. The pilot defaults to off. Passed 24 isolated checks with simulated provider events, including duplicate refunds and reconciliation, four browser widths, a production build and type checking. Live merchant activation and provider sandbox verification remain outstanding. Before reverting, disable new links and reconcile outstanding payments.

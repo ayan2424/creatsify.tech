@@ -402,6 +402,8 @@ class PublicApiController
         }
     }
 
+    private ?array $publishedCases = null;
+
     private function hydrateProject(array $project): array
     {
         $slug = (string)($project['slug'] ?? '');
@@ -417,6 +419,8 @@ class PublicApiController
         $project['tech_list']      = $techList;
         $project['image_resolved'] = $imageUrl;
         $project['outcome_metric'] = '';
+        $this->publishedCases ??= \App\Models\ProjectCase::published();
+        $project['study'] = $this->publishedCases[$project['id'] ?? 0] ?? null;
 
         return $project;
     }

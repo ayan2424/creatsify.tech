@@ -16,6 +16,7 @@ export interface SiteConfig {
 }
 
 export interface ProjectItem {
+  study?: Record<'industry' | 'problem' | 'solution' | 'evidence' | 'outcome', string> | null;
   image_alt?: string;
   id: number;
   title: string;

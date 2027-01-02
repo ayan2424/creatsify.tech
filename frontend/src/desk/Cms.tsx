@@ -1,4 +1,5 @@
 'use client';
+import { CaseEditor, type CaseRevision } from './CaseEditor';
 import { useEffect, useState, type FormEvent } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { ArrowLeft, Copy, FilePlus, ImagePlus, Pencil, Plus, Trash2, Upload } from 'lucide-react';
@@ -64,6 +65,7 @@ type Field = {
 };
 type Item = { id: number; title: string; is_featured: number };
 type Data = {
+  cases?: CaseRevision[] | null;
   checkout?: { edition: string; verified: boolean; direct: boolean; problem: string | null } | null;
   fields?: Record<string, Field>;
   row: Record<string, string | number>;
@@ -115,6 +117,7 @@ function Editor({
     [busy, wait] = useState(false),
     [dirty, mark] = useState(false);
   const [retry, again] = useState(0);
+  const [caseDirty, caseMark] = useState(false);
   const kind = member ? 'portfolio' : section;
   const path = '/cms/' + section;
   const title = singular[kind];
@@ -152,7 +155,7 @@ function Editor({
     mark(true);
   }
   async function change(to: string) {
-    if (!busy && (!dirty || (await confirm('Discard unsaved changes?')))) go(to);
+    if (!busy && (!(dirty || caseDirty) || (await confirm('Discard unsaved changes?')))) go(to);
   }
   async function mutate(action: string, more: Record<string, unknown> = {}) {
     if (
@@ -162,6 +165,7 @@ function Editor({
       ))
     )
       return;
+    if (caseDirty && !await confirm('Discard unsaved case study edits?')) return;
     wait(true);
     fail('');
     try {
@@ -375,6 +379,7 @@ function Editor({
             </>
           ) : (
             <>
+              {data.cases && <CaseEditor key={id} id={id} initial={data.cases} mark={caseMark} />}
               {data.checkout && (
                 <section className="stack" aria-label="Gumroad checkout">
                   <strong>{data.checkout.edition} · {data.checkout.direct ? 'Direct checkout' : 'Direct checkout off'}</strong>

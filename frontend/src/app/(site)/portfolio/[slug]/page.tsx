@@ -1,3 +1,4 @@
+import { CaseStory } from '@/components/ui/CaseStory';
 import { StoryText } from '@/components/ui/StoryText';
 import { pageMetadata } from '@/lib/siteMetadata';
 import { ArticleSchema } from '@/components/ArticleSchema';
@@ -153,6 +154,7 @@ export default async function ProjectDetailPage({
         {/* Spec Grid */}
         <div className="case-details mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-8">
+            {project.study && <CaseStory study={project.study} />}
             <section className="border-t border-[var(--line)] pt-7">
               <h2 className="font-display text-2xl font-bold text-[var(--text)]">
                 What we built
