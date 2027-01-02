@@ -1,5 +1,9 @@
 # Release history
 
+## P8.4A · creatsify-p8.4a · PDF dependency recovery
+
+Live PDF generation returned 503. Bootstrap missing Composer libraries during aaPanel builds. Tested clean install, autoload, PDF output and repeat-build behavior locally. Revert the commit to stop bootstrapping. Keep existing dependencies for historical exports.
+
 ## P8.4 · creatsify-p8.4 · done
 
 Added scope estimates, a 14-day PDF and structured one-time CRM intake. The 15% bundle discount applies to two or more individual extras, never to package rates. Unsupported currencies go to staff. Build, types, server recalculation, expiry, four viewport sizes and a local mobile PDF download with a simulated failed inquiry retry passed. Production PDF rendering depends on the existing export libraries.

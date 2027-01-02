@@ -15,3 +15,7 @@ In aaPanel add a cron task every minute using your PHP 8.4 CLI and the absolute 
 ```
 
 Run it as the site user. Keep storage/desk-exports private and writable by both PHP runtimes. Never expose this directory through the web server. Exclude the temporary reports from backups. Export history is available from the Export dialog in each table. Reports expire after 24 hours and the worker deletes expired files. A report becomes invalid if the matching records or their permissions change. Request a new export in that case. The worker owns temporary report files only.
+
+### aaPanel first build
+
+On the shared PHP 8.4 host the Next prebuild step tries a first-time install from the committed Composer lockfile when the exports vendor directory is absent. It stages files outside the web root, runs no Composer plugins or package scripts and never replaces a pre-existing installation. Check the deployment log and test a PDF. The website can still build when Composer is unavailable. Use the manual install above for missing extensions, upgrades or interrupted installations. Set CREATSIFY_INSTALL_EXPORTS=0 to opt out, or 1 to use the same check on another PHP 8.4 deployment.

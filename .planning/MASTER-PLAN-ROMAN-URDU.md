@@ -660,7 +660,7 @@ P0.2 mein seller, URL aur product verify karein. Pehle aik edition test karein p
 
 ### P8.4 [done] Project ka estimate aur PDF
 
-**Tabdeeli** — Scope ka estimate, 14 din ka PDF aur CRM mein aik baar brief save karna shamil kiya. Do ya zyada alag extras par 15% riayat hai. Package ki asal qeemat barqarar hai. Doosri currency ke liye staff se rabta hoga. Build, types, server par hisaab, expiry, chaar screen sizes aur mobile par local PDF aur retry pass hue. Live PDF ke liye export libraries zaroori hain.
+**Tabdeeli** — Scope ka estimate, 14 din ka PDF aur CRM mein aik baar brief save karna shamil kiya. Do ya zyada alag extras par 15% riayat hai. Package ki asal qeemat barqarar hai. Doosri currency ke liye staff se rabta hoga. Build, types, server par hisaab, expiry, chaar screen sizes aur mobile par local PDF aur retry pass hue. Live estimate bana lekin export libraries ke baghair PDF par 503 mila. aaPanel ki build ab Composer lock se alag jagah install karne ki koshish karti hai. Local nayi install, dobara build aur PDF pass hue. Live download alag se jaanchein.
 
 Package aur Fluffy mein scope, extras aur delivery ka waqt shamil karein. PDF par tareekh, muddat aur jo kaam shamil nahi woh likhein. Submit par poori brief aik CRM inquiry ke saath jorein. Final quote staff approve kare.
 
