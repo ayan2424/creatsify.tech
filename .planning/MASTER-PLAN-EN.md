@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.18
+Version 1.19
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -650,7 +650,9 @@ Show a balanced pair on home and software, stacked on phones. Use the Cheetah di
 
 **Acceptance** — Check both themes, keyboard and touch. Confirm each CTA preselects the right product. Never add a filler card, fictional discount or unverified demo.
 
-### P8.3 [planned] Verify checkout per edition
+### P8.3 [active] Verify checkout per edition
+
+**Release** — Added Super Admin seller, URL and product verification per edition. Unverified mappings fall back to inquiry. Local tests covered mismatched seller, edition changes, duplicate sales, refunds, downloads, admin UI at three widths, build and types. P8.3 and P0.2 remain open for real seller and event evidence. No external verification or purchases ran.
 
 Use P0.2 for seller, URL and product verification. Test one edition before enabling the other. Keep inquiry mode until each mapping passes. Show seller readiness only to authorized staff.
 

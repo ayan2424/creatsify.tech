@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace App\Controllers\Api;
 
 use App\Helpers\{CmsDocument,DeskAccess};
-use App\Models\{ClientReview,HomeLayout,Media,MemberPortfolio,Project,TeamMember};
+use App\Models\{ClientReview,GumroadCheckout,HomeLayout,Media,MemberPortfolio,Project,TeamMember};
 use Core\{Request,Response};
 use InvalidArgumentException;
 
@@ -63,8 +63,13 @@ final class DeskCmsController
         if ($kind==='team' && $id) {
             $portfolio=array_map(fn($item)=>array_intersect_key($item,array_flip(['id','title','is_featured'])),MemberPortfolio::forMember($id));
         }
+        $checkout = null;
+        if ($kind==='projects' && $row && isset(Project::EDITIONS[$row['slug']]) && has_role('super_admin')) {
+            $checkout = ['edition'=>Project::EDITIONS[$row['slug']], 'problem'=>GumroadCheckout::problem($row),
+                'verified'=>GumroadCheckout::approved($row), 'direct'=>Project::offer($row)['checkout_mode']==='direct'];
+        }
         $row=array_intersect_key($row,$fields);
-        return Response::json(['fields'=>$fields,'row'=>$row,'portfolio'=>$portfolio,'live'=>CmsDocument::live($kind,$row)]);
+        return Response::json(['checkout'=>$checkout,'fields'=>$fields,'row'=>$row,'portfolio'=>$portfolio,'live'=>CmsDocument::live($kind,$row)]);
     }
 
     public function write(Request $request,string $section): Response
@@ -93,7 +98,7 @@ final class DeskCmsController
                 'save'=>$id?'edit':'create',
                 'delete'=>'delete',
                 'upload'=>'create',
-                'toggle','popular','status','feature'=>'publish',
+                'verify_checkout','toggle','popular','status','feature'=>'publish',
                 default=>null,
             };
             if (!$grant || !DeskAccess::can("$section.$grant")) return $this->error();
@@ -109,7 +114,10 @@ final class DeskCmsController
             if ($kind==='portfolio' && (!TeamMember::findById($member) || ($row && (int)$row['member_id']!==$member))) {
                 return $this->error('This project does not belong to that member.',404);
             }
-            if ($action==='delete') {
+            if ($action==='verify_checkout') {
+                if ($kind!=='projects' || !has_role('super_admin')) return $this->error();
+                GumroadCheckout::verify($row);
+            } elseif ($action==='delete') {
                 if ($kind==='team' && (!empty($row['user_id']) || db()->fetchValue('SELECT id FROM agency_project_members WHERE team_member_id=? LIMIT 1',[$id]))) {
                     return $this->error('Unlink this staff profile or deactivate it to preserve assignment history.',409);
                 }
@@ -123,6 +131,10 @@ final class DeskCmsController
                 $data=CmsDocument::validate($kind,$input);
                 if ((CmsDocument::live($kind,$row) || CmsDocument::live($kind,$data)) && !DeskAccess::can("$section.publish")) {
                     return $this->error('Publishing access is required to change live content.');
+                }
+                if ($kind==='projects' && !empty($data['gumroad_product_id']) &&
+                    db()->fetchValue('SELECT id FROM projects WHERE id<>? AND BINARY gumroad_product_id=? LIMIT 1',[$id,$data['gumroad_product_id']])) {
+                    return $this->error('This Gumroad product is already linked to another project.',409);
                 }
                 if ($kind==='portfolio') $data['member_id']=$member;
                 if ($kind==='posts' && !$id) $data['author_id']=auth_id();

@@ -105,7 +105,7 @@ class Project
         }
 
         // Catalogue reads must never reseed deleted products or overwrite CMS changes.
-        foreach (['promo_price'=>50, 'promo_until_utc'=>16, 'gumroad_product_id'=>128,
+        foreach (['promo_price'=>50, 'promo_until_utc'=>16, 'gumroad_product_id'=>128, 'gumroad_verified'=>64,
             'image_alt'=>255, 'license_options'=>255, 'license_terms'=>2000, 'sale_mode'=>16] as $column=>$length) {
             try {
                 db()->query("SELECT `$column` FROM projects LIMIT 0");
@@ -137,9 +137,9 @@ class Project
         $row['price'] = $available && $price !== '' ? $price : null;
         $row['available'] = $available;
         $direct = $mode === 'direct' && $available && !empty($row['gumroad_product_id'])
-            && self::checkoutUrl($row['gumroad_url'] ?? '');
+            && self::checkoutUrl($row['gumroad_url'] ?? '') && GumroadCheckout::approved($row);
         $row['gumroad_url'] = $direct ? $row['gumroad_url'] : null;
-        unset($row['gumroad_product_id']);
+        unset($row['gumroad_product_id'], $row['gumroad_verified']);
         $row['checkout_mode'] = !$available ? 'unavailable' : ($row['gumroad_url'] ? 'direct' : 'inquiry');
         return $row;
     }

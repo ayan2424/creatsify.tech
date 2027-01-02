@@ -64,6 +64,7 @@ type Field = {
 };
 type Item = { id: number; title: string; is_featured: number };
 type Data = {
+  checkout?: { edition: string; verified: boolean; direct: boolean; problem: string | null } | null;
   fields?: Record<string, Field>;
   row: Record<string, string | number>;
   portfolio: Item[];
@@ -167,7 +168,7 @@ function Editor({
       await api(path, { action, id, member, fields, ...more });
       saved();
       toast(action === 'delete' ? 'Deleted.' : 'Changes saved.');
-      if (section === 'reviews' && action !== 'delete') again((n) => n + 1);
+      if (action === 'verify_checkout' || (section === 'reviews' && action !== 'delete')) again((n) => n + 1);
       else go(back);
     } catch (e) {
       fail(err(e));
@@ -374,6 +375,22 @@ function Editor({
             </>
           ) : (
             <>
+              {data.checkout && (
+                <section className="stack" aria-label="Gumroad checkout">
+                  <strong>{data.checkout.edition} · {data.checkout.direct ? 'Direct checkout' : 'Direct checkout off'}</strong>
+                  <small>{dirty ? 'Save your changes before verifying.' : data.checkout.problem ||
+                    (data.checkout.verified ? 'Seller and product verified. Check the sale mode before publishing.' :
+                      'Verify this saved product against your seller account. Direct mode requires a verified link.')}</small>
+                  {publish && !data.checkout.problem && (
+                    <button className="btn" type="button" disabled={busy || dirty}
+                      onClick={async () => {
+                        if (await confirm('Verify the saved seller and product on Gumroad? In direct mode a successful check will enable the purchase link.')) await mutate('verify_checkout');
+                      }}>
+                      Verify on Gumroad
+                    </button>
+                  )}
+                </section>
+              )}
               {!editable && <p>Read only. Editing live content requires editing and publishing access.</p>}
               {!editable && publish && id > 0 && (
                 <div className="row">

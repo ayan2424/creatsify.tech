@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.18
+Version 1.19
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -650,7 +650,9 @@ Home aur software par do barabar cards hon. Phone par aik ke neeche aik aaye. Na
 
 **Jaanch** — Dono themes, keyboard aur touch jaanchein. Har button sahi edition khole. Teesra farzi card, ghalat discount ya baghair tasdeeq demo na lagayein.
 
-### P8.3 [planned] Har edition ka checkout
+### P8.3 [active] Har edition ka checkout
+
+**Tabdeeli** — Super Admin ke liye har edition ka seller, URL aur product verify karne ka control diya. Tasdeeq tak inquiry chalegi. Local tests mein ghalat seller, edition badalna, duplicate sale, refund, downloads, teen sizes par admin UI, build aur types pass hue. P8.3 aur P0.2 asal seller aur events ki tasdeeq tak khule hain. Koi bahar ki request ya khareedari nahi ki.
 
 P0.2 mein seller, URL aur product verify karein. Pehle aik edition test karein phir doosra. Jab tak mapping pass na ho inquiry mode rakhein. Seller ki tayyari sirf ijazat wale staff ko dikhe.
 

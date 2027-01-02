@@ -1,5 +1,11 @@
 # Release history
 
+## P8.3 · creatsify-p8.3 · active
+
+Added Super Admin seller, URL and product verification per edition. Unverified mappings fall back to inquiry. Local tests covered mismatched seller, edition changes, duplicate sales, refunds, downloads, admin UI at three widths, build and types. P8.3 and P0.2 remain open for real seller and event evidence. No external verification or purchases ran.
+
+Baseline `770595b`. To roll back, run `git revert creatsify-p8.3`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P8.2 · creatsify-p8.2 · done
 
 Compared both Cheetah editions on home and software with responsive cards, CMS price and availability, matching license and customization links. Production build, types, eight local routes at four widths, all eight mobile product actions and direct, unavailable and single-edition fixtures passed. P8.1 is live with two products and 23 smoke checks.

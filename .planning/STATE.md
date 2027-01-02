@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.18 · Next P8.3 · Latest implementation P8.2**
+**Version 1.19 · Next P8.4 · Latest implementation P8.3**
 
-Compared both Cheetah editions on home and software with responsive cards, CMS price and availability, matching license and customization links. Production build, types, eight local routes at four widths, all eight mobile product actions and direct, unavailable and single-edition fixtures passed. P8.1 is live with two products and 23 smoke checks.
+Added Super Admin seller, URL and product verification per edition. Unverified mappings fall back to inquiry. Local tests covered mismatched seller, edition changes, duplicate sales, refunds, downloads, admin UI at three widths, build and types. P8.3 and P0.2 remain open for real seller and event evidence. No external verification or purchases ran.
 
 See [P8](phases/P8.md). Check active items independently and review each milestone.
 
