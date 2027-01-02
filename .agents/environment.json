@@ -1,0 +1,13 @@
+{
+  "install": "bash .agents/setup.sh",
+  "terminals": [
+    {
+      "name": "PHP API",
+      "command": "php -S 127.0.0.1:8090 -t public public/index.php"
+    },
+    {
+      "name": "Next.js Dev",
+      "command": "PHP_BACKEND_URL=http://127.0.0.1:8090 npm --prefix frontend run dev"
+    }
+  ]
+}
