@@ -1,186 +1,134 @@
 'use client';
 
-import { useHomeBlock } from './LayoutContext';
-
-import { ArrowUpRight, Check } from 'lucide-react';
-import { ProjectImage } from '@/components/ui/ProjectImage';
 import React, { useRef } from 'react';
 import Link from 'next/link';
+import { ArrowUpRight, PackageCheck, Truck, Warehouse } from 'lucide-react';
+import { ProjectImage } from '@/components/ui/ProjectImage';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { useReveal } from '@/components/ui/useReveal';
 import type { ProjectItem } from '@/types/creatsify';
-import { hasValidLiveUrl } from '@/lib/utils';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
-
+import { useHomeBlock } from './LayoutContext';
 
 interface ReadyMadeSoftwareProps {
   products: ProjectItem[];
   onSelectOffering?: (offering: string, note?: string) => void;
   showBrowseAll?: boolean;
-  limit?: number;
+}
+
+function EditionCard({ product, onSelectOffering, heading: Heading }: {
+  heading: 'h2' | 'h3';
+  product: ProjectItem;
+  onSelectOffering?: ReadyMadeSoftwareProps['onSelectOffering'];
+}) {
+  const { slug, title, price, image_resolved, image_alt, checkout_mode, gumroad_url } = product;
+  const full = slug === 'cheetah-enterprise';
+  const available = product.available !== false && checkout_mode !== 'unavailable';
+  const checkout = checkout_mode === 'direct' && gumroad_url;
+  const inquiry = '/contact?kind=software_presale&offering=' + encodeURIComponent(slug);
+
+  return (
+    <SpotlightCard as="article" className="om-prod-card" aria-labelledby={slug + '-title'}>
+      <Link href={'/portfolio/' + slug} className="edition-details" aria-label={'View details for ' + title} aria-describedby={slug + '-price'}>
+        {image_resolved && (
+          <div className="om-prod-media-frame">
+            <ProjectImage
+              sizes="(max-width: 740px) 90vw, (max-width: 1350px) 45vw, 596px"
+              src={image_resolved}
+              width={789}
+              height={full ? 476 : 512}
+              loading="lazy"
+              alt={image_alt || ''}
+              className="om-prod-img"
+            />
+          </div>
+        )}
+        <div className="edition-heading">
+          <Heading id={slug + '-title'} className="om-prod-title">
+            {title} <ArrowUpRight size={20} aria-hidden />
+          </Heading>
+          <span id={slug + '-price'} className="edition-price">{available ? price || 'Ask for pricing' : 'Unavailable'}</span>
+        </div>
+      </Link>
+
+      <div className="om-prod-body">
+        <p className="om-prod-desc">
+          {full ? 'For teams running deliveries and warehouse operations.' : 'For courier teams focused on deliveries.'}
+        </p>
+        <dl className="edition-features">
+          <div>
+            <dt><Truck size={17} aria-hidden />Courier</dt>
+            <dd>Rider assignment, tracking and cash on delivery</dd>
+          </div>
+          <div>
+            <dt><Warehouse size={17} aria-hidden />Warehouse</dt>
+            <dd>{full ? 'Included' : 'Not included'}</dd>
+          </div>
+          <div>
+            <dt><PackageCheck size={17} aria-hidden />Picker role</dt>
+            <dd>{full ? 'Included with the Flutter app' : 'Not included'}</dd>
+          </div>
+        </dl>
+
+        {available && (
+          <div className="om-prod-actions">
+            {checkout ? (
+              <a className="btn-brand" href={checkout} target="_blank" rel="noopener noreferrer"
+                aria-label={'Buy on Gumroad · ' + title + ' (opens in a new tab)'}>
+                Buy on Gumroad <ArrowUpRight size={16} aria-hidden />
+              </a>
+            ) : (
+              <Link className="btn-brand" href={inquiry} aria-label={'Request license for ' + title}>
+                Request license
+              </Link>
+            )}
+            {onSelectOffering ? (
+              <button className="btn-ghost" type="button" aria-label={'Customize ' + title}
+                onClick={() => onSelectOffering(slug, `I’d like to customize ${title} for my business.`)}>
+                Customize
+              </button>
+            ) : (
+              <Link className="btn-ghost" href={inquiry + '&customize=1'} aria-label={'Customize ' + title}>
+                Customize
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
+    </SpotlightCard>
+  );
 }
 
 export function ReadyMadeSoftwareSection({
   products,
   onSelectOffering,
   showBrowseAll = true,
-  limit = 6,
 }: ReadyMadeSoftwareProps) {
   const copy = useHomeBlock('products');
+  const contact = useHomeBlock('contact');
   const sectionRef = useRef<HTMLElement>(null);
-  const visible = limit ? products.slice(0, limit) : products;
+  useReveal(sectionRef, '.om-prod-card', 0, 16, .24, .05);
 
-  useReveal(sectionRef, '.om-prod-card', 0, 28, .65, .09);
-
-  if (visible.length === 0) return null;
+  if (!products.length) return null;
 
   return (
-    <section ref={sectionRef} id="products" className="om-dark-showcase">
+    <section ref={sectionRef} id="products" className="om-dark-showcase" aria-label="Courier software">
       <div className="wrap">
-        {showBrowseAll && <div className="om-showcase-header">
-          <h2 className="om-sec-heading light">{copy?.title || 'Ready-made software'}</h2>
-          <p className="om-sec-sub light">{copy?.subtitle || 'Buy source code on Gumroad or ask us to customize it.'}</p>
-          <Link className="text-link" href="/software">All software <ArrowUpRight size={17} /></Link>
-        </div>}
+        {showBrowseAll && (
+          <div className="om-showcase-header">
+            <h2 className="om-sec-heading">{copy?.title || 'Ready-made software'}</h2>
+            <p className="om-sec-sub">{copy?.subtitle || (products.length > 1
+              ? 'Compare Cheetah and Cheetah Lite for your delivery team.'
+              : 'Explore courier software for your delivery team.')}</p>
+            <Link className="text-link" href="/software">Software and support <ArrowUpRight size={17} aria-hidden /></Link>
+          </div>
+        )}
 
         <div className="om-prod-grid">
-          {visible.map((pr) => {
-            const showLive = hasValidLiveUrl(pr.live_url);
-            const priceStr = pr.price || '';
-            const techList = pr.tech_list || [];
-
-            return (
-              <SpotlightCard as="article" key={pr.slug} className="om-prod-card">
-                <div className="relative z-10 flex flex-1 flex-col">
-                  <Link href={`/portfolio/${pr.slug}`} className="om-prod-media-frame">
-                    <div className="om-prod-bar">
-                      <span className="om-prod-badge-price">
-                        {pr.available === false ? 'Unavailable' : priceStr !== ''
-                          ? priceStr
-                          : 'Custom quote available'}
-                      </span>
-                    </div>
-
-                    {pr.image_resolved ? (
-                      <ProjectImage sizes="(max-width: 700px) 90vw, (max-width: 1024px) 45vw, 375px"
-                        src={pr.image_resolved}
-                        width={1376}
-                        height={768}
-                        loading="lazy"
-                        alt={pr.title}
-                        className="om-prod-img"
-                      />
-                    ) : (
-                      <div className="om-prod-cover">
-                        <div className="om-prod-cover-meta">
-                          <span className="om-prod-cover-badge">Ready to deploy</span>
-                          <b>{pr.title} Architecture</b>
-                        </div>
-                      </div>
-                    )}
-                  </Link>
-
-                  <div className="om-prod-body">
-                    <div className="om-prod-status-row">
-                      <span className="om-prod-pill">
-                        {pr.subcategory || 'Commercial Script'}
-                      </span>
-                      <span className="om-prod-rights"><Check size={14} aria-hidden /> Full source code</span>
-                    </div>
-
-                    <h3 className="om-prod-title">{pr.title}</h3>
-                    <p className="om-prod-desc">{pr.summary}</p>
-
-                    {techList.length > 0 && (
-                      <p className="tools-used">{techList.join(' · ')}</p>
-                    )}
-
-                    <div className="om-prod-actions">
-                      {pr.available === false ? null : !pr.gumroad_url ? (
-                        <Link className="om-btn-gold" href={'/contact?kind=software_presale&offering=' + encodeURIComponent(pr.slug)}>
-                          Request license
-                        </Link>
-                      ) : (
-                        <a
-                          className="om-btn-gold"
-                          href={pr.gumroad_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                            <line x1="3" y1="6" x2="21" y2="6" />
-                            <path d="M16 10a4 4 0 0 1-8 0" />
-                          </svg>
-                          <span>
-                            {priceStr !== '' ? `Buy License (${priceStr})` : 'Buy License'}
-                          </span>
-                        </a>
-                      )}
-
-                      {onSelectOffering ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onSelectOffering(
-                              `Customize ${pr.title} For My Business`,
-                              `Hello Creatsify! I would like to customize ${pr.title} for my business. Please share details.`
-                            )
-                          }
-                          className="om-btn-glass light"
-                          style={{ cursor: 'pointer' }}
-                        >
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M12 20h9" />
-                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-                          </svg>
-                          <span>Customize for me</span>
-                        </button>
-                      ) : (
-                        <Link
-                          className="om-btn-glass light"
-                          href={`/contact?kind=software_presale&offering=${encodeURIComponent(
-                            `Customize ${pr.title} For My Business`
-                          )}`}
-                        >
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M12 20h9" />
-                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-                          </svg>
-                          <span>Customize for me</span>
-                        </Link>
-                      )}
-
-                      {showLive ? (
-                        <a
-                          className="om-btn-glass light"
-                          href={pr.live_url!}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                            <polyline points="15 3 21 3 21 9" />
-                            <line x1="10" y1="14" x2="21" y2="3" />
-                          </svg>
-                          <span>Live Demo</span>
-                        </a>
-                      ) : (
-                        <Link className="om-btn-glass light" href={`/portfolio/${pr.slug}`}>
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <circle cx="11" cy="11" r="8" />
-                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                          </svg>
-                          <span>View details</span>
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </SpotlightCard>
-            );
-          })}
+          {products.map(product => (
+            <EditionCard key={product.slug} product={product} heading={showBrowseAll ? 'h3' : 'h2'}
+              onSelectOffering={contact?.active === false ? undefined : onSelectOffering} />
+          ))}
         </div>
-
       </div>
     </section>
   );

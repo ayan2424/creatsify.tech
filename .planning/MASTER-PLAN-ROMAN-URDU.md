@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.17
+Version 1.18
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -642,7 +642,9 @@ Cheetah (cheetah-enterprise) aur Cheetah Lite (cheetah-lite) rakhein. PHP mein p
 
 **Jaanch** — Home, software, portfolio, detail, API, Fluffy, inquiry, support, sitemap, search, seeds aur cache dekhein. Dono software flags, chhati product, purane buyer ki support aur band download test karein. Visibility wapas karne ke liye database restore na karna pare.
 
-### P8.2 [planned] Dono editions ka muqabla
+### P8.2 [done] Dono editions ka muqabla
+
+**Tabdeeli** — Home aur software par dono editions ke responsive cards, CMS price, availability, license aur customization ke sahi links diye. Build, types, chaar sizes par aath routes, mobile ke aath buttons aur direct, unavailable aur aik edition wale tests pass hue. P8.1 live par do products aur 23 checks pass hue.
 
 Home aur software par do barabar cards hon. Phone par aik ke neeche aik aaye. Naam Cheetah ho aur purana Enterprise URL aur aliases chalte rahein. Courier, warehouse aur picker ka tasdeeq shuda farq dikhayein. CMS ki qeemat aur har edition ka apna inquiry ya checkout button rakhein.
 

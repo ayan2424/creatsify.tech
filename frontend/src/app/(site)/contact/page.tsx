@@ -16,7 +16,7 @@ export function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ offering?: string; service?: string; project?: string }>;
+  searchParams: Promise<{ offering?: string; service?: string; project?: string; customize?: string }>;
 }) {
   const [sp, boot, pkgData, catalogue] = await Promise.all([
     searchParams,
@@ -27,6 +27,10 @@ export default async function ContactPage({
   const value = sp.offering || sp.service || sp.project;
   const offering = typeof value === 'string' ? value : '';
 
+  const customization = sp.customize === '1'
+    ? catalogue.software.find(product => product.slug === offering && product.available !== false)
+    : undefined;
+
   return (
     <div id="inquiry-form" className="studio-page">
       <ContactSection
@@ -35,6 +39,7 @@ export default async function ContactPage({
         whatsappNumber={boot.site.whatsapp_number}
         packagesByTrack={pkgData.packages_by_track}
         preselectedOffering={offering}
+        preselectedMessage={customization ? `I’d like to customize ${customization.title} for my business.` : ''}
       />
     </div>
   );

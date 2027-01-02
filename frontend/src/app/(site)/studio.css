@@ -5,9 +5,7 @@ main :is(.btn-brand,.btn-ghost,.om-btn-gold,.om-btn-glass,button[type=submit]),
 .mobile-drawer-bottom .om-btn-gold,
 footer :is(.om-btn-gold,.om-ft-wa-btn), main .hero-actions a,
 .client-stories .story-controls button,
-#products :is(.om-prod-badge-price,.om-prod-cover-badge) { border-radius:999px; }
 #products .om-prod-card { border-radius:26px; }
-#products .om-prod-body .tools-used { margin:4px 0 20px; color:#cbd8ec; }
 #packages .ag-pkg-card, #contact .om-contact-form {
   border-radius:26px; box-shadow:0 20px 54px -38px #1256bd66; background:linear-gradient(148deg,color-mix(in srgb,var(--surface) 92%,var(--accent)),var(--surface) 66%);
 }
@@ -132,7 +130,6 @@ main :is(.review-select,.paw-link), .mobile-drawer-close-btn,
 main :is(.studio-page,#form) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { border-radius:18px; }
 main :is(.project-shot, .journal-cover), .chat-sheet { border-radius:24px; }
 main .hero-copy .hero-primary { box-shadow:0 10px 32px -15px var(--accent); }
-#products .om-prod-card .om-prod-media-frame { border-radius:19px; }
 
 /* A narrow chat sheet needs the same space as the optional analytics banner.
    Restore the unanswered choice as soon as chat closes. */

@@ -91,8 +91,6 @@ export function HomeClient({ data }: { data: HomePayload }) {
       <ReadyMadeSoftwareSection
         products={data.ready_made_products}
         onSelectOffering={handleSelectOffering}
-        showBrowseAll={true}
-        limit={3}
       />
     ),
     workflow: (

@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.17
+Version 1.18
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -642,7 +642,9 @@ Keep Cheetah (cheetah-enterprise) and Cheetah Lite (cheetah-lite). Use a single 
 
 **Acceptance** — Check home, software, portfolio, details, API, Fluffy, inquiry, support, sitemap, search, seeds and caches. Test both software flags, an unexpected sixth product, old buyer support and a revoked download. Roll back the visibility change without restoring a database.
 
-### P8.2 [planned] Compare the editions
+### P8.2 [done] Compare the editions
+
+**Release** — Compared both Cheetah editions on home and software with responsive cards, CMS price and availability, matching license and customization links. Production build, types, eight local routes at four widths, all eight mobile product actions and direct, unavailable and single-edition fixtures passed. P8.1 is live with two products and 23 smoke checks.
 
 Show a balanced pair on home and software, stacked on phones. Use the Cheetah display name and keep the original Enterprise URL and aliases. Compare verified courier, warehouse and picker features. Preserve CMS prices. Show inquiry or checkout per edition.
 

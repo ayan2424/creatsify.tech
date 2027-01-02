@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.17 · Next P8.2 · Latest implementation P8.1**
+**Version 1.18 · Next P8.3 · Latest implementation P8.2**
 
-Limited new offers to Cheetah and Cheetah Lite. Retired product sales links, legacy seeds and outdated proposal selections are excluded. Earlier buyers retain support and history. Local API, sitemap, pricing, prior quotes, refunds, portal downloads, build, types and eight browser routes at four widths passed. No rows deleted or external listings changed.
+Compared both Cheetah editions on home and software with responsive cards, CMS price and availability, matching license and customization links. Production build, types, eight local routes at four widths, all eight mobile product actions and direct, unavailable and single-edition fixtures passed. P8.1 is live with two products and 23 smoke checks.
 
 See [P8](phases/P8.md). Check active items independently and review each milestone.
 

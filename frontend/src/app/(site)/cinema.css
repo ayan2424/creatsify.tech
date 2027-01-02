@@ -82,20 +82,24 @@ body > header #nav a::after { transition:transform .32s var(--lift); }
 #packages .ag-pkg-tier-cat { color:var(--muted); font-size:12px; }
 #packages .ag-pkg-list li { font-size:14px; }
 #packages .ag-pkg-card::before { border-radius:inherit; }
-#products { background:radial-gradient(ellipse at 50% 0,#102849,transparent 65%),#060a12; }
-#products .om-prod-grid { gap:22px; }
-#products .om-prod-card { border:1px solid #b8daff24; box-shadow:0 18px 42px -20px #0008; background:linear-gradient(160deg,#101f36,#0b121f); }
-#products .om-prod-media-frame { display:block; position:relative; margin:10px 10px 0; border:0; border-radius:16px; }
-#products .om-prod-bar { justify-content:flex-end; }
-#products .om-prod-badge-price { padding:6px 12px; background:#070d18e6; font-size:14px; font-weight:650; border:1px solid #ffffff30; color:white; }
-#products .om-prod-title { color:white; font-weight:650; font-size:22px; letter-spacing:-.035em; }
-#products .om-prod-desc { color:#b7c4d7; line-height:1.66; }
-#products .om-prod-status-row { flex-wrap:wrap; gap:6px; }
-#products .om-prod-pill { background:none; border:none; color:#7ce0ff; padding:0; }
-#products .om-prod-rights { color:#adbfda; }
-#products .om-prod-chip,#products .om-prod-chips span { color:#d5e1f3; border-color:#c4deff25; }
-#products .om-prod-img { transition:transform .85s var(--lift); }
-#products .om-prod-media-frame:hover img { transform:scale(1.08); }
+#products {
+  background: radial-gradient(ellipse at 50% 0, #247cff12, transparent 68%), var(--bg-subtle);
+  color: var(--text);
+  border-color: var(--line);
+}
+#products .om-prod-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--glass), var(--surface) 78%);
+  box-shadow: 0 20px 44px -28px #03071444;
+}
+#products .om-prod-card:is(:hover, :focus-within) { border-color: var(--accent); }
+#products .om-prod-card:hover { transform: none; }
+#products .om-prod-img { transition: transform .45s var(--lift); }
+#products .om-prod-card:hover .om-prod-img { transform: none; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #products .edition-details:hover .om-prod-img { transform: scale(1.03); }
+}
 #work .project-shot { box-shadow:0 20px 50px -22px #02091260; }
 #work .project-shot::before { content:""; position:absolute; z-index:1; inset:0; border-radius:inherit; border:1px solid #dffaff26; pointer-events:none; }
 #work .project-shot img { transition:transform .9s var(--lift); }

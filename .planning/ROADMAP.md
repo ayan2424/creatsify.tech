@@ -15,7 +15,7 @@ Each milestone ends with an owner review. Each line in its checklist is a separa
 | [P5](phases/P5.md) | AI and automation | AI aur automation | 4/4 |
 | [P6](phases/P6.md) | Portfolio, CMS and Fluffy | Website, CMS aur Fluffy | 10/10 |
 | [P7](phases/P7.md) | Release quality and resilience | Release ka mayaar aur hifazat | 17/18 |
-| [P8](phases/P8.md) | Cheetah catalogue and sales | Cheetah ki products aur sales | 1/6 |
+| [P8](phases/P8.md) | Cheetah catalogue and sales | Cheetah ki products aur sales | 2/6 |
 | [P9](phases/P9.md) | Portfolio and publishing | Portfolio aur publishing | 0/4 |
 | [P10](phases/P10.md) | Business intelligence | Karobar ki reports | 0/4 |
 | [P11](phases/P11.md) | Client delivery | Client ke projects | 0/4 |
