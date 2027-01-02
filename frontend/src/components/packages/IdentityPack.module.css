@@ -1,0 +1,43 @@
+.pack {
+  margin-block: clamp(36px,6vw,84px);
+  padding-top: clamp(32px,5vw,64px);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px,6vw,80px);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 100px;
+}
+.pack > div { min-width: 0; }
+.pack ul { display: grid; gap: 13px; padding: 0; margin-top: 24px; }
+.pack li, .time { display: flex; gap: 10px; line-height: 1.55; }
+.pack li svg, .time svg { color: var(--accent); flex: none; margin-top: 3px; }
+.time, .options p { color: var(--muted); }
+.options {
+  background: linear-gradient(155deg, var(--glass), var(--surface) 65%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(18px,2.5vw,32px);
+  font-variant-numeric: tabular-nums;
+}
+.options fieldset { min-width: 0; }
+.options legend, .options h3 { font-weight: 700; font-size: 16px; margin: 0; }
+.options label, .options dl div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding-block: 8px;
+}
+.options label { min-height: 48px; cursor: pointer; }
+.options input { width: 20px; height: 20px; accent-color: var(--accent-deep); }
+.options label span:first-of-type { flex: 1 1 156px; }
+.options label span:last-child, .options dd { margin-left: auto; font-weight: 650; }
+.options dl { margin-block: 16px 22px; border-block: 1px solid var(--line); padding-block: 10px; }
+.options dl div:nth-child(2) { color: var(--accent); font-weight: 700; }
+.options p { font-size: 14px; line-height: 1.6; margin: 8px 0 18px; white-space: pre-line; }
+.options a { width: 100%; }
+@media (max-width: 860px) {
+  .pack { grid-template-columns: minmax(0,1fr); }
+}

@@ -1,5 +1,11 @@
 # Release history
 
+## P8.6 · creatsify-p8.6 · done
+
+Implemented an optional Logo & Identity Starter deposit. The CMS controls the base pack. The Super Admin confirms the merchant, two add-on rates, deposit percentage and cancellation terms. Staff confirm client approval before invoicing. The pilot defaults to off. Passed 24 isolated checks with simulated provider events, including duplicate refunds and reconciliation, four browser widths, a production build and type checking. Live merchant activation and provider sandbox verification remain outstanding. Before reverting, disable new links and reconcile outstanding payments.
+
+Baseline `afc7207`. To roll back, run `git revert creatsify-p8.6`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P8.4B · creatsify-p8.4b · PDF cache recovery
 
 Use a writable report cache or a private disposable directory. Tested normal generation, a read-only application path and cleanup on exit. Log error type and source location without request contents. Revert this commit to use the former export cache.

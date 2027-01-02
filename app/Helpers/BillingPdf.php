@@ -52,6 +52,15 @@ final class BillingPdf
                     'Total'=>$doc['total'],'Credits'=>$data['credit_minor'],'Net paid'=>$data['paid_minor'],'Balance due'=>$data['balance_minor']] as $label=>$value) {
                     $body.=self::row([$label,$amount($value)]);
                 }
+                if (isset($doc['pilot'])) {
+                    $pack=$doc['pilot'];
+                    $body.='</tbody></table><br>'.self::table(['Agreed service','Terms'])
+                        .self::row(['Pack total',$currency.' '.$amount($pack['total'])])
+                        .self::row(['Balance after deposit',$currency.' '.$amount($pack['total']-$pack['deposit'])])
+                        .self::row(['Base scope',implode(' · ',$pack['features'])])
+                        .self::row(['Base delivery',$pack['delivery']])
+                        .self::row(['Cancellation',$pack['terms']]);
+                }
             }
         }
         $autoload=dirname(__DIR__,2).'/tools/exports/vendor/autoload.php';

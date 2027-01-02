@@ -8,6 +8,7 @@ import styles from './Payments.module.css';
 
 type Mode = 'off' | 'sandbox' | 'live';
 type Settings = {
+  pilot?: { rate: number; terms: string; card: string; banner: string } | null;
   revision: number;
   policy: string;
   instructions: string;
@@ -119,6 +120,13 @@ export function PaymentSettings() {
               authorized: live,
               policy: form.get('policy'),
               instructions: form.get('instructions'),
+              pilot: form.has('enablePilot') ? {
+                approved: form.has('approvePilot'),
+                rate: form.get('pilotRate'),
+                card: form.get('pilotCard'),
+                banner: form.get('pilotBanner'),
+                terms: form.get('pilotTerms'),
+              } : null,
             })
           )
             toast('Payment settings saved.');
@@ -167,6 +175,36 @@ export function PaymentSettings() {
             </details>
           </section>
         ))}
+        <details className={styles.group}>
+          <summary>Identity pack deposits · {data.pilot ? 'Enabled' : 'Off'}</summary>
+          <div className={styles.options}>
+            <small>
+              Uses the active logo-identity-starter pack in USD. Requires online payments and live Stripe.
+              Each request needs staff approval before issuing a deposit invoice.
+            </small>
+            <label className={styles.check}>
+              <input name="enablePilot" type="checkbox" defaultChecked={!!data.pilot} />
+              Show the pack and allow deposit links
+            </label>
+            <label>Business card design (USD)
+              <input className="field" name="pilotCard" inputMode="decimal" defaultValue={data.pilot?.card} />
+            </label>
+            <label>Social banner design (USD)
+              <input className="field" name="pilotBanner" inputMode="decimal" defaultValue={data.pilot?.banner} />
+            </label>
+            <label>Deposit percentage (1–99)
+              <input className="field" name="pilotRate" inputMode="numeric" defaultValue={data.pilot?.rate} />
+            </label>
+            <label>Cancellation and refund terms (20–500 characters)
+              <textarea className="field" name="pilotTerms" maxLength={500} rows={4} defaultValue={data.pilot?.terms} />
+            </label>
+            <label className={styles.check}>
+              <input name="approvePilot" type="checkbox" />
+              I verified merchant approval, sandbox payments and refunds, and the published scope and terms.
+            </label>
+            <small>Confirm on each save while enabled. Switching off clears the pack settings.</small>
+          </div>
+        </details>
         {feedback}
         {can('integrations.edit') && (
           <div>

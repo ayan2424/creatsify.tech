@@ -1,10 +1,10 @@
 # Where to resume
 
-**Version 1.21 · Next P8.6 · Latest implementation P8.5**
+**Version 1.22 · Next P9.1 · Latest implementation P8.6**
 
-Added expiring inquiry-email links, shared appointment slots, rescheduling, cancellation, time-zone display, calendar files and separately expiring project capacity. Passed 39 isolated checks including simultaneous claims, mock mail, CSRF and access expiry. Browser checks used simulated delivery and four widths. Real booking remains off until HTTPS, discovery key, secure SMTP and a healthy worker are configured. Before rollback pause scheduling and preserve slot guards through outstanding appointments.
+Implemented an optional Logo & Identity Starter deposit. The CMS controls the base pack. The Super Admin confirms the merchant, two add-on rates, deposit percentage and cancellation terms. Staff confirm client approval before invoicing. The pilot defaults to off. Passed 24 isolated checks with simulated provider events, including duplicate refunds and reconciliation, four browser widths, a production build and type checking. Live merchant activation and provider sandbox verification remain outstanding. Before reverting, disable new links and reconcile outstanding payments.
 
-See [P8](phases/P8.md). Check active items independently and review each milestone.
+Review [P8](phases/P8.md) before [P9.1](phases/P9.md). P8.3 remains active for seller and event verification. The deployed estimator returned HTTP 200 and a readable $425 PDF after the cache fix. Booking and deposits remain disabled pending operator setup.
 
 P0–P7 website and V7 code releases have shipped. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 

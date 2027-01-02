@@ -71,11 +71,20 @@ final class Orders
         return $invoice;
     }
 
+    public static function methods(array $settings,array $invoice): array
+    {
+        $methods=Settings::methods($settings,$invoice['currency'],$invoice['balance']);
+        if (!IdentityPilot::isDeposit($invoice)) return $methods;
+        // A disabled pilot must never fall back to bank transfer or a sandbox link.
+        return !empty($settings['pilot']) && ($methods['stripe']['mode']??'')==='live'
+            ? ['stripe'=>$methods['stripe']] : [];
+    }
+
     public static function history(int $id): array
     {
         $invoice=self::invoice($id,false,true);
         $settings=Settings::current();
-        $methods=$invoice['balance']>0 ? Settings::methods($settings,$invoice['currency'],$invoice['balance']) : [];
+        $methods=$invoice['balance']>0 ? self::methods($settings,$invoice) : [];
         $links=db()->fetchAll("SELECT id,reference,gateway,mode,amount_minor,currency,
             CASE WHEN state IN ('issued','started') AND expires<=? THEN 'expired'
                  WHEN state='issued' AND (revision<>? OR amount_minor<>? OR last_entry<>?) THEN 'invalidated'
@@ -86,7 +95,7 @@ final class Orders
             ORDER BY e.id DESC LIMIT 40",[$id]);
         $cycle=db()->fetchOne('SELECT * FROM payment_cycles WHERE invoice_id=?',[$id]);
         return compact('methods','links','events','cycle')+['policy'=>$settings['policy'],
-            'can_schedule'=>!$invoice['cancelled'] && !$invoice['milestone_id'] && !$invoice['version_id']
+            'can_schedule'=>!IdentityPilot::isDeposit($invoice) && !$invoice['cancelled'] && !$invoice['milestone_id'] && !$invoice['version_id']
                 && !db()->fetchValue('SELECT invoice_id FROM payment_renewals WHERE invoice_id=?',[$id])];
     }
 
@@ -106,7 +115,7 @@ final class Orders
             if (($input['action']??'')==='issue') {
                 $settings=Settings::current(true);
                 $name=$input['gateway']??'';
-                $method=is_string($name)?Settings::methods($settings,$invoice['currency'],$invoice['balance'])[$name]??null:null;
+                $method=is_string($name)?self::methods($settings,$invoice)[$name]??null:null;
                 if (!$method || $method['mode']!==($input['mode']??'') || $invoice['balance']<=0 ||
                     $invoice['balance']!==($input['amount']??null)) {
                     throw new \DomainException('The balance or payment option changed. Reload this invoice.',409);
@@ -142,7 +151,7 @@ final class Orders
             $settings=Settings::current(true);
             if (!$row) throw new \DomainException(self::GONE,410);
             $name=$row['gateway'];
-            $method=Settings::methods($settings,$invoice['currency'],$invoice['balance'])[$name]??null;
+            $method=self::methods($settings,$invoice)[$name]??null;
             if (!$method || $row['state']!=='issued' || $row['expires']<=time() ||
                 $row['revision']!==$settings['revision'] || $method['mode']!==$row['mode'] ||
                 $invoice['currency']!==$row['currency'] || $invoice['balance']!==$row['amount_minor'] || $invoice['last_entry']!==$row['last_entry']) {

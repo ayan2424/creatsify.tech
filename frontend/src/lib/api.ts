@@ -1,3 +1,4 @@
+import type { IdentityPilot } from './identityPilot';
 import type {
   BootstrapPayload,
   HomePayload,
@@ -161,16 +162,19 @@ export async function getServicesData(): Promise<ServiceItem[]> {
 export async function getPackagesData(): Promise<{
   packages_by_track: Record<string, PackageItem[]>;
   packages: PackageItem[];
+  identity_pilot?: IdentityPilot | null;
 }> {
   const data = await fetchBackend<{
     success: boolean;
     packages_by_track: Record<string, PackageItem[]>;
     packages: PackageItem[];
-  }>('/api/v1/packages', 60);
+    identity_pilot?: IdentityPilot | null;
+  }>('/api/v1/packages', 0);
   if (data?.success) {
     return {
       packages_by_track: data.packages_by_track,
       packages: data.packages,
+      identity_pilot: data.identity_pilot,
     };
   }
   return { packages_by_track: { dev: [], design: [], growth: [] }, packages: [] };

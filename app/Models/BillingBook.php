@@ -47,7 +47,7 @@ final class BillingBook
         unset($row['snapshot']);
         $entries=db()->fetchAll('SELECT id,kind,reference,amount_minor,payment_id,provider,created_at FROM billing_entries WHERE invoice_id=? ORDER BY id DESC',[$id]);
         return self::describe($row)+['entries'=>$entries,'document'=>array_intersect_key($doc,array_flip(
-            ['source','client','title','lines','subtotal','discount','tax','total','rate','currency']))];
+            ['source','client','title','lines','subtotal','discount','tax','total','rate','currency','pilot']))];
     }
 
     public static function sources(int $client): array
@@ -71,6 +71,7 @@ final class BillingBook
                 JOIN ($visible) p ON p.id=m.agency_project_id LEFT JOIN billing_invoices i ON i.milestone_id=m.id
                 WHERE i.id IS NULL AND m.amount>0 ORDER BY m.id DESC",[$client]);
         }
-        return compact('versions','projects','milestones')+['currencies'=>Proposal::CURRENCIES];
+        return compact('versions','projects','milestones')+['currencies'=>Proposal::CURRENCIES,
+            'pilot'=>\App\Payments\IdentityPilot::current()];
     }
 }

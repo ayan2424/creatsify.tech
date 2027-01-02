@@ -1,3 +1,4 @@
+import { IdentityPack } from '@/components/packages/IdentityPack';
 import { pageMetadata } from '@/lib/siteMetadata';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -24,6 +25,7 @@ export default async function PackagesPage() {
         showEstimator={true}
         showCompareButton={false}
       />
+      {data.identity_pilot && <IdentityPack key={data.identity_pilot.revision} offer={data.identity_pilot} />}
     </div>
   );
 }

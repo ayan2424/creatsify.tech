@@ -257,6 +257,7 @@ class PublicApiController
             'packages_by_track' => $hydrated,
             'packages'          => $all,
             'extras'            => \App\Models\ScopeEstimate::EXTRAS,
+            'identity_pilot'    => $all ? \App\Payments\IdentityPilot::current() : null,
         ]);
     }
 

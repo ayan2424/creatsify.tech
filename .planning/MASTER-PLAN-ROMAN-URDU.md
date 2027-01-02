@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.21
+Version 1.22
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -660,7 +660,7 @@ P0.2 mein seller, URL aur product verify karein. Pehle aik edition test karein p
 
 ### P8.4 [done] Project ka estimate aur PDF
 
-**Tabdeeli** — Scope ka estimate, 14 din ka PDF aur CRM mein aik baar brief save karna shamil kiya. Do ya zyada alag extras par 15% riayat hai. Package ki asal qeemat barqarar hai. Doosri currency ke liye staff se rabta hoga. Build, types, server par hisaab, expiry, chaar screen sizes aur mobile par local PDF aur retry pass hue. Live estimate bana lekin export libraries ke baghair PDF par 503 mila. aaPanel ki build ab Composer lock se alag jagah install karne ki koshish karti hai. Local nayi install, dobara build aur PDF pass hue. Deploy ke baad library mili lekin PDF par phir 503 mila. Font cache ab app ki storage mein hai. Agar wahan likhna mumkin na ho to har request ki alag mehfooz jagah istemal hoti hai. Dono suratain aur safai local test mein pass huin.
+**Tabdeeli** — Scope ka estimate, 14 din ka PDF aur CRM mein aik baar brief save karna shamil kiya. Do ya zyada alag extras par 15% riayat hai. Package ki asal qeemat barqarar hai. Doosri currency ke liye staff se rabta hoga. Build, types, server par hisaab, expiry, chaar screen sizes aur mobile par local PDF aur retry pass hue. Live estimate bana lekin export libraries ke baghair PDF par 503 mila. aaPanel ki build ab Composer lock se alag jagah install karne ki koshish karti hai. Local nayi install, dobara build aur PDF pass hue. Deploy ke baad library mili lekin PDF par phir 503 mila. Font cache ab app ki storage mein hai. Agar wahan likhna mumkin na ho to har request ki alag mehfooz jagah istemal hoti hai. Dono suratain aur safai local test mein pass huin. Live site par PDF login ke baghair download hua. Inquiry bheje baghair $425 total aur 14 din ki muddat check ki.
 
 Package aur Fluffy mein scope, extras aur delivery ka waqt shamil karein. PDF par tareekh, muddat aur jo kaam shamil nahi woh likhein. Submit par poori brief aik CRM inquiry ke saath jorein. Final quote staff approve kare.
 
@@ -674,7 +674,9 @@ Inquiry ke baad tasdeeq shuda leads ko mojooda slots dein. Local waqt, cancel, w
 
 **Jaanch** — Aik slot par do bookings, waqt ki tabdeeli, expired link aur calendar updates test karein. Purani capacity chhup jaye. Worker aur email P0.8 mein jaanchein.
 
-### P8.6 [planned] Aik service ka pilot
+### P8.6 [done] Aik service ka pilot
+
+**Tabdeeli** — Logo & Identity Starter ke liye advance ka ikhtiyari option banaya. Base pack CMS se aata hai. Super Admin merchant, do extras ki qeemat, advance ka feesad aur cancellation ki shartein confirm karta hai. Invoice se pehle staff client ki manzoori confirm karta hai. Option shuru mein band hai. Duplicate refund aur milaan samet 24 local checks, chaar screen sizes, build aur type checking pass hue. Payment events test ke thay. Asli provider ka sandbox test aur merchant activation baqi hain. Revert se pehle naye links band karein aur purani payments ka hisaab mila lein.
 
 Aik service ka kaam, extras, cancellation aur advance saaf likhein. Sirf approved payment method chale. Custom projects review se guzrein aur software Gumroad par rahe.
 

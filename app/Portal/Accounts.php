@@ -40,14 +40,15 @@ final class Accounts
         $pages=max(1,(int)ceil(db()->fetchValue('SELECT COUNT(*) FROM billing_invoices WHERE client_id=?',[$client])/10));
         $page=min($pages,max(1,$page));
         $offset=($page-1)*10;
-        $items=db()->fetchAll('SELECT '.self::FIELDS." FROM billing_invoices WHERE client_id=? ORDER BY id DESC LIMIT 10 OFFSET $offset",[$client]);
+        $items=db()->fetchAll('SELECT '.self::FIELDS.",snapshot FROM billing_invoices WHERE client_id=? ORDER BY id DESC LIMIT 10 OFFSET $offset",[$client]);
         $settings=Settings::current();
         foreach ($items as &$item) {
             $id=(int)$item['id'];
             $item['number']=Billing::number($id);
             $item['balance_minor']=$balance=Billing::balance($item);
             $item['entries']=self::entries($id);
-            $methods=$balance>0?Settings::methods($settings,$item['currency'],$balance):[];
+            $methods=$balance>0?Orders::methods($settings,$item+['balance'=>$balance]):[];
+            unset($item['snapshot']);
             $item['methods']=array_column(array_filter($methods,fn($method)=>$method['mode']!=='sandbox'),'label');
         }
         $cycles=db()->fetchAll('SELECT i.title,c.kind,c.months,c.next_due,c.enabled FROM payment_cycles c JOIN billing_invoices i ON c.invoice_id=i.id WHERE i.client_id=? ORDER BY c.next_due',[$client]);

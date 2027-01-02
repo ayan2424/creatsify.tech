@@ -2,6 +2,7 @@
 
 import { useState, useEffect, type ReactNode, type FormEvent } from 'react';
 import { FileDown, Plus, Receipt, Mail, ArrowUpRight } from 'lucide-react';
+import { usd, type IdentityPilot } from '@/lib/identityPilot';
 import { api, useDesk, DeskError } from './client';
 import { Modal, Empty, Failure, Skeleton } from './Controls';
 import { money, ProposalSummary, type Quote } from '../components/ProposalSummary';
@@ -32,7 +33,7 @@ type Entry = {
   created_at: string;
 };
 type Detail = Invoice & {
-  document: Quote & { source: string; client: { name: string; email: string | null } };
+  document: Quote & { pilot?: { terms: string; total: number; deposit: number }; source: string; client: { name: string; email: string | null } };
   entries: Entry[];
 };
 type Ledger = {
@@ -42,6 +43,7 @@ type Ledger = {
   pages: number;
 };
 type Sources = {
+  pilot?: IdentityPilot | null;
   currencies: string[];
   versions: { id: number; title: string; total_minor: number; currency: string; revision: number }[];
   projects: { id: number; title: string; currency: string }[];
@@ -111,19 +113,22 @@ function paymentBalance(entries: Entry[], payment: Entry) {
 }
 
 function IssueFields({ sources }: { sources: Sources }) {
+  const [variant, selectVariant] = useState(0);
   const [source, setSource] = useState('direct');
   const [project, setProject] = useState('');
   const [milestone, setMilestone] = useState('');
+  const pilot = source === 'pilot' ? sources.pilot : null;
   const version = sources.versions.find((v) => String(v.id) === source);
   const linked = sources.projects.find((p) => String(p.id) === project);
   const stage = sources.milestones.find((m) => String(m.id) === milestone);
   return (
     <>
-      {sources.versions.length > 0 && (
+      {(sources.pilot || sources.versions.length > 0) && (
         <label>
           Invoice source
           <select className="field" value={source} onChange={(e) => setSource(e.target.value)}>
             <option value="direct">Manual or milestone</option>
+            {sources.pilot && <option value="pilot">{sources.pilot.title} · Deposit</option>}
             {sources.versions.map((v) => (
               <option key={v.id} value={v.id}>
                 Approved #{v.id} · {v.title} · {v.currency} {money(v.total_minor)}
@@ -132,7 +137,33 @@ function IssueFields({ sources }: { sources: Sources }) {
           </select>
         </label>
       )}
-      {version ? (
+      {pilot ? (
+        <div className={styles.metric}>
+          <input type="hidden" name="pilot" value={pilot.revision} />
+          <input type="hidden" name="title" value={pilot.title + ' · Deposit ' + usd(pilot.options[variant].deposit)} />
+          <label>
+            Agreed add-ons
+            <select className="field" name="variant" value={variant} onChange={e => selectVariant(Number(e.target.value))}>
+              {pilot.options.map((option, index) => (
+                <option key={index} value={index}>
+                  {option.selected.map(key => pilot.extras[key].label).join(' + ') || 'Base pack only'}
+                </option>
+              ))}
+            </select>
+          </label>
+          <small>{pilot.features.join(' · ')}</small>
+          <strong>{usd(pilot.options[variant].total)} total · {pilot.rate}% deposit</strong>
+          <b>Invoice {usd(pilot.options[variant].deposit)}</b>
+          <small>{pilot.terms}</small>
+          <label>
+            Client approval
+            <select className="field" key={variant} name="approved" defaultValue="" required>
+              <option value="">Check the recorded agreement</option>
+              <option value="yes">Scope, price and cancellation terms confirmed</option>
+            </select>
+          </label>
+        </div>
+      ) : version ? (
         <>
           <input type="hidden" name="version_id" value={version.id} />
           <div className={styles.metric}>
@@ -297,6 +328,10 @@ function BillingForm({
     e.preventDefault();
     const values = Object.fromEntries([...new FormData(e.currentTarget)].filter(([, value]) => value !== ''));
     if (busy) return;
+    if (values.pilot && values.approved !== 'yes') {
+      fail('Confirm the recorded agreement before issuing this invoice.');
+      return;
+    }
     const reference = detail?.number || (values.version_id ? 'proposal #' + values.version_id : values.title);
     const description = values.amount
       ? ' for ' + (detail?.currency || values.currency) + ' ' + values.amount + (action ? '' : ' before tax')
@@ -394,6 +429,13 @@ export function InvoiceView({
               </strong>
             </div>
           </div>
+          {d.document.pilot && (
+            <div className={styles.metric}>
+              <b>Pack total {usd(d.document.pilot.total)} · Deposit {usd(d.document.pilot.deposit)}</b>
+              <small>Cancellation terms</small>
+              {d.document.pilot.terms}
+            </div>
+          )}
           {!d.cancelled && (
             <div className="row">
               {edit && d.balance_minor > 0 && button('payment')}

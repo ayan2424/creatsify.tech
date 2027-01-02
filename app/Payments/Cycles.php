@@ -15,7 +15,7 @@ final class Cycles
 
     private static function eligible(array $row): void
     {
-        if ($row['cancelled'] || $row['milestone_id'] || $row['version_id'] ||
+        if (IdentityPilot::isDeposit($row) || $row['cancelled'] || $row['milestone_id'] || $row['version_id'] ||
             db()->fetchValue('SELECT invoice_id FROM payment_renewals WHERE invoice_id=?',[$row['id']])) {
             throw new \DomainException('Use an original direct invoice for recurring billing.',409);
         }

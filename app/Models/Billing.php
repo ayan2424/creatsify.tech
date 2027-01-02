@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App\Models;
 
+use App\Payments\IdentityPilot;
 use App\Helpers\{DeskAccess,DeskRows};
 
 /** Invoice terms are fixed at issue. Each balance change and its evidence commit together. */
@@ -104,6 +105,10 @@ final class Billing
         return self::transaction(static function() use ($client,$data,$due,$nonce,$ids,$version,$milestone,$onIssued) {
             $account=self::client($client,'create',true);
             $project=$ids['project_id'];
+            if (isset($data['pilot'])) {
+                if ($version || $project || $milestone) throw new \DomainException('Select one invoice source.');
+                $data=IdentityPilot::approve($data);
+            }
             if ($version) {
                 if (!DeskAccess::can('proposals.view')) throw new \DomainException('Proposal access required.',403);
                 Proposal::client($client,'edit',true);
@@ -133,6 +138,7 @@ final class Billing
                 if (mb_strlen($title)>200) throw new \DomainException('Title is too long.');
                 $doc['title']=trim($title);
                 $doc['client']=$account;
+                if (isset($data['pilot'])) $doc['pilot']=$data['pilot'];
                 $doc['source']=$milestone?"Milestone #$milestone":'Direct invoice';
             }
             if ($doc['total']<=0) throw new \DomainException('Invoice total must be positive.');

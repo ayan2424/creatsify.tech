@@ -45,7 +45,10 @@ final class Settings
     public static function current(bool $lock=false): array
     {
         $row=db()->fetchOne('SELECT policy,instructions,channels,revision FROM payment_options WHERE id=1'.($lock?' FOR UPDATE':''));
+        if (!$row) return ['policy'=>'inquiry','instructions'=>'','channels'=>[],'revision'=>0,'pilot'=>null];
         $row['channels']=json_decode($row['channels'],true,32,JSON_THROW_ON_ERROR);
+        $row['pilot']=$row['channels']['_pilot']??null;
+        unset($row['channels']['_pilot']);
         return $row;
     }
 
@@ -73,6 +76,10 @@ final class Settings
                     }
                 }
                 $channels[$name]=$mode;
+            }
+            if (isset($input['pilot'])) {
+                if (!is_array($input['pilot'])) throw new \DomainException('Invalid service pilot settings.');
+                $channels['_pilot']=IdentityPilot::configure($input['pilot'],compact('policy','channels')+['instructions'=>$text]);
             }
             $result=db()->query('UPDATE payment_options SET policy=?,instructions=?,channels=?,revision=revision+1 WHERE id=1 AND revision=?',
                 [$policy,trim($text),json_encode($channels,JSON_THROW_ON_ERROR),(int)($input['revision']??-1)]);
