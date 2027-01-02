@@ -64,7 +64,17 @@ class Project
         };
     }
 
-    public const VISIBLE = "COALESCE(sale_mode,'') <> 'hidden' AND LOWER(TRIM(COALESCE(status,''))) NOT IN ('draft','hidden')";
+    // Public merchandising only. Historical orders and staff lookups still use the original IDs.
+    public const EDITIONS = ['cheetah-enterprise' => 'Cheetah', 'cheetah-lite' => 'Cheetah Lite'];
+    public const SOFTWARE = "(COALESCE(is_software,0) = 1 OR COALESCE(status,'') = 'For sale')";
+
+    public static function visible(): string
+    {
+        // Only fixed application constants enter the query, never CMS or request input.
+        $editions = implode("','", array_keys(self::EDITIONS));
+        return "slug <> 'sawi-store' AND (NOT " . self::SOFTWARE . " OR slug IN ('$editions')) AND " .
+            "COALESCE(sale_mode,'') <> 'hidden' AND LOWER(TRIM(COALESCE(status,''))) NOT IN ('draft','hidden','archived','discontinued')";
+    }
 
     public static function ensureColumnsExist(): void
     {
@@ -115,8 +125,10 @@ class Project
     public static function offer(array $row, ?int $now = null): array
     {
         $row['is_software'] = !empty($row['is_software']) || ($row['status'] ?? '') === 'For sale';
+        $edition = self::EDITIONS[$row['slug'] ?? ''] ?? null;
+        if ($edition && $row['is_software']) $row['title'] = $edition;
         $mode = $row['sale_mode'] ?? 'direct';
-        $available = !in_array($mode,['hidden','unavailable'],true) && $row['is_software'] && !in_array(strtolower(trim($row['status'] ?? '')),
+        $available = $edition !== null && !in_array($mode,['hidden','unavailable'],true) && $row['is_software'] && !in_array(strtolower(trim($row['status'] ?? '')),
             ['unavailable','archived','discontinued','draft','hidden','sold out'], true);
         $promo = trim($row['promo_price'] ?? '');
         $end = strtotime(($row['promo_until_utc'] ?? '1970-01-01') . ' UTC');
@@ -135,22 +147,22 @@ class Project
     public static function all(): array
     {
         self::ensureColumnsExist();
-        return db()->fetchAll("SELECT * FROM `projects` WHERE `slug` != 'sawi-store' AND " . self::VISIBLE . " ORDER BY `sort_order` ASC, `id` DESC");
+        return db()->fetchAll("SELECT * FROM `projects` WHERE " . self::visible() . " ORDER BY `sort_order` ASC, `id` DESC");
     }
 
     public static function readyMadeProducts(): array
     {
         self::ensureColumnsExist();
         return db()->fetchAll("SELECT * FROM `projects` 
-            WHERE (`is_software` = 1 OR `status` = 'For sale') 
-            AND `slug` != 'sawi-store' AND " . self::VISIBLE . "
+            WHERE " . self::SOFTWARE . "
+            AND " . self::visible() . "
             ORDER BY `sort_order` ASC, `id` DESC");
     }
 
     public static function portfolioWorks(?string $category = null): array
     {
         self::ensureColumnsExist();
-        $sql = "SELECT * FROM `projects` WHERE `slug` != 'sawi-store' AND " . self::VISIBLE;
+        $sql = "SELECT * FROM `projects` WHERE " . self::visible();
         $params = [];
 
         if ($category && $category !== 'all') {
@@ -185,7 +197,7 @@ class Project
             return self::readyMadeProducts();
         }
         if ($category === 'client-work') {
-            return db()->fetchAll("SELECT * FROM `projects` WHERE (`is_software` = 0 OR `is_software` IS NULL) AND `status` != 'For sale' AND `slug` != 'sawi-store' AND " . self::VISIBLE . " ORDER BY `sort_order` ASC, `id` DESC");
+            return db()->fetchAll("SELECT * FROM `projects` WHERE (`is_software` = 0 OR `is_software` IS NULL) AND `status` != 'For sale' AND " . self::visible() . " ORDER BY `sort_order` ASC, `id` DESC");
         }
         return self::portfolioWorks($category);
     }
@@ -193,9 +205,9 @@ class Project
     public static function categoryCounts(): array
     {
         self::ensureColumnsExist();
-        $all = (int)(db()->fetchOne("SELECT COUNT(*) as cnt FROM `projects` WHERE `slug` != 'sawi-store' AND " . self::VISIBLE)['cnt'] ?? 0);
-        $software = (int)(db()->fetchOne("SELECT COUNT(*) as cnt FROM `projects` WHERE (`is_software` = 1 OR `status` = 'For sale') AND `slug` != 'sawi-store' AND " . self::VISIBLE)['cnt'] ?? 0);
-        $clientWork = (int)(db()->fetchOne("SELECT COUNT(*) as cnt FROM `projects` WHERE (`is_software` = 0 OR `is_software` IS NULL) AND `status` != 'For sale' AND `slug` != 'sawi-store' AND " . self::VISIBLE)['cnt'] ?? 0);
+        $all = (int)(db()->fetchOne("SELECT COUNT(*) as cnt FROM `projects` WHERE " . self::visible())['cnt'] ?? 0);
+        $software = (int)(db()->fetchOne("SELECT COUNT(*) as cnt FROM `projects` WHERE " . self::SOFTWARE . " AND " . self::visible())['cnt'] ?? 0);
+        $clientWork = (int)(db()->fetchOne("SELECT COUNT(*) as cnt FROM `projects` WHERE (`is_software` = 0 OR `is_software` IS NULL) AND `status` != 'For sale' AND " . self::visible())['cnt'] ?? 0);
 
         $counts = [
             'all'         => $all,
@@ -204,7 +216,7 @@ class Project
         ];
 
         foreach (self::CATEGORIES as $key => $name) {
-            $cnt = (int)(db()->fetchOne("SELECT COUNT(*) as cnt FROM `projects` WHERE `slug` != 'sawi-store' AND " . self::VISIBLE . " AND `category` = :cat", ['cat' => $key])['cnt'] ?? 0);
+            $cnt = (int)(db()->fetchOne("SELECT COUNT(*) as cnt FROM `projects` WHERE " . self::visible() . " AND `category` = :cat", ['cat' => $key])['cnt'] ?? 0);
             $counts[$key] = $cnt;
         }
 
@@ -224,7 +236,7 @@ class Project
     public static function findBySlug(string $slug): ?array
     {
         self::ensureColumnsExist();
-        return db()->fetchOne("SELECT * FROM `projects` WHERE `slug` = :slug AND " . self::VISIBLE . " LIMIT 1", ['slug' => $slug]);
+        return db()->fetchOne("SELECT * FROM `projects` WHERE `slug` = :slug AND " . self::visible() . " LIMIT 1", ['slug' => $slug]);
     }
 
     public static function findById(int $id): ?array
@@ -236,7 +248,7 @@ class Project
     public static function getFeatured(): array
     {
         self::ensureColumnsExist();
-        return db()->fetchAll("SELECT * FROM `projects` WHERE `featured` = 1 AND " . self::VISIBLE . " ORDER BY `sort_order` ASC");
+        return db()->fetchAll("SELECT * FROM `projects` WHERE `featured` = 1 AND " . self::visible() . " ORDER BY `sort_order` ASC");
     }
 
     public static function create(array $data): int

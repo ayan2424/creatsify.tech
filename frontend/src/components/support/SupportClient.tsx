@@ -29,10 +29,16 @@ export function SupportClient({
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [company, setCompany] = useState('');
-  const [supportType, setSupportType] = useState('software_support');
-  const [offeringName, setOfferingName] = useState(
-    initialOffering || projects[0]?.title || 'Cheetah Enterprise'
-  );
+  const priorPurchase = 'Earlier purchase';
+  const requested = initialOffering.trim().toLowerCase();
+  const matches = (item: { title: string; slug: string }) =>
+    [item.title.toLowerCase(), item.slug, item.slug.replaceAll('-', ' ')].includes(requested);
+  const service = services.find(matches);
+  const software = projects.find(matches);
+  const [supportType, setSupportType] = useState(service ? 'service_delivery' : 'software_support');
+  const [product, setProduct] = useState(software?.title || (!requested && projects[0]?.title) || priorPurchase);
+  const [earlier, setEarlier] = useState(!software && !service ? initialOffering.slice(0, 120) : '');
+  const [serviceName, setServiceName] = useState(service?.title || services[0]?.title || 'Other service');
   const [purchaseRef, setPurchaseRef] = useState('');
   const [serverEnv, setServerEnv] = useState('aaPanel / Nginx / PHP 8.4');
   const [domainUrl, setDomainUrl] = useState('');
@@ -77,7 +83,7 @@ export function SupportClient({
           whatsapp,
           support_type: supportType,
           offering_type: supportType.startsWith('software') || supportType === 'billing_license' ? 'software' : 'service',
-          offering_name: offeringName,
+          offering_name: selectedConfig.refRequired ? (product === priorPurchase ? earlier.trim() : product) : serviceName,
           purchase_reference: purchaseRef,
           server_environment: serverEnv,
           domain_url: domainUrl,
@@ -232,26 +238,25 @@ export function SupportClient({
             <label className="block text-xs font-semibold text-[var(--text)]">
               Product or Service *
               <select
-                value={offeringName}
-                onChange={(e) => setOfferingName(e.target.value)}
+                required
+                value={selectedConfig.refRequired ? product : serviceName}
+                onChange={(e) => selectedConfig.refRequired ? setProduct(e.target.value) : setServiceName(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm font-normal text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
               >
-                <optgroup label="Commercial Software">
-                  {projects.map((p) => (
-                    <option key={p.slug} value={p.title}>
-                      {p.title}
-                    </option>
-                  ))}
-                </optgroup>
-                <optgroup label="Agency Services">
-                  {services.map((s) => (
-                    <option key={s.slug} value={s.title}>
-                      {s.title}
-                    </option>
-                  ))}
-                </optgroup>
+                {(selectedConfig.refRequired ? projects : services).map((item) => (
+                  <option key={item.slug} value={item.title}>{item.title}</option>
+                ))}
+                {selectedConfig.refRequired ? <option>{priorPurchase}</option> : <option>Other service</option>}
               </select>
             </label>
+            {selectedConfig.refRequired && product === priorPurchase && (
+              <label className="block text-xs font-semibold text-[var(--text)]">
+                Product name on your receipt *
+                <input required maxLength={120} pattern=".*\S.*" value={earlier}
+                  onChange={(e) => setEarlier(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm font-normal" />
+              </label>
+            )}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">

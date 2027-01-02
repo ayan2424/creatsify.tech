@@ -28,7 +28,7 @@ INSERT INTO `settings` (`key`, `value`, `group_name`) VALUES
 ('founder_bio', 'Ayan is the founder of Creatsify. He studies AI in the ACCP program at Aptech, and builds and sells real software: web platforms, mobile apps, desktop tools and WordPress stores.', 'founder'),
 ('founder_github', 'https://github.com/ayan2424', 'founder'),
 ('founder_linkedin', 'https://linkedin.com/in/muhammadayanshamim', 'founder'),
-('meta_keywords', 'Creatsify, Software Studio, Courier software, Cheetah, Cheezify, PHP, Admin panels, Web Development', 'seo'),
+('meta_keywords', 'Creatsify, Software Studio, Courier software, Cheetah, Cheetah Lite, PHP, Admin panels, Web Development', 'seo'),
 ('meta_description', 'Creatsify is a software studio building ready-made courier and store software, plus custom websites, admin panels and apps for clients worldwide.', 'seo'),
 ('smtp_host', 'smtp.mailtrap.io', 'mail'),
 ('smtp_port', '2525', 'mail'),
@@ -66,9 +66,8 @@ ON DUPLICATE KEY UPDATE `title`=VALUES(`title`);
 
 -- 5. Portfolio Projects (10 Items)
 INSERT INTO `projects` (`title`, `slug`, `category`, `client`, `featured`, `summary`, `description`, `image_url`, `live_url`, `tech_stack`, `status`, `sort_order`) VALUES
-('Cheetah Enterprise', 'cheetah-enterprise', 'saas', NULL, 1, 'Courier, warehouse and multi-branch logistics platform with 7 role portals, store sync and the Flutter driver and picker app.', 'The full Cheetah system for courier and warehouse businesses: branch management, rider assignment, merchant portals, cash-on-delivery reconciliation, live tracking, proof of delivery and a Flutter app for drivers and pickers. Comes with full source code and white-label rights.', NULL, 'https://cheetah.ayan24.me', 'PHP, MySQL, JavaScript, Flutter', 'For sale', 1),
+('Cheetah', 'cheetah-enterprise', 'saas', NULL, 1, 'Courier, warehouse and multi-branch logistics platform with 7 role portals, store sync and the Flutter driver and picker app.', 'The full Cheetah system for courier and warehouse businesses: branch management, rider assignment, merchant portals, cash-on-delivery reconciliation, live tracking, proof of delivery and a Flutter app for drivers and pickers. Comes with full source code and white-label rights.', NULL, 'https://cheetah.ayan24.me', 'PHP, MySQL, JavaScript, Flutter', 'For sale', 1),
 ('Cheetah Lite', 'cheetah-lite', 'saas', NULL, 1, 'A lighter, courier-only edition. No warehouse module and no picker role.', 'The smaller Cheetah edition for businesses that only run courier deliveries. Shipment booking, rider assignment, tracking and cash-on-delivery, without the warehouse module. Comes with full source code and white-label rights.', NULL, 'https://cheetah-lite.ayan24.me', 'PHP, MySQL, JavaScript', 'For sale', 2),
-('Cheezify', 'cheezify', 'stores', NULL, 1, 'Online cheese store with its own admin panel, built for a client, with cold-chain delivery zones and SEO-ready pages.', 'A complete online store and admin panel written in pure PHP with a hand-built MVC structure and no framework. Product catalog, cart, delivery zones and order management. Available as ready-made software.', NULL, 'https://cheezify.ayan24.me', 'PHP, MySQL, JavaScript', 'For sale', 3),
 ('Sawi Store', 'sawi-store', 'stores', NULL, 0, 'WordPress and WooCommerce online store built with Elementor.', 'An e-commerce website built on WordPress with Elementor and WooCommerce.', NULL, NULL, 'WordPress, Elementor, WooCommerce', 'Delivered', 4)
 ON DUPLICATE KEY UPDATE `title`=VALUES(`title`), `category`=VALUES(`category`), `featured`=VALUES(`featured`), `summary`=VALUES(`summary`), `description`=VALUES(`description`), `live_url`=VALUES(`live_url`), `tech_stack`=VALUES(`tech_stack`), `status`=VALUES(`status`), `sort_order`=VALUES(`sort_order`);
 

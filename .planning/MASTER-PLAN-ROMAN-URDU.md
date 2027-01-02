@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.16
+Version 1.17
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -634,7 +634,9 @@ Refresh aur Back ya Forward par sahi tab khule. Dawat ka token parhte hi address
 
 ## P8 — Cheetah ki products aur sales
 
-### P8.1 [planned] Sirf do public products
+### P8.1 [done] Sirf do public products
+
+**Tabdeeli** — Nayi offers sirf Cheetah aur Cheetah Lite ki hain. Purani products ke sales links, seed aur nayi quotes mein selection hatayi. Purane buyers ki support aur history mehfooz hain. Local API, sitemap, price, purani quotes, refund, downloads, build, types aur aath routes chaar sizes par pass hue. Koi record delete ya bahar ki listing tabdeel nahi ki.
 
 Cheetah (cheetah-enterprise) aur Cheetah Lite (cheetah-lite) rakhein. PHP mein public catalogue ka aik rule ho. Cheezify, RestroMaster POS aur ViddMate ko sales aur public product list se hata dein. Project records, purane orders, files, doosre kaam aur services mehfooz rahein.
 

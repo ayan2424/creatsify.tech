@@ -61,8 +61,7 @@ export function ContactSection({
   // Bookmarks from the old form include the old price in their option label.
   const query = preselectedOffering.replace(/\s+license(?:\s+\(.*\))?$/i, '').toLowerCase();
   const match = licenses.find(({ product: p }) =>
-    [p.title.toLowerCase(), p.slug, p.slug.replaceAll('-', ' ')].includes(query) ||
-    (p.slug === 'cheezify' && query === 'cheezify food & pos'));
+    [p.title.toLowerCase(), p.slug, p.slug.replaceAll('-', ' ')].includes(query));
   const requested = match?.label ?? (/\blicense\b/i.test(preselectedOffering) ||
     products.some(p => p.title.toLowerCase() === query || p.slug === query)
     ? 'Customize Ready-Made Software For My Business' : preselectedOffering);

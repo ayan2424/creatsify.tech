@@ -63,7 +63,7 @@ class PublicApiController
         try {
             Project::ensureColumnsExist();
             $rows = db()->fetchAll("SELECT id, slug, title, price, promo_price, promo_until_utc, sale_mode, gumroad_product_id, gumroad_url, status, is_software
-                FROM projects WHERE (status = 'For sale' OR is_software = 1) AND slug != 'sawi-store' AND " . Project::VISIBLE . "
+                FROM projects WHERE " . Project::SOFTWARE . " AND " . Project::visible() . "
                 ORDER BY featured DESC, sort_order ASC, id DESC LIMIT 4");
             $footerProducts = array_map([Project::class, 'offer'], $rows);
         } catch (\Throwable $e) {

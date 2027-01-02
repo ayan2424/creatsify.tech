@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.16
+Version 1.17
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -634,7 +634,9 @@ Preserve the selected view on refresh and browser navigation. Remove the invitat
 
 ## P8 — Cheetah catalogue and sales
 
-### P8.1 [planned] Only two public products
+### P8.1 [done] Only two public products
+
+**Release** — Limited new offers to Cheetah and Cheetah Lite. Retired product sales links, legacy seeds and outdated proposal selections are excluded. Earlier buyers retain support and history. Local API, sitemap, pricing, prior quotes, refunds, portal downloads, build, types and eight browser routes at four widths passed. No rows deleted or external listings changed.
 
 Keep Cheetah (cheetah-enterprise) and Cheetah Lite (cheetah-lite). Use a single public catalogue rule in PHP. Retire Cheezify, RestroMaster POS and ViddMate from sales and discovery without deleting project rows, historical orders or files. Keep unrelated work and services intact.
 

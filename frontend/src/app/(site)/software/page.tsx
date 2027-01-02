@@ -12,7 +12,7 @@ export const revalidate = 60;
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/software',
     'Ready-Made Commercial Software Platforms',
-    'License battle-tested white-label courier, POS, and SaaS platforms directly from Creatsify on Gumroad with 100% unlocked source code and first-party support.',
+    'Compare Cheetah and Cheetah Lite for courier operations, warehouse workflows and first-party support.',
   );
 }
 
@@ -25,7 +25,7 @@ export default async function SoftwarePage() {
         <StudioScene scene="software">
           <div className="max-w-3xl">
             <h1>Software for sale</h1>
-            <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">License source code on Gumroad or ask us to customize a product.</p>
+            <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">Choose the courier software that fits your operation, or request a custom setup.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/support" className="btn-ghost">
                 <LifeBuoy className="h-4 w-4 text-[var(--accent)]" />

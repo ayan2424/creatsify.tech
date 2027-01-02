@@ -42,11 +42,11 @@ final class ChatGuide
         }
         if ($topic==='pricing') {
             foreach (Project::readyMadeProducts() as $row) {
-                $name = str_replace('-', ' ', $row['slug']);
-                if (stripos($query, $name) === false && stripos($query, $row['title']) === false) continue;
                 $offer = Project::offer($row);
+                if ($row['slug'] === 'cheetah-enterprise' && preg_match('/cheetah[- ]lite/i', $query)) continue;
+                if (stripos($query, str_replace('-', ' ', $row['slug'])) === false && stripos($query, $offer['title']) === false) continue;
                 $price = $offer['available'] ? ($offer['price'] ?? 'Request a quote') : 'Currently unavailable';
-                return $row['title'].' — '.$price."\n/portfolio/".$row['slug'];
+                return $offer['title'].' — '.$price."\n/portfolio/".$row['slug'];
             }
             return ServicePackage::chatPrices($query);
         }

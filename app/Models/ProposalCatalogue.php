@@ -29,20 +29,23 @@ final class ProposalCatalogue
     {
         $package=$kind==='package';
         $sql=$package ? 'SELECT id,title,price,billing_unit FROM service_packages WHERE is_active=1'
-            : "SELECT id,title,price,status,is_software,promo_price,promo_until_utc,sale_mode FROM projects
-                WHERE (is_software=1 OR status='For sale') AND slug<>'sawi-store' AND COALESCE(sale_mode,'') <> 'hidden'";
+            : "SELECT id,slug,title,price,status,is_software,promo_price,promo_until_utc,sale_mode FROM projects
+                WHERE " . Project::SOFTWARE . " AND " . Project::visible();
         $args=[];
         if ($ids!==null) {
             if (!$ids) return;
             $args=array_values($ids);
             $sql.=' AND id IN ('.implode(',',array_fill(0,count($args),'?')).')';
-        } elseif ($query!=='') {
+        } elseif ($package && $query!=='') {
             $sql.=" AND title LIKE ? ESCAPE '!'";
             $args[]='%'.strtr(mb_substr(trim($query),0,100),['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
         }
         $stmt=db()->query($sql.' ORDER BY id'.($ids===null?'':' LOCK IN SHARE MODE'),$args);
         while ($row=$stmt->fetch()) {
-            if (!$package) $row=Project::offer($row);
+            if (!$package) {
+                $row=Project::offer($row);
+                if ($ids===null && !str_contains(mb_strtolower($row['title']),mb_strtolower(trim($query)))) continue;
+            }
             $price=self::parse((string)($row['price']??''));
             if (!$price) continue;
             $unit=$package?ltrim(trim((string)$row['billing_unit']),'/'):'license';

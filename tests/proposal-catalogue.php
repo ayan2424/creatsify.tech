@@ -24,7 +24,7 @@ foreach (['$1,500.50','$500+','PKR 25000','£390','€99.90','POA','1,000','$1,2
     db()->insert('service_packages',['id'=>$i+1,'title'=>'Package '.($i+1),'price'=>$price,'billing_unit'=>$i===8?'+':'month','is_active'=>$i===9?0:1]);
 }
 foreach (['direct','unavailable','inquiry','direct'] as $i=>$mode) {
-    db()->insert('projects',['id'=>$i+1,'title'=>'Product '.($i+1),'slug'=>'product-'.$i,'price'=>'$59','status'=>$i===3?'draft':'For sale','is_software'=>1,'sale_mode'=>$mode,
+    db()->insert('projects',['id'=>$i+1,'title'=>'Product '.($i+1),'slug'=>[0=>'cheetah-enterprise',2=>'cheetah-lite'][$i]??'product-'.$i,'price'=>'$59','status'=>$i===3?'draft':'For sale','is_software'=>1,'sale_mode'=>$mode,
         'promo_price'=>'$49','promo_until_utc'=>$i===2?'2001-01-01 10:00':'2099-01-01 10:00']);
 }
 $role='editor';
@@ -36,9 +36,9 @@ check($items[0]['price']===150050 && $items[0]['description']==='Package 1 / mon
 check($items[2]['price']===4900 && $items[3]['price']===5900,'Apply current and expired promotions consistently');
 check(Catalogue::browse('','PKR',1)['rows'][0]['price']===2500000 && Catalogue::browse('','GBP',1)['rows'][0]['price']===39000
     && Catalogue::browse('','EUR',1)['rows'][0]['price']===9990,'Match currency without conversion');
-check(count(Catalogue::browse('Product','USD',1)['rows'])===2 && !Catalogue::browse('%','USD',1)['rows'],'Search literal published titles');
+check(count(Catalogue::browse('Cheetah','USD',1)['rows'])===2 && !Catalogue::browse('%','USD',1)['rows'],'Search literal published titles');
 $package=['catalogue'=>'package:1','description'=>'Package 1 / month','price'=>'1500.50','qty'=>2];
-$product=['catalogue'=>'software:1','description'=>'Product 1 / license','price'=>'49','qty'=>1];
+$product=['catalogue'=>'software:1','description'=>'Cheetah / license','price'=>'49','qty'=>1];
 $draft=['title'=>'Launch','scope'=>'Shop','currency'=>'USD','lines'=>[$package,$product]];
 $id=Proposal::save(1,$draft);
 $tpl=ProposalTemplate::save($draft);
@@ -48,6 +48,10 @@ foreach (['price'=>'0','description'=>'Another product','catalogue'=>'software:2
     denied(fn()=>Proposal::save(1,['lines'=>[[$field=>$value]+$product]]+$draft),409,"Revalidate $field");
 }
 denied(fn()=>Proposal::save(1,['lines'=>[['catalogue'=>'other:1']+$package]]+$draft),0,'Reject unknown sources');
+db()->query("UPDATE projects SET slug='retired' WHERE id=1");
+denied(fn()=>Proposal::save(1,$draft),409,'Retired offer fails locked recheck even at unchanged price');
+check(Proposal::read(1,$id)['total']===305000,'Historical quote survives removal');
+db()->query("UPDATE projects SET slug='cheetah-enterprise' WHERE id=1");
 db()->query("UPDATE projects SET promo_until_utc='2000-01-01 00:00' WHERE id=1");
 denied(fn()=>Proposal::save(1,$draft),409,'Reject expired promotional price during save');
 db()->query("UPDATE service_packages SET price='$120' WHERE id=1");

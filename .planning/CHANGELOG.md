@@ -1,5 +1,11 @@
 # Release history
 
+## P8.1 · creatsify-p8.1 · done
+
+Limited new offers to Cheetah and Cheetah Lite. Retired product sales links, legacy seeds and outdated proposal selections are excluded. Earlier buyers retain support and history. Local API, sitemap, pricing, prior quotes, refunds, portal downloads, build, types and eight browser routes at four widths passed. No rows deleted or external listings changed.
+
+Baseline `904ad8b`. To roll back, run `git revert creatsify-p8.1`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## Plan v1.16 · planning only
 
 P8–P12 add 21 planned steps. Start with two Cheetah editions. Six earlier checks remain active. No product, price, database or runtime change in this revision. Baseline a9f6eca. Revert the plan commit to restore v1.15.

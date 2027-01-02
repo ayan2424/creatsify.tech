@@ -1,8 +1,10 @@
 # Where to resume
 
-**Version 1.16 · Next P8.1 · Latest implementation P7.18**
+**Version 1.17 · Next P8.2 · Latest implementation P8.1**
 
-Start with [P8](phases/P8.md). Planning only at v1.16. Baseline a9f6eca has five public software entries, all in inquiry mode. The target is Cheetah and Cheetah Lite. Preserve buyer history. Collect production evidence in parallel with P8 and review each milestone before moving on. P9–P12 extend existing features. The six open acceptance checks retain their original IDs.
+Limited new offers to Cheetah and Cheetah Lite. Retired product sales links, legacy seeds and outdated proposal selections are excluded. Earlier buyers retain support and history. Local API, sitemap, pricing, prior quotes, refunds, portal downloads, build, types and eight browser routes at four widths passed. No rows deleted or external listings changed.
+
+See [P8](phases/P8.md). Check active items independently and review each milestone.
 
 P0–P7 website and V7 code releases have shipped. Review the external evidence before closing acceptance. Six acceptance checks remain open for external evidence (P0.2, P0.5, P0.6, P0.8, P1.3 and P7.1).
 

@@ -8,7 +8,7 @@ require 'app/Controllers/GumroadWebhookController.php';
 $ddl = db()->fetchOne("SHOW CREATE TABLE projects")['Create Table'];
 db()->query(str_replace('CREATE TABLE','CREATE TEMPORARY TABLE',$ddl));
 Project::ensureColumnsExist();
-$row = ['title'=>'Shop','slug'=>'shop','status'=>'For sale','price'=>'$19','gumroad_product_id'=>'item'];
+$row = ['title'=>'Shop','slug'=>'cheetah-enterprise','status'=>'For sale','price'=>'$19','gumroad_product_id'=>'item'];
 check(Project::offer($row)['checkout_mode']==='inquiry','Fall back to inquiry without a checkout link');
 foreach (['https://gumroad.com.example.org/l/x','https://gumroad.com@invalid.org/l/x','/local','http://gumroad.com/l/x'] as $url) {
     check(!Project::checkoutUrl($url),'Reject unofficial checkout link');

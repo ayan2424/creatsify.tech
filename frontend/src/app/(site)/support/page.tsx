@@ -27,7 +27,7 @@ export default async function SupportPage({
 
   return (
     <SupportClient
-      projects={projData.projects}
+      projects={projData.software}
       services={services}
       initialOffering={offering}
     />
