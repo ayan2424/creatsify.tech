@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.26
+Version 1.27
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -704,7 +704,7 @@ Offer on-demand Cheetah demos on an isolated origin with sample data, disabled p
 
 ### P9.3 [done] Responsive media and sharing
 
-**Release** — Preserve public CMS originals and generate responsive WebP sizes, PNG fallback for WebP uploads and social JPEGs with GD. Added preview, download and rebuild in Media. Tested missing GD, retry and byte-identical recovery. The local Cheetah comparison transferred 35,760 bytes at 390px and 72,068 at 1440px with no observed layout shift. Forced WebP failure loaded JPEG. Metadata matched. No Fluffy assets changed. Remove sensitive metadata before uploading public assets. Host GD support needs confirmation.
+**Release** — Preserve public CMS originals and generate responsive WebP sizes, PNG fallback for WebP uploads and social JPEGs with GD. Added preview, download and rebuild in Media. Tested missing GD, retry and byte-identical recovery. The local Cheetah comparison transferred 35,760 bytes at 390px and 72,068 at 1440px with no observed layout shift. Forced WebP failure loaded JPEG. Metadata matched. No Fluffy assets changed. Remove sensitive metadata before uploading public assets. Host GD support needs confirmation. Repeat checks exposed a desktop footer shift of 0.206 during page loading and a WebP error that could precede hydration. Reserved a full viewport for the loading state and detect failed sources on mount. Retested mobile, desktop and early WebP failure twice. The image test now requires layout shift below 0.1.
 
 Extend existing WebP optimization with responsive variants, fallback formats and social previews. Keep original files and review Fluffy variants manually.
 

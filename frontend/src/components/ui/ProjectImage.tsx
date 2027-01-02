@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useState, useCallback} from 'react';
 import type { ProjectItem } from '@/types/creatsify';
 import type { ImgHTMLAttributes } from 'react';
 
@@ -29,10 +29,14 @@ export function ProjectImage({src, alt, sizes, variants, ...props}:Props) {
   const version = isProjectArt(src) ? '?v=2' : '';
   const webp = name ? file + '-640.webp' + version + ' 640w, ' + file + '.webp' + version + ' ' + width + 'w' : variants?.webp;
   const fallback = name ? file + '.jpg' + version : variants?.fallback || src;
+  // A cached failure can fire before React attaches its error listener.
+  const checkSource = useCallback((image:HTMLImageElement | null) => {
+    if (webp && image?.complete && image.currentSrc && !image.naturalWidth) fail(src);
+  }, [webp, src]);
   return (
     <picture style={{ display: 'contents' }}>
       {webp && failed!==src && <source type="image/webp" sizes={sizes} srcSet={webp} />}
-      <img {...props} width={width || props.width} height={height || props.height}
+      <img {...props} ref={checkSource} width={width || props.width} height={height || props.height}
         src={fallback} alt={alt} decoding="async" onError={event=>{
           if (webp && failed!==src) fail(src);
           else props.onError?.(event);

@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.26
+Version 1.27
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -704,7 +704,7 @@ Cheetah ka demo click par alag origin par sample data se khule. Asal credentials
 
 ### P9.3 [done] Media aur sharing
 
-**Tabdeeli** — CMS ki public original file mehfooz rehti hai. GD se WebP sizes, WebP ka PNG fallback aur social JPEG bante hain. Media mein preview, original download aur dobara banana shamil hain. GD ke baghair, retry aur original ki bahali test hui. Local Cheetah tasveer mobile par 35,760 aur desktop par 72,068 bytes thi. Layout nahi hila. WebP fail hone par JPEG dikha. Metadata mila. Fluffy ki files nahi badlin. Public upload se pehle private metadata hata dein. Server par GD ki tasdeeq baqi hai.
+**Tabdeeli** — CMS ki public original file mehfooz rehti hai. GD se WebP sizes, WebP ka PNG fallback aur social JPEG bante hain. Media mein preview, original download aur dobara banana shamil hain. GD ke baghair, retry aur original ki bahali test hui. Local Cheetah tasveer mobile par 35,760 aur desktop par 72,068 bytes thi. Layout nahi hila. WebP fail hone par JPEG dikha. Metadata mila. Fluffy ki files nahi badlin. Public upload se pehle private metadata hata dein. Server par GD ki tasdeeq baqi hai. Dobara jaanch mein loading par desktop footer 0.206 hila aur kabhi React tayyar hone se pehle WebP fail hua. Ab loading screen poori jagah rakhti hai aur pehle fail hui tasveer ko bhi fallback milta hai. Mobile, desktop aur WebP failure do baar check kiye. Test mein layout shift 0.1 se kam hona zaroori hai.
 
 WebP ke saath mukhtalif sizes, fallback formats aur social previews dein. Original files bachayein aur Fluffy ki har nayi copy khud dekhein.
 

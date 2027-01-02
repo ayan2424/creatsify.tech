@@ -1,5 +1,11 @@
 # Release history
 
+## P9.3A · creatsify-p9.3a · Image fallback and loading stability
+
+Repeat checks exposed a desktop footer shift of 0.206 during page loading and a WebP error that could precede hydration. Reserved a full viewport for the loading state and detect failed sources on mount. Retested mobile, desktop and early WebP failure twice. The image test now requires layout shift below 0.1.
+
+Baseline `e3eaaaa`. To roll back, run `git revert creatsify-p9.3a`, rebuild and repeat the image tests.
+
 ## P9.4 · creatsify-p9.4 · done
 
 Homepage publishers can schedule one expiring announcement. A Super Admin controls the optional maintenance view for up to 24 hours. Shared preview is private until saved. Tested permissions, stale edits, expiry, dismissal and removal. During local maintenance the admin, client, release, public API and callback handler remained reachable. Checked sharing and structured facts for four local projects. This is a public page view with normal HTTP responses, not an API shutdown. No production maintenance activated. Clear any scheduled window before rollback.

@@ -13,9 +13,11 @@ with sync_playwright() as p:
   t.wait_for_timeout(1350)
   img=t.locator('.case-figure img').first
   img.scroll_into_view_if_needed()
+  t.wait_for_function("() => document.querySelector('.case-figure img')?.naturalWidth > 0")
   t.wait_for_timeout(400)
   print(width,fail,img.evaluate("e=>[e.currentSrc,e.naturalWidth,e.width,performance.getEntriesByName(e.currentSrc).at(-1)?.transferSize,window.shift]"),flush=True)
   assert img.evaluate('e=>e.complete&&e.naturalWidth>0')
+  assert t.evaluate('window.shift')<0.1
   assert img.evaluate("e=>Boolean(e.width && e.height && e.getAttribute('width') && e.getAttribute('height'))")
   assert ('.jpg' in img.evaluate('e=>e.currentSrc'))==fail
   assert t.locator('meta[property="og:image"]').first.get_attribute('content')==t.locator('meta[name="twitter:image"]').first.get_attribute('content')
