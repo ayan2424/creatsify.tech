@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.20 · Next P8.5 · Latest implementation P8.4**
+**Version 1.21 · Next P8.6 · Latest implementation P8.5**
 
-Added scope estimates, a 14-day PDF and structured one-time CRM intake. The 15% bundle discount applies to two or more individual extras, never to package rates. Unsupported currencies go to staff. Build, types, server recalculation, expiry, four viewport sizes and a local mobile PDF download with a simulated failed inquiry retry passed. Production PDF rendering depends on the existing export libraries.
+Added expiring inquiry-email links, shared appointment slots, rescheduling, cancellation, time-zone display, calendar files and separately expiring project capacity. Passed 39 isolated checks including simultaneous claims, mock mail, CSRF and access expiry. Browser checks used simulated delivery and four widths. Real booking remains off until HTTPS, discovery key, secure SMTP and a healthy worker are configured. Before rollback pause scheduling and preserve slot guards through outstanding appointments.
 
 See [P8](phases/P8.md). Check active items independently and review each milestone.
 

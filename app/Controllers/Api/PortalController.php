@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace App\Controllers\Api;
 
 use App\Helpers\{DeskMfa,Mailer};
-use App\Models\{ClientHistory,DeskSession};
+use App\Models\{ClientHistory,DeskSession,Discovery};
 use App\Portal\{Identity,Overview,Projects,Accounts,Library,PackageDownload,Support};
 use Core\{Request,Response};
 use DomainException;
@@ -48,9 +48,11 @@ final class PortalController
             }
             if (!has_role('super_admin')) throw new DomainException('Super Admin required.',403);
             $post=$r->getMethod()==='POST';
-            $slots=Support::slots($post?$r->all():null);
+            $capacityChange=$post && in_array($r->input('kind'),['capacity','hide_capacity'],true);
+            $capacity=Discovery::capacity($capacityChange?$r->all():null);
+            $slots=Support::slots($post && !$capacityChange?$r->all():null);
             if ($post) audit_log('portal_availability','booking',(int)$r->input('starts'),'Updated studio availability');
-            return Response::json(['slots'=>$slots],200,self::HEADERS);
+            return Response::json(['slots'=>$slots,'capacity'=>$capacity,'ready'=>Discovery::ready()],200,self::HEADERS);
         } catch (DomainException $e) { return $this->error($e); }
     }
 

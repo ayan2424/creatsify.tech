@@ -29,6 +29,7 @@ try {
     $optional['SMTP configured'] = !in_array(setting('smtp_host',''),['','localhost'],true);
     $optional['SMS configured'] = MessageChannel::ready('sms');
     $optional['WhatsApp configured'] = MessageChannel::ready('whatsapp');
+    $optional['Discovery links enabled and ready'] = \App\Models\Discovery::ready();
     $optional['Newsletter configured'] = StudioJobs::ready();
 } catch (Throwable) {
     $required['Database and settings readable'] = false;

@@ -13,3 +13,5 @@ $router->group(['prefix'=>'/api/v1/admin','middleware'=>['auth','csrf','demo']],
 });
 $router->get('/api/v1/client/{action}',[PortalController::class,'handle']);
 $router->post('/api/v1/client/{action}',[PortalController::class,'handle'],['csrf','demo']);
+$router->get('/api/v1/discovery',[\App\Controllers\Api\DiscoveryController::class,'handle']);
+$router->post('/api/v1/discovery',[\App\Controllers\Api\DiscoveryController::class,'handle'],['csrf','demo']);

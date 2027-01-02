@@ -2,6 +2,7 @@
 
 import { useHomeBlock } from './LayoutContext';
 
+import { DiscoveryLink, ProjectCapacity } from '@/components/Discovery';
 import { BriefChecklist } from './BriefChecklist';
 import { StudioScene } from '@/components/ui/StudioScene';
 import React, { useEffect, useRef, useState } from 'react';
@@ -200,6 +201,7 @@ export function ContactSection({
               <p className="om-sec-sub">{copy?.subtitle || 'Tell us what you need and when you want to launch.'}</p>
             </>
           )}
+          {standalone && <ProjectCapacity />}
           <BriefChecklist contact={!!(name.trim() && email.trim())}
             service={!!projectType} details={!!message.trim()} />
           {standalone && <p className="my-5 text-sm leading-7">
@@ -265,6 +267,7 @@ export function ContactSection({
               {!standalone && <img className="mr-2 inline-block" width={44} height={44} alt=""
                 src={'/fluffy/poster-' + (status.type === 'success' ? 'wave' : 'think') + '.webp?v=7.4'} />}
               {status.text}
+              {status.type === 'success' && <DiscoveryLink />}
             </motion.div>
           )}
 

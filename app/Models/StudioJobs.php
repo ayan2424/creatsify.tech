@@ -197,17 +197,24 @@ final class StudioJobs
         WorkflowWorker::tick();
         BackupVault::schedule();
         $send = self::ready();
-        $mail = $send ? new Mailer() : null;
+        $discovery = Discovery::ready();
+        $mail = $send || $discovery ? new Mailer() : null;
+        $kinds=['backup'];
+        if ($send) array_push($kinds,'campaign','confirm');
+        if ($discovery) $kinds[]='discovery';
+        $placeholders=implode(',',array_fill(0,count($kinds),'?'));
         $processed = 0;
         for ($i=0;$i<10;$i++) {
-            $kinds = $send ? "('backup','campaign','confirm')" : "('backup')";
-            $job = db()->fetchOne("SELECT * FROM studio_jobs WHERE state='queued' AND due<=UTC_TIMESTAMP() AND kind IN $kinds ORDER BY due,id LIMIT 1");
+            $job = db()->fetchOne("SELECT * FROM studio_jobs WHERE state='queued' AND due<=UTC_TIMESTAMP()
+                AND kind IN ($placeholders) ORDER BY (kind='discovery') DESC,due,id LIMIT 1",$kinds);
             if (!$job) break;
             if (!db()->query("UPDATE studio_jobs SET state='processing' WHERE id=? AND state='queued'",[$job['id']])->rowCount()) continue;
             try {
                 if ($job['kind']==='backup') {
                     BackupVault::create();
                     $state = 'completed';
+                } elseif ($job['kind']==='discovery') {
+                    $state = Discovery::deliver($job,(string)env('DISCOVERY_KEY'),[$mail,'send']);
                 } else {
                     $state = self::delivery($job,(string)env('NEWSLETTER_KEY'),[$mail,'send']);
                 }

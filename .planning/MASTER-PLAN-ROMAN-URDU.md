@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.20
+Version 1.21
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -666,7 +666,9 @@ Package aur Fluffy mein scope, extras aur delivery ka waqt shamil karein. PDF pa
 
 **Jaanch** — Server par dobara hisaab karein. Badli qeemat, do baar submit, offline retry, mobile download aur access test karein. Newsletter lazmi na ho.
 
-### P8.5 [planned] Discovery call aur availability
+### P8.5 [done] Discovery call aur availability
+
+**Tabdeeli** — Inquiry email ke private links, mushtarka slots, waqt badalna, cancel, local time, calendar files aur alag project capacity shamil hue. Aik slot par do bookings, mock mail, CSRF aur expiry samet 39 local checks pass hue. Browser mein chaar sizes aur test delivery use hui. Live booking HTTPS, key, secure SMTP aur worker ki tayyari tak band hai. Rollback se pehle nayi bookings rokein aur baqi appointments tak slot ki hifazat rakhein.
 
 Inquiry ke baad tasdeeq shuda leads ko mojooda slots dein. Local waqt, cancel, waqt badalne aur calendar file ki sahulat ho. Project shuru karne ki gunjaish staff alag rakhe aur expiry set kare.
 

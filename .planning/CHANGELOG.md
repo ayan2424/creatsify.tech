@@ -1,5 +1,11 @@
 # Release history
 
+## P8.5 · creatsify-p8.5 · done
+
+Added expiring inquiry-email links, shared appointment slots, rescheduling, cancellation, time-zone display, calendar files and separately expiring project capacity. Passed 39 isolated checks including simultaneous claims, mock mail, CSRF and access expiry. Browser checks used simulated delivery and four widths. Real booking remains off until HTTPS, discovery key, secure SMTP and a healthy worker are configured. Before rollback pause scheduling and preserve slot guards through outstanding appointments.
+
+Baseline `e3bce66`. To roll back, run `git revert creatsify-p8.5`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P8.4A · creatsify-p8.4a · PDF dependency recovery
 
 Live PDF generation returned 503. Bootstrap missing Composer libraries during aaPanel builds. Tested clean install, autoload, PDF output and repeat-build behavior locally. Revert the commit to stop bootstrapping. Keep existing dependencies for historical exports.

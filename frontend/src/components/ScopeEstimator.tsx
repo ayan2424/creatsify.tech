@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Download, Send, ChevronRight } from 'lucide-react';
 import { fetchClientCsrfToken } from '@/lib/api';
 import { useIntakeGuard } from './ui/IntakeGuard';
+import { DiscoveryLink } from './Discovery';
 import type { PackageItem } from '@/types/creatsify';
 import styles from './ScopeEstimator.module.css';
 
@@ -187,7 +188,7 @@ export default function ScopeEstimator({ selection, draft = '', timing = '', com
           onClick={e => finish(e.currentTarget.form!, true)}>
           <Download size={16} />{busy === 'pdf' ? 'Preparing PDF…' : 'Download PDF'}
         </button>}
-        {sent ? <p role="status">Brief received. The team will review your estimate.</p> :
+        {sent ? <p role="status">Brief received. The team will review your estimate. <DiscoveryLink /></p> :
           !contact ? estimate && <button className={styles.review} type="button" disabled={!!busy} onClick={() => setContact(true)}>
             Request a quote <ChevronRight size={16}/>
           </button> : <fieldset disabled={!!busy} className={styles.scope}>

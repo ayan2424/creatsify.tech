@@ -20,7 +20,7 @@ final class Support
                     FOREIGN KEY(ticket_id) REFERENCES crm_tickets(id) ON DELETE CASCADE',
                 'portal_feedback'=>'ticket_id INT PRIMARY KEY, rating INT NOT NULL,feedback TEXT NOT NULL,
                     FOREIGN KEY(ticket_id) REFERENCES crm_tickets(id) ON DELETE CASCADE',
-                'portal_slots'=>'starts BIGINT PRIMARY KEY, client_id INT NULL, topic VARCHAR(160) NULL, revision INT NOT NULL DEFAULT 0,
+                'portal_slots'=>'starts BIGINT PRIMARY KEY, client_id INT NULL, discovery_id INT NULL, topic VARCHAR(160) NULL, revision INT NOT NULL DEFAULT 0,
                     FOREIGN KEY(client_id) REFERENCES crm_clients(id) ON DELETE CASCADE',
                 'portal_alerts'=>'id INT AUTO_INCREMENT PRIMARY KEY,client_id INT NOT NULL,body VARCHAR(200) NOT NULL, starts BIGINT NOT NULL,
                     created_at DATETIME DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(client_id) REFERENCES crm_clients(id) ON DELETE CASCADE',
@@ -29,6 +29,18 @@ final class Support
             ];
             foreach ($tables as $table=>$schema) db()->query("CREATE TABLE IF NOT EXISTS $table ($schema) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
         }
+        try { db()->query('SELECT discovery_id FROM portal_slots LIMIT 0'); }
+        catch (\PDOException $e) {
+            if ($e->getCode()!=='42S22') throw $e;
+            try { db()->query('ALTER TABLE portal_slots ADD COLUMN discovery_id INT NULL'); }
+            catch (\PDOException $race) { if ($race->getCode()!=='42S21') throw $race; }
+        }
+    }
+
+    public static function openings(): array
+    {
+        return db()->fetchAll('SELECT starts FROM portal_slots WHERE client_id IS NULL AND discovery_id IS NULL
+            AND starts>? ORDER BY starts LIMIT 120',[time()]);
     }
 
     public static function inbox(array $user,int $page): array
@@ -39,7 +51,7 @@ final class Support
         $offset=($page-1)*10;
         $tickets=db()->fetchAll("SELECT id,ticket_number,subject,priority,status,updated_at FROM crm_tickets
             WHERE client_id=? ORDER BY updated_at DESC,id DESC LIMIT 10 OFFSET $offset",[$client]);
-        $slots=db()->fetchAll('SELECT starts FROM portal_slots WHERE client_id IS NULL AND starts>? ORDER BY starts LIMIT 120',[time()]);
+        $slots=self::openings();
         $meetings=self::meetings($client);
         $seen=db()->fetchOne('SELECT reply_id,alert_id FROM portal_seen WHERE user_id=?',[$user['id']]);
         $alerts=db()->fetchAll('SELECT id,body,starts FROM portal_alerts WHERE client_id=? AND id>? ORDER BY id DESC LIMIT 20',[$client,$seen['alert_id']??0]);
@@ -119,11 +131,13 @@ final class Support
             if (($input['kind']??'')==='publish') {
                 $change=db()->query('INSERT IGNORE INTO portal_slots(starts) VALUES(?)',[$start]);
             } elseif (($input['kind']??'')==='withdraw') {
-                $change=db()->query('DELETE FROM portal_slots WHERE starts=? AND client_id IS NULL',[$start]);
+                $change=db()->query('DELETE FROM portal_slots WHERE starts=? AND client_id IS NULL AND discovery_id IS NULL',[$start]);
             } else throw new DomainException('Invalid action.');
             if (!$change->rowCount()) throw new DomainException('Slot unavailable.',409);
         }
-        return db()->fetchAll('SELECT s.starts,s.topic,c.name,c.company FROM portal_slots s LEFT JOIN crm_clients c ON c.id=s.client_id WHERE s.starts>? ORDER BY s.starts',[time()]);
+        return db()->fetchAll('SELECT s.starts,s.topic,s.discovery_id,COALESCE(c.name,i.name) name,COALESCE(c.company,i.company) company,i.email
+            FROM portal_slots s LEFT JOIN crm_clients c ON c.id=s.client_id LEFT JOIN inquiries i ON i.id=s.discovery_id
+            WHERE s.starts>? ORDER BY s.starts',[time()]);
     }
 
     public static function book(int $client,array $data): void
@@ -144,7 +158,7 @@ final class Support
             if ($start) {
                 if (!$topic || mb_strlen($topic)>160) throw new DomainException('Enter a meeting topic.');
                 if (count(self::meetings($client))>=3) throw new DomainException('Up to three upcoming meetings per client.');
-                $change=db()->query('UPDATE portal_slots SET client_id=?,topic=?,revision=revision+1 WHERE starts=? AND starts>? AND client_id IS NULL',[$client,$topic,$start,time()]);
+                $change=db()->query('UPDATE portal_slots SET client_id=?,topic=?,revision=revision+1 WHERE starts=? AND starts>? AND client_id IS NULL AND discovery_id IS NULL',[$client,$topic,$start,time()]);
                 if (!$change->rowCount()) throw new DomainException('Slot no longer available. Refresh the calendar.',409);
                 db()->insert('portal_alerts',['client_id'=>$client,'body'=>$old?'Meeting rescheduled':'Meeting confirmed','starts'=>$start]);
             }

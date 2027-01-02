@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.20
+Version 1.21
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -666,7 +666,9 @@ Extend package selection and Fluffy with scope, add-ons and delivery window. Gen
 
 **Acceptance** — Recalculate server-side. Test changed rates, duplicate submits, offline retry, mobile download and access isolation. Require no newsletter sign-up.
 
-### P8.5 [planned] Discovery booking and capacity
+### P8.5 [done] Discovery booking and capacity
+
+**Release** — Added expiring inquiry-email links, shared appointment slots, rescheduling, cancellation, time-zone display, calendar files and separately expiring project capacity. Passed 39 isolated checks including simultaneous claims, mock mail, CSRF and access expiry. Browser checks used simulated delivery and four widths. Real booking remains off until HTTPS, discovery key, secure SMTP and a healthy worker are configured. Before rollback pause scheduling and preserve slot guards through outstanding appointments.
 
 Extend existing slots to verified prospects after inquiry. Offer local time, cancel, reschedule and calendar files. Maintain project start capacity separately with a staff-set expiry.
 

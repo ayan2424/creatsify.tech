@@ -1,0 +1,39 @@
+.layout {
+  display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:clamp(24px, 5vw, 72px);
+  max-width:1080px; margin:clamp(24px, 4vw, 60px) auto; align-items:start; color:var(--text);
+}
+.panel,.layout aside,.layout form,.event { min-width:0; display:grid; gap:18px; overflow-wrap:anywhere; }
+.panel {
+  border-radius:clamp(20px, 3vw, 32px); border:1px solid var(--line);
+  padding:clamp(20px, 4vw, 42px);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--glass) 93%,#458dff),var(--surface) 78%);
+}
+.layout h2 {font:600 clamp(20px, 2vw, 27px)/1.25 Sora,sans-serif; letter-spacing:-.04em; }
+.layout p,.capacity { color:var(--muted); font-size:15px; line-height:1.65; }
+.capacity,.link,.layout aside p,.layout h2,.layout button,.row a {display:flex; gap:9px; align-items:center;}
+.capacity,.link {margin-block:14px; }
+.link,.layout a { color:var(--text); text-decoration:underline; text-underline-offset:4px; font-weight:600; }
+.layout svg,.link svg,.capacity svg {flex-shrink:0;}
+.layout label {display:grid; gap:8px; font-size:14px; font-weight:600; min-width:0;}
+.layout input,.layout button,.row a {
+  border-radius:14px; border:1px solid var(--line-strong); background:var(--surface); min-width:0;
+  color:var(--text); padding:12px 16px; min-height:46px; font-size:15px;
+}
+.layout button,.row a {font-weight:650; cursor:pointer; justify-content:center; text-decoration:none; transition:border-color .2s;}
+.layout input {width:100%;font-size:16px;}
+.layout button:disabled {cursor:default; opacity:.55;}
+.layout button:hover,.row a:hover {border-color:var(--accent);}
+.layout .primary,.layout [aria-pressed=true] {background:var(--accent); color:var(--on-accent); border-color:transparent;}
+.row {display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:space-between;}
+.event {padding-bottom:24px; border-bottom:1px solid var(--line);}
+.slots {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(202px,100%),1fr)); gap:10px; padding:5px;
+  max-height:320px; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent;
+}
+.slots::-webkit-scrollbar {width:6px;}
+.slots::-webkit-scrollbar-thumb {background:var(--line-strong);border-radius:6px;}
+@media(max-width:760px) {
+  .layout {grid-template-columns:minmax(0,1fr);}
+  .layout aside {gap:10px;}
+  .layout aside .link {margin:0;}
+}
