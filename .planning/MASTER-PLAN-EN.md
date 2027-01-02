@@ -1,6 +1,6 @@
 # Creatsify master plan
 
-Version 1.23
+Version 1.24
 
 [Roadmap](ROADMAP.md) · [Progress](STATE.md) · [Decisions](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -694,7 +694,9 @@ Pilot two approved cases with reusable problem, solution, evidence and outcome b
 
 **Acceptance** — Check consent withdrawal, keyboard comparison, draft isolation and revision rollback. Never mistake a wireframe for a client baseline.
 
-### P9.2 [planned] Isolated product demos
+### P9.2 [done] Isolated product demos
+
+**Release** — Both edition pages now load a sample delivery exercise on request inside a unique opaque browser origin. Only Cheetah includes picking. The exercise has no credentials, payments or messaging. It is an interactive walkthrough, not a deployment of the full courier backend. Tested both flows at four widths, text fallback, reset, no iframe before launch and no outgoing frame requests.
 
 Offer on-demand Cheetah demos on an isolated origin with sample data, disabled paid actions and no production credentials.
 

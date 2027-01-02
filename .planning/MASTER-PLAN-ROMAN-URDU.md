@@ -1,6 +1,6 @@
 # Creatsify ka master plan
 
-Version 1.23
+Version 1.24
 
 [Roadmap](ROADMAP.md) · [Taraqqi](STATE.md) · [Faislay](DECISIONS.md) · [History](CHANGELOG.md)
 
@@ -694,7 +694,9 @@ Do approved cases mein masla, hal, saboot aur nateeja reusable sections se dikha
 
 **Jaanch** — Ijazat wapas lene, keyboard comparison, draft ki privacy aur purani revision ki bahali ko test karein. Wireframe ko asal purana design na kahein.
 
-### P9.2 [planned] Mehfooz product demos
+### P9.2 [done] Mehfooz product demos
+
+**Tabdeeli** — Dono editions mein click par alag browser origin mein sample delivery khulti hai. Sirf Cheetah mein picking hai. Yeh workflow ki interactive misaal hai. Asal courier backend, credentials, payments aur messages istemal nahi hote. Chaar sizes par dono flows, text fallback, reset aur launch se pehle frame aur bahar ki requests na hone ki jaanch ki.
 
 Cheetah ka demo click par alag origin par sample data se khule. Asal credentials aur paid actions band hon.
 

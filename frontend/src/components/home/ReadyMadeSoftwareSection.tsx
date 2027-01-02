@@ -69,6 +69,9 @@ function EditionCard({ product, onSelectOffering, heading: Heading }: {
           </div>
         </dl>
 
+        <Link href={'/portfolio/' + slug + '#demo'} prefetch={false} className="text-link min-h-11"
+          aria-label={'Try a sample delivery in ' + title}>Try a sample delivery <ArrowUpRight size={16} /></Link>
+
         {available && (
           <div className="om-prod-actions">
             {checkout ? (

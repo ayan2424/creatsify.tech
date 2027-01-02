@@ -1,3 +1,4 @@
+import { CourierDemo } from '@/components/ui/CourierDemo';
 import { CaseStory } from '@/components/ui/CaseStory';
 import { StoryText } from '@/components/ui/StoryText';
 import { pageMetadata } from '@/lib/siteMetadata';
@@ -51,7 +52,7 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const showLive = hasValidLiveUrl(project.live_url);
+  const showLive = !project.is_software && hasValidLiveUrl(project.live_url);
   const briefUrl = '/contact?offering=' + encodeURIComponent(
     project.is_software ? `Customize ${project.title}` : `Build similar to ${project.title}`
   );
@@ -111,7 +112,7 @@ export default async function ProjectDetailPage({
                   className={project.is_software && project.available !== false ? 'btn-ghost' : 'btn-brand'}
                 >
                   <ExternalLink className="h-4 w-4" />
-                  <span>Open Live Demo</span>
+                  <span>Visit website</span>
                 </a>
               )}
 
@@ -144,6 +145,8 @@ export default async function ProjectDetailPage({
             </div>
           </header>
         </StudioScene>
+
+        {project.is_software && <CourierDemo slug={slug} />}
 
         {/* Showcase Frame */}
         {project.image_resolved && (

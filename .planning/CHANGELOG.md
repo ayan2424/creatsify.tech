@@ -1,5 +1,11 @@
 # Release history
 
+## P9.2 · creatsify-p9.2 · done
+
+Both edition pages now load a sample delivery exercise on request inside a unique opaque browser origin. Only Cheetah includes picking. The exercise has no credentials, payments or messaging. It is an interactive walkthrough, not a deployment of the full courier backend. Tested both flows at four widths, text fallback, reset, no iframe before launch and no outgoing frame requests.
+
+Baseline `a17be96`. To roll back, run `git revert creatsify-p9.2`, rebuild, verify both remotes and recheck live routes. Preserve existing buyer and inquiry records.
+
 ## P9.1 · creatsify-p9.1 · active
 
 Added a private case editor with a live preview, evidence and consent checks, version conflicts, withdrawal and draft restoration. Portfolio filters use published industries and project technology. Tested two local fixtures, keyboard switching, mobile and desktop. The first browser check found a navigation overlap and spacing was corrected. Two real cases remain pending approval and sources. The owner deferred Gumroad listing until after P12.

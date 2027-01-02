@@ -1,8 +1,8 @@
 # Where to resume
 
-**Version 1.23 · Next P9.2 · Latest implementation P9.1**
+**Version 1.24 · Next P9.3 · Latest implementation P9.2**
 
-Added a private case editor with a live preview, evidence and consent checks, version conflicts, withdrawal and draft restoration. Portfolio filters use published industries and project technology. Tested two local fixtures, keyboard switching, mobile and desktop. The first browser check found a navigation overlap and spacing was corrected. Two real cases remain pending approval and sources. The owner deferred Gumroad listing until after P12.
+Both edition pages now load a sample delivery exercise on request inside a unique opaque browser origin. Only Cheetah includes picking. The exercise has no credentials, payments or messaging. It is an interactive walkthrough, not a deployment of the full courier backend. Tested both flows at four widths, text fallback, reset, no iframe before launch and no outgoing frame requests.
 
 See [P9](phases/P9.md). Check open items separately. Review P9 before P10. Gumroad listings follow P12.
 

@@ -95,7 +95,7 @@ export function WorkShowcaseSection({
                   <p>{project.summary}</p>
                   <div className="project-actions">
                     <a className="btn-brand" onClick={() => track('work')} href={'/portfolio/' + project.slug}>View case study <ArrowRight size={17} /></a>
-                    {hasValidLiveUrl(project.live_url) && <a className="text-link" target="_blank" rel="noopener noreferrer" href={project.live_url!}>Live site <ExternalLink size={15} /></a>}
+                    {!project.is_software && hasValidLiveUrl(project.live_url) && <a className="text-link" target="_blank" rel="noopener noreferrer" href={project.live_url!}>Live site <ExternalLink size={15} /></a>}
                     {project.available !== false && project.is_software && project.gumroad_url && <a className="text-link" href={project.gumroad_url} target="_blank" rel="noopener noreferrer"><ShoppingBag size={15} /> Buy {project.price}</a>}
                   </div>
                 </div>
